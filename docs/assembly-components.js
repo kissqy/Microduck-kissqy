@@ -54,7 +54,7 @@ export const COMPONENTS=Object.freeze({
       'J4 是底面的 40 针 ZERO 配对座，承载电源与通信；按板上 1 脚标记与实际朝向对齐。',
       'AMP2.0 版 J13 / J14：1=GND，2=BATT_IN，3=DXL_DATA。',
       'J5 是 ToF / Qwiic 接口，不是 ZERO 的 40 针连接座。',
-      'AMP2.0 和 EH2.5 两版接口不同，线束按所用实板版本选择。',
+      '当前 HAT／IMU 的总线接口为 AMP2.0；音频线束使用 HP1.25，按接口位号选择。',
     ],
     extraSources:[{label:'AMP2.0 针序',url:hardware+'AMP2.0-VERSION.md'},{label:'HAT 尺寸记录',url:hardware+'HAT-TIMELINE.md'},{label:'J4 / J5 原始 PCB 工程',url:hardware+'ProPrj_HAT_REVA_SCH_2026-10-15.epro2'}],
   },
@@ -82,7 +82,7 @@ export const CONNECTIONS=Object.freeze([
     signals:[['负极 / GND','GND'],['正极 / 电源','VIN']],
     detail:'正对电池标签面、接触端朝上时，左侧为负极（黑线），右侧为正极（红线）。香蕉取电板从上往下插入电池触点，AMP2.0 配套电源线分别接 HUB V3 CN1 的 3 脚 GND、2 脚 VIN，1 脚未接。C1 为 1000 µF / 16V，正极网络为 VIN、负极为 GND；元件极性按实板核对。',
     sourceUrl:hardware+'3d-print-frankenduck/README.md',
-    sourceNote:'针序依据用户提供的 DXL_HUB_V2（2026-10-30）工程；链接为配套机械说明。',
+    sourceNote:'当前接线按 HUB V3 AMP2.0 工程：CN1 的 1 脚未接，2=VIN，3=GND；机械装配见配套打印件说明。',
     extraSourceUrl:repository+'docs/ASSEMBLY-NOTES.md',
   },
   {

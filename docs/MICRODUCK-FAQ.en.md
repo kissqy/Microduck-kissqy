@@ -75,7 +75,7 @@ Do not copy it blindly. Verify your robot's joint zero positions, directions, li
 
 ## Which HAT and IMU connector versions exist?
 
-The repository retains original EH2.5 and AMP2.0 variants. The latter uses Feetech AMP2.0 servo connectors; audio connectors and the added LED are detailed in the [variant guide](../hardware/AMP2.0-VERSION.en.md). Projects and purchase links are on the [hardware page](../hardware/README.en.md); see the [HAT](../hardware/HAT-TIMELINE.en.md) and [IMU](../hardware/IMU-TIMELINE.en.md) build records.
+The repository provides only the AMP2.0-bus HAT / IMU and all-AMP2.0 HUB V3 projects. HAT speaker / microphone connectors use HP1.25; pin assignments and parts are listed in the [variant guide](../hardware/AMP2.0-VERSION.en.md). Projects and purchase links are on the [hardware page](../hardware/README.en.md); see the [HAT](../hardware/HAT-TIMELINE.en.md) and [IMU](../hardware/IMU-TIMELINE.en.md) build records.
 
 ## Must I remove servos to swap feet and rollers?
 

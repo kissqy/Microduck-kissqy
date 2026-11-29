@@ -73,9 +73,9 @@ SSH 超时本身不能证明一定是无线干扰；仍需结合 ZERO 是否重�
 
 不能直接照搬。每只机器人都要核对零位、方向、限位和 IMU 安装。先比较中控关节反馈、机械实际运动与标定，再启用模型；不要用增大力度来掩盖方向或机械装配错误。以[V315 发布说明](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md)、随包使用说明和本机提示为操作依据；[V167 历史指南](../microduck-hd1910/firmware/console/README.zh-CN.md)用于旧版对照。
 
-## HAT 和 IMU 有哪些接口版本？
+## HAT、IMU 和 HUB 当前使用什么接口？
 
-仓库保留 EH2.5 原版和 AMP2.0 版。AMP2.0 版的舵机接口为飞特 AMP2.0，音频接口及新增 LED 见[版本说明](../hardware/AMP2.0-VERSION.md)。工程和购买入口见[硬件页](../hardware/README.md)，制作过程见 [HAT](../hardware/HAT-TIMELINE.md) / [IMU](../hardware/IMU-TIMELINE.md)。
+仓库仅提供 HAT／IMU 的 AMP2.0 总线接口版和全 AMP2.0 接口的 HUB V3。HAT 喇叭／麦克风接口为 HP1.25，针序与用料见[版本说明](../hardware/AMP2.0-VERSION.md)。工程和购买入口见[硬件页](../hardware/README.md)，制作过程见 [HAT](../hardware/HAT-TIMELINE.md) / [IMU](../hardware/IMU-TIMELINE.md)。
 
 ## 换脚掌和滑轮一定要拆舵机吗？
 

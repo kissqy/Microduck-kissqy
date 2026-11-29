@@ -57,7 +57,7 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 
 **Every HUB V3 connector uses AMP2.0, including its power input; the banana power board also uses AMP2.0.** With assembled HAT / IMU / HUB V3 boards, matching pre-made cables and the banana power board, board and power-harness connections plug together without soldering. The new banana power board is ¥39 each, with a right-angle AMP2.0 connector. [HUB V3 schematic and PCB](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2).
 
-**Historical HUB V1 power connection:** The HUB's CN1 power input uses XH2.54-2P. Connect an XH2.54 power lead to the repository battery holder's M2.6 screw contacts for a quick, convenient connection; plug in a battery with a matching XH2.54 connector, voltage and polarity directly; or solder the XH2.54 lead to a banana board. Connect positive to VIN (+) and negative to GND (−), following the board markings.
+The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the battery through the banana power board and matching AMP2.0 cable to CN1: **pin 1 unconnected, pin 2 VIN (+), pin 3 GND (−)**. Use the matching power and bus cables and follow the board markings. [HUB V3 schematic and PCB](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2).
 
 ## Duck body
 
@@ -115,7 +115,7 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 <summary>Reference purchase quantities and assembly notes</summary>
 
 - **飞特 HD1910 串口总线舵机**：作者两次订单分别购入13只和2只，共15只；选择 HD-1910-C001 款式。
-- **Radxa ZERO 3W**：已完成订单的主板款式；属于配套主控，不计入 HAT 84 个器件。
+- **Radxa ZERO 3W**：已完成订单的主板款式；属于配套主控，不计入 HAT 86 个器件。
 - **NP-F550 电池与双充套装**：按“NP-F550补光灯专用▲2200mAh，2电+标准双充套裝”原款式购买。
 - **IMX219 160° camera**: buy from **树莓派零售商**, selecting the exact SKU **IMX219 160度摄像头** (SKU ID `6300750750661`). Reference unit price: **¥64.35**, included in the totals above; check the product page at checkout for the final price.
 - **8×8 ToF 测距模块**：外接模块，不是 PCB 上的裸芯片；模块接线和供电按已验证方案。
@@ -144,7 +144,7 @@ Component lists and reference designators:
 
 | Board | Original detailed list | Fabrication record |
 | --- | --- | --- |
-| **HAT** · HAT-V5 | [84 components](hardware/README.en.md#full-reference-designator-boms) | [HAT](hardware/HAT-TIMELINE.en.md) |
+| **HAT** · HAT-V5 | [86 components](hardware/README.en.md#full-reference-designator-boms) | [HAT](hardware/HAT-TIMELINE.en.md) |
 | **IMU** · IMU-TO-DLX-V2 | [25 components](hardware/README.en.md#full-reference-designator-boms) | [IMU](hardware/IMU-TIMELINE.en.md) |
 
 **[🔧 Open PCB procurement and board costs](hardware/README.en.md#shopping-list)**

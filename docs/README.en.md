@@ -48,7 +48,7 @@ The priced purchase reference includes an EAGET 32GB microSD card at CNY 39.90 a
 
 **All HUB V3 connectors use AMP2.0 and matching premade cables. The matching banana power board also uses AMP2.0; the new board is ¥39 each, with a right-angle connector. With the assembled boards, cables and banana board in hand, assembly can use plug-in connections without soldering.**
 
-Legacy power reference: the repository's battery holder can use M2.6 screws as power contacts. Connect positive to the legacy HUB's VIN (+) and negative to GND (−), following its markings. XH2.54 connectors and soldered leads belong to the legacy instructions; follow the V3 board's connectors and markings for V3.
+Use the current HUB V3: connect the battery through the banana power board and matching AMP2.0 cable to CN1. Positive goes to VIN (pin 2), negative to GND (pin 3), and pin 1 stays unconnected. Follow the board markings.
 
 ## Start here / 入门
 

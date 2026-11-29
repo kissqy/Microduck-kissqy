@@ -4,7 +4,7 @@
 
 **The author's assembled torso IMU comes preflashed with Feetech FT6 firmware; no initial flashing is needed.** This page covers self-soldered boards, replacement STM32 chips, maintenance and firmware upgrades. For a newly purchased assembled IMU, go straight to the [runtime checks](#confirm-it-works). Both assembled and DIY boards still need calibration for their installation on the individual robot. This firmware reads real angular velocity and fused orientation from the LSM6DSV16X and supplies them to the ZERO control service over the Feetech bus.
 
-**The IMU project has EH2.5 and AMP2.0 connector variants.** [Both projects](README.en.md) · [AMP2.0 version](AMP2.0-VERSION.en.md). Both use the same J2 SWD pin assignments.
+**The current IMU project uses an AMP2.0 bus connector.** [Download the current project](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) · [Pin assignments](AMP2.0-VERSION.en.md). J2 SWD pins are listed below.
 
 ## Choose the correct file
 
@@ -23,7 +23,7 @@
 | Item | Value |
 | --- | --- |
 | Filename | `imu_to_feetech_ReVA_FT6_SYNC15_UART_IRQ_v1.bin` |
-| Hardware | This repository's [IMU RevA project](ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro2): STM32G031F8P6 + LSM6DSV16X |
+| Hardware | This repository's [IMU RevA project](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2): STM32G031F8P6 + LSM6DSV16X |
 | Bus | Feetech protocol, **1 Mbps, fixed ID 200**; shares the bus with 15 HD1910 servos |
 | Host | Current R17 V167 / control.43 Feetech backend |
 | Flash start address | **`0x08000000`**, defined in the [linker script](../microduck-hd1910/firmware/firmware/imu-source/linker/STM32G031F8PX_FLASH.ld) |

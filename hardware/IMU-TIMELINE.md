@@ -33,7 +33,7 @@
 
 ## 工程与固件入口
 
-- [IMU EasyEDA 工程：ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro2](ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro2)
+- [IMU EasyEDA 工程：ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2)
 - [IMU 固件源码及各版说明](../microduck-hd1910/firmware/firmware/imu-source/)
 - [HAT 制作时间线](HAT-TIMELINE.md)
 

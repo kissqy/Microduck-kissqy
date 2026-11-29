@@ -2,7 +2,7 @@
 
 # HAT / IMU / HUB V3 · AMP2.0 接口版
 
-**HAT／IMU 两种接口版本并行提供，按自己的线束选择。** 本页提供 **HAT 2026-10-15 版、IMU 2026-11-13 线序更新版与 HUB V3 2026-11-14 版**；[原版 EH2.5 工程与采购表](README.md) 继续保留。
+**仓库只保留最新 AMP2.0 工程：HAT 2026-10-15 版、IMU 2026-11-13 版、HUB V3 2026-11-14 版。** 总线使用配套 AMP2.0 线束；HAT 音频接口为 HP1.25。
 
 ## 下载工程
 
@@ -12,17 +12,17 @@
 | **IMU · AMP2.0** | [下载 2026-11-13 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | J1 总线接口改为 AMP2.0；J2 仍为 SWD 1×5。 |
 | **HUB V3 · AMP2.0** | [下载 2026-11-14 工程](ProPrj_DXL_HUB_V3_2026-11-14.epro2) | 所有接口（含电源输入）均为 AMP2.0。 |
 
-工程按作者提供的文件原样发布，均包含原理图和 PCB。源文件中 HAT 为 **86 个原理图器件 / 86 个 PCB 器件**，IMU 为 **25 / 25**；HAT／IMU 的完整型号、用量及文件 SHA256 见 [AMP2.0-BOM.json](AMP2.0-BOM.json)。
+工程按作者提供的文件原样发布，均包含原理图和 PCB。源文件中 HAT 为 **86 个原理图器件 / 86 个 PCB 器件**，IMU 为 **25 / 25**，HUB V3 为 **6 / 6**；HAT／IMU／HUB 的型号、用量及文件 SHA256 见 [AMP2.0-BOM.json](AMP2.0-BOM.json)。
 
 ## HUB V3 与免焊取电
 
 **HUB V3 的所有接口均为 AMP2.0，香蕉取电板也使用 AMP2.0。** 选择成品 HAT／IMU／HUB V3、配套成品线与香蕉取电板，板卡和取电线束可直接插接，免焊装配。新版香蕉取电板 ¥39／块，配套成品线直插免焊。
 
-V3 接线与极性按实板丝印核对。[历史 HUB V1](README.md#历史-hub-v1--2026-11-07) 的 XH2.54 取电说明保留供旧版使用。
+按 V3 实板丝印核对接线与极性。CN1 为 A2007WR-3P 三针卧式电源口：1 脚留空、2 脚 VIN、3 脚 GND。
 
 ## 选购接口和新增器件
 
-按下面的**完整型号和间距**选择。原版采购页中的 EH2.5 插座、胶壳和端子属于原版，AMP2.0 版使用本表对应接口。
+按下面的**完整型号和间距**选择；当前工程与采购表统一使用这些接口。
 
 | 用途 | 位号 | 型号 / 规格 | 工程料号 | 一套 HAT + IMU 用量 |
 | --- | --- | --- | --- | ---: |
@@ -31,7 +31,7 @@ V3 接线与极性按实板丝印核对。[历史 HUB V1](README.md#历史-hub-v
 | **新增绿色 LED** | HAT **D5** | **LTST-C190KGKT**，0603，RX 指示 | [C125094](https://www.lcsc.com/product-detail/C125094.html) | **1** |
 | **新增限流电阻** | HAT **R34** | **0603WAF1001T5E**，**1kΩ**、0603 | [C21190](https://www.lcsc.com/product-detail/C21190.html) | **1** |
 
-线束的配套插头也按本版的 **AMP2.0 3P / HP1.25 2P** 选择，按工程针号接线。R34 与 IMU 原有 R7 使用同一 1kΩ 型号，整套两块板共用该型号 **2 只**。原版的历史价格及采购 Excel 继续对应原版；这里列出新版型号和用量，没有套用原版插座报价。
+线束的配套插头也按本版的 **AMP2.0 3P / HP1.25 2P** 选择，按工程针号接线。R34 与 IMU 原有 R7 使用同一 1kΩ 型号，整套两块板共用该型号 **2 只**。制作成本中的订单价格为历史参考；当前接口与器件按本页及现行 BOM 重新核价。
 
 ## 接口针序
 
@@ -45,9 +45,9 @@ V3 接线与极性按实板丝印核对。[历史 HUB V1](README.md#历史-hub-v
 | HAT J2 · 左麦克风 HP1.25 | GND | MIC_EXT_L_BIAS | — |
 | HAT J9 · 右麦克风 HP1.25 | GND | MIC_EXT_R_BIAS | — |
 
-新增指示灯链路为 **`GPIO15_UART_RX → R34（1kΩ）→ D5 → GND`**，属于 HAT 硬件 RX 指示。HAT 的 R33 在本工程仍为 **0Ω**，TH1 为 **100R PTC**。
+新增指示灯链路为 **`GPIO15_UART_RX → R34（1kΩ）→ D5 → GND`**，属于 HAT 硬件 RX 指示。仓库现存 HAT 文件中，**TH1、R33 均为 0Ω／C21189**，**U6 为 SN74LVC1G125DBVR／C23654**（2026-11-29 核对）。
 
-**IMU 2026-11-13 更新：**J1 封装的 1、3 脚实际位置对调，电气编号仍为 **1=GND、2=DXL_VDD、3=DXL_DATA**。插头朝向和线束对应以新版 PCB 为准，不沿用旧版外观判断左右位置。[2026-10-15 历史工程](ProPrj_imu_to_dxl_RevA_V1_2026-10-15.epro2) 保留供对照。
+**IMU 2026-11-13 更新：**J1 封装的 1、3 脚实际位置对调，电气编号仍为 **1=GND、2=DXL_VDD、3=DXL_DATA**。插头朝向和线束对应以新版 PCB 为准，不沿用旧版外观判断左右位置。当前只提供 2026-11-13 AMP2.0 工程下载。
 
 IMU 的 J2 针序保持 **1=3V3、2=SWDIO、3=GND、4=SWCLK、5=NRST**；烧录与检查入口见 [IMU FT6 固件指南](IMU-FIRMWARE.md)。本次发布为接口工程更新。
 
@@ -76,5 +76,5 @@ IMU 的 J2 针序保持 **1=3V3、2=SWDIO、3=GND、4=SWCLK、5=NRST**；烧录�
 
 [在线装配页：查看实拍与线序](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
 
-[两种版本工程总入口](README.md) · [鸭子采购总清单](../DUCK-SHOPPING-LIST.md) · [项目首页](../README.md)
+[当前 AMP2.0 工程总入口](README.md) · [鸭子采购总清单](../DUCK-SHOPPING-LIST.md) · [项目首页](../README.md)
 

@@ -50,7 +50,7 @@
 <h3>3. 准备 HAT、IMU 与供电</h3>
 <p>HAT、IMU、HUB 为三块独立板卡，在<a href="https://item.taobao.com/item.htm?id=1095121548583">同一商品页</a>分别选择款式。</p>
 <p><strong>HUB V3 全部接口统一为 AMP2.0，使用配套成品线束插接。新版香蕉取电板 ¥39／块，采用 AMP2.0 卧式接口；配齐成品板、线束与香蕉板后，可全插接免焊装配。</strong></p>
-<p>旧版取电参考：仓库配套电池仓可加 M2.6 螺丝作为取电触点，正极接旧版 HUB 的 VIN（+），负极接 GND（−），按实板丝印核对极性。旧版 XH2.54 接头与焊线步骤按对应旧版说明使用；V3 按实板接口与丝印核对。</p>
+<p>当前使用 HUB V3：电池经香蕉取电板与配套 AMP2.0 成品线接入 CN1，正极接 VIN（2 脚）、负极接 GND（3 脚），1 脚留空；按实板丝印核对极性。</p>
 <p><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.md">HAT / IMU 硬件页</a>提供工程、采购表与各接口版本说明。制作过程分别见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/HAT-TIMELINE.md">HAT 制作记录</a>和<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/IMU-TIMELINE.md">IMU 制作记录及视频</a>。</p>
 <p><strong>自制 IMU 需要单独烧录 STM32 FT6 固件。</strong> 给 ZERO 刷系统镜像或升级机器人服务不会烧录 IMU；接线、固件下载与步骤统一见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/IMU-FIRMWARE.md">IMU 烧录指南</a>。</p>
 <p>旧版外接电容参考：按<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/ASSEMBLY-NOTES.md">装机注意事项</a>配置 5 GHz Wi-Fi，并在总进电口并联 1000 µF 缓冲电容；电容极性、耐压和安装位置以该页说明为准。</p>
@@ -100,8 +100,8 @@ Permission denied (publickey,password).</code></pre>
 <p>作者实机经验是总进电口缺少缓冲电容时，大负载瞬态容易导致 ZERO 重启。本项目装机要求在总电源输入两端<strong>并联 1000 µF 电容</strong>，接线、耐压与极性见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/ASSEMBLY-NOTES.md#总电源入口并联-1000-µf-电容">供电注意事项</a>。若仍重启，继续检查电池、电源、线材、接头与负载压降，电容不能替代足够的供电能力。</p>
 <h3>舵机动作方向或姿势不对，可以直接复制作者标定吗？</h3>
 <p>不能直接照搬。每只机器人都要核对零位、方向、限位和 IMU 安装。先比较中控关节反馈、机械实际运动与标定，再启用模型；不要用增大力度来掩盖方向或机械装配错误。以<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md">V315 发布说明</a>、随包使用说明与本机提示为操作依据；<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/microduck-hd1910/firmware/console/README.zh-CN.md">V167 历史指南</a>用于旧版对照。</p>
-<h3>HAT 和 IMU 有哪些接口版本？</h3>
-<p>仓库保留 EH2.5 原版和 AMP2.0 版。AMP2.0 版的舵机接口为飞特 AMP2.0，音频接口及新增 LED 见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md">版本说明</a>。工程和购买入口见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.md">硬件页</a>，制作过程见 <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/HAT-TIMELINE.md">HAT</a> / <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/IMU-TIMELINE.md">IMU</a>。</p>
+<h3>HAT、IMU 和 HUB 当前使用什么接口？</h3>
+<p>仓库仅提供 HAT／IMU 的 AMP2.0 总线接口版和全 AMP2.0 接口的 HUB V3。HAT 喇叭／麦克风接口为 HP1.25，针序与用料见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md">版本说明</a>。工程和购买入口见<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.md">硬件页</a>，制作过程见 <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/HAT-TIMELINE.md">HAT</a> / <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/IMU-TIMELINE.md">IMU</a>。</p>
 <h3>换脚掌和滑轮一定要拆舵机吗？</h3>
 <p>当前<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/3d-print-frankenduck/README.md">缝合怪打印件</a>包含方便换装的脚部结构，支持装滑轮时不拆舵机；滚轮轴承为 623ZZ，尺寸 3 × 10 × 4 mm。使用配套零件并核对摆盘材料，两种电池仓的 IMU 位适配本仓库 IMU。</p>
 <h3>训练需要连着 ZERO 吗？仿真成功就能上实机吗？</h3>

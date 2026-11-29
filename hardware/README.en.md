@@ -31,7 +31,7 @@
 
 **[🔧 Assembly notes: 5 GHz Wi-Fi for ZERO; the HUB includes the 1000 µF main-power buffer capacitor, with no separate purchase needed; wiring and precautions](../docs/ASSEMBLY-NOTES.en.md)**
 
-**The original HAT and independent torso IMU have passed extended real-robot use and operate normally. An AMP2.0 connector variant is also available.**
+**The current HAT and torso IMU use AMP2.0 bus connectors; HAT audio uses HP1.25. HUB V3 uses AMP2.0 for every connector, including power.**
 
 **Use the [IMU FT6 download and flashing guide](IMU-FIRMWARE.en.md) for a self-soldered board, replacement MCU, maintenance or upgrades. The author's assembled IMU already has FT6 and needs no reflashing for initial assembly.** STM32 IMU firmware and ZERO control.43 services are installed separately.
 
@@ -39,12 +39,13 @@
 
 **[MakerWorld model and print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
 
-**Both connector versions are retained. Choose for your wiring.** [AMP2.0 connectors, LED, and parts](AMP2.0-VERSION.en.md).
+**Only the latest AMP2.0 projects are provided.** [Current connectors, pin assignments and parts](AMP2.0-VERSION.en.md).
 
-| Hardware | Original EH2.5 · October 7, 2026 | AMP2.0 · current projects | Build record |
-| --- | --- | --- | --- |
-| HAT | [EH2.5 project](ProPrj_HAT_REVA_SCH_2026-10-07.epro2) | [AMP2.0 project](ProPrj_HAT_REVA_SCH_2026-10-15.epro2), HP1.25 audio, added LED + 1kΩ | [Timeline](HAT-TIMELINE.en.md) |
-| Torso IMU | [EH2.5 project](ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro2) | [AMP2.0 project · 2026-11-13](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | [Build video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Timeline](IMU-TIMELINE.en.md) |
+| Hardware | Current AMP2.0 project | Build record |
+| --- | --- | --- |
+| HAT | [October 15 project](ProPrj_HAT_REVA_SCH_2026-10-15.epro2), HP1.25 audio and RX LED | [Timeline](HAT-TIMELINE.en.md) |
+| Torso IMU | [November 13 project](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | [Build video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Timeline](IMU-TIMELINE.en.md) |
+| HUB V3 | [November 14 project](ProPrj_DXL_HUB_V3_2026-11-14.epro2), all-AMP2.0 connectors | [Wiring and parts](AMP2.0-VERSION.en.md) |
 
 The HAT started with a study of the official components and their surrounding circuits. Unneeded functions were removed, and the board was made using a two-layer PCB and home reflow. The IMU first established working independent hardware and the original protocol, then reused that hardware on the Feetech bus with 15 servos.
 
@@ -85,21 +86,11 @@ Right leg: **10–14**; left leg: **20–24**; neck/head: **30–34**. The IMU u
 
 Match the pre-made power cable to the V3 board markings and polarity.
 
-### Historical HUB V1 · November 7, 2026
+### HUB assembly reference
 
-<a href="../docs/BODY-ASSEMBLY.en.md"><img src="../docs/assets/body-assembly/01-hub-harness.jpg" width="320" alt="Four three-wire harness branches connected to the HUB" /></a>
+<a href="../docs/BODY-ASSEMBLY.en.md"><img src="../docs/assets/body-assembly/01-hub-harness.jpg" width="320" alt="HUB bus harness reference" /></a>
 
-[HUB wiring, IMU mounting and torso assembly photos →](../docs/BODY-ASSEMBLY.en.md)
-
-**[Historical HUB V1 project (schematic + PCB)](ProPrj_DXL_HUB_V1_2026-11-07.epro2)**. The supplied source file is published unchanged. Four bus ports use straight AMP2.0 connectors, with an onboard 1000 µF buffer capacitor and an **XH2.54-2P power input at CN1**.
-
-The following three power-connection options describe the historical XH2.54-input HUB V1:
-
-1. **XH2.54 power lead + M2.6 screw contacts in the battery holder** for a quick, convenient connection.
-2. **A battery with an XH2.54 connector plugged in directly**, with voltage and polarity matching the robot.
-3. **An XH2.54 power lead soldered to a banana board**, then plugged into the HUB.
-
-Connect positive to **VIN (+)** and negative to **GND (−)**, following the board markings. [View the screw-contact photo](https://kissqy.github.io/Microduck-kissqy/build/shopping.html#battery-power-reference).
+[HUB, IMU and torso assembly photos](../docs/BODY-ASSEMBLY.en.md). Use the current HUB V3 power cable and board markings; CN1 pin 1 is unconnected, pin 2 is VIN and pin 3 is GND.
 
 > [!NOTE]
 > **🌙 A little aside · An evening for building a board**
@@ -112,7 +103,7 @@ Connect positive to **VIN (+)** and negative to **GND (−)**, following the boa
 
 ## Shopping list
 
-**Version scope: the procurement tables, historical prices, and Excel below describe the original EH2.5 version. For AMP2.0 connectors and added parts, use the [separate parts guide](AMP2.0-VERSION.en.md).**
+**Current procurement uses the AMP2.0 projects above. Connector models, D5 / R34 and the full BOM below match this version. The cost section records historical orders and is not a quotation for the complete current BOM.**
 
 > [!IMPORTANT]
 > **Purchased by the author, selected after price comparisons, and verified on the real robot**
@@ -121,17 +112,19 @@ Connect positive to **VIN (+)** and negative to **GND (−)**, following the boa
 >
 > The listed items have been verified through a period of actual use. **HAT and IMU communication, functionality, and operating stability meet the project's requirements.** Use the product links and select the exact models and variants listed in the tables.
 
-**Current procurement: TH1 can use the original Murata PRG18BB101MB1RB (100Ω PTC, 0603); R33 uses 0Ω / 0603.**
+**Current project: TH1 and R33 use 0Ω / 0603 (C21189); U6 is SN74LVC1G125DBVR (C23654). Checked against the retained HAT file on November 29, 2026.**
 
 This is the duck build’s **🔧 PCB procurement branch**. Preview the HAT and IMU shopping tables directly below; no spreadsheet download is required.
 
-**Quantities:** one HAT plus one IMU, with **84 + 25 = 109 board-mounted components** across 46 BOM groups. Duck body parts and tools are separate categories in the main duck guide. Select the **exact purchase variant** in each row; project model links provide the engineering reference. Taobao variant labels, specifications, and purchase notes are retained in Chinese to match the seller pages.
+**Quantities:** one HAT (86 components) plus one IMU (25 components), **111 components total**. Match the designators and exact connector models below; HUB V3 is listed separately. Taobao purchase-variant labels are retained where still applicable.
 
 Minimum pack counts below apply to each row for one set. Rows with the same product and variant can be combined before rounding up to whole packs.
 
-[🦆 Main duck shopping guide](../DUCK-SHOPPING-LIST.en.md) · [Build cost](#build-cost) · [Board components](#board-components) · [Bare PCB fabrication](#bare-pcbs-and-fabrication) · [Full reference-designator BOMs](#full-reference-designator-boms) · [🧰 Tools](../docs/BUILD-TOOLS.en.md) · [Excel snapshot (2026-10-13, Chinese; use this page for current purchases)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/Microduck-HAT-IMU-Shopping-List-20261013.xlsx)
+[🦆 Main duck shopping guide](../DUCK-SHOPPING-LIST.en.md) · [Build cost](#build-cost) · [Board components](#board-components) · [Bare PCB fabrication](#bare-pcbs-and-fabrication) · [Full reference-designator BOMs](#full-reference-designator-boms) · [🧰 Tools](../docs/BUILD-TOOLS.en.md) · [Current AMP2.0 BOM JSON](AMP2.0-BOM.json)
 
 ### Build cost
+
+The following amounts preserve the October 13 order-cost record. Current AMP2.0 connectors, LED and updated parts must be priced from the current BOM; the historical sums are not recalculated as a current quotation.
 
 | Board | DIY materials · free PCB coupons | DIY materials · no coupons | Assembled board |
 | --- | ---: | ---: | ---: |
@@ -169,10 +162,10 @@ Recorded product prices are per purchase unit. Allocated per-component costs inc
 | BZT52C5V1S-7-F<br>BZT52C5V1S W8 SOD-323 (50个) | 50 | ¥1.53 | ¥0.030600 | 1 / ¥0.030600 | 0 / ¥0.000000 |
 | BLM18KG601SN1D<br>0603_600R_1.3A_±25%【100只】 | 100 | ¥5.60 | ¥0.056000 | 1 / ¥0.056000 | 0 / ¥0.000000 |
 | PE-0603PFB121ST<br>0603_120R_2A_±25%【100只】 | 100 | ¥4.00 | ¥0.040000 | 2 / ¥0.080000 | 0 / ¥0.000000 |
-| B2B-EH-A(LF)(SN)<br>EH2.5MM 2P直针座（50个） | 50 | ¥2.50 | ¥0.050000 | 3 / ¥0.150000 | 0 / ¥0.000000 |
+| Historical audio connector (retired) | 50 | ¥2.50 | ¥0.050000 | 3 / ¥0.150000 | 0 / ¥0.000000 |
 | FH-00339<br>2*20P 贴片排母【2个】 | 2 | ¥4.07 | ¥2.035000 | 1 / ¥2.035000 | 0 / ¥0.000000 |
 | BM04B-SRSS-TB(LF)(SN)<br>4P立贴（15个） | 15 | ¥2.22 | ¥0.148000 | 1 / ¥0.148000 | 0 / ¥0.000000 |
-| B3B-EH-A(LF)(SN)<br>EH2.5MM 3P直针座（50个） | 50 | ¥3.00 | ¥0.060000 | 2 / ¥0.120000 | 1 / ¥0.060000 |
+| Historical bus connector (retired) | 50 | ¥3.00 | ¥0.060000 | 2 / ¥0.120000 | 1 / ¥0.060000 |
 | SWPA6045S6R8MT<br>合金0630 6.8UH 印6R8 10个 6A 一体 | 10 | ¥2.00 | ¥0.200000 | 1 / ¥0.200000 | 0 / ¥0.000000 |
 | LMA2718T421-OA5-2<br>2718 上进音 硅麦克风【2个】 | 2 | ¥1.98 | ¥0.990000 | 1 / ¥0.990000 | 0 / ¥0.000000 |
 | MMBT3906<br>MMBT3906 丝印2A SOT-23(50个) | 50 | ¥1.77 | ¥0.035400 | 1 / ¥0.035400 | 0 / ¥0.000000 |
@@ -231,13 +224,12 @@ Recorded product prices are per purchase unit. Allocated per-component costs inc
 | Project model / current component | Exact purchase variant and notes | HAT: pcs / refs | IMU: pcs / refs | Pack / minimum packs per set | Shop / product |
 | --- | --- | --- | --- | --- | --- |
 | [RC0603FR-0710KL](https://item.szlcsc.com/99429.html)<br>0603；10kΩ / ±1% / ±100ppm/℃ / 100mW | **10K;0603 1%（100个）**<br>10kΩ / ±1% / 0603；HAT 十二只、IMU 三只。 | **12**<br>R1, R2, R6, R12, R13, R22, R23, R26, R27, R29, R31, R32 | **3**<br>R2, R4, R5 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
-| [0603WAF0000T5E](https://item.szlcsc.com/21903.html)<br>0603；0Ω / ±1% / 0603 | **0R/0欧;0603 1%（100个）**<br>0Ω / 0603；HAT R33 按后续 0Ω / C21189 补丁计入。 | **5**<br>R3, R4, R5, R7, R33 | **1**<br>R1 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
+| [0603WAF0000T5E](https://item.szlcsc.com/21903.html)<br>0603；0Ω / ±1% / 0603 | **0R/0欧;0603 1%（100个）**<br>0Ω / 0603；HAT TH1、R33 按当前 AMP2.0 工程使用 0Ω / C21189。 | **6**<br>R3, R4, R5, R7, R33, TH1 | **1**<br>R1 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
 | [0603WAF1000T5E](https://www.lcsc.com/product-detail/C22775.html)<br>0603；100Ω / ±1% / ±200ppm/℃ / 100mW | **100R/100欧;0603 1%（100个）**<br>100Ω / ±1% / 0603，用于 HAT R8。 | **1**<br>R8 | — | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
 | [0603WAF2002T5E](https://item.szlcsc.com/4591.html)<br>0603；20kΩ / ±1% / ±100ppm/℃ / 100mW | **20K;0603 1%（100个）**<br>20kΩ / ±1% / 0603。 | **1**<br>R28 | — | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
-| [PRG18BB101MB1RB](https://item.szlcsc.com/984022.html)<br>0603；100Ω / PTC / 村田 | **100R  PRG18BB101MB1RB**<br>TH1可使用原村田PRG18BB101MB1RB（100Ω PTC，0603），按原订单100R款式采购；R33使用0Ω。 | **1**<br>TH1 | — | 1 pc / purchase unit<br>**1 unit minimum** | 贤辉亿芯<br>[Product](https://item.taobao.com/item.htm?id=582129955778) |
 | [RC0603FR-07100KL](https://item.szlcsc.com/15343.html)<br>0603；100kΩ / ±1% / ±100ppm/℃ / 100mW | **100K;0603 1%（100个）**<br>100kΩ / ±1% / 0603。 | — | **1**<br>R3 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
 | [0603WAF330JT5E](https://item.szlcsc.com/23867.html)<br>0603；33Ω / ±1% / ±100ppm/℃ / 100mW | **33R/33欧;0603 1%（100个）**<br>33Ω / ±1% / 0603，用于IMU R6。 | — | **1**<br>R6 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
-| [0603WAF1001T5E](https://item.szlcsc.com/21904.html)<br>0603；1kΩ / ±1% / ±100ppm/℃ / 100mW | **1K;0603 1%（100个）**<br>1kΩ / ±1% / 0603，八月备料订单。 | — | **1**<br>R7 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
+| [0603WAF1001T5E](https://item.szlcsc.com/21904.html)<br>0603；1kΩ / ±1% / ±100ppm/℃ / 100mW | **1K;0603 1%（100个）**<br>HAT R34 与 IMU R7 共需2只 1kΩ / 0603。 | **1**<br>R34 | **1**<br>R7 | 100 pcs / pack<br>**1 pack(s)** | 深圳市永芯泰电子企业店<br>[Product](https://item.taobao.com/item.htm?id=947267344247) |
 
 ##### Ferrite beads, inductors, oscillator and microphone
 
@@ -253,10 +245,10 @@ Recorded product prices are per purchase unit. Allocated per-component costs inc
 
 | Project model / current component | Exact purchase variant and notes | HAT: pcs / refs | IMU: pcs / refs | Pack / minimum packs per set | Shop / product |
 | --- | --- | --- | --- | --- | --- |
-| [B2B-EH-A(LF)(SN)](https://item.szlcsc.com/171642.html)<br>插件,P=2.5mm；250V / 3A | **EH2.5MM 2P直针座（50个）**<br>EH 2P 直针座；按 EH2.5MM 2P 直针座选项购买。 | **3**<br>J1, J2, J9 | — | 50 pcs / pack<br>**1 pack(s)** | 启色数码旗舰店<br>[Product](https://item.taobao.com/item.htm?id=832569969546) |
+| [A1251WV-2P](https://www.lcsc.com/product-detail/C225090.html)<br>HP1.25 / 2P | **HP1.25 2P 直插音频插座** | **3**<br>J1, J2, J9 | — | 需3只，按包装数量下单 | [C225090](https://www.lcsc.com/product-detail/C225090.html) |
 | [FH-00339](https://item.szlcsc.com/2784386.html)<br>SMD,P=2.54mm；3A | **2*20P 贴片排母【2个】**<br>双排 2×20P、2.54mm、贴片排母，安装在 HAT 底面。 | **1**<br>J4 | — | 2 pcs / pack<br>**1 pack(s)** | 海雀数码专营店<br>[Product](https://item.taobao.com/item.htm?id=533725557959) |
 | [BM04B-SRSS-TB(LF)(SN)](https://item.szlcsc.com/171770.html)<br>SMD,P=1mm；50V / 1A | **4P立贴（15个）**<br>SH1.0 / 4P / 立贴，按“4P立贴（15个）”选项购买。 | **1**<br>J5 | — | 15 pcs / pack<br>**1 pack(s)** | 信容芯旗舰店<br>[Product](https://item.taobao.com/item.htm?id=920058690376) |
-| [B3B-EH-A(LF)(SN)](https://item.szlcsc.com/171639.html)<br>插件,P=2.5mm；250V / 3A | **EH2.5MM 3P直针座（50个）**<br>EH 3P 直针座，HAT 两只、IMU 一只。 | **2**<br>J13, J14 | **1**<br>J1 | 50 pcs / pack<br>**1 pack(s)** | 启色数码旗舰店<br>[Product](https://item.taobao.com/item.htm?id=832569969546) |
+| [A2007WV-3P](https://www.lcsc.com/product-detail/C225336.html)<br>AMP2.0 / 3P | **AMP2.0 3P 直插总线插座** | **2**<br>J13, J14 | **1**<br>J1 | 共需3只，按包装数量下单 | [C225336](https://www.lcsc.com/product-detail/C225336.html) |
 | [PZ254V-11-05P](https://item.szlcsc.com/502960.html)<br>插件,P=2.54mm；3A | **1*5P直针 铜（30条）**<br>1×5P / 2.54mm 直排针，用于SWD烧录口。 | — | **1**<br>J2 | 30 pcs / pack<br>**1 pack(s)** | zxin旗舰店<br>[Product](https://item.taobao.com/item.htm?id=606816197525) |
 
 ##### ICs, diodes and transistors
@@ -271,7 +263,8 @@ Recorded product prices are per purchase unit. Allocated per-component costs inc
 | [TLV320AIC3104IRHBR](https://www.lcsc.com/product-detail/C181753.html)<br>HVQFN-32-EP(5x5)；类型:编解码器；接口类型:I2S；I2C；采样率:8kHz~96kHz | **商品无选项，按商品标题完整型号购买**<br>TLV320AIC3104IRHBR，按商品完整型号购买。 | **1**<br>U2 | — | 1 pcs / pack<br>**1 pack(s)** | 淼鑫电子科技<br>[Product](https://item.taobao.com/item.htm?id=908248360601) |
 | [XC6206P182MR](https://item.szlcsc.com/324033.html)<br>SOT-23；输出极性:正极；工作电压:8V；输出电压:1.8V；输出电流:250mA；电源纹波抑制比(PSRR):40dB@(1kHz)；输出类型:固定 | **XC6206P182MR 65K5 SOT-23 (20个)**<br>XC6206P182MR / 1.8V / SOT-23，20个包装。 | **1**<br>U3 | — | 20 pcs / pack<br>**1 pack(s)** | 启色数码旗舰店<br>[Product](https://item.taobao.com/item.htm?id=762173333947) |
 | [SN74LVC1G08DBVR](https://www.lcsc.com/product-detail/C7666.html)<br>SOT-23-5；逻辑类型:与门；通道数:1；工作电压:1.65V~5.5V；静态电流(Iq):10uA；传播延迟(tpd):4ns@5V,50pF | **SN74LVC1G08DBVR;5个全国包邮**<br>SN74LVC1G08DBVR / SOT-23-5 与门，按同页对应型号选项购买。 | **1**<br>U5 | — | 5 pcs / pack<br>**1 pack(s)** | 深圳市德明电子贸易商城<br>[Product](https://item.taobao.com/item.htm?id=902117985110) |
-| [SN74LVC1G125DBVR-TP](https://item.szlcsc.com/3597950.html)<br>SOT-23-5；输入类型:-；工作电压:1.65V~5.5V；元件数:1；每个元件位数:-；灌电流(IOL):24mA；拉电流(IOH):24mA | **SN74LVC1G125DBVR;5个全国包邮**<br>实际使用：SN74LVC1G125DBVR / SOT-23-5，5个包装。 | **1**<br>U6 | — | 5 pcs / pack<br>**1 pack(s)** | 深圳市德明电子贸易商城<br>[Product](https://item.taobao.com/item.htm?id=902117985110) |
+| [LTST-C190KGKT](https://www.lcsc.com/product-detail/C125094.html)<br>0603 / 绿色 LED | **HAT RX 指示灯** | **1**<br>D5 | — | 需1只，按包装数量下单 | [C125094](https://www.lcsc.com/product-detail/C125094.html) |
+| [SN74LVC1G125DBVR](https://www.lcsc.com/product-detail/C23654.html)<br>SOT-23-5 | **当前工程 U6 型号** | **1**<br>U6 | — | 需1只，按包装数量下单 | [C23654](https://www.lcsc.com/product-detail/C23654.html) |
 | [SN74LVC1G126DBVR](https://www.lcsc.com/product-detail/C7834.html)<br>SOT-23-5；输入类型:-；工作电压:1.65V~5.5V；元件数:1；每个元件位数:1；灌电流(IOL):32mA；拉电流(IOH):32mA | **SN74LVC1G126DBVR;5个全国包邮**<br>实际使用：SN74LVC1G126DBVR / SOT-23-5，5个包装。 | **1**<br>U7 | — | 5 pcs / pack<br>**1 pack(s)** | 深圳市德明电子贸易商城<br>[Product](https://item.taobao.com/item.htm?id=902117985110) |
 | [AP63205WU-7](https://item.szlcsc.com/2162639.html)<br>TSOT-23-6；功能类型:降压型；工作电压:3.8V~32V；输出电压:5V；输出电流:2A；输出类型:固定 | **AP63205WU-7**<br>AP63205WU-7，固定5V降压芯片，按对应完整型号购买。 | **1**<br>U9 | — | 1 pcs / pack<br>**1 pack(s)** | 深圳市远大芯程科技<br>[Product](https://item.taobao.com/item.htm?id=969642590399) |
 | [LM5050MKX-1/NOPB](https://www.lcsc.com/product-detail/C473393.html)<br>TSOT-23-6；LM5050-1 5V 至 75V、400uA IQ ORing FET 控制器 | **SOT-23;LM5050MKX-1/NOPB  原装正品**<br>LM5050MKX-1/NOPB，按完整型号购买。 | **1**<br>U10 | — | 1 pcs / pack<br>**1 pack(s)** | 深圳市安芯选电子<br>[Product](https://item.taobao.com/item.htm?id=1013388982214) |
@@ -286,15 +279,17 @@ Recorded product prices are per purchase unit. Allocated per-component costs inc
 
 | Item | Exact variant / specification | Quantity / use | Recorded price / purchase unit | Shop / product |
 | --- | --- | --- | --- | --- |
-| HAT 裸板 | **定制打样入口，不是现成商品**<br>HAT-V5，65×30.9mm，两层板；按对应工程生成生产资料 | 有券免费；无券20元5张（4元/张）<br>裸板需定制；R33按0Ω采购，TH1可用原村田PRG18BB101MB1RB；使用本项目对应工程。 | — | PCB打样平台<br>[Product](https://www.jlc.com/) |
+| HAT 裸板 | **定制打样入口，不是现成商品**<br>HAT-V5，65×30.9mm，两层板；按对应工程生成生产资料 | 有券免费；无券20元5张（4元/张）<br>裸板需定制；TH1、R33 均按0Ω采购，使用当前 AMP2.0 工程。 | — | PCB打样平台<br>[Product](https://www.jlc.com/) |
 | IMU 裸板 | **定制打样入口，不是现成商品**<br>IMU-TO-DLX-V2；按对应工程生成生产资料 | 有券免费；无券20元5张（4元/张）<br>使用对应 IMU 工程，裸板不是可直接购买的标准模块。 | — | PCB打样平台<br>[Product](https://www.jlc.com/) |
 
 ### Full reference-designator BOMs
 
-Expand either table to inspect each component. Project attributes and the actual purchase variant are shown side by side. HAT R33 uses 0Ω; TH1 can use the original Murata PRG18BB101MB1RB (100Ω PTC, 0603). The original engineering values remain visible below.
+The current project leaves the full part attributes blank for C8, C9 and C15; those three rows retain the recorded procurement choices.
+
+Expand either table to inspect the current components. TH1 and R33 use 0Ω; U6 is SN74LVC1G125DBVR. Connector and added-part rows match the retained AMP2.0 projects; order prices remain historical references.
 
 <details>
-<summary>HAT: full reference-designator BOM (84 components)</summary>
+<summary>HAT: full reference-designator BOM (86 components)</summary>
 
 | Ref / function | Project model / part code | Project package / specification | Actual purchase variant / notes | Links |
 | --- | --- | --- | --- | --- |
@@ -339,16 +334,17 @@ Expand either table to inspect each component. Project attributes and the actual
 | **C43**<br>1uF / MIC supply | CC0603KRX5R9BB105<br>C128624 | 0603<br>1uF / ±10% / 50V / X5R | 0603 1uF ±10% X7R;50V<br>实际采购：0603 / 1uF / ±10% / 50V / X7R。 | [Product](https://item.taobao.com/item.htm?id=630712731066) · [Project model](https://www.lcsc.com/product-detail/C128624.html) |
 | **D1**<br>BAT54SW / diode 1 used | BAT54SW,115<br>C78606 | SOT-323<br>二极管配置:1对串联式；正向压降(Vf):800mV@100mA；直流反向耐压(Vr):30V；整流电流:200mA | BAT54SW 印字44t（20只）<br>选择 BAT54SW / SOT-323 款式。 | [Product](https://item.taobao.com/item.htm?id=793455311175) · [Project model](https://item.szlcsc.com/79742.html) |
 | **D4**<br>5V1 / bus clamp | BZT52C5V1S-7-F<br>C151348 | SOD-323<br>二极管配置:1个独立式；稳压值(标称值):5.1V；稳压值(范围值):4.8V~5.4V；耗散功率(Pd):200mW | BZT52C5V1S W8 SOD-323 (50个)<br>选择 BZT52C5V1S / 5.1V / SOD-323 款式。 | [Product](https://item.taobao.com/item.htm?id=943185002457) · [Project model](https://item.szlcsc.com/162688.html) |
+| **D5**<br>GREEN / RX activity | LTST-C190KGKT<br>C125094 | 0603 | RX 指示灯 | [C125094](https://www.lcsc.com/product-detail/C125094.html) |
 | **FB1**<br>600R@100MHz 1.3A | BLM18KG601SN1D<br>C85833 | 0603<br>±25% / 600Ω@100MHz / 1.3A | 0603_600R_1.3A_±25%【100只】<br>实际采购：0603 / 600Ω@100MHz / 1.3A / ±25%。 | [Product](https://item.taobao.com/item.htm?id=931081429973) · [Project model](https://item.szlcsc.com/87009.html) |
 | **FB2**<br>120R@100MHz 2A | PE-0603PFB121ST<br>C2661472 | 0603<br>±25% / 120Ω@100MHz / 2A | 0603_120R_2A_±25%【100只】<br>实际采购：0603 / 120Ω@100MHz / 2A / ±25%。 | [Product](https://item.taobao.com/item.htm?id=931081429973) · [Project model](https://item.szlcsc.com/2753383.html) |
 | **FB3**<br>120R@100MHz 2A | PE-0603PFB121ST<br>C2661472 | 0603<br>±25% / 120Ω@100MHz / 2A | 0603_120R_2A_±25%【100只】<br>实际采购：0603 / 120Ω@100MHz / 2A / ±25%。 | [Product](https://item.taobao.com/item.htm?id=931081429973) · [Project model](https://item.szlcsc.com/2753383.html) |
-| **J1**<br>SPK R / JST-EH 2P | B2B-EH-A(LF)(SN)<br>C160262 | 插件,P=2.5mm<br>250V / 3A | EH2.5MM 2P直针座（50个）<br>EH 2P 直针座；按 EH2.5MM 2P 直针座选项购买。 | [Product](https://item.taobao.com/item.htm?id=832569969546) · [Project model](https://item.szlcsc.com/171642.html) |
-| **J2**<br>MIC L / JST-EH 2P | B2B-EH-A(LF)(SN)<br>C160262 | 插件,P=2.5mm<br>250V / 3A | EH2.5MM 2P直针座（50个）<br>EH 2P 直针座；按 EH2.5MM 2P 直针座选项购买。 | [Product](https://item.taobao.com/item.htm?id=832569969546) · [Project model](https://item.szlcsc.com/171642.html) |
+| **J1**<br>HP1.25 / 2P / 音频 | A1251WV-2P<br>C225090 | HP1.25 / 2P / 音频 | 当前 AMP2.0 工程对应接口 | [工程料号](https://www.lcsc.com/product-detail/C225090.html) |
+| **J2**<br>HP1.25 / 2P / 音频 | A1251WV-2P<br>C225090 | HP1.25 / 2P / 音频 | 当前 AMP2.0 工程对应接口 | [工程料号](https://www.lcsc.com/product-detail/C225090.html) |
 | **J4**<br>FH-00339 stock pins / Zero pair-map / bottom | FH-00339<br>C2685112 | SMD,P=2.54mm<br>3A | 2*20P 贴片排母【2个】<br>双排 2×20P、2.54mm、贴片排母，安装在 HAT 底面。 | [Product](https://item.taobao.com/item.htm?id=533725557959) · [Project model](https://item.szlcsc.com/2784386.html) |
 | **J5**<br>ToF / Qwiic / pad 0 GND | BM04B-SRSS-TB(LF)(SN)<br>C160390 | SMD,P=1mm<br>50V / 1A | 4P立贴（15个）<br>SH1.0 / 4P / 立贴，按“4P立贴（15个）”选项购买。 | [Product](https://item.taobao.com/item.htm?id=920058690376) · [Project model](https://item.szlcsc.com/171770.html) |
-| **J9**<br>MIC R / JST-EH 2P | B2B-EH-A(LF)(SN)<br>C160262 | 插件,P=2.5mm<br>250V / 3A | EH2.5MM 2P直针座（50个）<br>EH 2P 直针座；按 EH2.5MM 2P 直针座选项购买。 | [Product](https://item.taobao.com/item.htm?id=832569969546) · [Project model](https://item.szlcsc.com/171642.html) |
-| **J13**<br>Dynamixel TTL 3P | B3B-EH-A(LF)(SN)<br>C160259 | 插件,P=2.5mm<br>250V / 3A | EH2.5MM 3P直针座（50个）<br>EH 3P 直针座，HAT 两只、IMU 一只。 | [Product](https://item.taobao.com/item.htm?id=832569969546) · [Project model](https://item.szlcsc.com/171639.html) |
-| **J14**<br>Dynamixel TTL 3P | B3B-EH-A(LF)(SN)<br>C160259 | 插件,P=2.5mm<br>250V / 3A | EH2.5MM 3P直针座（50个）<br>EH 3P 直针座，HAT 两只、IMU 一只。 | [Product](https://item.taobao.com/item.htm?id=832569969546) · [Project model](https://item.szlcsc.com/171639.html) |
+| **J9**<br>HP1.25 / 2P / 音频 | A1251WV-2P<br>C225090 | HP1.25 / 2P / 音频 | 当前 AMP2.0 工程对应接口 | [工程料号](https://www.lcsc.com/product-detail/C225090.html) |
+| **J13**<br>AMP2.0 / 3P / 总线 | A2007WV-3P<br>C225336 | AMP2.0 / 3P / 总线 | 当前 AMP2.0 工程对应接口 | [工程料号](https://www.lcsc.com/product-detail/C225336.html) |
+| **J14**<br>AMP2.0 / 3P / 总线 | A2007WV-3P<br>C225336 | AMP2.0 / 3P / 总线 | 当前 AMP2.0 工程对应接口 | [工程料号](https://www.lcsc.com/product-detail/C225336.html) |
 | **L4**<br>6.8uH / 3A / Isat 4.3A | SWPA6045S6R8MT<br>C57254 | SMD,6x6mm<br>6.8uH / ±20% / 3A | 合金0630 6.8UH 印6R8 10个 6A 一体<br>实际使用：合金0630、6.8uH、6A一体成型电感（订单标称）。 | [Product](https://item.taobao.com/item.htm?id=598174251748) · [Project model](https://item.szlcsc.com/58286.html) |
 | **MK1**<br>Onboard analog MEMS MIC | LMA2718T421-OA5-2<br>C7587901 | SMD-4P,2.8x1.9mm<br>指向性:全指向；信噪比:55dB；灵敏度:-42dB；阻抗:300Ω | 2718 上进音 硅麦克风【2个】<br>实际使用：2718 上进音模拟 MEMS 麦克风，按“2718 上进音 硅麦克风【2个】”购买。 | [Product](https://item.taobao.com/item.htm?id=996702312391) · [Project model](https://item.szlcsc.com/8705873.html) |
 | **Q1**<br>MMBT3906 / direction | MMBT3906<br>C727128 | SOT-23<br>晶体管类型:PNP；集电极电流(Ic):200mA；集射极击穿电压(Vceo):40V；耗散功率(Pd):200mW；直流电流增益(hFE):100@10mA,1V | MMBT3906 丝印2A SOT-23(50个)<br>选择 MMBT3906 / PNP / SOT-23 款式。 | [Product](https://item.taobao.com/item.htm?id=944306254140) · [Project model](https://item.szlcsc.com/774233.html) |
@@ -371,13 +367,14 @@ Expand either table to inspect each component. Project attributes and the actual
 | **R29**<br>10k / RX gate enable | RC0603FR-0710KL<br>C98220 | 0603<br>10kΩ / ±1% / ±100ppm/℃ / 100mW | 10K;0603 1%（100个）<br>10kΩ / ±1% / 0603；HAT 十二只、IMU 三只。 | [Product](https://item.taobao.com/item.htm?id=947267344247) · [Project model](https://item.szlcsc.com/99429.html) |
 | **R31**<br>10k / RX pull-up | RC0603FR-0710KL<br>C98220 | 0603<br>10kΩ / ±1% / ±100ppm/℃ / 100mW | 10K;0603 1%（100个）<br>10kΩ / ±1% / 0603；HAT 十二只、IMU 三只。 | [Product](https://item.taobao.com/item.htm?id=947267344247) · [Project model](https://item.szlcsc.com/99429.html) |
 | **R32**<br>10k / data pull-up | RC0603FR-0710KL<br>C98220 | 0603<br>10kΩ / ±1% / ±100ppm/℃ / 100mW | 10K;0603 1%（100个）<br>10kΩ / ±1% / 0603；HAT 十二只、IMU 三只。 | [Product](https://item.taobao.com/item.htm?id=947267344247) · [Project model](https://item.szlcsc.com/99429.html) |
-| **R33**<br>150R / bus series | 0603WAF1500T5E<br>C22808 | 0603<br>150Ω / ±1% / ±100ppm/℃ / 100mW | 0603WAF0000T5E<br>0Ω / 0603；HAT R33 按后续 0Ω / C21189 补丁计入。 | [Product](https://item.taobao.com/item.htm?id=947267344247) · [Project model](https://www.lcsc.com/product-detail/C22808.html) |
-| **TH1**<br>100R PTC | PRG18BB101MB1RB<br>C913703 | 0603<br>100Ω / PTC / 村田 | 100R  PRG18BB101MB1RB<br>TH1可使用原村田PRG18BB101MB1RB（100Ω PTC，0603），按原订单100R款式采购；R33使用0Ω。 | [Product](https://item.taobao.com/item.htm?id=582129955778) · [Project model](https://item.szlcsc.com/984022.html) |
+| **R33**<br>0Ω / bus series | 0603WAF0000T5E<br>C21189 | 0603<br>0Ω | 当前 AMP2.0 工程为0Ω | [C21189](https://www.lcsc.com/product-detail/C21189.html) |
+| **R34**<br>1k / LED current | 0603WAF1001T5E<br>C21190 | 0603<br>1kΩ | D5 限流电阻 | [C21190](https://www.lcsc.com/product-detail/C21190.html) |
+| **TH1**<br>0Ω | 0603WAF0000T5E<br>C21189 | 0603<br>0Ω | 当前 AMP2.0 工程为0Ω | [C21189](https://www.lcsc.com/product-detail/C21189.html) |
 | **U1**<br>PAM8406D | PAM8406DR<br>C86270 | SOIC-16<br>功放类型:AB类功放；D类功放；扬声器通道数:双声道；输出功率:5Wx2@2Ω；静态电流(Iq):10mA | PAM8406DR<br>实际使用：PAM8406DR，订单标注 SOP16。 | [Product](https://item.taobao.com/item.htm?id=808484505787) · [Project model](https://item.szlcsc.com/87446.html) |
 | **U2**<br>TLV320AIC3104IRHBR | TLV320AIC3104IRHBR<br>C181753 | HVQFN-32-EP(5x5)<br>类型:编解码器；接口类型:I2S；I2C；采样率:8kHz~96kHz | 商品无选项，按商品标题完整型号购买<br>TLV320AIC3104IRHBR，按商品完整型号购买。 | [Product](https://item.taobao.com/item.htm?id=908248360601) · [Project model](https://www.lcsc.com/product-detail/C181753.html) |
 | **U3**<br>XC6206P182 / 1V8 | XC6206P182MR<br>C347373 | SOT-23<br>输出极性:正极；工作电压:8V；输出电压:1.8V；输出电流:250mA；电源纹波抑制比(PSRR):40dB@(1kHz)；输出类型:固定 | XC6206P182MR 65K5 SOT-23 (20个)<br>XC6206P182MR / 1.8V / SOT-23，20个包装。 | [Product](https://item.taobao.com/item.htm?id=762173333947) · [Project model](https://item.szlcsc.com/324033.html) |
 | **U5**<br>74LVC1G08 / RX gate | SN74LVC1G08DBVR<br>C7666 | SOT-23-5<br>逻辑类型:与门；通道数:1；工作电压:1.65V~5.5V；静态电流(Iq):10uA；传播延迟(tpd):4ns@5V,50pF | SN74LVC1G08DBVR;5个全国包邮<br>SN74LVC1G08DBVR / SOT-23-5 与门，按同页对应型号选项购买。 | [Product](https://item.taobao.com/item.htm?id=902117985110) · [Project model](https://www.lcsc.com/product-detail/C7666.html) |
-| **U6**<br>SN74LVC1G125 / RX | SN74LVC1G125DBVR-TP<br>C3040625 | SOT-23-5<br>输入类型:-；工作电压:1.65V~5.5V；元件数:1；每个元件位数:-；灌电流(IOL):24mA；拉电流(IOH):24mA | SN74LVC1G125DBVR;5个全国包邮<br>实际使用：SN74LVC1G125DBVR / SOT-23-5，5个包装。 | [Product](https://item.taobao.com/item.htm?id=902117985110) · [Project model](https://item.szlcsc.com/3597950.html) |
+| **U6**<br>RX 缓冲 | SN74LVC1G125DBVR<br>C23654 | SOT-23-5 | 当前 HAT 工程型号 | [C23654](https://www.lcsc.com/product-detail/C23654.html) |
 | **U7**<br>SN74LVC1G126 / TX | SN74LVC1G126DBVR<br>C7834 | SOT-23-5<br>输入类型:-；工作电压:1.65V~5.5V；元件数:1；每个元件位数:1；灌电流(IOL):32mA；拉电流(IOH):32mA | SN74LVC1G126DBVR;5个全国包邮<br>实际使用：SN74LVC1G126DBVR / SOT-23-5，5个包装。 | [Product](https://item.taobao.com/item.htm?id=902117985110) · [Project model](https://www.lcsc.com/product-detail/C7834.html) |
 | **U9**<br>AP63205 / 5V buck | AP63205WU-7<br>C2071056 | TSOT-23-6<br>功能类型:降压型；工作电压:3.8V~32V；输出电压:5V；输出电流:2A；输出类型:固定 | AP63205WU-7<br>AP63205WU-7，固定5V降压芯片，按对应完整型号购买。 | [Product](https://item.taobao.com/item.htm?id=969642590399) · [Project model](https://item.szlcsc.com/2162639.html) |
 | **U10**<br>LM5050-1 | LM5050MKX-1/NOPB<br>C473393 | TSOT-23-6<br>LM5050-1 5V 至 75V、400uA IQ ORing FET 控制器 | SOT-23;LM5050MKX-1/NOPB  原装正品<br>LM5050MKX-1/NOPB，按完整型号购买。 | [Product](https://item.taobao.com/item.htm?id=1013388982214) · [Project model](https://www.lcsc.com/product-detail/C473393.html) |
@@ -402,7 +399,7 @@ Expand either table to inspect each component. Project attributes and the actual
 | **C10**<br>100nF / buffer | CL10B104JB8NNNC<br>C24452 | 0603<br>100nF / ±5% / 50V / X7R | 0603 100nF ±10% X7R;50V;100个<br>实际采购：0603 / 100nF / ±10% / 50V / X7R。 | [Product](https://item.taobao.com/item.htm?id=731471380840) · [Project model](https://item.szlcsc.com/25192.html) |
 | **D1**<br>PESD5V0S1BA / 5V bidirectional | PESD5V0S1BA<br>C330094 | SOD-323<br>反向截止电压(Vrwm):5V@Max；最大钳位电压:10V；峰值脉冲电流(Ipp)@10/1000us:5A@8/20us；击穿电压:5.8V | 商品无选项，按商品标题完整型号购买<br>PESD5V0S1BA / SOD-323 双向TVS，按商品完整型号购买。 | [Product](https://item.taobao.com/item.htm?id=891785167202) · [Project model](https://www.lcsc.com/product-detail/C330094.html) |
 | **D2**<br>DEBUG LED | 19-217/GHC-YR1S2/3T<br>C72043 | 0603<br>110mW | 0603 蓝色=100个<br>实际采购：0603 蓝色LED，100个包装。 | [Product](https://item.taobao.com/item.htm?id=1025817117811) · [Project model](https://www.lcsc.com/product-detail/Light-Emitting-Diodes-LED_Everlight-Elec-19-217-GHC-YR1S2-3T_C72043.html) |
-| **J1**<br>DXL BUS / JST EH 3P | B3B-EH-A(LF)(SN)<br>C160259 | 插件,P=2.5mm<br>250V / 3A | EH2.5MM 3P直针座（50个）<br>EH 3P 直针座，HAT 两只、IMU 一只。 | [Product](https://item.taobao.com/item.htm?id=832569969546) · [Project model](https://item.szlcsc.com/171639.html) |
+| **J1**<br>AMP2.0 / 3P / 总线 | A2007WV-3P<br>C225336 | AMP2.0 / 3P / 总线 | 当前 AMP2.0 工程对应接口 | [工程料号](https://www.lcsc.com/product-detail/C225336.html) |
 | **J2**<br>SWD 1x5 | PZ254V-11-05P<br>C492404 | 插件,P=2.54mm<br>3A | 1*5P直针 铜（30条）<br>1×5P / 2.54mm 直排针，用于SWD烧录口。 | [Product](https://item.taobao.com/item.htm?id=606816197525) · [Project model](https://item.szlcsc.com/502960.html) |
 | **R1**<br>0R / DXL_VDD link | 0603WAF0000T5E<br>C21189 | 0603<br>0Ω / ±1% / - / 100mW | 0R/0欧;0603 1%（100个）<br>0Ω / 0603；HAT R33 按后续 0Ω / C21189 补丁计入。 | [Product](https://item.taobao.com/item.htm?id=947267344247) · [Project model](https://item.szlcsc.com/21903.html) |
 | **R2**<br>10k / NRST pull-up | RC0603FR-0710KL<br>C98220 | 0603<br>10kΩ / ±1% / ±100ppm/℃ / 100mW | 10K;0603 1%（100个）<br>10kΩ / ±1% / 0603；HAT 十二只、IMU 三只。 | [Product](https://item.taobao.com/item.htm?id=947267344247) · [Project model](https://item.szlcsc.com/99429.html) |

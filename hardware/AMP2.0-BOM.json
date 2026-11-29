@@ -1,13 +1,12 @@
 {
   "revision": "AMP2.0 / HP1.25",
-  "date": "2026-11-13",
-  "coexists_with": "EH2.5 projects dated 2026-10-07",
+  "date": "2026-11-29",
   "projects": [
     {
       "board": "HAT",
       "file": "ProPrj_HAT_REVA_SCH_2026-10-15.epro2",
-      "bytes": 836584,
-      "sha256": "9c2870a28b29845ef6e559369cf3ea3c27e3fccd12b63745ed661af77fff32b0",
+      "bytes": 851886,
+      "sha256": "33586ff3a5b40f06b6f28866ad92987a00918c1d39f654ee5f13ad9b2a553adf",
       "schematic_components": 86,
       "pcb_components": 86,
       "parts": [
@@ -545,9 +544,9 @@
         },
         {
           "ref": "TH1",
-          "name": "100R PTC",
-          "mpn": "PRG18BB101MB1RB",
-          "supplier_part": "C913703",
+          "name": "0Ω",
+          "mpn": "0603WAF0000T5E",
+          "supplier_part": "C21189",
           "footprint": "0603"
         },
         {
@@ -580,9 +579,9 @@
         },
         {
           "ref": "U6",
-          "name": "SN74LVC1G125 / RX",
-          "mpn": "SN74LVC1G125DBVR-TP",
-          "supplier_part": "C3040625",
+          "name": "SN74LVC1G125DBVR",
+          "mpn": "SN74LVC1G125DBVR",
+          "supplier_part": "C23654",
           "footprint": "SOT-23-5"
         },
         {
@@ -799,6 +798,59 @@
           "footprint": "VSSOP-8"
         }
       ]
+    },
+    {
+      "file": "ProPrj_DXL_HUB_V3_2026-11-14.epro2",
+      "bytes": 341761,
+      "sha256": "9cdbe4a52b3f438ff8486c1a26770dbf0a4651f47a6793c79d1d9ccd21ed4139",
+      "schematic_components": 6,
+      "pcb_components": 6,
+      "board": "HUB V3",
+      "parts": [
+        {
+          "ref": "C1",
+          "name": "1000uF 16V",
+          "mpn": "GR108M016F16RR0VL4FP0",
+          "supplier_part": "C43834",
+          "footprint": "插件,D8xL16mm"
+        },
+        {
+          "ref": "CN1",
+          "name": "A2007WR-3P",
+          "mpn": "A2007WR-3P",
+          "supplier_part": "",
+          "footprint": "2.0 mm right-angle through-hole"
+        },
+        {
+          "ref": "CN2",
+          "name": "A2007WV-3P",
+          "mpn": "A2007WV-3P",
+          "supplier_part": "",
+          "footprint": "2.0 mm straight through-hole"
+        },
+        {
+          "ref": "CN3",
+          "name": "A2007WV-3P",
+          "mpn": "A2007WV-3P",
+          "supplier_part": "",
+          "footprint": "2.0 mm straight through-hole"
+        },
+        {
+          "ref": "CN4",
+          "name": "A2007WV-3P",
+          "mpn": "A2007WV-3P",
+          "supplier_part": "",
+          "footprint": "2.0 mm straight through-hole"
+        },
+        {
+          "ref": "CN5",
+          "name": "A2007WV-3P",
+          "mpn": "A2007WV-3P",
+          "supplier_part": "",
+          "footprint": "2.0 mm straight through-hole"
+        }
+      ]
     }
-  ]
+  ],
+  "current_projects_only": true
 }

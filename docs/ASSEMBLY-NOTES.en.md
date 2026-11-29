@@ -24,7 +24,7 @@ nmcli -f IN-USE,SSID,FREQ,SIGNAL device wifi list
 
 ## Battery power and HUB connection
 
-**Historical HUB V1 connection:** The HUB's CN1 power input uses XH2.54-2P. Connect an XH2.54 power lead to the repository battery holder's M2.6 screw contacts for a quick, convenient connection; plug in a battery with a matching XH2.54 connector, voltage and polarity directly; or solder the XH2.54 lead to a banana board. Connect positive to VIN (+) and negative to GND (−), following the board markings.
+The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the battery through the banana power board and matching AMP2.0 cable to CN1: **pin 1 unconnected, pin 2 VIN (+), pin 3 GND (−)**. Use the matching power and bus cables and follow the board markings. [HUB V3 schematic and PCB](../hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2).
 
 ## The HUB includes the main-power buffer capacitor
 

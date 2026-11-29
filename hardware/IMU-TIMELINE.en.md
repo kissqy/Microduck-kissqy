@@ -33,7 +33,7 @@ All dates below are in 2026. The process first established independent IMU hardw
 
 ## Projects and firmware
 
-- [IMU EasyEDA project: ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro 2](ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro2)
+- [IMU EasyEDA project: ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2)
 - [IMU firmware source and version guides](../microduck-hd1910/firmware/firmware/imu-source/)
 - [HAT build timeline](HAT-TIMELINE.en.md)
 

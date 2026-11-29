@@ -4,7 +4,7 @@
 
 **作者提供的成品躯干 IMU 已预烧录飞特 FT6 固件，到手无需另行烧录。** 本页用于自己焊制的新板、更换 STM32 芯片，以及维护或升级固件；成品首次装机可直接跳到[运行检查](#烧好后怎么确认)。无论成品还是自焊板，安装后仍需完成本机 IMU 标定。 固件读取 LSM6DSV16X 的真实角速度与融合姿态，通过飞特总线供 ZERO 上的控制服务读取。
 
-**IMU 工程有 EH2.5 与 AMP2.0 两种接口版本。** [查看两版工程](README.md) · [AMP2.0 版](AMP2.0-VERSION.md)。两版 J2 的 SWD 针序相同。
+**当前 IMU 工程仅提供 AMP2.0 总线接口版。** [下载当前工程](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) · [接口针序](AMP2.0-VERSION.md)。J2 的 SWD 针序见下文。
 
 ## 先选对文件
 
@@ -23,7 +23,7 @@
 | 项目 | 值 |
 | --- | --- |
 | 文件名 | `imu_to_feetech_ReVA_FT6_SYNC15_UART_IRQ_v1.bin` |
-| 适用硬件 | 本仓库 [IMU RevA 工程](ProPrj_imu_to_dxl_RevA_V1_2026-10-07.epro2)：STM32G031F8P6 + LSM6DSV16X |
+| 适用硬件 | 本仓库 [IMU RevA 工程](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2)：STM32G031F8P6 + LSM6DSV16X |
 | 通信 | 飞特协议，**1 Mbps，固定 ID 200**；与 15 个 HD1910 共用总线 |
 | 配套主控 | 当前 R17 V167 / control.43 的飞特后端 |
 | 烧录起始地址 | **`0x08000000`**，依据源码 [链接脚本](../microduck-hd1910/firmware/firmware/imu-source/linker/STM32G031F8PX_FLASH.ld) |

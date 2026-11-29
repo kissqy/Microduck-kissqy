@@ -2,7 +2,7 @@
 
 # HAT / IMU / HUB V3 · AMP2.0 connector versions
 
-**Both HAT / IMU connector versions remain available. Choose for your wiring.** This page covers the **HAT October 15, 2026, IMU November 13, 2026 and HUB V3 November 14, 2026 AMP2.0 projects**; the [original EH2.5 projects and procurement tables](README.en.md) are retained.
+**Only the latest AMP2.0 projects are provided:** HAT October 15, 2026, IMU November 13, 2026 and HUB V3 November 14, 2026. Use the matching AMP2.0 bus cables; HAT audio connectors use HP1.25.
 
 ## Download projects
 
@@ -12,17 +12,17 @@
 | **IMU · AMP2.0** | [Download November 13 project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | J1 bus connector uses AMP2.0; J2 remains the SWD 1×5 header. |
 | **HUB V3 · AMP2.0** | [Download November 14 project](ProPrj_DXL_HUB_V3_2026-11-14.epro2) | Every connector uses AMP2.0, including the power input. |
 
-The author's project files are published unchanged and contain both schematic and PCB data. The HAT has **86 schematic / 86 PCB components** and the IMU **25 / 25**. Exact HAT / IMU parts, quantities, and file SHA256 hashes are listed in [AMP2.0-BOM.json](AMP2.0-BOM.json).
+The author's project files are published unchanged and contain both schematic and PCB data. The HAT has **86 schematic / 86 PCB components** the IMU **25 / 25**, and HUB V3 **6 / 6**. Exact HAT / IMU / HUB parts, quantities, and file SHA256 hashes are listed in [AMP2.0-BOM.json](AMP2.0-BOM.json).
 
 ## HUB V3 and plug-in power
 
 **Every HUB V3 connector uses AMP2.0, including its power input; the banana power board also uses AMP2.0.** With assembled HAT / IMU / HUB V3 boards, matching pre-made cables and the banana power board, board and power-harness connections plug together without soldering. The new banana power board is ¥39 each, with a right-angle AMP2.0 connector.
 
-Use the V3 board markings to match power wiring and polarity. The XH2.54 instructions under [historical HUB V1](README.en.md#historical-hub-v1--november-7-2026) apply to V1.
+Follow the V3 board markings. CN1 uses an A2007WR-3P right-angle power connector: pin 1 unconnected, pin 2 VIN and pin 3 GND.
 
 ## Connectors and added parts
 
-Select the **exact model and pitch** below. EH2.5 sockets, housings, and terminals in the original procurement tables belong to the original version; this version uses the following connectors.
+Select the **exact model and pitch** below. The current projects and procurement tables use these connectors.
 
 | Purpose | Reference | Exact part / specification | Project supplier ID | Qty per HAT + IMU set |
 | --- | --- | --- | --- | ---: |
@@ -31,7 +31,7 @@ Select the **exact model and pitch** below. EH2.5 sockets, housings, and termina
 | **Added green LED** | HAT **D5** | **LTST-C190KGKT**, 0603, RX indicator | [C125094](https://www.lcsc.com/product-detail/C125094.html) | **1** |
 | **Added current-limiting resistor** | HAT **R34** | **0603WAF1001T5E**, **1kΩ**, 0603 | [C21190](https://www.lcsc.com/product-detail/C21190.html) | **1** |
 
-Use mating **AMP2.0 3P / HP1.25 2P** cable connectors and wire by the project pin numbers. R34 uses the same 1kΩ part as the IMU's existing R7, so one HAT + IMU set uses **2 resistors** of this model. Historical prices and the procurement Excel still describe the original version; original socket prices have not been reused for the new parts.
+Use mating **AMP2.0 3P / HP1.25 2P** cable connectors and wire by the project pin numbers. R34 uses the same 1kΩ part as the IMU's existing R7, so one HAT + IMU set uses **2 resistors** of this model. The order-cost section is historical; price the current connectors and parts from the current BOM.
 
 ## Pin assignments
 
@@ -45,12 +45,12 @@ These assignments come from this version's PCB nets. Identify pins by their pad 
 | HAT J2 · left microphone HP1.25 | GND | MIC_EXT_L_BIAS | — |
 | HAT J9 · right microphone HP1.25 | GND | MIC_EXT_R_BIAS | — |
 
-The added indicator path is **`GPIO15_UART_RX → R34 (1kΩ) → D5 → GND`**, providing a hardware RX indication on the HAT. HAT R33 remains **0Ω** and TH1 **100R PTC** in this project.
+The added indicator path is **`GPIO15_UART_RX → R34 (1kΩ) → D5 → GND`**, providing a hardware RX indication on the HAT. In the retained HAT file, **TH1 and R33 are 0Ω / C21189**, and **U6 is SN74LVC1G125DBVR / C23654** (checked November 29, 2026).
 
 IMU J2 remains **1=3V3, 2=SWDIO, 3=GND, 4=SWCLK, 5=NRST**. See the [FT6 flashing and checks guide](IMU-FIRMWARE.en.md). This publication adds the connector project variant.
 
 
-**IMU update, 2026-11-13:** J1 footprint pads 1 and 3 exchange physical positions. Electrical numbering remains **1=GND, 2=DXL_VDD, 3=DXL_DATA**. Follow the updated PCB connector orientation when matching the cable; the SWD J2 pinout is unchanged. [2026-10-15 historical project](ProPrj_imu_to_dxl_RevA_V1_2026-10-15.epro2) remains available.
+**IMU update, 2026-11-13:** J1 footprint pads 1 and 3 exchange physical positions. Electrical numbering remains **1=GND, 2=DXL_VDD, 3=DXL_DATA**. Follow the updated PCB connector orientation when matching the cable; the SWD J2 pinout is unchanged. Only the November 13 AMP2.0 project is provided for download.
 
 ## ToF and speaker wiring photo
 
@@ -76,5 +76,5 @@ With the photo oriented as shown, the lowest **J1 speaker connector has black ab
 
 [Online assembly guide: photo and pin assignments](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
 
-[Both hardware versions](README.en.md) · [Duck shopping guide](../DUCK-SHOPPING-LIST.en.md) · [Homepage](../README.en.md)
+[Current AMP2.0 projects](README.en.md) · [Duck shopping guide](../DUCK-SHOPPING-LIST.en.md) · [Homepage](../README.en.md)
 

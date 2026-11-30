@@ -78,8 +78,8 @@ async def run(args: argparse.Namespace) -> int:
         started = time.monotonic()
         await duck.connect()
         record("connect", True, f"{time.monotonic() - started:.2f} s")
-        record("api_version", duck.api_version == 41,
-               f"{duck.api_version}" + ("" if duck.api_version == 41 else "（旧固件；部署后应为 41）"))
+        record("api_version", duck.api_version == 42,
+               f"{duck.api_version}" + ("" if duck.api_version == 42 else "（期望 42）"))
         record("mtu", duck.mtu >= 64, f"{duck.mtu} B（控制一包发完需要 ≥64）")
 
         if args.pin:
@@ -103,7 +103,7 @@ async def run(args: argparse.Namespace) -> int:
             ack = await duck.subscribe(hz=10, profile="phone")
             record("robot.subscribe", bool(ack.get("accepted")), summarise(ack))
         except RpcError as error:
-            hint = "（旧固件不认识 profile；部署 API 41 后再测）" if (duck.api_version or 0) < 41 else ""
+            hint = "（旧固件不认识 profile；部署 API 42 后再测）" if (duck.api_version or 0) < 42 else ""
             record("robot.subscribe", False, f"{error}{hint}")
             return finish(report, args)
 

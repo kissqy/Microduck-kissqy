@@ -106,7 +106,7 @@ async def run(args: argparse.Namespace) -> int:
         await duck.connect()
         elapsed = time.monotonic() - started
         report.check("A1 连接", elapsed <= 10, f"{elapsed:.2f} s")
-        report.check("A1 API 版本", duck.api_version == 41, f"{duck.api_version}（要求 41）")
+        report.check("A1 API 版本", duck.api_version == 42, f"{duck.api_version}（要求 42）")
         report.check("A1 MTU", duck.mtu >= 64, f"{duck.mtu} B")
 
         try:
@@ -183,11 +183,11 @@ async def run(args: argparse.Namespace) -> int:
         if args.allow_service_action:
             try:
                 stopped = await duck.call(
-                    "system.serviceAction", {"unit": "padd", "action": "stop"})
+                    "system.serviceAction", {"unit": "padd.service", "action": "stop"})
                 report.check("A7 停止 padd", bool(stopped.get("accepted")),
                              f"state={stopped.get('state')}")
                 started_ok = await duck.call(
-                    "system.serviceAction", {"unit": "padd", "action": "start"})
+                    "system.serviceAction", {"unit": "padd.service", "action": "start"})
                 report.check("A7 恢复 padd", bool(started_ok.get("accepted")),
                              f"state={started_ok.get('state')}")
             except RpcError as error:

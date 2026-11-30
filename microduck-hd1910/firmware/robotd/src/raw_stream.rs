@@ -822,6 +822,7 @@ pub(crate) mod tests {
             state.clone(),
             Arc::new(crate::Intents::new()),
             server,
+            crate::input::InputSource(1),
         ));
         let mut client = BufReader::new(client);
         client.get_mut().write_all(b"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"robot.rawSubscribe\",\"params\":{\"hz\":50}}\n").await.unwrap();

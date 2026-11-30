@@ -25,6 +25,7 @@ mod control;
 mod feetech_commissioning;
 mod feetech_read_only;
 mod home_start;
+mod input;
 mod intents;
 mod params;
 mod process_safety;
@@ -4425,6 +4426,11 @@ async fn serve(
         "serving robot IPC"
     );
 
+    // One id per connection. The continuous streams (padd, the phone page, `btd`) each hold
+    // one connection, which is what lets the input arbiter tell their intents apart. `0` is
+    // reserved for the request-form helpers and tests.
+    let mut next_source = 1u64;
+
     loop {
         let (stream, _) = match listener.accept().await {
             Ok(pair) => pair,
@@ -4435,8 +4441,10 @@ async fn serve(
         };
         let state = Arc::clone(&state);
         let intents = Arc::clone(&intents);
+        let source = input::InputSource(next_source);
+        next_source += 1;
         tokio::spawn(async move {
-            if let Err(e) = handle(state, intents, stream).await {
+            if let Err(e) = handle(state, intents, stream, source).await {
                 tracing::debug!(error = %e, "connection ended");
             }
         });
@@ -4447,6 +4455,7 @@ async fn handle(
     state: Arc<RobotState>,
     intents: Arc<Intents>,
     stream: UnixStream,
+    source: input::InputSource,
 ) -> std::io::Result<()> {
     let peer = stream.peer_cred()?;
     let (read_half, mut write_half) = stream.into_split();
@@ -4732,7 +4741,7 @@ async fn handle(
             if !state.read_only.load(Ordering::Relaxed)
                 && let Ok(call) = call
             {
-                apply_intent(&state, &intents, &call);
+                apply_intent_from(&state, &intents, &call, source);
             }
             continue;
         };
@@ -4758,7 +4767,7 @@ async fn handle(
         }
 
         let response = match call {
-            Ok(call) => dispatch(&state, &intents, id, &call),
+            Ok(call) => dispatch_from(&state, &intents, id, &call, source),
             Err(e) => proto::Response::err(Some(id), e),
         };
         write_line(&mut write_half, &response).await?;
@@ -4782,27 +4791,62 @@ fn mouth_intent_ready(
     homed && !falling && sensors && imu_warm && !powered_off
 }
 
+#[cfg(test)]
 fn apply_intent(state: &RobotState, intents: &Intents, call: &proto::Call) -> bool {
+    apply_intent_from(state, intents, call, input::InputSource::LEGACY)
+}
+
+fn apply_intent_from(
+    state: &RobotState,
+    intents: &Intents,
+    call: &proto::Call,
+    source: input::InputSource,
+) -> bool {
     // The notification half of the same rule `dispatch` applies: an intent the user sent stops a
     // gesture, without writing anything back. `robot.sound` and `chorale.heard` deliberately do
-    // not — a gesture's own beats must not cancel it.
+    // not — a gesture's own beats must not cancel it. Velocity and head are below instead: a
+    // frame that belongs to nobody must not cancel anything either.
     if matches!(
         call,
-        proto::Call::RobotMove(_)
-            | proto::Call::RobotHead(_)
-            | proto::Call::RobotLook(_)
+        proto::Call::RobotLook(_)
             | proto::Call::RobotPose(_)
             | proto::Call::RobotMouth(_)
             | proto::Call::RobotDo(_)
     ) {
         state.actions.stop();
     }
+    if matches!(call, proto::Call::RobotDo(_)) {
+        // A skill owns the body while it runs; a stick still held from before must be released
+        // before it can drive through the gesture.
+        intents.input.clear();
+    }
     match call {
         proto::Call::RobotMove(p) => {
+            let active = p.vx != 0.0 || p.vy != 0.0 || p.vyaw != 0.0;
+            if !intents.input.motion(source, active) {
+                // Not this source's turn. An idle player's neutral heartbeat must not clear the
+                // owner's velocity or cancel its gesture.
+                if !active && intents.twist_is_zero() {
+                    // Nobody is driving, so this frame cannot erase anything — but letting the
+                    // twist go stale would make `robotd` report a deadman on a robot that is
+                    // simply standing still. The heartbeat is what it is for.
+                    intents.set_twist([0.0; 3]);
+                }
+                return true;
+            }
+            state.actions.stop();
             intents.set_twist([p.vx, p.vy, p.vyaw]);
             true
         }
         proto::Call::RobotHead(p) => {
+            let active = p.neck_pitch != 0.0
+                || p.head_pitch != 0.0
+                || p.head_yaw != 0.0
+                || p.head_roll != 0.0;
+            if !intents.input.head(source, active) {
+                return true;
+            }
+            state.actions.stop();
             intents.set_head([p.neck_pitch, p.head_pitch, p.head_yaw, p.head_roll]);
             true
         }
@@ -4844,6 +4888,11 @@ fn apply_intent(state: &RobotState, intents: &Intents, call: &proto::Call) -> bo
         // arrives while the gate is closed is dropped on the next tick rather
         // than answered, because there is nobody waiting for an answer.
         proto::Call::RobotAction(p) => {
+            if p.action.is_some() {
+                // A gesture owns the body while it runs, so whoever was holding a stick has to
+                // let go before driving again.
+                intents.input.clear();
+            }
             match p.action.as_deref() {
                 None => state.actions.cancel(),
                 Some(name) => {
@@ -5396,11 +5445,22 @@ fn startup_phase(phase: Option<&str>) -> bool {
     )
 }
 
+#[cfg(test)]
 fn dispatch(
     state: &RobotState,
     intents: &Intents,
     id: proto::Id,
     call: &proto::Call,
+) -> proto::Response {
+    dispatch_from(state, intents, id, call, input::InputSource::LEGACY)
+}
+
+fn dispatch_from(
+    state: &RobotState,
+    intents: &Intents,
+    id: proto::Id,
+    call: &proto::Call,
+    source: input::InputSource,
 ) -> proto::Response {
     if state.read_only.load(Ordering::Relaxed)
         && !matches!(
@@ -5425,9 +5485,7 @@ fn dispatch(
     // Idempotent, because a held joystick sends this fifty times a second.
     if matches!(
         call,
-        proto::Call::RobotMove(_)
-            | proto::Call::RobotHead(_)
-            | proto::Call::RobotLook(_)
+        proto::Call::RobotLook(_)
             | proto::Call::RobotStop
             | proto::Call::RobotEnable(_)
             | proto::Call::RobotInit
@@ -5440,12 +5498,26 @@ fn dispatch(
     ) {
         state.actions.stop();
     }
+    // These commands end whoever is driving: a held stick has to be released before it can move
+    // the robot again, so a stop or a gesture cannot be overridden by an input that predates it.
+    if matches!(
+        call,
+        proto::Call::RobotStop
+            | proto::Call::RobotEnable(_)
+            | proto::Call::RobotInit
+            | proto::Call::RobotRelax
+            | proto::Call::RobotRebootMotors(_)
+            | proto::Call::RobotDo(_)
+            | proto::Call::RobotShutdown
+    ) {
+        intents.input.clear();
+    }
     match call {
         proto::Call::RobotMove(_)
         | proto::Call::RobotHead(_)
         | proto::Call::RobotPose(_)
         | proto::Call::RobotMouth(_) => {
-            apply_intent(state, intents, call);
+            apply_intent_from(state, intents, call, source);
             proto::Response::ok(Some(id), &proto::IntentResult::accepted())
         }
 
@@ -7299,11 +7371,73 @@ mod tests {
         )
     }
 
+    /// Two clients, one robot: an idle player's neutral frame is not an instruction. It must
+    /// not zero the operator's velocity — the operator's own zero still must.
+    #[test]
+    fn an_idle_player_cannot_erase_the_operator() {
+        let s = state();
+        let intents = Intents::new();
+        let operator = input::InputSource(1);
+        let idle = input::InputSource(2);
+        let drive = |vx: f64| {
+            proto::Call::RobotMove(proto::MoveParams {
+                vx,
+                vy: 0.0,
+                vyaw: 0.0,
+            })
+        };
+
+        assert!(apply_intent_from(&s, &intents, &drive(0.2), operator));
+        assert_eq!(intents.snapshot().command.twist[0], 0.2);
+
+        // Nobody is touching the gamepad, so it keeps sending zero — ten times a second.
+        assert!(apply_intent_from(&s, &intents, &drive(0.0), idle));
+        assert_eq!(
+            intents.snapshot().command.twist[0],
+            0.2,
+            "an idle heartbeat must not stop the operator"
+        );
+
+        // The operator lets go. That zero is theirs, so it lands.
+        assert!(apply_intent_from(&s, &intents, &drive(0.0), operator));
+        assert_eq!(intents.snapshot().command.twist[0], 0.0);
+    }
+
+    /// padd's heartbeat exists so a standing robot does not read as `deadman`. Dropping a
+    /// non-owner's frames must not lose that: while the robot is already standing still, an
+    /// idle frame may refresh the clock, since it has nothing to erase.
+    #[test]
+    fn an_idle_heartbeat_still_quiets_the_deadman_on_a_still_robot() {
+        let s = state();
+        let intents = Intents::new();
+        let idle = input::InputSource(2);
+        std::thread::sleep(Duration::from_millis(10));
+        let stale = intents.snapshot().twist_age;
+
+        assert!(apply_intent_from(
+            &s,
+            &intents,
+            &proto::Call::RobotMove(proto::MoveParams::default()),
+            idle
+        ));
+        let fresh = intents.snapshot().twist_age;
+
+        assert!(
+            fresh < stale,
+            "expected {fresh:?} to be younger than {stale:?}"
+        );
+    }
+
     fn ipc_pair(
         state: Arc<RobotState>,
     ) -> (UnixStream, tokio::task::JoinHandle<std::io::Result<()>>) {
         let (client, server) = UnixStream::pair().expect("IPC socket pair");
-        let task = tokio::spawn(handle(state, Arc::new(Intents::new()), server));
+        let task = tokio::spawn(handle(
+            state,
+            Arc::new(Intents::new()),
+            server,
+            input::InputSource(1),
+        ));
         (client, task)
     }
 

@@ -1,4 +1,4 @@
-import {configureShopping} from './build-shopping-route.js?v=20261130-simple-shopping';
+import {configureShopping} from './build-shopping-route.js?v=20261130-shopping-links';
 
 const storageKey='microduck-build-v1';
 const money=cents=>'¥'+(cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -15,7 +15,7 @@ const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify({...readState
 
 if(document.getElementById('prepared-count')){
  try{
-  const response=await fetch(new URL('./data.json?v=20261130-simple-shopping',import.meta.url));
+  const response=await fetch(new URL('./data.json?v=20261130-shopping-links',import.meta.url));
   if(!response.ok)throw new Error('Price data unavailable');
   const data=await response.json();
   const shopping=configureShopping(data);

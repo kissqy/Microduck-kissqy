@@ -46,12 +46,13 @@
 .parts-ready .actions{margin-top:12px}
 
 
-.self-solder-entry{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:16px 0 22px;padding:20px 24px;border:1px solid #ffad64;border-radius:14px;background:#281f18}
-.self-solder-entry p{margin:6px 0 0;color:var(--muted,#a2ada8)}
-.self-solder-entry strong{color:#ffd2a8;font-size:1.08rem}
-.self-solder-entry .btn{background:#ffb16b;border-color:#ffb16b;color:#24180e;white-space:nowrap}
 .self-solder-page .purchase-group .table-wrap{margin-top:18px}
 .self-solder-page #materials .shopping-table{min-width:1100px}
 .self-solder-page #tools .shopping-table{min-width:950px}
 .self-solder-page .shopping-table td{vertical-align:top}
 .self-solder-page .purchase-group h3{margin-top:28px}
+
+.self-solder-link{margin-left:16px;font-size:.875rem;font-weight:400;white-space:nowrap}
+
+.board-purchase-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.board-purchase-heading h2{margin:0}

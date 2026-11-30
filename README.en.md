@@ -48,6 +48,14 @@ Skip stages you have already completed. **The first three stages complete a norm
 
 ---
 
+### 🖨️ Complete printing set · FrankenDuck
+
+Community improvements and the author's real-robot modifications are collected into a **complete set of structural models and reference plate layouts**. Explore standard feet and roller setups, from printing and assembly to a working robot.
+
+[MakerWorld model and print profile →](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553) · [Printing files, plate previews and assembly notes →](hardware/3d-print-frankenduck/README.en.md)
+
+[STL / 3MF file directory](hardware/3d-print-frankenduck/)
+
 ## Real-robot videos and photos
 
 ### 🏆 One-legged balance · A new training milestone
@@ -195,14 +203,6 @@ Designed and laid out by the author, refined through real-robot use and **SMT as
 **Matching assembled boards and cables support plug-in assembly without soldering.** Use the assembled HAT / IMU / HUB V3, matching pre-made cables and banana power board as one configuration.
 
 [Hardware and fabrication](hardware/README.en.md) · [Complete HUB V3 project](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) · [DIY IMU firmware and flashing](hardware/IMU-FIRMWARE.en.md) · [IMU fabrication video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Assembled HAT / IMU / HUB](https://item.taobao.com/item.htm?id=1095121548583)
-
-### 🖨️ Complete printing set · FrankenDuck
-
-Community improvements and the author's real-robot modifications are collected into a **complete set of structural models and reference plate layouts**. Explore standard feet and roller setups, from printing and assembly to a working robot.
-
-[MakerWorld model and print profile →](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553) · [Printing files, plate previews and assembly notes →](hardware/3d-print-frankenduck/README.en.md)
-
-[STL / 3MF file directory](hardware/3d-print-frankenduck/)
 
 
 ---

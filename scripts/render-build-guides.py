@@ -74,10 +74,10 @@ def shell(filename,title,description,content,index=-1):
     if filename=='shopping.html':
      horns=re.search(r'<section[^>]*id="metal-horn"[^>]*>.*?</section>',old_content,re.S)
      if horns and 'id="metal-horn"' not in content:
-      content=content.replace('<section class="panel" id="unpriced">',horns.group()+'<section class="panel" id="unpriced">')
-      content=content.replace('<a href="#unpriced">','<a href="#metal-horn">金属舵盘与平纹螺丝</a><a href="#unpriced">')
+      content=content.replace('<div class="two-col parts-overview-row">',horns.group()+'<div class="two-col parts-overview-row">')
+      content=content.replace('<a href="#parts-overview">','<a href="#metal-horn">金属舵盘与平纹螺丝</a><a href="#parts-overview">')
    page=prefix+content+footer
-   return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-simple-shopping',page)
+   return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-shopping-links',page)
  nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if index==i else '')+f'><b>{i+1:02}</b><span>{label}</span></a>' for i,(f,label,_,_) in enumerate(ROUTES))
  extra_style=''
  if filename=='assembly.html':
@@ -85,7 +85,7 @@ def shell(filename,title,description,content,index=-1):
  return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1113"><title>{E(title)} · Microduck 飞特版 · kissqy</title><meta name="description" content="{E(description,quote=True)}"><link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/build/{filename if filename!='index.html' else ''}"><link rel="stylesheet" href="build.css?v={'20261110-parts-overview' if filename=='shopping.html' else '20261030-screen'}"><link rel="stylesheet" href="../project-notice.css?v=20261028">{extra_style}</head>
 <body><header class="site-header"><div class="header-main"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>microduck · kissqy <small>三步复刻 · 进阶可选</small></a><nav class="header-links" aria-label="其他入口"><a href="{REPO}">项目首页 ↗</a><a href="../console-guide.html">中控教程</a></nav></div><nav class="route-nav" aria-label="复刻三步与可选进阶">{nav}</nav></header>
-<main class="wrap">{PROJECT_NOTICE}{content}<footer class="site-footer"><div>Microduck 飞特版 · kissqy<br>使用配套现成动作模型，日常操作使用机器人中控。</div><div><a href="{FILE}docs/MICRODUCK-FAQ.md">常见问题</a> · <a href="{FILE}docs/assets/purchase-wechat-qr.jpg">联系作者</a> · <a href="{FILE}LICENSE">分项许可</a></div></footer></main><script type="module" src="build.js?v=20261130-simple-shopping"></script></body></html>'''
+<main class="wrap">{PROJECT_NOTICE}{content}<footer class="site-footer"><div>Microduck 飞特版 · kissqy<br>使用配套现成动作模型，日常操作使用机器人中控。</div><div><a href="{FILE}docs/MICRODUCK-FAQ.md">常见问题</a> · <a href="{FILE}docs/assets/purchase-wechat-qr.jpg">联系作者</a> · <a href="{FILE}LICENSE">分项许可</a></div></footer></main><script type="module" src="build.js?v=20261130-shopping-links"></script></body></html>'''
 
 def head(number,title,lead,badge=''):
  return '<section class="page-head"><p class="eyebrow">'+number+'</p><div class="head-line"><div><h1>'+title+'</h1><p class="lead">'+lead+'</p></div>'+(f'<span class="badge">{badge}</span>' if badge else '')+'</div></section>'
@@ -118,28 +118,28 @@ def purchase_row(item,optional=False):
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+f'<span class="spec">{spec}<br>{note}</span></span></label>'
  anchor=' id="optional"' if optional and item['id']=='rollers' else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
- unit_price='以商品页为准' if item['unitQuote'] is None else '¥'+E(item['unitQuote'])
  purchase=link(item['url'],'购买 ↗')
- return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="历史单价">{unit_price}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
+ return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
 
 
 shop=head('01 / SHOPPING DETAILS','我要买什么？','下面就是成品板路线的采购清单：按型号、数量和购买入口准备。','完整参考配置 · 含备料')
 shop+=f'<div class="summary-bar"><div><small>{QUOTED_COUNT} 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'+link('#boards','查看采购明细 ↓','btn')+'</div>'
 shop+=f'<div class="check-status"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
 shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。下表保留作者的历史采购数量，包含整包备料；相同规格的实际装机数量按打印件与走线核对。</p>'
-shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],g['name']) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#unpriced','待补项目')+link('#parts-overview','零件实拍')+'</nav>'
+shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],g['name']) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件实拍')+'</nav>'
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]
  subtotal_note='（必选小计，选配另计）' if optional_items else ''
- shop+=f'<section class="purchase-group" id="{group["id"]}"><h2>{group["name"]} <span class="small">{group_price(group["id"])}{subtotal_note}</span></h2>'
- if group['id']=='boards':shop+='<div class="self-solder-entry"><div><strong>想自己手工焊 HAT／IMU？</strong><p>PCB、元件、焊接与烧录工具，按从零配齐列明。</p></div><a class="btn" href="self-solder.html">查看手工自焊明细 →</a></div>'
- shop+='<div class="table-wrap"><table class="shopping-table"><thead><tr><th>物品与指定规格</th><th>参考采购量</th><th class="amount">历史单价</th><th class="amount">小计</th><th>购买入口</th></tr></thead><tbody>'+''.join(purchase_row(item) for item in D['boards']+D['items'] if item['group']==group['id'])+''.join(purchase_row(item,True) for item in optional_items)+'</tbody></table></div></section>'
+ shop+=f'<section class="purchase-group" id="{group["id"]}">'
+ heading=f'<h2>{group["name"]} <span class="small">{group_price(group["id"])}{subtotal_note}</span>'
+ if group['id']=='boards':
+  heading+=link('self-solder.html','手工焊','self-solder-link')+'</h2>'
+  shop+='<div class="board-purchase-heading">'+heading+link(PARTS_PURCHASE,'整机零件购买 ↗','btn primary')+'</div>'
+ else:shop+=heading+'</h2>'
+ shop+='<div class="table-wrap"><table class="shopping-table"><thead><tr><th>物品与指定规格</th><th>参考采购量</th><th class="amount">小计</th><th>购买入口</th></tr></thead><tbody>'+''.join(purchase_row(item) for item in D['boards']+D['items'] if item['group']==group['id'])+''.join(purchase_row(item,True) for item in optional_items)+'</tbody></table></div></section>'
 shop+=printing_panel('printing-kit',True)
-shop+='<section class="panel" id="unpriced"><h2>还要补齐这些项目</h2><p class="small">板卡已在上方采购表单列。HUB V3 按 AMP2.0 配套接口准备成品线，旧版取电方式仅供历史参考；装配工具按需准备。已有并可复用的项目也可以勾选。</p><div class="unpriced-list">'
-for item in D['unpriced']:
- shop+=f'<article class="unpriced-item"><label><input type="checkbox" data-prepared="{item["id"]}"><span>{E(item["name"])}</span></label><p>{E(item["spec"])}</p>'+link(item['url'],E(item.get('purchaseLabel','看规格或联系入口 ↗')))+'</article>'
-shop+='</div></section>'
-shop+='<div class="two-col parts-overview-row">'+PARTS_OVERVIEW_HTML+'<section class="panel parts-ready"><h2>准备好了再开始装</h2><p>确认打印件、舵机、主控、HAT／IMU、电池接入、轴承螺丝和匹配线材都已到手。按电池仓方案补齐 HUB。</p><p class="small">未勾选的已列价项目参考合计：<strong id="remaining-total">'+money(BASE)+'</strong>；待报价项目另计。</p>'+actions(link(PARTS_PURCHASE,'整机零件购买（淘宝） ↗','btn primary'),'<button class="btn" id="print-list" type="button">打印这份清单</button>')+'</section></div>'+next_page(0)
+
+shop+='<div class="two-col parts-overview-row">'+PARTS_OVERVIEW_HTML+'<section class="panel parts-ready"><h2>准备好了再开始装</h2><p>确认打印件、舵机、主控、HAT／IMU、电池接入、轴承螺丝和匹配线材都已到手。按电池仓方案补齐 HUB。</p><p class="small">未勾选的已列价项目参考合计：<strong id="remaining-total">'+money(BASE)+'</strong>；待报价项目另计。</p>'+actions('<button class="btn" id="print-list" type="button">打印这份清单</button>')+'</section></div>'+next_page(0)
 (OUT/'shopping.html').write_text(shell('shopping.html','我要买什么','Microduck 成品板路线的完整参考采购清单：型号、数量、价格、购买链接和待补项目。',shop,0))
 render_self_solder(ROOT,D)
 

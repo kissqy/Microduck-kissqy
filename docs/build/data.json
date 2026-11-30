@@ -370,14 +370,7 @@
   "diyToolsMaxCents": 100000,
   "printerReferenceCents": 350000,
   "source": "https://github.com/kissqy/Microduck-kissqy/blob/main/DUCK-SHOPPING-LIST.md",
-  "unpriced": [
-    {
-      "id": "hand-tools",
-      "name": "常规装配手工具",
-      "spec": "与螺丝匹配的工具、剪线与绝缘用品、测量工具；已有可复用。",
-      "url": "https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BUILD-TOOLS.md"
-    }
-  ],
+  "unpriced": [],
   "optional": [
     {
       "id": "rollers",

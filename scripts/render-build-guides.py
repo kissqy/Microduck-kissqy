@@ -76,7 +76,7 @@ def shell(filename,title,description,content,index=-1):
       content=content.replace('<section class="panel" id="unpriced">',horns.group()+'<section class="panel" id="unpriced">')
       content=content.replace('<a href="#unpriced">','<a href="#metal-horn">金属舵盘与平纹螺丝</a><a href="#unpriced">')
    page=prefix+content+footer
-   return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-zero1g',page)
+   return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-no-urt2',page)
  nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if index==i else '')+f'><b>{i+1:02}</b><span>{label}</span></a>' for i,(f,label,_,_) in enumerate(ROUTES))
  extra_style=''
  if filename=='assembly.html':
@@ -84,7 +84,7 @@ def shell(filename,title,description,content,index=-1):
  return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1113"><title>{E(title)} · Microduck 飞特版 · kissqy</title><meta name="description" content="{E(description,quote=True)}"><link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/build/{filename if filename!='index.html' else ''}"><link rel="stylesheet" href="build.css?v={'20261110-parts-overview' if filename=='shopping.html' else '20261030-screen'}"><link rel="stylesheet" href="../project-notice.css?v=20261028">{extra_style}</head>
 <body><header class="site-header"><div class="header-main"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>microduck · kissqy <small>三步复刻 · 进阶可选</small></a><nav class="header-links" aria-label="其他入口"><a href="{REPO}">项目首页 ↗</a><a href="../console-guide.html">中控教程</a></nav></div><nav class="route-nav" aria-label="复刻三步与可选进阶">{nav}</nav></header>
-<main class="wrap">{PROJECT_NOTICE}{content}<footer class="site-footer"><div>Microduck 飞特版 · kissqy<br>使用配套现成动作模型，日常操作使用机器人中控。</div><div><a href="{FILE}docs/MICRODUCK-FAQ.md">常见问题</a> · <a href="{FILE}docs/assets/purchase-wechat-qr.jpg">联系作者</a> · <a href="{FILE}LICENSE">分项许可</a></div></footer></main><script type="module" src="build.js?v=20261130-zero1g"></script></body></html>'''
+<main class="wrap">{PROJECT_NOTICE}{content}<footer class="site-footer"><div>Microduck 飞特版 · kissqy<br>使用配套现成动作模型，日常操作使用机器人中控。</div><div><a href="{FILE}docs/MICRODUCK-FAQ.md">常见问题</a> · <a href="{FILE}docs/assets/purchase-wechat-qr.jpg">联系作者</a> · <a href="{FILE}LICENSE">分项许可</a></div></footer></main><script type="module" src="build.js?v=20261130-no-urt2"></script></body></html>'''
 
 def head(number,title,lead,badge=''):
  return '<section class="page-head"><p class="eyebrow">'+number+'</p><div class="head-line"><div><h1>'+title+'</h1><p class="lead">'+lead+'</p></div>'+(f'<span class="badge">{badge}</span>' if badge else '')+'</div></section>'

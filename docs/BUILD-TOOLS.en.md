@@ -11,10 +11,10 @@ DIY board budget: **¥800–1000** for tools and consumables. Buying assembled H
 | Reference set | Amount |
 | --- | ---: |
 | Soldering station ¥106.68 + hotplate ¥188.00 + hot-air rework station ¥268.00 | ¥562.68 |
-| ST-LINK ¥9.84 + Feetech USB adapter ¥45.00 | ¥54.84 |
+| ST-LINK programmer | ¥9.84 |
 | Two custom stencils at ¥12 each | ¥24.00 |
 | One 30g solder-paste syringe ¥13.80 + tweezers ¥1.98 + wick ¥3.91 + flux ¥3.28 + cleaning kit ¥14.16 + two tips ¥6.93 | ¥44.06 |
-| **Listed reference set** | **¥685.58** |
+| **Listed reference set** | **¥640.58** |
 | **Allowance including additional hand tools and small purchases** | **About ¥800–1000** |
 
 Historical prices; one solder-paste packaging option and two stencils are counted. Reuse existing tools and omit optional rework equipment as needed. [Total cost comparison](../DUCK-SHOPPING-LIST.en.md#total-cost-comparison).
@@ -31,7 +31,6 @@ Historical prices; one solder-paste packaging option and two stencils are counte
 | 吸锡带 | **原装吸锡〖宽1.5mm长1.5米〗[X-100型1515]**<br>1.5mm宽 / 1.5m / X-100型1515 | 按返修需求选用<br>用于焊盘清理。<br>Pack size: 1 | ¥3.91 | 凯特森工具<br>[Product](https://item.taobao.com/item.htm?id=972313702890) |
 | 助焊膏 | **YG-336环保无铅BGA针筒助焊膏10g**<br>YG-336 / 10g 针筒 | 已有可不买<br>原订单款式；不计入 PCB BOM。<br>Pack size: 1 | ¥3.28 | YGTCTECH永冠同创<br>[Product](https://item.taobao.com/item.htm?id=744370287305) |
 | 洗板清洁套装 | **海绵清洗剂实惠组合**<br>海绵清洗剂组合 | 已有可不买<br>原订单未提供清洗剂成分，不将其列为电气材料。<br>Pack size: 1 | ¥14.16 | 凯特森工具<br>[Product](https://item.taobao.com/item.htm?id=1049340097483) |
-| 飞特 USB 调试转接板 | **FE-URT2-C001**<br>FE-URT2-C001 | 烧录、配置及调试时选用<br>调试工具，按FE-URT2-C001选项购买。<br>Pack size: 1 | ¥45.00 | 深圳飞特舵机工厂店<br>[Product](https://item.taobao.com/item.htm?id=1078248851201) |
 | 安立信937A 数显焊台 | **安立信937A升级数显（套餐二）**<br>937A升级数显 / 套餐二 | 已有可省<br>订单购买的电烙铁焊台，用于手工焊接。<br>Pack size: 1 | ¥106.68 | 安立信旗舰店<br>[Product](https://item.taobao.com/item.htm?id=588102758150) |
 | 900M-T-LI 长尖头 | **900M-T-LI长尖头**<br>900M-T-LI | 按焊接习惯选用<br>按900M-T-LI长尖头款式购买。<br>Pack size: 1 | ¥3.63 | 白光安泰信品牌经营店<br>[Product](https://item.taobao.com/item.htm?id=567201709691) |
 | 900M-T-SK 小刀头 | **900M-T-SK小刀头**<br>900M-T-SK | 按焊接习惯选用<br>按900M-T-SK小刀头款式购买。<br>Pack size: 1 | ¥3.30 | 白光安泰信品牌经营店<br>[Product](https://item.taobao.com/item.htm?id=567201709691) |

@@ -32,38 +32,12 @@ use duck_ipc_proto as proto;
 /// How long a call holds a connection. Defined once, in the protocol crate.
 pub use proto::Lane;
 
-/// The service that owns the answer to a call, restricted to the three `btd` holds sockets to.
+/// The service that owns the answer to a call, restricted to the sockets a forwarder holds.
 ///
-/// Narrower than [`proto::Service`] on purpose. `padd` and `tofd` answer calls too, and `btd` has
-/// no connection to either: `padd` is the unprivileged client whose whole value is having no
-/// special access, and giving the BLE transport a socket to it would be the first thing to make
-/// that untrue. The conversion below therefore *fails* for them, which turns a comment into
-/// something the compiler enforces.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Upstream {
-    /// `updaterd`, at `proto::DEFAULT_SOCKET`.
-    Updater,
-    /// `robotd`.
-    Robot,
-    /// `configd` — wifi and the robot's identity.
-    Config,
-}
-
-impl TryFrom<proto::Service> for Upstream {
-    type Error = ();
-
-    fn try_from(service: proto::Service) -> Result<Self, Self::Error> {
-        match service {
-            proto::Service::Updater => Ok(Upstream::Updater),
-            proto::Service::Robot => Ok(Upstream::Robot),
-            proto::Service::Config => Ok(Upstream::Config),
-            // Not sockets `btd` holds. Unreachable in practice, because `permits` refuses every
-            // call these answer — and an error rather than a panic so that staying true is not
-            // something this file has to be careful about.
-            proto::Service::Pad | proto::Service::Tof => Err(()),
-        }
-    }
-}
+/// Defined in `duck-bridge` because every transport that forwards to these sockets needs it —
+/// which service answers is the protocol's question. *Whether BLE may make the call* is the
+/// question this file answers, and only this file.
+pub use duck_bridge::Upstream;
 
 /// What happens to a call that arrives over BLE.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

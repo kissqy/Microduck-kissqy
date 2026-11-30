@@ -30,7 +30,7 @@ Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
 <table width="100%">
   <tr>
-    <td width="400" valign="top"><a href="https://kissqy.github.io/Microduck-kissqy/build/budget.html"><b>① Budget and shopping</b></a><br><br>Choose a budget and prepare its servos, controller, boards and parts.<br><sub>What should I buy?</sub></td>
+    <td width="400" valign="top"><a href="https://kissqy.github.io/Microduck-kissqy/build/shopping.html"><b>① Budget and shopping</b></a><br><br>Open the itemized shopping list with reference prices for servos, controller, boards and parts.<br><sub>What should I buy?</sub></td>
     <td width="400" valign="top"><a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html"><b>② How do I assemble it?</b></a><br><br>Follow the 3D structure, component assembly, servo orientation and connections.<br><sub>Assembly and wiring</sub></td>
   </tr>
   <tr>
@@ -272,3 +272,4 @@ This is the author's personal replica and development project based on official 
     </td>
   </tr>
 </table>
+

@@ -345,7 +345,7 @@
   "groups": [
     {
       "id": "boards",
-      "name": "HAT、IMU 与 HUB 成品板"
+      "name": "HAT、IMU、HUB 与香蕉取电板"
     },
     {
       "id": "electronics",

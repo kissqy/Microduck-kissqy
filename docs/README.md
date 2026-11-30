@@ -35,7 +35,7 @@
 
 | 步骤 | 直接入口 |
 | --- | --- |
-| **01 · 预算与采购** | [方案总额与采购入口](https://kissqy.github.io/Microduck-kissqy/build/budget.html) · [详细采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) |
+| **01 · 预算与采购** | [采购明细与参考总价](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) · [手工自焊明细](https://kissqy.github.io/Microduck-kissqy/build/self-solder.html) |
 | **02 · 我要怎么装？** | [分步装配、接线与 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) |
 | **03 · 我要让鸭子走起来** | [刷机、配网、标定、HOME 与行走](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
 | **04 · 进阶玩法（可选）** | [仅在想自训新动作或学习训练流程时进入](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
@@ -162,3 +162,4 @@
 - [软件与自训模型：原创归属、个人使用与商业授权](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.md) · [English](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md)
 - [逐模型来源：十个随包动作、六份源码权重及历史样本](../microduck-hd1910/docs/MODEL-PROVENANCE.md) · [English](../microduck-hd1910/docs/MODEL-PROVENANCE.en.md)
 - [分项许可索引](../LICENSE) · [第三方来源](../microduck-hd1910/docs/THIRD-PARTY.md)
+

@@ -35,7 +35,7 @@ Normal replication takes the first three steps and uses the supplied motion mode
 
 | Step | Direct entry |
 | --- | --- |
-| 01 · Budget and shopping | [Scheme totals and purchasing entry](https://kissqy.github.io/Microduck-kissqy/build/budget.html) · [Detailed checklist](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) |
+| 01 · Budget and shopping | [Itemized shopping list and reference total](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) · [DIY board materials and tools](https://kissqy.github.io/Microduck-kissqy/build/self-solder.html) |
 | 02 · Assembly and wiring | [Assembly steps, wiring and 3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) |
 | 03 · Make it walk | [Ready-made models: imaging, network, calibration and walking](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
 | 04 · Advanced play (optional) | [Only for training new movements or learning the training process](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
@@ -162,3 +162,4 @@ Current firmware: control.127. The table below records earlier firmware and mode
 - [Software and model ownership, personal use and commercial permission](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md) · [简体中文](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.md)
 - [Model provenance: ten bundled policies, six source weights and historical samples](../microduck-hd1910/docs/MODEL-PROVENANCE.en.md) · [简体中文](../microduck-hd1910/docs/MODEL-PROVENANCE.md)
 - [Component license index](../LICENSE) · [Third-party sources](../microduck-hd1910/docs/THIRD-PARTY.en.md)
+

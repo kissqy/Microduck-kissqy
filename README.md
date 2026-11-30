@@ -36,7 +36,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 <table width="100%">
   <tr>
-    <td width="400" valign="top"><a href="https://kissqy.github.io/Microduck-kissqy/build/budget.html"><b>① 我要花多少钱、买什么？</b></a><br><br>先选预算方案，再按对应清单备齐舵机、主控、板卡与零件。<br><sub>预算与采购</sub></td>
+    <td width="400" valign="top"><a href="https://kissqy.github.io/Microduck-kissqy/build/shopping.html"><b>① 我要花多少钱、买什么？</b></a><br><br>直接查看采购明细与参考总价，按清单备齐舵机、主控、板卡与零件。<br><sub>预算与采购</sub></td>
     <td width="400" valign="top"><a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html"><b>② 我要怎么装？</b></a><br><br>完成部位装配、3D 结构与端子接线，核对舵机安装方向。<br><sub>装配与接线</sub></td>
   </tr>
   <tr>
@@ -281,3 +281,4 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
     </td>
   </tr>
 </table>
+

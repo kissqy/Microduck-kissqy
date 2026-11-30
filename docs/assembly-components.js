@@ -66,7 +66,7 @@ export const COMPONENTS=Object.freeze({
     purchase:{label:'购买 ZERO 3W',url:'https://item.taobao.com/item.htm?id=763812025816'},
     source:{label:'本项目主控采购款式',url:repository+'DUCK-SHOPPING-LIST.md'},
     facts:[
-      '采购清单的参考款式为 2 GB、无 eMMC、带排针。',
+      '采购清单的参考款式为 1 GB、无 eMMC、带排针。',
       '官方板卡尺寸 65 × 30 mm，具有 40 针 GPIO 扩展座。',
       '三维外观参考官方板卡照片与尺寸图，增加 USB-C、HDMI、排针、芯片和卡槽细节。',
       '在本组合中通过配套 HAT 的 J4 40 针座连接；不要把 BATT_IN 电池电源当作 ZERO 的 5V / 3V3。',

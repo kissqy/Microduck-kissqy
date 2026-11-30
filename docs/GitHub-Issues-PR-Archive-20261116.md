@@ -423,7 +423,7 @@ Orange Pi Zero 3W（Allwinner A733）使用独立的刷卡镜像。根目录和 
 2. 能否直接寄美国？如果只能寄中国境内中转仓，您推荐怎样下单和付款？我看到您在 issue #4 中回复过可以发到中转仓。
 3. 每块板包含哪些连接线/接头？希望确认是与您当前 HD1910 软件配套的版本。
 4. 采购页面推荐的 fanhao375 HD-1910-C001 团购（99 元/只）现在是否仍开放？一台机器人需要 15 只，能否给出当前联系/下单方式？能否与板卡合并到同一中转仓？舵盘、线材和 URT2 是否另购？
-5. 如果您也能代购配套 Radxa ZERO 3W（2GB、无 eMMC、带排针）或结构金属件，请提供型号、价格和供货情况；金属件希望确认具体零件和适配 CAD 版本。
+5. 如果您也能代购配套 Radxa ZERO 3W（1GB、无 eMMC、带排针）或结构金属件，请提供型号、价格和供货情况；金属件希望确认具体零件和适配 CAD 版本。
 
 希望获得当前货价、国内运费、发货时间和美国购买路径；国际运费如需地址可另行私下提供，不会贴在公开 issue 中。谢谢！
 
@@ -438,7 +438,7 @@ I am planning one personal HD1910 Microduck build in the United States and will 
 - Current availability and dispatch time for 1 × AMP2.0 HAT, 1 × FT6-preflashed torso IMU and 1 × HUB with the 1000 µF capacitor, and whether prices remain CNY 119/99/69? Which leads/connectors are included?
 - Direct US delivery, or the ordering/payment process for delivery to a Chinese forwarding warehouse as mentioned in issue #4?
 - Whether fanhao375's CNY 99 HD-1910-C001 group buy is currently open for 15 servos, the correct contact/order channel, included horns/leads/URT2, and whether motors/boards can reach the same forwarding warehouse?
-- Availability/pricing of a matching Radxa ZERO 3W (2GB, no eMMC, with header) and any structural-metal set, with its exact contents/CAD revision?
+- Availability/pricing of a matching Radxa ZERO 3W (1GB, no eMMC, with header) and any structural-metal set, with its exact contents/CAD revision?
 
 An itemized goods/domestic-postage quote and ordering route would help. Any precise delivery address can be supplied privately if needed.
 

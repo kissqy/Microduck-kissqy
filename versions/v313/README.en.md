@@ -1,6 +1,6 @@
 [简体中文](README.md) | **English**
 
-> **V313 archive. Use [V315](../v315/README.en.md) for the current console. The original R3 image and V313 package remain available.**
+> **V313 archive. Use [V340](../v340/README.en.md) for the current console. The original R3 image and V313 package remain available.**
 
 # R3 system image and Console Studio V313
 

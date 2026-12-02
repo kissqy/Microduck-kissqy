@@ -7,7 +7,7 @@
 >
 > No commercial organization has been authorized. For commercial use, [contact the author](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg) and follow the [license terms](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE).
 
-Scope: Microduck-kissqy, Radxa ZERO 3W, Feetech HD1910, System Image R3, Robot Console V315 / control.127 and Wi-Fi setup R10. Author: kissqy. Updated November 24, 2026. [Complete replica build guide](MICRODUCK-BUILD-GUIDE.en.md).
+Applies to Radxa ZERO 3W, Feetech HD1910 servos, System Image R3, Robot Console V340 (bundled `control.128`) and Wi-Fi setup R10. By kissqy, updated December 2, 2026. [Complete build guide](MICRODUCK-BUILD-GUIDE.en.md)
 
 ## What does a Microduck replica cost, and where is the BOM?
 
@@ -19,15 +19,19 @@ The [FrankenDuck printing page](../hardware/3d-print-frankenduck/README.en.md) p
 
 ## What do I download for the HD1910 build?
 
-For a fresh installation, download [System Image R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) ([Baidu mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and [Robot Console V315](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.en.md). Add Training Studio R1.5.27 when training your own movements. Use the [Downloads table](../README.en.md#downloads-and-versions).
+For a fresh installation, download [System Image R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) ([Baidu mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and [Robot Console V340](../versions/v340/README.en.md). Add Training Studio R1.5.27 when training your own movements. Use the [Downloads table](../README.en.md#downloads-and-versions).
 
-On an existing R2 card, connect with V315 and open **系统维护 (System Maintenance)**. If the robot runs `control.102` or `control.126`, select the bundled V315 / `control.127` firmware and click **升级所选固件 (Upgrade selected firmware)**. A robot already on `control.127` only needs the new PC console; re-enter numbering to update its maintenance component. For the R3 disk layout, back up the card and flash the R3 image. [V167 migration guide](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v260/README.md)
+Connect V340 to ZERO over SSH. Under **系统维护 (System Maintenance)**, select the bundled firmware and click **升级所选固件 (Upgrade selected firmware)**. On stock R3, this upgrades `control.127` to `control.128` and installs the matching models and mobile console. On V322 with `control.128`, it updates only the application components. Both paths retain the robot’s calibration. For older R2 cards, see the [archived V315 migration guide](../versions/v315/README.en.md).
 
 At boot, R3 waits for the Wi-Fi adapter and network service, then tries saved networks. If none connects, it opens the setup hotspot. A later disconnection does not automatically enable the hotspot; use the console to enable it manually.
 
-## Can the online demo connect to my robot?
+## Where can I control the real duck?
 
-No. The GitHub Pages consoles demonstrate the interfaces with simulated data. Extract and run the local Robot Console, then enter ZERO's SSH connection details. See the [V315 release and usage guide](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.en.md).
+On your computer, extract and run V340, then enter ZERO’s SSH address and login details. Once the mobile console is installed on ZERO, a phone on the same network can open `http://<duck IP>:8091` with the computer turned off. The GitHub Pages demos use simulated data. [V340 console guide](../versions/v340/README.en.md)
+
+## How do I find the duck’s IP?
+
+After installing V340, let the duck join Wi-Fi or a phone hotspot. Open Bluetooth settings on a nearby phone or computer and look for `kissqy <current IP>` under available devices. You can read the address without pairing. When first installing V340 on a fresh R3 card, look up ZERO’s address in the router’s connected-device list.
 
 <a id="linux-ssh-askpass"></a>
 
@@ -71,7 +75,7 @@ In the author's build, missing main-input buffering made servo transients prone 
 
 ## Can I copy the author's calibration if directions or posture look wrong?
 
-Do not copy it blindly. Verify your robot's joint zero positions, directions, limits and IMU mounting. Compare console feedback with physical movement before enabling policies. Increasing force does not correct wrong directions or mechanical assembly. Follow the [V315 release guide](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.en.md), bundled instructions and runtime prompts. The [V167 guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference.
+Do not copy it blindly. Verify your robot's joint zero positions, directions, limits and IMU mounting. Compare console feedback with physical movement before enabling policies. Increasing force does not correct wrong directions or mechanical assembly. Follow the [V340 release guide](../versions/v340/README.en.md), bundled instructions and runtime prompts. The [V167 guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference.
 
 ## Which HAT and IMU connector versions exist?
 

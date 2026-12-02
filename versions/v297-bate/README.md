@@ -1,5 +1,5 @@
 # 中控下载入口已更新
 
-[R3／V315 正式版](../v313/README.md) · [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [下载 V315 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/Microduck-Console-Studio-V315.zip) · [累计更新与安装图解](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+**当前中控 V340，系统镜像沿用 R3。** [下载 V340 中控（ZIP）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [R3 镜像与升级说明](../v340/README.md)
 
-已有 R2 卡可以保留标定和配网。用 V315 连接 ZERO，进入 **系统维护**。当前为 `control.102` 或 `control.126` 时，选择随包的 V315／`control.127`，点击 **升级所选固件**。已经是 `control.127` 的只需更换中控并重新进入编号模式，进入时自动更新维护组件。
+已有 R3 可在 V340 电脑中控的「系统维护」升级。升级后，手机可独立操控鸭鸭，手机和电脑均可通过蓝牙名称查看当前 IP。

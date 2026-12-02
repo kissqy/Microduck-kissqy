@@ -2,13 +2,17 @@
 
 # Release baseline and verification scope
 
-## Current release · November 24, 2026
+## Current release · December 2, 2026
+
+**Console Studio V340 · bundled firmware `control.128` · R3 system image.** Upgrade on the existing R3 card to install the browser-based mobile console. The phone and desktop share Zero’s AI service. Once the duck joins Wi-Fi, its Bluetooth name shows the current IP. [V340 release and upgrade guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+
+## R3 image verification · November 24, 2026
 
 **R3 system image · Console Studio V315 · robot firmware `control.127`** · Microduck 0.15.1 · R10 · 11 ONNX
 
 All three freshly flashed TF cards booted and opened the setup hotspot on first power-on. [Test record and installation guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
 
-**Next Reference Duck check:** verify HAT servo numbering, midpoint calibration and mode switching on control.127, and record the results.
+**Reference Duck check planned at that time:** verify HAT servo numbering, midpoint calibration and mode switching on control.127, and record the results.
 
 The following V167 records are historical and do not describe the latest release.
 

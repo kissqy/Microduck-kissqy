@@ -7,22 +7,23 @@
 
 **[为什么选择 kissqy？打开网页版对比 →](https://kissqy.github.io/Microduck-kissqy/compare/)** · [文字版与来源](MICRODUCK-COMPARISON.md) 先看现成动作、配套软硬件、中文 AI 与训练工具的区别；包含 OpenMicroDuck。
 
-> **R3 系统镜像 · V315 电脑中控 · 机器人固件 `control.127`**
+> **V340 鸭鸭中控 · 随包固件 `control.128` · 系统镜像沿用 R3**
 >
-> 可通过 HAT 直接编号和设置中位，逐设备通信卡片会显示最近一次超时耗时。
+> 相较 V322，安装后无需打开电脑，手机浏览器可直接操控鸭鸭、看实时视频、使用 AI。手机和电脑共用 ZERO 上的 AI 配置和对话记录。鸭鸭联网后，附近的电脑或手机都可以在蓝牙设备列表里查看 `kissqy <当前 IP>`，无需配对。
 >
-> [V315 中控专页](https://kissqy.github.io/Microduck-kissqy/console-v315/) · [更新说明与下载](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+> [V340 使用与升级指南](../versions/v340/README.md) · [V340 发布说明与下载](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
 
 
-## 当前下载 · 2026-11-24
+## 当前下载 · 2026-12-02
 
-[下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） · [下载 V315 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/Microduck-Console-Studio-V315.zip) · [累计更新与安装图解](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+[下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） · [下载 V340 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [V340 更新说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
 
 机器人中控按版本统一在 main 的 `versions/` 中分目录保存，无需切换分支。
 
 | 版本目录 | 固件与镜像 | 入口 |
 | --- | --- | --- |
-| V315 · 最新中控 | control.127 · R3 / R10 | [V315 下载与源码说明](../versions/v315/README.md) |
+| V340 · 当前中控 | 随包 control.128 · R3 原镜像自带 control.127 | [V340 下载与升级](../versions/v340/README.md) |
+| V315 · 历史版本 | control.127 · R3 / R10 | [V315 版本资料](../versions/v315/README.md) |
 | V302 · 历史版本 | control.102 · R2 / R10 | [V302](../versions/v302/README.md) |
 | V260 · 历史版本 | control.102 · R2 / R10 | [V260 源码与下载](../versions/v260/) |
 | V167 · 历史版本 | control.43 · R1 预装 control.40 | [V167 源码与下载](../versions/v167/) |
@@ -87,7 +88,7 @@
 
 ## Robot Console / 机器人中控
 
-当前中控为 V315，下表保留 V167 历史记录。[V315 运行包与源码](../versions/v315/README.md)
+当前中控为 V340。通过桌面中控升级后，手机可直接在浏览器打开 `http://<鸭鸭 IP>:8091`。下表保留 V167 历史记录。[V340 下载与使用](../versions/v340/README.md)
 
 | 说明 | 中文 | English |
 | --- | --- | --- |
@@ -116,7 +117,7 @@
 
 ## Firmware and models / 固件与模型
 
-当前配套固件为 control.127，下表保留历史固件与模型记录。[V315 固件与源码](../versions/v315/README.md)
+V340 随包固件为 `control.128`，R3 原镜像自带 `control.127`。下表保留历史固件与模型记录。[V340 升级说明](../versions/v340/README.md)
 
 | 说明 | 中文 | English |
 | --- | --- | --- |

@@ -14,6 +14,14 @@ Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
 </div>
 
+**🦆 Console Studio V340**　[Download the V340 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [Release notes and illustrated guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+
+- **Control the duck from a phone.** Walk, move its head, trigger expressions, watch live video and check system status from a browser. The computer can be turned off.
+- **Use the same AI from either device.** The phone and desktop share the AI settings, saved key and conversation history on Zero.
+- **Find the duck’s IP by Bluetooth.** Once the duck joins home Wi-Fi or a phone hotspot, look for a name like `kissqy 10.18.142.145` in the Bluetooth list on a nearby phone or computer. You can read the address without pairing.
+
+Existing R3 owners can upgrade their card from **System Maintenance** in V340. For a new card, use the [R3 image](#downloads-and-versions).
+
 **Microduck-kissqy** is kissqy's personal Feetech HD1910 biped robot duck replica, based on [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck) **0.15.1**.
 
 - **Building and operation:** system image, Chinese Robot Console, supplied ONNX motion policies, DIY HAT / torso IMU / HUB and HD1910-adapted 3D printing files (STL / 3MF).
@@ -43,7 +51,7 @@ Skip stages you have already completed. **The first three stages complete a norm
 
 [Three-stage route (中文)](https://kissqy.github.io/Microduck-kissqy/build/) · [English build guide and FAQ](https://kissqy.github.io/Microduck-kissqy/guides/en.html) · [Written guide](docs/MICRODUCK-BUILD-GUIDE.en.md) · [Shopping list](DUCK-SHOPPING-LIST.en.md) · [FAQ](docs/MICRODUCK-FAQ.en.md)
 
-<sub>The stage pages are in Chinese. See the English guide for the same steps. [Gitee repository](https://gitee.com/kissqy/microduck-kissqy) · [R3 image on Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) · [R3 / V315 release on GitHub](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)</sub>
+<sub>The stage pages are in Chinese. See the English guide for the same steps. [Gitee repository](https://gitee.com/kissqy/microduck-kissqy) · [R3 image on Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) · [V340 console release on GitHub](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)</sub>
 
 
 ---
@@ -118,7 +126,7 @@ Software, hardware, ready-to-use motion policies, **Feetech HD1910-adapted print
 <table width="100%">
   <tr>
     <td width="400" valign="top"><b>🦆 Supplied movements, no initial training</b><br><br>Walking, sit/stand, picking, forward rolls, left/right kicks and roller swizzle, crouch, spin and get-up resources.<br><br><sub>Assemble, flash and calibrate your own robot before using its matching release policies.</sub></td>
-    <td width="400" valign="top"><b>🎮 Chinese console and AI interaction</b><br><br>Graphical connection, servo/IMU calibration, live 3D pose, joint feedback, camera, gamepad and firmware maintenance. R3 / V315 supports conversation, image recognition, voices/personas and action calls.<br><br><sub>AI requires service credentials and network access.</sub></td>
+    <td width="400" valign="top"><b>🎮 Chinese console and AI interaction</b><br><br>Graphical connection, servo/IMU calibration, live 3D pose, joint feedback, camera, gamepad and firmware maintenance. V340 gives phones and computers access to the same on-device AI service for conversation, image recognition, voices, personas and actions.<br><br><sub>AI requires service credentials and network access.</sub></td>
   </tr>
   <tr>
     <td width="400" valign="top"><b>🔧 Coordinated hardware and software</b><br><br>HAT / IMU / HUB designs, parts lists, printing, wiring, image and firmware are provided together. Fabricate the boards or choose assembled ones.<br><br><sub>Reference configuration: ZERO 3W and 15 HD1910 servos; other boards and mechanical changes require compatibility checks.</sub></td>
@@ -140,23 +148,24 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 
 ## Downloads and versions
 
-**R3 system image · Console Studio V315 · robot firmware `control.127`**
+**V340 is the current console release. New cards use the R3 image. Existing R3 cards can upgrade in place.**
 
 For Radxa ZERO 3W with Feetech HD1910. R3 uses a single MBR partition and includes 11 ONNX models and R10 boot-time Wi-Fi.
 
 | What you need | Version | Download | Guide |
 | --- | --- | --- | --- |
 | Flash a new TF card | R3 · R10 Wi-Fi | [Download R3 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) | [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
-| Control or upgrade a robot | V315 · control.127 | [Download V315 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/Microduck-Console-Studio-V315.zip) | [V315 guide and source](versions/v315/README.en.md) |
+| Upgrade an existing card for phone control and IP discovery | V340 · bundled firmware `control.128` | [Download V340 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) | [Upgrade and usage guide](versions/v340/README.en.md) |
 | **Separate Training Studio · optional** | R1.5.27 | [Download ZIP](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip) | [Training guide](microduck-hd1910/training-console/README.en.md) |
 
-**Keep your R2 card and its calibration.** To upgrade, connect with V315 and open **系统维护 (System Maintenance)**. If the robot runs `control.102` or `control.126`, select the bundled V315 / `control.127` firmware and click **升级所选固件 (Upgrade selected firmware)**. A robot already on `control.127` only needs the new PC console; re-enter numbering to update its maintenance component.
+On a computer, connect V340 to Zero and open **System Maintenance → bundled firmware → Upgrade**. On R3 with `control.127`, this installs `control.128`, restores the bundled models and keeps calibration. Devices already on `control.128` update only the Zero applications and keep both models and calibration.
 
-All three freshly flashed TF cards booted and opened the setup hotspot on first power-on. [V260–V315 change log](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) · [V315 features and HAT guide](https://kissqy.github.io/Microduck-kissqy/console-v315/en.html)
+For a freshly flashed R3 card, complete Wi-Fi setup and find the duck’s IP in the router’s connected-device list for the first upgrade. After upgrading, you can read the IP from its Bluetooth name.
 
 <details>
-<summary>Earlier releases · R2 / V260, V302 and R1 / V167</summary>
+<summary>Earlier releases · V315, V302, R2 / V260 and R1 / V167</summary>
 
+- [V315 features and HAT numbering guide](https://kissqy.github.io/Microduck-kissqy/console-v315/en.html) · [R3 image and V260–V315 release history](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
 - [V302 console](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v302) · [R2 / V260](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v260) · [R2 on Gitee](https://gitee.com/kissqy/microduck-kissqy/releases/tag/console-studio-v260)
 
 - [System Image R1](https://github.com/kissqy/Microduck-kissqy/releases/download/public-image-r1/microduck-zero3w-0.15.1-R1.img.xz) includes control.40 and first-boot Wi-Fi R5.
@@ -219,9 +228,9 @@ The Robot Console connects and calibrates the physical duck, displays feedback, 
 | **Chinese AI** | Doubao voice conversation, voices/personas and calls to existing movements. |
 | **Maintenance** | Matching firmware upgrades, Wi-Fi management and device status. |
 
-**For a real robot, download and run the local Robot Console.** [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html) · [Physical gamepad pairing illustration (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)
+**Use the desktop console for calibration and upgrades.** After upgrading, open `http://<duck-IP>:8091` in a phone browser on the same network for controls, live video and AI. [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html) · [Physical gamepad pairing illustration (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)
 
-[Online console demo](https://kissqy.github.io/Microduck-kissqy/) · [R3 / V315 AI features and setup](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+[Online desktop console demo](https://kissqy.github.io/Microduck-kissqy/) · [V340 release notes and illustrated phone guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
 
 <sub>The online demo uses simulated data. AI requires service credentials and connectivity from ZERO; it is not a local offline large language model.</sub>
 

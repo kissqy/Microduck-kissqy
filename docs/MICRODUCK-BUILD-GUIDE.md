@@ -9,7 +9,7 @@
 
 Microduck-kissqy 是 kissqy 基于 Pollen Robotics Microduck 0.15.1、已完成实机复刻的个人项目，面向 **Radxa ZERO 3W + 15 个飞特 HD1910 舵机 + 本仓库 HAT / IMU**。这里提供系统镜像、中文机器人中控、配套现成动作模型、自制电路板工程，以及全套打印件和摆盘。**日常使用直接用发布包里的模型，无须自己训练。**
 
-**当前发布：系统镜像 R3 / 机器人中控 V315 / 固件 control.127 / 配网 R10。** [正式版下载与随包源码](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md)；[R1 历史镜像](releases/public-image-r1.md)及 V167 / control.43 已验证基线保留。新版发布不替代原有实机 Known-Good 记录。新手路线按预算、采购、装配和首次行走展开。版本及验证依据见[发布基线](../microduck-hd1910/docs/BASELINE.md)。源码可获取；作者原创部分采用个人非商业许可，官方和第三方部分保留各自许可，见[分项许可](../microduck-hd1910/LICENSE)。
+**系统镜像沿用 R3，机器人中控为 V340，随包固件为 `control.128`，配网为 R10。** [V340 下载与升级说明](../versions/v340/README.md)。[R1 历史镜像](releases/public-image-r1.md)及 V167 / control.43 已验证基线保留。新版发布不替代原有实机 Known-Good 记录。新手路线按预算、采购、装配和首次行走展开。版本及验证依据见[发布基线](../microduck-hd1910/docs/BASELINE.md)。源码可获取；作者原创部分采用个人非商业许可，官方和第三方部分保留各自许可，见[分项许可](../microduck-hd1910/LICENSE)。
 
 ## 按这四个问题开始
 
@@ -68,14 +68,13 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 **[打开首次行走六步路线 →](https://kissqy.github.io/Microduck-kissqy/build/start.html)** · [中控图文教程](https://kissqy.github.io/Microduck-kissqy/console-guide.html)
 
-已有 R2 卡可以保留标定和配网。用 V315 连接 ZERO，进入 **系统维护**。当前为 `control.102` 或 `control.126` 时，选择随包的 V315／`control.127`，点击 **升级所选固件**。已经是 `control.127` 的只需更换中控并重新进入编号模式，进入时自动更新维护组件。 要换用 R3 磁盘布局，先备份，再写入 R3 镜像。 [V167 旧系统迁移](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v260/README.md)
+用 V340 电脑中控通过 SSH 连接 ZERO，在 **系统维护** 选择随包固件，点击 **升级所选固件**。R3 自带的 `control.127` 会升级到 `control.128`，同时安装配套模型和手机中控。已使用 V322／`control.128` 的鸭子只更新应用组件。两种情况都保留本机标定。 旧版 R2 卡的迁移步骤见 [V315 历史升级说明](../versions/v315/README.md)。
 
 1. 下载[R3 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz)，或使用[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`），用 Armbian Imager 将压缩镜像直接刷入 TF 卡。
 2. ZERO 启动时先等待网卡与网络服务就绪并尝试已保存的 Wi-Fi；没有可连接网络或连接失败时，连接其 `Microduck-kissqy` 热点，按提示配置家庭 Wi-Fi 和新的登录密码；未自动弹出页面时访问 `http://10.42.0.1:8088`。运行中断网不会自动切换热点，可在中控手动开启。
-3. 从[下载区](../README.md#下载与版本)取得机器人中控 V315，完整解压后运行 `start.cmd`；macOS 使用 `start.command`。
-4. 填入 ZERO 的实际 SSH 地址和登录信息。连接后打开 **系统维护** 核对固件，V315 的配套版本是 `control.127`。
-
-软件包安装和版本说明见[V315 使用说明](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md)，操作以 V315 随包使用说明为准；[V167 历史使用指南](../microduck-hd1910/firmware/console/README.zh-CN.md)仍保留。网页在线演示使用模拟数据，实际连接需要本地运行中控。
+3. 下载 [V340 电脑中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip)，完整解压后运行 `start.cmd`（Windows）或 `start.command`（macOS）。
+4. 在中控填写 ZERO 的 SSH 地址和登录信息，按上面的系统维护步骤升级。新刷 R3 首次配网时，可先从路由器的已连接设备列表找到 ZERO 的 IP。
+5. V340 安装完成后，在手机或电脑的蓝牙设备列表找到 `kissqy <当前 IP>`。在同一网络的手机浏览器输入 `http://<当前 IP>:8091`，即可操控鸭鸭。GitHub Pages 在线演示使用模拟数据。[V340 使用指南](../versions/v340/README.md)
 
 ### 标定自己的机器人，再进行运动
 
@@ -87,7 +86,7 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 <a href="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp"><img src="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp" alt="盖世小鸡启明星2实体手柄配对：A＋HOME 开机、HOME＋截图键快闪配对，以及中控手柄连接修复步骤" width="780" /></a>
 
-先检查中控的关节与姿态反馈，再按使用指南完成 HOME、保持和行走。实体手柄的模式切换、轮滑动作及条件，以 V315 随包使用说明与本机提示为准；[V167 历史按键说明](../microduck-hd1910/firmware/console/README.zh-CN.md)仅供旧版对照。遇到异常先确认发生在哪一环，见[标定与运行问题](MICRODUCK-FAQ.md)。
+先检查中控的关节与姿态反馈，再按使用指南完成 HOME、保持和行走。实体手柄的模式切换、轮滑动作及条件，以 V340 随包使用说明与本机提示为准；[V167 历史按键说明](../microduck-hd1910/firmware/console/README.zh-CN.md)仅供旧版对照。遇到异常先确认发生在哪一环，见[标定与运行问题](MICRODUCK-FAQ.md)。
 
 ## 进阶玩法：训练自己的动作
 

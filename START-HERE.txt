@@ -1,24 +1,26 @@
 中文：START-HERE.txt
 English: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.en.md
 
-Microduck 正式版 · 2026-11-24
+kissqyduck 中控 V340 快速开始
+适用 Radxa ZERO 3W / 飞特 HD1910。新卡沿用 R3 镜像，已有 R3 可直接在电脑中控升级。
 
-系统镜像 R3 · 电脑中控 V315 · 机器人固件 control.127
-平台：Radxa ZERO 3W / 飞特 HD1910。官方 Microduck 0.15.1，11 个 ONNX 模型，开机配网 R10。
+【V322 → V340 更新要点】
+手机独立操控：同一网络下，用手机浏览器直接打开 ZERO，可控制行走、头部、动作和表情，查看视频和系统状态。电脑可以关机。
+共享 AI：手机和电脑使用 ZERO 上同一份 AI 配置和对话记录。已经保存在 ZERO 上的 Key 两端通用。
+蓝牙名称显示 IP：鸭鸭连上 Wi-Fi 或手机热点后，在手机或电脑的系统蓝牙列表找「kissqy 当前IP」，无需配对。首次配网后、换网络或忘记 IP 时都可以用（ZERO 须已安装 V340 设备端组件）。
 
-R3 镜像（百度网盘，提取码 km52）：https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52
-R3 镜像（GitHub）：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz
-V315 电脑中控：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/Microduck-Console-Studio-V315.zip
-累计更新与安装图解：https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313
-中控与 HAT 编号图解：https://kissqy.github.io/Microduck-kissqy/console-v315/
+【下载与升级】
+V340 电脑中控：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip
+V340 更新与使用：https://github.com/kissqy/Microduck-kissqy/tree/main/versions/v340
+R3 镜像（仅新卡需要）：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz
+R3 镜像百度网盘（提取码 km52）：https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52
 
-已有 R2 卡可以保留标定和配网。用 V315 连接 ZERO，进入 系统维护。当前为 control.102 或 control.126 时，选择随包的 V315／control.127，点击 升级所选固件。已经是 control.127 的可以直接使用。
+1. 新卡先写入 R3 并开机。连不上已保存的 Wi-Fi 时，加入热点 Microduck-kissqy（密码 12345678），打开 http://10.42.0.1:8088 配网。从路由器的已连接设备中查看 ZERO 地址。已能连接 ZERO 的用户从第 2 步开始。
+2. 完整解压 V340，Windows 运行 start.cmd，macOS/Linux 运行 bash start.command。在电脑中控通过 SSH 连接 ZERO，打开「系统维护」并执行升级。
+3. 原版 R3（control.127）会升级到 control.128 并装好手机端。V322 已是 control.128 的只更新设备端应用。两种情况都保留本机标定。
+4. 在系统蓝牙列表读取 kissqy 后的 IP，在同一网络的手机浏览器输入 http://实际IP:8091。例：显示 kissqy 10.18.142.145 时，打开 http://10.18.142.145:8091。
+5. 户外可把手机热点设成鸭鸭已保存的 Wi-Fi 名称和密码，打开移动数据和热点，再给鸭鸭开机。等它连上后按第 4 步进入。
 
-首次开机先尝试已保存 Wi-Fi，未能连接时开启配网热点。
-热点：Microduck-kissqy，密码：12345678
-配网页面：http://10.42.0.1:8088
-运行中断网不自动切换热点；可通过中控手动开启。
-电脑端完整解压 V315，Windows 运行 start.cmd，macOS/Linux 运行 bash start.command。
 首次运动前核对本机标定，按 HOME → 保持 → 行走 使用。
 
 历史版本保留：

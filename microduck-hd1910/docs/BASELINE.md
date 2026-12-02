@@ -2,13 +2,17 @@
 
 # 发布基线与验证范围
 
-## 当前发布 · 2026-11-24
+## 当前发布 · 2026-12-02
+
+**V340 中控 · 随包固件 `control.128` · R3 系统镜像。** 在 R3 原卡上升级即可安装手机中控。手机和电脑共用 Zero 的 AI 服务，鸭鸭连上 Wi-Fi 后可从蓝牙名称查看当前 IP。[V340 更新与升级指南](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+
+## R3 镜像验收 · 2026-11-24
 
 **R3 系统镜像 · V315 电脑中控 · 机器人固件 `control.127`** · Microduck 0.15.1 · R10 · 11 ONNX
 
 三张新 TF 卡分别写入 R3，三张均在第一次上电时启动并开启配网热点。 [验收记录与安装图解](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
 
-**Reference Duck 下一项实机验证**为在 control.127 上复核 HAT 编号、中位校准和模式切换，记录实测结果。
+**当时计划的 Reference Duck 下一项实机验证**为在 control.127 上复核 HAT 编号、中位校准和模式切换，记录实测结果。
 
 以下 V167 资料为历史记录，不代表当前最新发布版本。
 

@@ -6,7 +6,7 @@
 
 For personal builds using ZERO 3W, Feetech HD1910 and the Chinese workflow.
 
-> **Evidence cutoff: 18 November 2026.** External comparisons cover the reviewed public versions on that date. Our console entry was updated to R3 / V315 on November 24, 2026; other later project changes remain outside this snapshot.
+> **External evidence was reviewed on November 18, 2026.** Our console entry was updated to V340 on December 2, 2026. The comparisons with other projects reflect the original review date.
 
 ## What Microduck-kissqy provides
 
@@ -26,13 +26,13 @@ This project is a major source of HD1910 motion resources in the community. Anot
 
 **Graphical entry points for servo/IMU calibration, 3D pose, joint feedback, camera, gamepad and firmware maintenance.**
 
-R3 / V315 supports conversation, image recognition, voices/personas and action calling. AI needs service credentials and connectivity. [Console and AI setup](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+V340 lets phones and desktops use the same AI service on ZERO for conversation, photo recognition, voice selection and actions. The mobile console also provides duck controls and live video. Online AI requires service credentials and connectivity. [V340 console and AI](../versions/v340/README.en.md)
 
 ### 4. Matching HAT, IMU and HUB hardware
 
 **Board designs, bills of materials, wiring, system image and firmware are provided together; build the boards or choose assembled ones.**
 
-V315 supports servo numbering and midpoint calibration through the HAT without a URT2. [Matching hardware](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.en.md)
+The desktop console supports servo numbering and midpoint calibration through the HAT without a URT2. [Matching hardware](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.en.md)
 
 ### 5. HD1910 print files and step-by-step tutorials
 
@@ -104,7 +104,7 @@ The author’s training/adaptation builds on upstream frameworks, tasks and comm
 ## Usage and verification scope
 
 - Supported hardware is the published HAT / IMU / HUB configuration. Other boards, servos and mechanical changes require compatibility checks. Establish the reference configuration first, then verify one change at a time.
-- [R3 / V315](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) is the current release. All three freshly flashed TF cards booted and opened the setup hotspot on first power-on.
+- The [R3 image](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) was tested on three freshly flashed TF cards. All three booted and opened the setup hotspot on first power-on.
 - Physical demonstrations, simulation results and shipped weights have separate scopes. One-legged balance has been demonstrated physically; the provenance page has not matched that demonstration to a separately identified published weight. The video is not a promise that the current package contains it.
 - Normal operation needs no training. Listed recipes are not proof that every task has completed long training and physical acceptance.
 - Project, upstream and third-party material retain their component licenses. Some original material is restricted to personal noncommercial use; see [licenses](../LICENSE) and [software/model rights](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md).

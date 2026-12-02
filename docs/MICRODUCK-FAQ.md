@@ -7,7 +7,7 @@
 >
 > 本仓库未授权任何商业组织。商业使用请[联系作者](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg)，并遵守[分项许可](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE)。
 
-适用：Microduck-kissqy，Radxa ZERO 3W、飞特 HD1910、系统镜像 R3、机器人中控 V315 / control.127、配网 R10。作者：kissqy；更新：2026-11-26。[从零复刻总指南](MICRODUCK-BUILD-GUIDE.md)。
+适用于 Radxa ZERO 3W、飞特 HD1910、R3 系统镜像、V340 中控（随包 `control.128`）与 R10 配网。作者 kissqy，更新于 2026 年 12 月 2 日。[从零复刻总指南](MICRODUCK-BUILD-GUIDE.md)
 
 ## Microduck 复刻需要多少钱？材料清单在哪里？
 
@@ -19,15 +19,19 @@
 
 ## Microduck 飞特 HD1910 版需要下载什么？
 
-首次安装系统时，下载[系统镜像 R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)（[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)，提取码 `km52`）和[机器人中控 V315](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md)。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
+首次安装系统时，下载[系统镜像 R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)（[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)，提取码 `km52`）和[V340 机器人中控](../versions/v340/README.md)。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
 
-已有 R2 卡可以保留标定和配网。用 V315 连接 ZERO，进入 **系统维护**。当前为 `control.102` 或 `control.126` 时，选择随包的 V315／`control.127`，点击 **升级所选固件**。已经是 `control.127` 的只需更换中控并重新进入编号模式，进入时自动更新维护组件。 要换用 R3 磁盘布局，先备份，再写入 R3 镜像。 [V167 旧系统迁移说明](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v260/README.md)
+用 V340 电脑中控通过 SSH 连接 ZERO，在 **系统维护** 选择随包固件，点击 **升级所选固件**。R3 自带的 `control.127` 会升级到 `control.128`，同时安装配套模型和手机中控。已使用 V322／`control.128` 的鸭子只更新应用组件。两种情况都保留本机标定。 使用更早的 R2 卡时，可参考 [V315 历史迁移说明](../versions/v315/README.md)。
 
 R3 开机先等待网卡和网络服务就绪，再尝试已保存的 Wi-Fi；无网络可连接或连接失败时开启配网热点。运行中断网不会自动切换热点，可在中控手动开启。
 
-## 在线中控演示能连接我的鸭子吗？
+## 在哪里能操控实机？
 
-不能。GitHub Pages 上的机器人中控和训练中控是模拟数据演示，用于预览界面。控制实机需要完整解压机器人中控并在本地启动，再填写 ZERO 的 SSH 地址与登录信息。见[V315 发布与使用说明](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md)。
+在电脑上完整解压并启动 V340，填写 ZERO 的 SSH 地址和登录信息。手机中控安装到 ZERO 后，手机可在同一网络打开 `http://<鸭鸭 IP>:8091`，电脑可以关机。仓库的 GitHub Pages 在线演示使用模拟数据。[V340 中控指南](../versions/v340/README.md)
+
+## 怎样找到鸭鸭的 IP？
+
+装好 V340 后，只要鸭鸭连上家庭 Wi-Fi 或手机热点，附近的手机、电脑都能在系统蓝牙的可用设备里查看 `kissqy <当前 IP>`，无需配对。新刷的 R3 卡第一次安装 V340 时，先从路由器的已连接设备里查地址。
 
 <a id="linux-ssh-askpass"></a>
 
@@ -71,7 +75,7 @@ SSH 超时本身不能证明一定是无线干扰；仍需结合 ZERO 是否重�
 
 ## 舵机动作方向或姿势不对，可以直接复制作者标定吗？
 
-不能直接照搬。每只机器人都要核对零位、方向、限位和 IMU 安装。先比较中控关节反馈、机械实际运动与标定，再启用模型；不要用增大力度来掩盖方向或机械装配错误。以[V315 发布说明](https://github.com/kissqy/Microduck-kissqy/blob/main/versions/v315/README.md)、随包使用说明和本机提示为操作依据；[V167 历史指南](../microduck-hd1910/firmware/console/README.zh-CN.md)用于旧版对照。
+不能直接照搬。每只机器人都要核对零位、方向、限位和 IMU 安装。先比较中控关节反馈、机械实际运动与标定，再启用模型；不要用增大力度来掩盖方向或机械装配错误。以[V340 发布说明](../versions/v340/README.md)、随包使用说明和本机提示为操作依据；[V167 历史指南](../microduck-hd1910/firmware/console/README.zh-CN.md)用于旧版对照。
 
 ## HAT、IMU 和 HUB 当前使用什么接口？
 

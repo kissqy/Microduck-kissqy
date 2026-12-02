@@ -7,22 +7,23 @@ English editions of the homepage, user guides, hardware records, and technical n
 
 **[Why choose kissqy? Open the web comparison →](https://kissqy.github.io/Microduck-kissqy/compare/en.html)** · [Text version and sources](MICRODUCK-COMPARISON.en.md) Supplied policies, matching hardware/software, Chinese AI and training tools, including OpenMicroDuck.
 
-> **R3 system image · Console Studio V315 · robot firmware `control.127`**
+> **V340 Console Studio · bundled firmware `control.128` · System Image R3**
 >
-> Assign servo IDs and set midpoints through the HAT. Each device card shows its latest timeout in milliseconds.
+> New since V322, the mobile console can control the duck, show live video and use AI with the computer turned off. The phone and desktop share AI settings and conversation history on ZERO. Once the duck joins Wi-Fi, a nearby phone or computer can read its address from the Bluetooth name `kissqy <current IP>` without pairing.
 >
-> [Console guide](https://kissqy.github.io/Microduck-kissqy/console-v315/en.html) · [Release notes and downloads](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+> [V340 usage and upgrade guide](../versions/v340/README.en.md) · [V340 release notes and downloads](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
 
 
-## Current downloads · November 24, 2026
+## Current downloads · December 2, 2026
 
-[R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) · [V315 console (.zip)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/Microduck-Console-Studio-V315.zip) · [Release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
+[R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) · [V340 console (.zip)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [Release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
 
 Robot Console versions are grouped on main; no branch switching is needed.
 
 | Version directory | Firmware and image | Entry |
 | --- | --- | --- |
-| V315 · latest console | control.127 · R3 / R10 | [V315 files and source](../versions/v315/README.en.md) |
+| V340 · current console | Bundles control.128 · stock R3 ships with control.127 | [V340 downloads and upgrade guide](../versions/v340/README.en.md) |
+| V315 · archive | control.127 · R3 / R10 | [V315 release archive](../versions/v315/README.en.md) |
 | V302 · archive | control.102 · R2 / R10 | [V302](../versions/v302/README.en.md) |
 | V260 · archive | control.102 · R2 / R10 | [V260 source and downloads](../versions/v260/) |
 | V167 · historical | control.43 · R1 includes control.40 | [V167 source and downloads](../versions/v167/README.en.md) |
@@ -87,7 +88,7 @@ Use the current HUB V3: connect the battery through the banana power board and m
 
 ## Robot Console / 机器人中控
 
-Current console: V315. The table below documents the historical V167 line. [V315 package and source](../versions/v315/README.en.md)
+After upgrading with V340 on the desktop, open `http://<duck IP>:8091` on a phone to use the mobile console. The table below documents V167. [V340 downloads and usage](../versions/v340/README.en.md)
 
 | Guide | 中文 | English |
 | --- | --- | --- |
@@ -116,7 +117,7 @@ Training Studio is optional after first walking. Everyday operation uses the rel
 
 ## Firmware and models / 固件与模型
 
-Current firmware: control.127. The table below records earlier firmware and models. [V315 firmware and source](../versions/v315/README.en.md)
+V340 bundles `control.128`. The R3 image ships with `control.127`. The table below records earlier firmware and models. [V340 upgrade guide](../versions/v340/README.en.md)
 
 | Guide | 中文 | English |
 | --- | --- | --- |

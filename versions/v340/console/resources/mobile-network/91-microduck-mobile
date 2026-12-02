@@ -1,0 +1,9 @@
+#!/bin/sh
+case "$2" in
+    up|reapply|dhcp4-change)
+        [ -d "/sys/class/net/$1/wireless" ] || [ -e "/sys/class/net/$1/phy80211" ] || exit 0 ;;
+    down) ;;
+    *) exit 0 ;;
+esac
+[ -d /run/microduck-mobile ] || exit 0
+exec /usr/bin/python3 -B /opt/microduck-mobile/current/mobile_discovery.py refresh

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>鸭鸭中控 · kissqyduck</title>
+  <link rel="stylesheet" href="/mobile/mobile.css">
+  <link rel="stylesheet" href="/mobile/ai.css">
+  <script type="module" src="/mobile/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M8.5 7h7c2.8 0 4.1 2 5.3 7.6.5 2.4-.2 4.2-2 4.2-1.7 0-3.1-2.4-4.4-2.4H9.6c-1.3 0-2.7 2.4-4.4 2.4-1.8 0-2.5-1.8-2-4.2C4.4 9 5.7 7 8.5 7Z"/><path d="M7.8 10v4m-2-2h4m5.6-.6h.01m2.5 2h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12.2c0 4.5-3.7 7.5-8.7 7.5-1.2 0-2.5-.2-3.4-.5l-4.8 1.3 1.2-4.3a7 7 0 0 1-1.4-4.5C3.4 7 7 4 12.1 4s8.4 3.4 8.4 8.2Z"/><path d="M8 12h.1m3.8 0h.1m3.8 0h.1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="3"/><path d="m15.5 10 5-2.5v9l-5-2.5Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></symbol>
+    <symbol id="i-relax" viewBox="0 0 24 24"><path d="M12 3v8M7.2 5.8a8 8 0 1 0 9.6 0"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M19.5 18c0-5-2-9-8-9H4.5M9 4.6 4.5 9 9 13.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5M19.4 10a7.5 7.5 0 1 0 .3 4.7"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><path d="M12 3v5m0-5-2 2m2-2 2 2M12 21v-5m0 5-2-2m2 2 2-2M3 12h5m-5 0 2-2m-2 2 2 2m16-2h-5m5 0-2-2m2 2-2 2"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M9 14.5V6a3 3 0 0 1 6 0v8.5a5 5 0 1 1-6 0Z"/><path d="M12 10v7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-9 12h6l-1 8 9-13h-6l1-7Z"/></symbol>
+  </defs>
+</svg>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-face" aria-hidden="true"><i></i><b></b></span><span>kissqyduck</span></div>
+    <button type="button" id="connection" class="connection" title="查看连接状态"><i></i><span>连接中</span></button>
+  </header>
+  <p id="startup-error" class="inline-message" role="status" hidden></p>
+  <main>
+    <section id="screen-control" class="screen">
+      <div class="viewfinder" id="camera-card">
+        <div class="sky" aria-hidden="true"><i class="sun"></i><i class="hill"></i><i class="hill second"></i><i class="cloud"></i><i class="tuft one"></i><i class="tuft two"></i>
+          <div class="mascot"><b class="leg leg-a"></b><b class="leg leg-b"></b><i class="robot-neck"></i><i class="robot-body"></i><div class="robot-head"><i class="lens"></i><i class="sensor"></i><i class="bill"></i></div></div>
+        </div>
+        <video id="camera" playsinline muted autoplay aria-label="鸭子实时画面"></video>
+        <div class="scene-label"><span class="eyebrow">机载摄像头</span><h1>鸭鸭视角</h1></div>
+        <button type="button" class="camera-button" id="camera-toggle"><svg class="icon"><use href="#i-video"/></svg><span>打开视频</span></button>
+        <span id="camera-stats" class="camera-stats"></span>
+      </div>
+      <div class="inline-message" id="camera-message" role="status" hidden></div>
+
+      <section class="card drive" aria-labelledby="drive-title">
+        <div class="section-head"><h2 id="drive-title">摇杆遥控</h2><button type="button" class="key mode-toggle" data-tap="y">切换行走 / 头部</button></div>
+        <div class="driver" id="driver">
+          <div class="stick" id="stick" role="group" tabindex="0" aria-label="左摇杆，拖动或用方向键，松手回中">
+            <i class="cross-h"></i><i class="cross-v"></i><b class="mark up"></b><b class="mark down"></b><b class="mark left"></b><b class="mark right"></b>
+            <i class="thumb"><svg class="icon"><use href="#i-walk"/></svg></i>
+          </div>
+          <div class="stick" id="head-stick" role="group" tabindex="0" aria-label="右摇杆，左右侧倾、上下动颈，松手回中" hidden>
+            <i class="cross-h"></i><i class="cross-v"></i><b class="mark up"></b><b class="mark down"></b><b class="mark left"></b><b class="mark right"></b>
+            <i class="thumb"><svg class="icon"><use href="#i-walk"/></svg></i>
+          </div>
+          <div class="turns"><button type="button" class="turn" data-turn="-1"><svg class="icon"><use href="#i-turn"/></svg>左转</button><button type="button" class="turn" data-turn="1"><svg class="icon flip"><use href="#i-turn"/></svg>右转</button></div>
+          <small class="axis-label muted" hidden>转头 / 俯仰</small><small class="axis-label muted" hidden>侧倾 / 动颈</small>
+        </div>
+        <div class="drive-footer">
+          <button type="button" class="key" data-tap="start"><svg class="icon"><use href="#i-home"/></svg>HOME / 保持</button>
+          <button type="button" class="key" data-tap="select"><svg class="icon"><use href="#i-relax"/></svg>卸力</button>
+          <button type="button" class="key" id="short-call">短叫</button>
+          <button type="button" class="key" id="long-call">长叫（按住）</button>
+        </div>
+        <p class="inline-message" id="drive-message" role="status" hidden></p>
+        <div class="speaker-volume">
+          <label for="speaker-volume">扬声器音量</label>
+          <input type="range" id="speaker-volume" min="0" max="100" step="1" disabled>
+          <output id="speaker-value" for="speaker-volume">—</output>
+        </div>
+        <p class="inline-message" id="speaker-message" role="status" hidden></p>
+      </section>
+
+      <section class="card actions" aria-labelledby="catalog-title">
+        <div class="section-head"><h2 id="catalog-title">动作和表情</h2><button type="button" class="icon-btn" id="reload-skills" aria-label="重读动作和表情"><svg class="icon"><use href="#i-refresh"/></svg></button></div>
+        <div class="switch" aria-label="动作分类"><button type="button" data-kind="actions" aria-pressed="true">动作</button><button type="button" data-kind="faces" aria-pressed="false">表情</button></div>
+        <div class="catalog" id="catalog"></div><p id="catalog-message" role="status" class="inline-message" hidden></p>
+      </section>
+    </section>
+    <section id="screen-ai" class="screen" hidden aria-label="AI 对话"></section>
+    <section id="screen-system" class="screen" hidden aria-label="系统状态">
+      <div class="page-title"><div><h1>系统状态</h1><p class="muted small" id="last-read">等待读取 ZERO</p></div><button type="button" class="icon-btn" id="refresh-system" aria-label="刷新系统状态"><svg class="icon"><use href="#i-refresh"/></svg></button></div>
+      <div class="meter-grid">
+        <article class="meter butter"><svg class="icon"><use href="#i-bolt"/></svg><p>电池电压</p><strong id="battery">—</strong></article>
+        <article class="meter lilac"><svg class="icon"><use href="#i-temp"/></svg><p>ZERO 温度</p><strong id="cpu-temp">—</strong></article>
+      </div>
+      <section class="card syscard"><h2>机器人</h2><dl id="robot-details"></dl></section>
+      <section class="card syscard"><h2>ZERO</h2><dl id="zero-details"></dl></section>
+      <a class="key" id="setup-network" href="http://10.42.0.1:8088/" hidden>设置 Wi-Fi ↗</a>
+      <p id="system-message" class="inline-message" role="status" hidden></p>
+      <button type="button" class="key shutdown-key" id="shutdown-zero"><svg class="icon"><use href="#i-relax"/></svg>关闭 ZERO</button>
+      <p id="shutdown-message" class="inline-message" role="status" hidden></p>
+    </section>
+  </main>
+</div>
+<nav class="bottom-nav" aria-label="底部菜单"><div>
+  <button type="button" data-page="control" aria-current="page"><span><svg class="icon"><use href="#i-pad"/></svg></span>操控</button>
+  <button type="button" data-page="ai"><span><svg class="icon"><use href="#i-chat"/></svg></span>AI</button>
+  <button type="button" data-page="system"><span><svg class="icon"><use href="#i-grid"/></svg></span>系统</button>
+</div></nav>
+<div class="toast" role="status" aria-live="polite" id="notice" hidden></div>
+</body>
+</html>

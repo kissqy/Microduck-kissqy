@@ -14,7 +14,7 @@ Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
 </div>
 
-**🦆 Console Studio V340**　[Download the V340 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [Release notes and illustrated guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+**🦆 Console Studio V340**　[Download the V340 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [Release notes and illustrated guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [Source](versions/v340/console/)
 
 - **Control the duck from a phone.** Walk, move its head, trigger expressions, watch live video and check system status from a browser. The computer can be turned off.
 - **Use the same AI from either device.** The phone and desktop share the AI settings, saved key and conversation history on Zero.

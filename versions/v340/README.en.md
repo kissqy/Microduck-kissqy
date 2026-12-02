@@ -2,7 +2,9 @@
 
 # kissqyduck Console V340
 
-[Download Console V340 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [GitHub release](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [R3 image for new cards](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz)
+[Download Console V340 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [GitHub release](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [R3 image for new cards](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Console source](console/) · [Matching firmware source](firmware/)
+
+[Run from source](console/README-SOURCE.md) · [Firmware source and provenance](firmware/README-SOURCE.md)
 
 **V340 is a console release. R3 remains the system image.** On an existing R3 card, connect from the desktop console and upgrade once under **System Maintenance**. Your phone can then operate the duck independently.
 

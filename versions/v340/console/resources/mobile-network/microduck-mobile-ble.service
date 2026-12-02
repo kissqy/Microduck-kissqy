@@ -1,0 +1,15 @@
+[Unit]
+Description=kissqyduck Bluetooth IP name
+Requires=dbus.service
+Wants=bluetooth.service
+After=dbus.service bluetooth.service microduck-mobile.service microduck-mobile-discovery.service
+PartOf=microduck-mobile.service
+ConditionPathExists=/opt/microduck-mobile/current/mobile_ble.py
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B /opt/microduck-mobile/current/mobile_ble.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartForceExitStatus=SIGHUP
+RestartSec=5s

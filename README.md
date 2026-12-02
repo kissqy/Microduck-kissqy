@@ -20,7 +20,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 </div>
 
-**🦆 V340 中控更新**　[下载 V340 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [更新说明与图文教程](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+**🦆 V340 中控更新**　[下载 V340 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [更新说明与图文教程](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [查看源码](versions/v340/console/)
 
 - **手机独立操控**　手机浏览器直连鸭鸭，控制行走、头部和表情，查看实时视频与系统状态。使用时可以关掉电脑。
 - **手机和电脑共用 AI**　两端使用 Zero 上同一份 AI 配置和对话记录，已保存在 Zero 的 Key 直接可用。

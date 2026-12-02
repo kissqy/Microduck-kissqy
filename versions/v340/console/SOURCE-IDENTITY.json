@@ -1,0 +1,21 @@
+{
+  "console_version": "1.0.340",
+  "release_tag": "console-studio-v340",
+  "runtime_asset": "kissqyduck-Console-Studio-V340.zip",
+  "runtime_asset_sha256": "9106f5e124b4eaad3a45eb10922471642981a61f48c7c1c2b55b38861cd0bc86",
+  "release_member_root": "kissqyduck-Console-Studio-V340/",
+  "release_sources": {
+    "files": 234,
+    "manifest": "SOURCE-SHA256SUMS.txt"
+  },
+  "external_resources": {
+    "files": 19,
+    "manifest": "RESOURCE-MANIFEST.json"
+  },
+  "windows_askpass_source": {
+    "path": "src-tools/ssh-askpass-windows.c",
+    "repository_path": "microduck-hd1910/firmware/scripts/ssh-askpass-windows.c",
+    "git_blob": "317ccea03e06adc7374c5a17b606fc769ee11b07",
+    "exe_sha256": "c9cc7e529702a45c32c4ce2ccf424edcb4dc8e41ba6ab3d25db6a5beb7671eef"
+  }
+}

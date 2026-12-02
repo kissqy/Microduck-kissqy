@@ -1,0 +1,8 @@
+[Unit]
+Description=kissqyduck mobile Wi-Fi address cache
+After=NetworkManager.service microduck-mobile.service
+ConditionPathExists=/opt/microduck-mobile/current/mobile_discovery.py
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /opt/microduck-mobile/current/mobile_discovery.py refresh

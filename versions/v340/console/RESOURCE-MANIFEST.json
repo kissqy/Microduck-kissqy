@@ -1,0 +1,78 @@
+{
+  "docs/architecture.png": {
+    "sha256": "5649da2aaffc9d0b2accfa599641c89b4f1703ec0a3723aad8057b69ddea11ef",
+    "bytes": 334099
+  },
+  "docs/kissqyduck-Bluetooth-IP-Guide.png": {
+    "sha256": "1471568fda251ca317ed360d8ac804475c60c0c2174fddd0d2ef611e790ecf98",
+    "bytes": 293578
+  },
+  "resources/mobile-network/dbus_next-0.2.3-py3-none-any.whl": {
+    "sha256": "58948f9aff9db08316734c0be2a120f6dc502124d9642f55e90ac82ffb16a18b",
+    "bytes": 57885
+  },
+  "source/Microduck-Native-Build-Source-V317.tar.gz": {
+    "sha256": "f61edac971da8f4b83bb4bb7d90913356ca74902b65134c68e7b46daca90470a",
+    "bytes": 2253764
+  },
+  "ssh-askpass.exe": {
+    "sha256": "c9cc7e529702a45c32c4ce2ccf424edcb4dc8e41ba6ab3d25db6a5beb7671eef",
+    "bytes": 3072
+  },
+  "static/assets/duck-visual.bin": {
+    "sha256": "2051b738abb89cc672923ee9ae4705354e0760ba90238398eb402ba453b06d98",
+    "bytes": 11681348
+  },
+  "static/assets/gamepad-real.png": {
+    "sha256": "2d6c1971e18b29d2b90132786f4c14bc6c496bcf3e378db52ad1f6d3d932f165",
+    "bytes": 1834625
+  },
+  "static/assets/tutorials/battery-power.jpg": {
+    "sha256": "85772c8e1c95528d8453ce553a2cba4c4f478409364ffe6d5c16680ac8ab8cbd",
+    "bytes": 148030
+  },
+  "static/assets/tutorials/hardware-wiring-white-v268.png": {
+    "sha256": "1854fdfe0e03da6bce4e7fe4a3ee133f893bbe4271cdcbf6ba27b46c67c1f2dd",
+    "bytes": 1869708
+  },
+  "static/assets/tutorials/hat-speaker-wiring.jpg": {
+    "sha256": "b77bf1c0e450af101b83ad3105f204594aa4b267b5f060fb8c129f2d468427cc",
+    "bytes": 233893
+  },
+  "static/assets/tutorials/hat-zero-wiring.jpg": {
+    "sha256": "5cadb846a081a63446e2b4b653f69ba132571373fc7c9ecc02fc5512292c2a63",
+    "bytes": 337604
+  },
+  "static/assets/tutorials/hub-harness.jpg": {
+    "sha256": "08d1b56f46ff0d9a79907fb99f0721dbabb99ca49ad109739eb5ca33e3f2f544",
+    "bytes": 232087
+  },
+  "static/assets/tutorials/hub-imu-wiring.jpg": {
+    "sha256": "2b6cb7b5ea352181f6158642c98ea24499bcfa37d9b302467997300591d72139",
+    "bytes": 217971
+  },
+  "static/assets/tutorials/imu-installed.jpg": {
+    "sha256": "63f68577982b0abeaab1a7fb2e1c3ec5619c6bffccd5c00eb66337f06a6e4b56",
+    "bytes": 185408
+  },
+  "static/assets/tutorials/numbering-wiring-white-v268.png": {
+    "sha256": "d30c6d2f4d553f137c2ce91d7a29de4be971d308059e5f63153a4d16da523cfc",
+    "bytes": 1587623
+  },
+  "static/assets/tutorials/robot-ready.jpg": {
+    "sha256": "6054c452e5ce9286b1d11e1c8bc480ccec95c8dcd5fbf30b4f3d0496d2dd9b8e",
+    "bytes": 272634
+  },
+  "updates/Microduck-Maintenance-V318.tar.gz": {
+    "sha256": "6a254c1df4f6d2d680f23d06c928854b1564d6fdb6ced5978da98a51e6116190",
+    "bytes": 34449
+  },
+  "updates/Microduck-Robotd-FT6-R17.tar.gz": {
+    "sha256": "0506705bf4c03152efcb37432890a363f8ce5e58fe73b0851f98632ee91cbfb5",
+    "bytes": 29768356
+  },
+  "updates/imu_to_feetech_ReVA_FT6_SYNC15_UART_IRQ_v1.bin": {
+    "sha256": "d7bd2f37a6a4e0e15d1f9650a3959bcf4d8c704524d8ec319d72d8bdf104ab6d",
+    "bytes": 8428
+  }
+}

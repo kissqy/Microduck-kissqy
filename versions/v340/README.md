@@ -2,7 +2,9 @@
 
 # kissqyduck 中控 V340
 
-[下载 V340 中控（ZIP）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [GitHub 发布页](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [新卡下载 R3 镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz)
+[下载 V340 中控（ZIP）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [GitHub 发布页](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [新卡下载 R3 镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [中控源码](console/) · [配套固件源码](firmware/)
+
+[从源码运行中控](console/README-SOURCE.md) · [固件源码与版本对应关系](firmware/README-SOURCE.md)
 
 **本次发布中控，系统镜像沿用 R3。** 已有 R3 用户用电脑中控连接 ZERO，进入「系统维护」升级一次，之后手机就可以单独打开鸭鸭中控。
 

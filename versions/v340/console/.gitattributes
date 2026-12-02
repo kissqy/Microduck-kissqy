@@ -1,0 +1,2 @@
+# Preserve release checksums on every platform, including the CRLF in start.cmd.
+* -text

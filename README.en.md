@@ -219,7 +219,7 @@ The Robot Console connects and calibrates the physical duck, displays feedback, 
 | **Chinese AI** | Doubao voice conversation, voices/personas and calls to existing movements. |
 | **Maintenance** | Matching firmware upgrades, Wi-Fi management and device status. |
 
-**For a real robot, download and run the local Robot Console.** [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html)
+**For a real robot, download and run the local Robot Console.** [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html) · [Physical gamepad pairing illustration (中文)](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)
 
 [Online console demo](https://kissqy.github.io/Microduck-kissqy/) · [R3 / V315 AI features and setup](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
 

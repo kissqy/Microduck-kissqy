@@ -228,7 +228,7 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 | **中文 AI 交互** | 通过豆包服务进行中文语音对话、音色与角色配置，并调用已有动作。 |
 | **系统维护** | 配套固件升级、Wi-Fi 管理及设备状态查看。 |
 
-**连接真实机器人：下载并运行本地机器人中控。** [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/console-guide.html)
+**连接真实机器人：下载并运行本地机器人中控。** [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/console-guide.html) · [实体手柄配对图](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)
 
 [在线体验中控界面](https://kissqy.github.io/Microduck-kissqy/) · [R3 / V315 的 AI 功能与使用说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
 

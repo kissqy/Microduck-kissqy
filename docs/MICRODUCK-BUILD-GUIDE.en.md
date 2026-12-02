@@ -83,6 +83,12 @@ See the [V315 release guide](https://github.com/kissqy/Microduck-kissqy/blob/mai
 
 Check **zero position, direction and limits for all 15 joints, plus IMU mounting orientation**. A reference robot's calibration cannot replace calibration of your own assembly.
 
+### Pair the physical gamepad
+
+For GameSir Nova 2 Lite, complete pairing before HOME and walking. [Open the illustrated PC console pairing guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing).
+
+<a href="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp"><img src="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp" alt="GameSir Nova 2 Lite physical gamepad pairing steps (Chinese illustration)" width="780" /></a>
+
 Inspect joint and pose feedback before HOME, hold and walking. Follow V315's bundled instructions and runtime prompts for gamepad modes, roller movements and their conditions. The [V167 control guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference for that version. The [FAQ](MICRODUCK-FAQ.en.md) helps distinguish connection, service, communication and movement problems.
 
 ## Advanced: train your own movements

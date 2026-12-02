@@ -81,6 +81,12 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 逐一核对 **15 个关节的零位、方向、限位，以及 IMU 安装姿态**。参考样机的标定不能直接替代你的机械装配标定。
 
+### 实体手柄配对
+
+首次使用盖世小鸡启明星2，按图完成配对后再进行 HOME 与行走操作。[打开中控配对教程](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)。
+
+<a href="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp"><img src="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp" alt="盖世小鸡启明星2实体手柄配对：A＋HOME 开机、HOME＋截图键快闪配对，以及中控手柄连接修复步骤" width="780" /></a>
+
 先检查中控的关节与姿态反馈，再按使用指南完成 HOME、保持和行走。实体手柄的模式切换、轮滑动作及条件，以 V315 随包使用说明与本机提示为准；[V167 历史按键说明](../microduck-hd1910/firmware/console/README.zh-CN.md)仅供旧版对照。遇到异常先确认发生在哪一环，见[标定与运行问题](MICRODUCK-FAQ.md)。
 
 ## 进阶玩法：训练自己的动作

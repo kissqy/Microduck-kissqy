@@ -27,6 +27,7 @@
 //! goodbye peck right before power-off, when there is no tick left to miss — and that one is
 //! bounded, because a wedged PCM must not be able to hold up the power-off.
 
+use std::env;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Arc;
@@ -82,6 +83,32 @@ fn block_sigpipe() {
         libc::sigaddset(&mut set, libc::SIGPIPE);
         libc::pthread_sigmask(libc::SIG_BLOCK, &set, std::ptr::null_mut());
     }
+}
+
+/// Pulse/PipeWire 运行时目录。
+///
+/// 语音服务（duckvoice）会在 `/run/duckvoice-pipewire` 下跑一套私有 PipeWire + AEC。
+/// 手动声音也走这套图，才能和 TTS 同时出声、并且不抢 ALSA 设备。找不到 socket 时
+/// 调用方回退到原来的 `aplay plughw:aic3104`，所以语音服务没起来时声音功能不受影响。
+fn pulse_runtime() -> Option<String> {
+    let candidates = [
+        env::var("ROBOTD_PULSE_RUNTIME").ok(),
+        env::var("XDG_RUNTIME_DIR").ok(),
+    ];
+    for dir in candidates.into_iter().flatten() {
+        if Path::new(&format!("{dir}/pulse/native")).exists() {
+            return Some(dir);
+        }
+    }
+    let dir = "/run/duckvoice-pipewire";
+    Path::new("/run/duckvoice-pipewire/pulse/native")
+        .exists()
+        .then(|| dir.to_string())
+}
+
+/// 手动声音播放到哪个 Pulse sink：默认 `aec_sink`，可用 `ROBOTD_AUDIO_SINK` 覆盖。
+fn pulse_sink() -> String {
+    env::var("ROBOTD_AUDIO_SINK").unwrap_or_else(|_| "aec_sink".to_string())
 }
 
 /// What owns the single-client PCM. Not a bool and not two: every one of these is a state that a
@@ -211,6 +238,84 @@ impl Sound {
         }
     }
 
+    /// 播一个 wav：优先走语音服务的 PipeWire `aec_sink`，这样和 TTS 混音且不抢声卡；
+    /// Pulse 运行时不在了就回退到原来的 ALSA `aplay`。
+    fn spawn_wav(&self, wav: &Path) -> std::io::Result<Child> {
+        if let Some(dir) = pulse_runtime() {
+            let mut cmd = Command::new("paplay");
+            // 直连 socket，而不是设 PULSE_RUNTIME_PATH：root 客户端会把它使用的
+            // runtime 目录 chown 成 root:robot，duck 的 pactl/parec 就再也进不去了。
+            cmd.env("PULSE_SERVER", format!("unix:{dir}/pulse/native"));
+            let sink = pulse_sink();
+            if !sink.is_empty() {
+                cmd.arg(format!("--device={sink}"));
+            }
+            cmd.arg(wav)
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null());
+            match cmd.spawn() {
+                Ok(child) => return Ok(child),
+                Err(error) => {
+                    tracing::debug!(%error, "paplay failed; falling back to aplay");
+                }
+            }
+        }
+        Command::new("aplay")
+            .args(["-q", "-D", &self.device])
+            .arg(wav)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+    }
+
+    /// 打开一个 raw S16LE 单声道流：优先 `paplay`，回退 `aplay`。
+    /// `buffer_ms` 同时作为 paplay 的 latency 与 aplay 的 buffer；`period_ms` 只给 aplay。
+    fn spawn_raw(&self, rate: u32, buffer_ms: u32, period_ms: u32) -> std::io::Result<Child> {
+        if let Some(dir) = pulse_runtime() {
+            let mut cmd = Command::new("paplay");
+            cmd.env("PULSE_SERVER", format!("unix:{dir}/pulse/native"));
+            let sink = pulse_sink();
+            if !sink.is_empty() {
+                cmd.arg(format!("--device={sink}"));
+            }
+            cmd.args(["--raw", "--format=s16le", "--channels=1"])
+                .arg(format!("--rate={rate}"))
+                .arg(format!("--latency-msec={buffer_ms}"))
+                .stdin(Stdio::piped())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null());
+            match cmd.spawn() {
+                Ok(child) => return Ok(child),
+                Err(error) => {
+                    tracing::debug!(%error, "paplay failed; falling back to aplay");
+                }
+            }
+        }
+        let mut cmd = Command::new("aplay");
+        cmd.args([
+            "-q",
+            "-D",
+            &self.device,
+            "-t",
+            "raw",
+            "-f",
+            "S16_LE",
+            "-c",
+            "1",
+        ])
+        .args(["-r", &rate.to_string()])
+        .arg(format!("--buffer-time={}", buffer_ms.saturating_mul(1000)));
+        if period_ms > 0 {
+            cmd.arg(format!("--period-time={}", period_ms.saturating_mul(1000)));
+        }
+        cmd.stdin(Stdio::piped())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+    }
+
     /// Random wav from the bank's `tag` directory — the prototype's nanos-based pick, which
     /// is exactly as random as a duck needs.
     fn pick(&mut self, tag: &str) -> Option<PathBuf> {
@@ -302,17 +407,11 @@ impl Sound {
             }
             return;
         };
-        let child = Command::new("aplay")
-            .args(["-q", "-D", &self.device])
-            .arg(&wav)
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn();
+        let child = self.spawn_wav(&wav);
         match child {
             Ok(mut c) if blocking => wait_bounded(&mut c, BLOCKING_PLAY_MAX),
             Ok(c) => self.child = Some(c),
-            Err(e) => tracing::debug!(error = %e, tag, "aplay failed"),
+            Err(e) => tracing::debug!(error = %e, tag, "player failed"),
         }
     }
 
@@ -338,28 +437,11 @@ impl Sound {
         };
         self.stop_child();
 
-        // A short ALSA buffer for the same reason as the short lead: this is an instrument,
+        // A short buffer for the same reason as the short lead: this is an instrument,
         // and every millisecond queued here is a millisecond between the hand and the note.
-        let child = Command::new("aplay")
-            .args([
-                "-q",
-                "-D",
-                &self.device,
-                "-t",
-                "raw",
-                "-f",
-                "S16_LE",
-                "-c",
-                "1",
-            ])
-            .args(["-r", &sounds::SR.to_string()])
-            .args(["--buffer-time=40000", "--period-time=10000"])
-            .stdin(Stdio::piped())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn();
+        let child = self.spawn_raw(sounds::SR, 40, 10);
         let Ok(mut child) = child else {
-            tracing::debug!("aplay failed; no theremin");
+            tracing::debug!("player failed; no theremin");
             return false;
         };
         let Some(mut stdin) = child.stdin.take() else {
@@ -579,26 +661,9 @@ impl Sound {
     /// between a gesture and its sound, whether the gesture is a hand in front of the beak or a
     /// beat heard from another duck.
     fn open_synth_pcm(&mut self) -> Option<std::process::ChildStdin> {
-        let child = Command::new("aplay")
-            .args([
-                "-q",
-                "-D",
-                &self.device,
-                "-t",
-                "raw",
-                "-f",
-                "S16_LE",
-                "-c",
-                "1",
-            ])
-            .args(["-r", &sounds::SR.to_string()])
-            .args(["--buffer-time=40000", "--period-time=10000"])
-            .stdin(Stdio::piped())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn();
+        let child = self.spawn_raw(sounds::SR, 40, 10);
         let Ok(mut child) = child else {
-            tracing::debug!("aplay failed; no synthesized voice");
+            tracing::debug!("player failed; no synthesized voice");
             return None;
         };
         let stdin = child.stdin.take()?;
@@ -739,25 +804,9 @@ impl Sound {
             self.degraded_wheee();
             return;
         };
-        let child = Command::new("aplay")
-            .args([
-                "-q",
-                "-D",
-                &self.device,
-                "-t",
-                "raw",
-                "-f",
-                "S16_LE",
-                "-c",
-                "1",
-            ])
-            .args(["-r", &rate.to_string(), "--buffer-time=120000"])
-            .stdin(Stdio::piped())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn();
+        let child = self.spawn_raw(rate, 120, 0);
         let Ok(mut child) = child else {
-            tracing::debug!("aplay failed; no wheee");
+            tracing::debug!("player failed; no wheee");
             return;
         };
         let Some(mut stdin) = child.stdin.take() else {

@@ -1,0 +1,532 @@
+use crate::asr::{Asr, FakeAsr, FlashAsr};
+use crate::audio::{self, AudioLock, Source};
+use crate::control::Control;
+use crate::llm::{ArkLlm, FakeLlm, Llm};
+use crate::realtime::RealtimeConfig;
+use crate::session::{self, SessionOptions};
+use crate::tts::{Tts, UnidirectionalTts};
+use crate::vad::Vad;
+use crate::wake::WakeWord;
+use anyhow::Result;
+use std::path::Path;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+use tokio::sync::watch;
+use tracing::{info, warn};
+
+const GREETING: &str =
+    "小悠悠上线啦～喊我『小悠悠』、『小悠小悠』、『你好小悠』或『小悠你好』，就能跟我说话啦。";
+const ASR_FALLBACK: &str = "我没听清，再说一次？";
+const LLM_FALLBACK: &str = "我脑子卡了一下，等会儿再问我吧";
+const DEFAULT_CUE: &str = "/home/duck/duckvoice/prompts/wake.wav";
+const DEFAULT_BYE: &str = "/home/duck/duckvoice/prompts/bye.wav";
+
+/// 服务模式的会话参数。默认关闭本地能量打断；真机调参时可用
+/// `DUCKVOICE_LOCAL_BARGE_RMS` / `DUCKVOICE_LOCAL_BARGE_FRAMES` 临时打开。
+fn session_options_from_env() -> SessionOptions {
+    let mut options = SessionOptions::default();
+    let Ok(value) = std::env::var("DUCKVOICE_LOCAL_BARGE_RMS") else {
+        return options;
+    };
+    let Ok(rms) = value.trim().parse::<f32>() else {
+        return options;
+    };
+    if rms <= 0.0 {
+        return options;
+    }
+    options.local_barge_rms = rms;
+    options.local_barge_frames = std::env::var("DUCKVOICE_LOCAL_BARGE_FRAMES")
+        .ok()
+        .and_then(|value| value.trim().parse::<u8>().ok())
+        .unwrap_or(3);
+    options.local_barge_vad = true;
+    options
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Phase {
+    Idle,
+    Listening,
+}
+
+/// 最小闭环：唤醒 -> 收一句 -> 云 ASR/LLM/TTS -> 回待机。
+/// 不接触 robotd，也不发任何运动指令。
+pub struct Engine {
+    control: Arc<Control>,
+    source: Option<Source>,
+    asr: Box<dyn Asr>,
+    llm: Box<dyn Llm>,
+    tts: Option<Box<dyn Tts>>,
+    wake: Option<Arc<WakeWord>>,
+    realtime: Option<RealtimeConfig>,
+    session_options: SessionOptions,
+    vad: Vad,
+    phase: Phase,
+    generation: u64,
+    listen_started: Option<Instant>,
+    suppress_until: Option<Instant>,
+    audio_lock: Option<AudioLock>,
+    greeted: bool,
+    level_peak: u16,
+    level_frames: usize,
+}
+
+impl Engine {
+    pub fn new(control: Arc<Control>) -> Result<Self> {
+        let wake = match WakeWord::load() {
+            Ok(wake) => Some(Arc::new(wake)),
+            Err(error) => {
+                warn!(%error, "wake word unavailable; engine stays idle");
+                None
+            }
+        };
+        let fake = std::env::var("DUCKVOICE_FAKE_ASR").as_deref() == Ok("1")
+            || control.config().missing().contains(&"VOLC_ASR_API_KEY");
+        let asr: Box<dyn Asr> = if fake {
+            Box::new(FakeAsr)
+        } else {
+            Box::new(FlashAsr::new(control.config().asr.clone()))
+        };
+        info!(fake, "asr backend selected");
+        let fake_llm = std::env::var("DUCKVOICE_FAKE_LLM").as_deref() == Ok("1")
+            || control.config().missing().contains(&"ARK_API_KEY")
+            || control.config().missing().contains(&"ARK_MODEL");
+        let llm: Box<dyn Llm> = if fake_llm {
+            Box::new(FakeLlm)
+        } else {
+            Box::new(ArkLlm::new(control.config().llm.clone()))
+        };
+        info!(fake = fake_llm, "llm backend selected");
+        let tts_ready = !control.config().tts.api_key.is_empty()
+            && !control.config().tts.speaker.is_empty();
+        let tts: Option<Box<dyn Tts>> = if tts_ready {
+            Some(Box::new(UnidirectionalTts::new(control.config().tts.clone())))
+        } else {
+            None
+        };
+        info!(ready = tts_ready, "tts backend selected");
+        // 2.0 实时语音：配置了 resource id 才启用，否则回退单轮流程。
+        let realtime = if !control.config().realtime.resource_id.is_empty()
+            && !control.config().realtime.api_key.is_empty()
+            && !control.config().realtime.speaker.is_empty()
+        {
+            Some(RealtimeConfig::new(
+                control.config().realtime.api_key.clone(),
+                control.config().realtime.speaker.clone(),
+                control.config().realtime.endpoint.clone(),
+                control.config().realtime.resource_id.clone(),
+            ))
+        } else {
+            None
+        };
+        info!(realtime = realtime.is_some(), "dialog mode selected");
+        Ok(Self {
+            control,
+            source: None,
+            asr,
+            llm,
+            tts,
+            wake,
+            realtime,
+            session_options: session_options_from_env(),
+            vad: Vad::new(),
+            phase: Phase::Idle,
+            generation: 0,
+            listen_started: None,
+            suppress_until: None,
+            audio_lock: None,
+            greeted: false,
+            level_peak: 0,
+            level_frames: 0,
+        })
+    }
+
+    pub fn run(mut self, shutdown: watch::Receiver<bool>) -> Result<()> {
+        info!(wake = self.wake.is_some(), "dialog engine started");
+        loop {
+            if *shutdown.borrow() {
+                break;
+            }
+            let status = self.control.status();
+            if !status.enabled {
+                if self.source.take().is_some() {
+                    info!("audio released while disabled");
+                }
+                if self.phase != Phase::Idle {
+                    self.reset();
+                }
+                self.audio_lock = None;
+                self.greeted = false;
+                std::thread::sleep(Duration::from_millis(100));
+                continue;
+            }
+            if status.first_run && !self.greeted {
+                self.greeted = true;
+                self.greet();
+            }
+            if self.source.is_none() {
+                match Source::open_standby() {
+                    Ok(source) => {
+                        info!(offline = source.is_offline(), "audio opened");
+                        self.source = Some(source);
+                    }
+                    Err(error) => {
+                        warn!(%error, "cannot open audio; retrying");
+                        std::thread::sleep(Duration::from_secs(1));
+                        continue;
+                    }
+                }
+            }
+            if status.generation != self.generation {
+                self.generation = status.generation;
+                self.reset();
+                info!(generation = status.generation, state = "idle", "round reset");
+            }
+            if self.phase == Phase::Listening && !self.vad.is_speaking() {
+                if let Some(started) = self.listen_started {
+                    if started.elapsed() > Duration::from_secs(5) {
+                        warn!(state = "idle", "no speech after wake");
+                        // 给一声低音，用户才知道刚才那一下没被接住。
+                        let _ = audio::play_tone(360.0, 160);
+                        self.reset();
+                        self.audio_lock = None;
+                        continue;
+                    }
+                }
+            }
+            if let Some(until) = self.suppress_until {
+                if Instant::now() < until {
+                    // 丢掉提示音期间的采集，而不是空等，避免后续 VAD 滞后。
+                    if let Some(source) = self.source.as_mut() {
+                        let _ = source.next_frame();
+                    }
+                    continue;
+                }
+                self.suppress_until = None;
+            }
+
+            let offline = self
+                .source
+                .as_ref()
+                .map(Source::is_offline)
+                .unwrap_or(false);
+            let frame = match self.source.as_mut().expect("source opened").next_frame() {
+                Ok(Some(frame)) => {
+                    // 采集电平诊断：区分「根本没读到音频」和「读到了但识别不到唤醒词」。
+                    let peak = frame
+                        .iter()
+                        .map(|value| value.unsigned_abs())
+                        .max()
+                        .unwrap_or(0);
+                    self.level_peak = self.level_peak.max(peak);
+                    self.level_frames += 1;
+                    if self.level_frames >= 100 {
+                        tracing::debug!(
+                            peak = self.level_peak,
+                            frames = self.level_frames,
+                            "mic level"
+                        );
+                        self.level_peak = 0;
+                        self.level_frames = 0;
+                    }
+                    frame
+                }
+                Ok(None) => {
+                    if offline {
+                        info!("offline input finished");
+                        break;
+                    }
+                    // 采集进程退出：丢掉旧音源重建，不要让主循环空转而没有声音。
+                    warn!("microphone stream ended; reopening");
+                    self.source = None;
+                    std::thread::sleep(Duration::from_millis(200));
+                    continue;
+                }
+                Err(error) => {
+                    warn!(%error, "audio read failed; reopening");
+                    self.source = None;
+                    std::thread::sleep(Duration::from_millis(200));
+                    continue;
+                }
+            };
+
+            match self.phase {
+                Phase::Idle => {
+                    let Some(utterance) = self.vad.feed(&frame) else {
+                        continue;
+                    };
+                    tracing::debug!(
+                        samples = utterance.len(),
+                        peak = utterance
+                            .iter()
+                            .map(|value| value.unsigned_abs())
+                            .max()
+                            .unwrap_or(0),
+                        "utterance"
+                    );
+                    let Some(wake) = self.wake.as_ref() else {
+                        continue;
+                    };
+                    let Some(text) = wake.recognize_text(&utterance) else {
+                        continue;
+                    };
+                    if !crate::wake::is_wake_text(&text) {
+                        tracing::debug!(text = %text, "ignored speech");
+                        continue;
+                    }
+                    info!(heard = %text, state = "cue", "wake word");
+                    self.ensure_audio_lock();
+                    self.play_wake_prompt();
+                    if self.realtime.is_some() {
+                        self.run_realtime();
+                        self.reset();
+                        self.audio_lock = None;
+                        continue;
+                    }
+                    self.phase = Phase::Listening;
+                    self.listen_started = Some(Instant::now());
+                    self.vad.reset();
+                    self.suppress_until = Some(Instant::now() + Duration::from_millis(200));
+                }
+                Phase::Listening => {
+                    let Some(utterance) = self.vad.feed(&frame) else {
+                        continue;
+                    };
+                    tracing::debug!(
+                        samples = utterance.len(),
+                        peak = utterance
+                            .iter()
+                            .map(|value| value.unsigned_abs())
+                            .max()
+                            .unwrap_or(0),
+                        "utterance"
+                    );
+                    self.answer(&utterance)?;
+                    self.reset();
+                    self.audio_lock = None;
+                }
+            }
+        }
+        info!("dialog engine stopped");
+        Ok(())
+    }
+
+    fn answer(&mut self, utterance: &[i16]) -> Result<()> {
+        let generation = self.control.status().generation;
+        info!(state = "thinking", "asr");
+        let started = Instant::now();
+        let question = match self.asr.transcribe(utterance) {
+            Ok(text) => text,
+            Err(error) => {
+                warn!(%error, "asr failed");
+                info!(state = "speaking", "asr fallback");
+                // 有 TTS 就用话术告知，否则用提示音；两条路都保证能回待机。
+                if self.tts.is_some() {
+                    self.pause_input();
+                    let control = self.control.clone();
+                    let cancel = || {
+                        let status = control.status();
+                        status.generation != generation || !status.enabled
+                    };
+                    self.speak(ASR_FALLBACK, &cancel);
+                } else {
+                    let _ = audio::play_tone(440.0, 150);
+                }
+                return Ok(());
+            }
+        };
+        let ms = started.elapsed().as_millis() as u64;
+        if std::env::var("DUCKVOICE_DEBUG_TEXT").as_deref() == Ok("1") {
+            info!(state = "thinking", ms, text = %question, "asr ok");
+        } else {
+            info!(state = "thinking", ms, chars = question.chars().count(), "asr ok");
+        }
+        if self.stale(generation) {
+            info!(state = "idle", "cancelled after asr");
+            return Ok(());
+        }
+        info!(state = "thinking", "llm");
+        let started = Instant::now();
+        let (reply, llm_failed) = match self.llm.reply(&question) {
+            Ok(reply) => (reply, false),
+            Err(error) => {
+                warn!(%error, "llm failed");
+                (LLM_FALLBACK.to_string(), true)
+            }
+        };
+        let llm_ms = started.elapsed().as_millis() as u64;
+        if std::env::var("DUCKVOICE_DEBUG_TEXT").as_deref() == Ok("1") {
+            info!(state = "thinking", ms = llm_ms, %reply, "llm ok");
+        } else {
+            info!(
+                state = "thinking",
+                ms = llm_ms,
+                chars = reply.chars().count(),
+                failed = llm_failed,
+                "llm ok"
+            );
+        }
+        if self.stale(generation) {
+            info!(state = "idle", "cancelled before speaking");
+            return Ok(());
+        }
+        info!(state = "speaking");
+        // 播放前释放麦克风：板端声卡不能稳定全双工，也避免把自己的声音再唤醒。
+        self.pause_input();
+        let started = Instant::now();
+        let control = self.control.clone();
+        let cancel = || {
+            let status = control.status();
+            status.generation != generation || !status.enabled
+        };
+        let spoke = self.speak(&reply, &cancel);
+        let speak_ms = started.elapsed().as_millis() as u64;
+        if !spoke {
+            // TTS 失败不静默：退化成提示音，保证用户知道这一轮结束了。
+            warn!(state = "speaking", "tts failed; falling back to cue");
+            let _ = audio::play_tone(330.0, 160);
+        }
+        info!(state = "speaking", ms = speak_ms, tts = spoke);
+        info!(state = "cooldown");
+        std::thread::sleep(Duration::from_millis(300));
+        if !self.stale(generation) {
+            info!(state = "idle");
+        }
+        Ok(())
+    }
+
+    /// 唤醒后进入 2.0 实时会话：多轮对话，直到再见/空闲/超时/关闭开关。
+    fn run_realtime(&mut self) {
+        let Some(config) = self.realtime.clone() else {
+            return;
+        };
+        let source = if std::env::var("DUCKVOICE_INPUT_WAV").is_ok() {
+            Source::open()
+        } else if audio::pulse_available() {
+            Source::open_pulse()
+        } else {
+            Source::open()
+        };
+        let source = match source {
+            Ok(source) => source,
+            Err(error) => {
+                warn!(%error, "cannot open audio for realtime");
+                let _ = audio::play_tone(330.0, 160);
+                return;
+            }
+        };
+        info!(
+            offline = source.is_offline(),
+            state = "dialog",
+            "realtime session starting"
+        );
+        let generation = self.control.status().generation;
+        let control = self.control.clone();
+        let stale = move || {
+            let status = control.status();
+            status.generation != generation || !status.enabled
+        };
+        match session::run(&config, source, &self.session_options, stale) {
+            Ok(reason) => {
+                info!(?reason, state = "idle", "realtime session ended");
+                if reason.is_normal() {
+                    self.play_bye();
+                }
+            }
+            Err(error) => {
+                warn!(%error, "realtime session failed");
+                let _ = audio::play_tone(330.0, 160);
+            }
+        }
+        // 不再 suspend 声卡：待机监听也走 aec_source，挂起后反而采不到音。
+    }
+
+    /// 会话结束时的告别提示，本地播放、不走云端。
+    fn play_bye(&mut self) {
+        let path = std::env::var("DUCKVOICE_BYE_WAV").unwrap_or_else(|_| DEFAULT_BYE.to_string());
+        if !Path::new(&path).is_file() {
+            return;
+        }
+        self.pause_input();
+        if let Err(error) = audio::play_file(&path) {
+            warn!(%error, "bye wav failed");
+        }
+    }
+
+    /// 唤醒提示：优先播本地固定语音（零网络延迟），没有素材再退回短提示音。
+    fn play_wake_prompt(&mut self) {
+        let path = std::env::var("DUCKVOICE_CUE_WAV").unwrap_or_else(|_| DEFAULT_CUE.to_string());
+        if Path::new(&path).is_file() {
+            // 先放麦克风，避免把自己的提示语当成用户说话。
+            self.pause_input();
+            match audio::play_file(&path) {
+                Ok(()) => return,
+                Err(error) => warn!(%error, "wake prompt wav failed; falling back to tone"),
+            }
+        }
+        if let Err(error) = audio::play_cue() {
+            warn!(%error, "cue failed");
+        }
+    }
+
+    /// 首次开启时播一次问候；没有 TTS 就静默跳过，不阻塞主循环。
+    fn greet(&mut self) {
+        if self.tts.is_none() {
+            info!(state = "idle", "greeting skipped (tts unavailable)");
+            return;
+        }
+        info!(state = "speaking", "onboarding greeting");
+        self.pause_input();
+        let control = self.control.clone();
+        let cancel = || !control.status().enabled;
+        if !self.speak(GREETING, &cancel) {
+            warn!("greeting tts failed");
+        }
+    }
+
+    /// 播放期间释放麦克风；离线回放保留内存音源，避免重播。
+    fn pause_input(&mut self) {
+        if let Some(source) = self.source.as_ref() {
+            if !source.is_offline() {
+                self.source = None;
+                info!("microphone released for playback");
+            }
+        }
+    }
+
+    fn ensure_audio_lock(&mut self) {
+        if self.audio_lock.is_some() {
+            return;
+        }
+        match AudioLock::acquire(Duration::from_millis(800)) {
+            Ok(lock) => self.audio_lock = Some(lock),
+            Err(error) => warn!(%error, "audio lock unavailable; continuing without it"),
+        }
+    }
+
+    /// 用真实 TTS 播放；没有 TTS 或失败时回退到提示音并返回 false。
+    fn speak(&self, text: &str, cancel: &dyn Fn() -> bool) -> bool {
+        let Some(tts) = self.tts.as_ref() else {
+            let _ = audio::play_reply_cue();
+            return false;
+        };
+        match tts.speak(text, cancel) {
+            Ok(()) => true,
+            Err(error) => {
+                warn!(%error, "tts speak failed");
+                false
+            }
+        }
+    }
+
+    fn stale(&self, generation: u64) -> bool {
+        let status = self.control.status();
+        status.generation != generation || !status.enabled
+    }
+
+    fn reset(&mut self) {
+        self.phase = Phase::Idle;
+        self.listen_started = None;
+        self.vad.reset();
+    }
+}

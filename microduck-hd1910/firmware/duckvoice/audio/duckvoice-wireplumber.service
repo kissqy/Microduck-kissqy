@@ -1,0 +1,17 @@
+[Unit]
+Description=duckvoice WirePlumber (device manager)
+After=duckvoice-pipewire.service
+Requires=duckvoice-pipewire.service
+
+[Service]
+Type=simple
+User=duck
+Group=duck
+Environment=XDG_RUNTIME_DIR=/run/duckvoice-pipewire
+Environment=PIPEWIRE_RUNTIME_DIR=/run/duckvoice-pipewire
+ExecStart=/usr/bin/wireplumber
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

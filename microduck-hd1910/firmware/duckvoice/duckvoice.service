@@ -1,0 +1,28 @@
+[Unit]
+Description=duckvoice local wake word and cloud dialog
+After=network-online.target duckvoice-pulse.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=duck
+Group=duck
+WorkingDirectory=/home/duck/duckvoice
+# 每次启动先把 codec 音量和默认设备校正一遍：硬件 PCM 被调成 0% 时
+# 唤醒照样成功，但提示语和回答全都没声音，极难排查。
+ExecStartPre=-/usr/local/bin/duckvoice-aec-setup
+# 不把 env 文件导进进程环境：duckvoice 自己按 0600 权限读取，避免 Key 出现在 /proc/PID/environ。
+Environment=DUCKVOICE_ENV=/home/duck/duckvoice/env
+Environment=DUCKVOICE_SOCKET=/run/duckvoice/control.sock
+Environment=XDG_RUNTIME_DIR=/run/duckvoice-pipewire
+Environment=PULSE_RUNTIME_PATH=/run/duckvoice-pipewire/pulse
+RuntimeDirectory=duckvoice
+RuntimeDirectoryMode=0750
+ExecStart=/home/duck/duckvoice/duckvoice run
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

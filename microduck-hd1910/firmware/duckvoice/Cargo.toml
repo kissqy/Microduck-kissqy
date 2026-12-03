@@ -5,6 +5,7 @@ edition = "2021"
 description = "Local wake word + cloud dialog service for Microduck"
 
 [dependencies]
+duck-ipc-proto = { path = "../duck-ipc-proto" }
 anyhow = "1"
 base64 = "0.22"
 clap = { version = "4", features = ["derive"] }

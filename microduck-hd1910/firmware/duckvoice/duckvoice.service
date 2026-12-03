@@ -7,6 +7,8 @@ Wants=network-online.target
 Type=simple
 User=duck
 Group=duck
+# /run/robotd.sock 是 0660 root:robot；与 btd.service 同一做法。
+SupplementaryGroups=robot
 WorkingDirectory=/home/duck/duckvoice
 # 每次启动先把 codec 音量和默认设备校正一遍：硬件 PCM 被调成 0% 时
 # 唤醒照样成功，但提示语和回答全都没声音，极难排查。

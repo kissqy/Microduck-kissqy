@@ -7,6 +7,8 @@ use std::path::PathBuf;
 const DEFAULT_ENV: &str = "/home/duck/duckvoice/env";
 const DEFAULT_SOCKET: &str = "/run/duckvoice/control.sock";
 const DEFAULT_STATE: &str = "/home/duck/duckvoice/state.json";
+const DEFAULT_ROBOT_SOCKET: &str = "/run/robotd.sock";
+const DEFAULT_DENY_WAV: &str = "/home/duck/duckvoice/prompts/motion-deny.wav";
 
 #[derive(Debug, Clone)]
 pub struct TtsConfig {
@@ -39,6 +41,23 @@ pub struct RealtimeConfig {
     pub resource_id: String,
 }
 
+/// 语音动作执行器的配置；`enabled == false` 时 duckvoice 完全不接触 robotd。
+#[derive(Debug, Clone)]
+pub struct MotionConfig {
+    pub enabled: bool,
+    pub socket_path: PathBuf,
+    pub vx: f64,
+    pub vy: f64,
+    pub vyaw: f64,
+    pub pulse_ms: u64,
+    pub max_ms: u64,
+    pub continuous_max_ms: u64,
+    pub deny_wav: String,
+    pub update_marker: PathBuf,
+    pub native_journal: PathBuf,
+    pub pad_mapping: PathBuf,
+}
+
 #[derive(Debug, Clone)]
 pub struct Config {
     pub env_path: PathBuf,
@@ -48,6 +67,7 @@ pub struct Config {
     pub asr: AsrConfig,
     pub llm: LlmConfig,
     pub realtime: RealtimeConfig,
+    pub motion: MotionConfig,
 }
 
 /// 只给前端和日志看的视图：不包含任何 Key。
@@ -57,6 +77,7 @@ pub struct ConfigView {
     pub asr: bool,
     pub llm: bool,
     pub realtime: bool,
+    pub motion: bool,
     pub speaker: String,
     pub model: String,
     pub missing: Vec<String>,
@@ -138,6 +159,28 @@ impl Config {
                     .cloned()
                     .unwrap_or_default(),
             },
+            motion: MotionConfig {
+                // 默认开启；部署回归时可用 DUCKVOICE_MOTION=off 回到旧行为。
+                enabled: flag(&values, "DUCKVOICE_MOTION"),
+                socket_path: PathBuf::from(
+                    values
+                        .get("DUCKVOICE_ROBOT_SOCKET")
+                        .cloned()
+                        .unwrap_or_else(|| DEFAULT_ROBOT_SOCKET.to_string()),
+                ),
+                vx: number(&values, "DUCKVOICE_WALK_VX", 0.12),
+                vy: number(&values, "DUCKVOICE_WALK_VY", 0.08),
+                vyaw: number(&values, "DUCKVOICE_WALK_VYAW", 0.5),
+                pulse_ms: number(&values, "DUCKVOICE_WALK_PULSE_MS", 1000),
+                max_ms: number(&values, "DUCKVOICE_WALK_MAX_MS", 1500),
+                continuous_max_ms: number(&values, "DUCKVOICE_WALK_CONTINUOUS_MAX_MS", 8000),
+                deny_wav: value(&values, "DUCKVOICE_MOTION_DENY_WAV", DEFAULT_DENY_WAV),
+                update_marker: PathBuf::from("/run/microduck-updater/installing"),
+                native_journal: PathBuf::from(
+                    "/var/lib/microduck-helper/native-update/journal.json",
+                ),
+                pad_mapping: PathBuf::from("/run/padd/mapping-state.json"),
+            },
         })
     }
 
@@ -168,6 +211,7 @@ impl Config {
             asr: !self.asr.api_key.is_empty(),
             llm: !self.llm.api_key.is_empty() && !self.llm.model.is_empty(),
             realtime: !self.realtime.api_key.is_empty() && !self.realtime.speaker.is_empty(),
+            motion: self.motion.enabled,
             speaker: self.tts.speaker.clone(),
             model: self.llm.model.clone(),
             missing: self.missing().iter().map(|name| name.to_string()).collect(),
@@ -181,6 +225,28 @@ fn value(values: &BTreeMap<String, String>, key: &str, fallback: &str) -> String
         .filter(|value| !value.is_empty())
         .cloned()
         .unwrap_or_else(|| fallback.to_string())
+}
+
+/// 开关型配置：缺省开；`off`/`0`/`false`/`no` 视为关闭。
+fn flag(values: &BTreeMap<String, String>, key: &str) -> bool {
+    !matches!(
+        values
+            .get(key)
+            .map(|value| value.trim().to_ascii_lowercase())
+            .as_deref(),
+        Some("off") | Some("0") | Some("false") | Some("no")
+    )
+}
+
+fn number<T: std::str::FromStr>(
+    values: &BTreeMap<String, String>,
+    key: &str,
+    fallback: T,
+) -> T {
+    values
+        .get(key)
+        .and_then(|value| value.trim().parse().ok())
+        .unwrap_or(fallback)
 }
 
 fn read_env(path: &PathBuf) -> Result<BTreeMap<String, String>> {

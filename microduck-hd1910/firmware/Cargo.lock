@@ -1201,6 +1201,7 @@ dependencies = [
  "anyhow",
  "base64",
  "clap",
+ "duck-ipc-proto",
  "fs2",
  "futures-util",
  "libc",

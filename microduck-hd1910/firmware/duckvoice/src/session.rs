@@ -1,4 +1,6 @@
 use crate::audio::{self, Source};
+use crate::commands;
+use crate::motion::Motion;
 use crate::protocol::*;
 use crate::realtime::RealtimeConfig;
 use anyhow::{Context, Result};
@@ -96,6 +98,7 @@ pub fn run(
     config: &RealtimeConfig,
     source: Source,
     options: &SessionOptions,
+    motion: Option<Arc<Motion>>,
     stale: impl Fn() -> bool + Send + 'static,
 ) -> Result<EndReason> {
     let runtime = tokio::runtime::Builder::new_multi_thread()
@@ -103,16 +106,18 @@ pub fn run(
         .enable_all()
         .build()
         .context("build session runtime")?;
-    runtime.block_on(run_async(config, source, options, stale))
+    runtime.block_on(run_async(config, source, options, motion, stale))
 }
 
 async fn run_async(
     config: &RealtimeConfig,
     source: Source,
     options: &SessionOptions,
+    motion: Option<Arc<Motion>>,
     stale: impl Fn() -> bool + Send + 'static,
 ) -> Result<EndReason> {
     let mut socket = connect(config).await?;
+    let motion_enabled = motion.is_some();
 
     // 麦克风线程：持续把 20 ms 帧送进通道；采集进程死了就重建，并上报给主循环。
     let stop = Arc::new(AtomicBool::new(false));
@@ -413,6 +418,9 @@ async fn run_async(
                             barge_count += 1;
                             barge_at_ms.store(begin.elapsed().as_millis() as u64, Ordering::Relaxed);
                             barge.store(true, Ordering::Relaxed);
+                            if let Some(motion) = &motion {
+                                motion.stop();
+                            }
                             tracing::info!(
                                 kind = "local vad",
                                 rms = rms as u32,
@@ -445,7 +453,7 @@ async fn run_async(
                         match frame.event {
                             Some(EV_CONNECTION_STARTED) if !started => {
                                 session_id = uuid::Uuid::new_v4().to_string();
-                                let payload = start_session_payload(config, &session_id);
+                                let payload = start_session_payload(config, &session_id, motion_enabled);
                                 let out = encode(
                                     MSG_FULL_CLIENT,
                                     Some(EV_START_SESSION),
@@ -526,6 +534,9 @@ async fn run_async(
                                     barge_count += 1;
                                     barge_at_ms.store(begin.elapsed().as_millis() as u64, Ordering::Relaxed);
                                     barge.store(true, Ordering::Relaxed);
+                                    if let Some(motion) = &motion {
+                                        motion.stop();
+                                    }
                                     tracing::info!(kind = "server flag", "barge-in detected");
                                 }
                             }
@@ -550,6 +561,13 @@ async fn run_async(
                                 }
                                 let spoken = text.as_deref().unwrap_or("").trim().to_string();
                                 let echo = !spoken.is_empty() && is_echo(&spoken, &bot_text);
+                                // 停是安全方向：partial 就执行，不等本句结束。
+                                if let Some(motion) = &motion {
+                                    if !spoken.is_empty() && !echo && commands::is_stop(&spoken) {
+                                        tracing::info!("motion stop requested");
+                                        motion.stop();
+                                    }
+                                }
                                 let audible = recently_audible(
                                     playing,
                                     stats.pending.load(Ordering::Relaxed),
@@ -607,6 +625,9 @@ async fn run_async(
                                         barge_count += 1;
                                         barge_at_ms.store(begin.elapsed().as_millis() as u64, Ordering::Relaxed);
                                         barge.store(true, Ordering::Relaxed);
+                                        if let Some(motion) = &motion {
+                                            motion.stop();
+                                        }
                                         tracing::info!(
                                             kind,
                                             score = score.map(|value| value as f32),
@@ -636,6 +657,18 @@ async fn run_async(
                                 barge_text_hits = 0;
                                 if !last_asr_text.is_empty() {
                                     tracing::info!(text = %last_asr_text, "asr final");
+                                    // 只在本句最终文本上执行一次。只在「正在出声」时做回声过滤：
+                                    // 否则机器人上一轮说过「好，走一步」会让用户重复同一口令被误吞。
+                                    if let Some(motion) = &motion {
+                                        let audible = recently_audible(
+                                            playing,
+                                            stats.pending.load(Ordering::Relaxed),
+                                            last_tts,
+                                        );
+                                        if !(audible && is_echo(&last_asr_text, &bot_text)) {
+                                            motion.handle(&last_asr_text);
+                                        }
+                                    }
                                     last_asr_text.clear();
                                 }
                             }
@@ -702,6 +735,9 @@ async fn run_async(
                                 barge_count += 1;
                                 barge_at_ms.store(begin.elapsed().as_millis() as u64, Ordering::Relaxed);
                                 barge.store(true, Ordering::Relaxed);
+                                if let Some(motion) = &motion {
+                                    motion.stop();
+                                }
                                 tracing::info!(
                                     kind = "new question",
                                     question = %question,
@@ -741,7 +777,10 @@ async fn run_async(
         }
     };
 
-    // 收尾：先停采集和播放，再礼貌关闭会话。
+    // 收尾：所有出口都确保机器人先停住。
+    if let Some(motion) = &motion {
+        motion.stop();
+    }
     stop.store(true, Ordering::Relaxed);
     let _ = play_tx.send(Vec::new());
     let _ = player.join();
@@ -843,11 +882,22 @@ async fn close_session(
 }
 
 const DEFAULT_ROLE: &str = "你是桌面机器鸭「小悠」，说话俏皮轻快，每次最多 1-2 句、20 字左右。不知道就说不知道，不编造天气、新闻等实时信息。不能执行任何动作。";
+/// 打开动作执行后的人设：身体会动，但 LLM 仍然没有任何运动通路，只负责说话。
+const MOTION_ROLE: &str = "你是桌面机器鸭「小悠」，说话俏皮轻快，每次最多 1-2 句、20 字左右。用户用固定口令让你做动作（走一步、往前走、后退、左转、右转、停、坐下、站起、点头、摇头、歪头、抬头、东张西望、转圈、叫一声、打招呼、前滚翻、捡东西、踢球、蹲一下、原地踏步等）时，动作由身体执行，你只回一句简短确认，不要说「我不能动」，也不要编造动作结果。不知道就说不知道，不编造天气、新闻等实时信息；关机、卸力、重启这类电源操作你不能执行。";
 
-fn start_session_payload(config: &RealtimeConfig, _session_id: &str) -> String {
+fn start_session_payload(
+    config: &RealtimeConfig,
+    _session_id: &str,
+    motion_enabled: bool,
+) -> String {
     // 自测需要让模型说长内容，允许用环境变量临时替换人设（生产不设置）。
-    let system_role =
-        std::env::var("DUCKVOICE_SYSTEM_ROLE").unwrap_or_else(|_| DEFAULT_ROLE.to_string());
+    let system_role = std::env::var("DUCKVOICE_SYSTEM_ROLE").unwrap_or_else(|_| {
+        if motion_enabled {
+            MOTION_ROLE.to_string()
+        } else {
+            DEFAULT_ROLE.to_string()
+        }
+    });
     json!({
         "event": EV_START_SESSION,
         "namespace": "BidirectionalDialog",

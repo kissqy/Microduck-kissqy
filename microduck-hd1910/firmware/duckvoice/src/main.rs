@@ -1,9 +1,11 @@
 mod asr;
 mod audio;
+mod commands;
 mod config;
 mod control;
 mod dialog;
 mod llm;
+mod motion;
 mod protocol;
 mod realtime;
 mod session;
@@ -112,6 +114,8 @@ enum SelftestTarget {
         #[arg(long, default_value_t = 0)]
         pad_tail_ms: u64,
     },
+    /// 只读检查动作链路（不发送任何运动/使能/技能命令）
+    Motion,
     /// PC 端实时语音通话演示：直接说话，重点验证本地 VAD 打断
     Pcdemo {
         #[arg(long, default_value_t = 20)]
@@ -157,6 +161,9 @@ async fn main() -> Result<()> {
                     max_seconds,
                 },
         } => selftest_session(&wav, system_role, idle_seconds, max_seconds),
+        Command::Selftest {
+            target: SelftestTarget::Motion,
+        } => selftest_motion(),
         Command::Selftest {
             target:
                 SelftestTarget::TtsFile {
@@ -271,6 +278,60 @@ fn selftest_config() -> Result<()> {
     }
     println!("config ok");
     Ok(())
+}
+
+fn selftest_motion() -> Result<()> {
+    let config = Config::load()?;
+    let report = motion::probe(&config.motion);
+    println!(
+        "motion  : enabled={} socket={} deny_wav={}",
+        report.motion_enabled,
+        report.socket,
+        if report.deny_wav { "present" } else { "missing" }
+    );
+    println!(
+        "updates : {}",
+        report.update_block.as_deref().unwrap_or("ok")
+    );
+    println!(
+        "remote  : {}",
+        match report.remote_session {
+            Some(active) => active.to_string(),
+            None => "unknown".to_string(),
+        }
+    );
+    println!(
+        "policies: mode={} slots={} skills={}",
+        report.mode.as_deref().unwrap_or("-"),
+        join(&report.slots),
+        join(&report.skills)
+    );
+    match &report.phone {
+        Some(phone) => println!(
+            "phone   : enabled={} homed={} sitting={} fallen={} move=[{:.2},{:.2},{:.2}]",
+            phone.enabled,
+            phone.homed,
+            phone.sitting,
+            phone.safety.fallen,
+            phone.movement.requested[0],
+            phone.movement.requested[1],
+            phone.movement.requested[2]
+        ),
+        None => println!("phone   : unavailable"),
+    }
+    println!("--- read-only checks (no robot.move/stop/enable/do) ---");
+    for (label, status) in &report.commands {
+        println!("{label:<20}: {status}");
+    }
+    Ok(())
+}
+
+fn join(values: &[String]) -> String {
+    if values.is_empty() {
+        "-".to_string()
+    } else {
+        values.join(",")
+    }
 }
 
 fn selftest_wake(path: &std::path::Path) -> Result<()> {
@@ -416,7 +477,7 @@ fn selftest_session(
             std::env::set_var("DUCKVOICE_SYSTEM_ROLE", role);
         }
         let source = audio::Source::open()?;
-        session::run(&realtime, source, &options, || false)
+        session::run(&realtime, source, &options, None, || false)
     });
     let reason = handle
         .join()
@@ -492,7 +553,7 @@ fn selftest_pcdemo(idle_seconds: u64, max_seconds: u64, local_barge: u32) -> Res
     println!("判读：`barge-in detected` 后紧跟 `playback stopped`，两行时间差就是停声时延。");
     let handle = std::thread::spawn(move || -> Result<session::EndReason> {
         let source = audio::Source::open_standby()?;
-        session::run(&realtime, source, &options, || false)
+        session::run(&realtime, source, &options, None, || false)
     });
     let reason = handle
         .join()

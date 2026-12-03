@@ -309,6 +309,20 @@ mod tests {
                 endpoint: String::new(),
                 resource_id: String::new(),
             },
+            motion: crate::config::MotionConfig {
+                enabled: false,
+                socket_path: dir.join("robotd.sock"),
+                vx: 0.12,
+                vy: 0.08,
+                vyaw: 0.5,
+                pulse_ms: 1000,
+                max_ms: 1500,
+                continuous_max_ms: 8000,
+                deny_wav: String::new(),
+                update_marker: dir.join("installing"),
+                native_journal: dir.join("journal.json"),
+                pad_mapping: dir.join("mapping-state.json"),
+            },
         })
     }
 

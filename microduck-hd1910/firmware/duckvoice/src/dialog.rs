@@ -1,7 +1,9 @@
 use crate::asr::{Asr, FakeAsr, FlashAsr};
 use crate::audio::{self, AudioLock, Source};
+use crate::commands;
 use crate::control::Control;
 use crate::llm::{ArkLlm, FakeLlm, Llm};
+use crate::motion::Motion;
 use crate::realtime::RealtimeConfig;
 use crate::session::{self, SessionOptions};
 use crate::tts::{Tts, UnidirectionalTts};
@@ -59,6 +61,7 @@ pub struct Engine {
     tts: Option<Box<dyn Tts>>,
     wake: Option<Arc<WakeWord>>,
     realtime: Option<RealtimeConfig>,
+    motion: Option<Arc<Motion>>,
     session_options: SessionOptions,
     vad: Vad,
     phase: Phase,
@@ -120,6 +123,19 @@ impl Engine {
             None
         };
         info!(realtime = realtime.is_some(), "dialog mode selected");
+        // 运动执行器只在开关打开时创建；关闭时完全不接触 robotd，等价旧行为。
+        let motion = if control.config().motion.enabled {
+            match Motion::start(control.config().motion.clone()) {
+                Ok(motion) => Some(motion),
+                Err(error) => {
+                    warn!(%error, "motion unavailable");
+                    None
+                }
+            }
+        } else {
+            None
+        };
+        info!(motion = motion.is_some(), "motion backend selected");
         Ok(Self {
             control,
             source: None,
@@ -128,6 +144,7 @@ impl Engine {
             tts,
             wake,
             realtime,
+            motion,
             session_options: session_options_from_env(),
             vad: Vad::new(),
             phase: Phase::Idle,
@@ -345,6 +362,32 @@ impl Engine {
             info!(state = "idle", "cancelled after asr");
             return Ok(());
         }
+        // 单轮降级链路同样支持动作口令：命中就本地确认并执行，跳过 LLM，
+        // 避免模型回答「我不能动」与真实动作自相矛盾。
+        if let Some(motion) = self.motion.clone() {
+            if let Some(command) = commands::parse(&question) {
+                info!(state = "speaking", action = ?command, "motion command");
+                self.pause_input();
+                motion.set_audible(true);
+                motion.handle(&question);
+                let control = self.control.clone();
+                let cancel = || {
+                    let status = control.status();
+                    status.generation != generation || !status.enabled
+                };
+                let spoke = self.speak(commands::confirmation(command), &cancel);
+                motion.set_audible(false);
+                if !spoke {
+                    let _ = audio::play_tone(330.0, 160);
+                }
+                info!(state = "cooldown");
+                std::thread::sleep(Duration::from_millis(200));
+                if !self.stale(generation) {
+                    info!(state = "idle");
+                }
+                return Ok(());
+            }
+        }
         info!(state = "thinking", "llm");
         let started = Instant::now();
         let (reply, llm_failed) = match self.llm.reply(&question) {
@@ -379,7 +422,13 @@ impl Engine {
             let status = control.status();
             status.generation != generation || !status.enabled
         };
+        if let Some(motion) = &self.motion {
+            motion.set_audible(true);
+        }
         let spoke = self.speak(&reply, &cancel);
+        if let Some(motion) = &self.motion {
+            motion.set_audible(false);
+        }
         let speak_ms = started.elapsed().as_millis() as u64;
         if !spoke {
             // TTS 失败不静默：退化成提示音，保证用户知道这一轮结束了。
@@ -426,7 +475,13 @@ impl Engine {
             let status = control.status();
             status.generation != generation || !status.enabled
         };
-        match session::run(&config, source, &self.session_options, stale) {
+        match session::run(
+            &config,
+            source,
+            &self.session_options,
+            self.motion.clone(),
+            stale,
+        ) {
             Ok(reason) => {
                 info!(?reason, state = "idle", "realtime session ended");
                 if reason.is_normal() {
@@ -528,5 +583,9 @@ impl Engine {
         self.phase = Phase::Idle;
         self.listen_started = None;
         self.vad.reset();
+        // 任何轮次结束/关闭都先停住机器人；多停一次比漏停安全。
+        if let Some(motion) = &self.motion {
+            motion.stop();
+        }
     }
 }

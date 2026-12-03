@@ -3973,6 +3973,9 @@ fn run_policy_skill(
         unwind_s: unwind
             .or_else(|| from_manifest.as_ref().and_then(|m| m.unwind_s))
             .unwrap_or(0.0),
+        // The march schedule is not in a manifest encoding yet; a robot adopting it writes
+        // the `phase` table by hand (or through `robot.setSkill`, which preserves it).
+        phase: None,
         params: robotd_params::SkillOverrides {
             action_scale: from_manifest.as_ref().and_then(|m| m.action_scale),
             ..Default::default()

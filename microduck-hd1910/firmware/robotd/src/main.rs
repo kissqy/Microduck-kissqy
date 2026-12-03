@@ -5122,6 +5122,9 @@ fn set_skill_request(
             .chain
             .or(existing.as_ref().map(|s| s.chain))
             .unwrap_or(false),
+        // The protocol has no phase fields, so a client editing a march skill must not
+        // silently drop the schedule its file carries.
+        phase: existing.as_ref().and_then(|s| s.phase),
         params: params::SkillOverrides {
             action_scale: p
                 .action_scale

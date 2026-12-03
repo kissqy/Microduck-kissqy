@@ -39,6 +39,9 @@ class MainActivity : Activity(), BleClient.Listener {
         private const val START_URL = "https://$ASSET_HOST/assets/ble-connect.html"
         private const val PERMISSION_REQUEST = 7
 
+        /** 切后台后 GATT 的宽限时间；`onResume` 会取消这次断开。 */
+        private const val PAUSE_GRACE_MS = 2_500L
+
         /**
          * 页面自己用的**根路径**资源（`/style.css`、`/app.js`、`/icon.svg`）。
          *
@@ -57,6 +60,9 @@ class MainActivity : Activity(), BleClient.Listener {
     private val handler = Handler(Looper.getMainLooper())
     private var pendingBridgeScript: String? = null
     private var ready = false
+
+    /** `onPause` 排的断开任务；`onResume` 赶在宽限内回来就把它撤掉。 */
+    private var pauseDisconnect: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -205,16 +211,30 @@ class MainActivity : Activity(), BleClient.Listener {
     }
 
     /**
-     * 切后台先归零再断开，不等 500 ms 的 deadman。
+     * 切后台先归零；GATT 留 2.5 s 宽限，回前台就取消。
      *
-     * 权限对话框也会触发 `onPause`，所以只在确实连上时做——否则第一次启动就被自己的
-     * 授权流程踢下线。
+     * 早先是 150 ms 后直接断：去回一条消息再回来也要重连一次。deadman 500 ms 内就会
+     * 因零速停住，所以留一条不动的 GATT 并不危险，却能把「瞄一眼就回来」变成零等待。
      */
     override fun onPause() {
         super.onPause()
         if (!ready) return
         link.notify("robot.move", "{\"vx\":0,\"vy\":0,\"vyaw\":0}")
-        handler.postDelayed({ ble.disconnect() }, 150)
+        val task = Runnable {
+            pauseDisconnect = null
+            ble.disconnect()
+        }
+        pauseDisconnect = task
+        handler.postDelayed(task, PAUSE_GRACE_MS)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        pauseDisconnect?.let { handler.removeCallbacks(it) }
+        pauseDisconnect = null
+        // 后台期间真断了（系统回收、用户离开太久）：回前台直接续上，不等页面退避计时。
+        val address = ble.lastAddress
+        if (address.isNotEmpty() && !ble.isLinkUp) ble.connect(address)
     }
 
     override fun onDestroy() {

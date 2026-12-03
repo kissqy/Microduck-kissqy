@@ -187,8 +187,20 @@
   var HEALTH_MISS_LIMIT = 5;
   var healthMisses = 0;
 
+  /** 拆掉当前链路并立刻重新发起会话。健康检查与回前台探活共用。 */
+  function forceReconnect(reason) {
+    healthMisses = 0;
+    logEvent('强制重连：' + reason);
+    setLink('down', reason);
+    if (window.duckBle.onLink) window.duckBle.onLink('down', reason);
+    link.localDown = true;
+    if (window.DuckNative) window.DuckNative.disconnect();
+    startSession();
+  }
+
   function refreshHealth() {
-    rpc('robot.health', {}).then(function (health) {
+    // health 只是个小查询，3 s 足够；用默认 10 s 的话假连接要 50 s 才能判定。
+    rpc('robot.health', {}, 3000).then(function (health) {
       healthMisses = 0;
       link.health = health || null;
       saveSnap();
@@ -197,13 +209,7 @@
       if (link.state !== 'ready') { healthMisses = 0; return; }
       healthMisses += 1;
       if (healthMisses < HEALTH_MISS_LIMIT) return;
-      healthMisses = 0;
-      logEvent('健康检查连续超时，判定链路无响应，强制重连');
-      setLink('down', '链路无响应，正在重连');
-      if (window.duckBle.onLink) window.duckBle.onLink('down', '链路无响应，正在重连');
-      link.localDown = true;
-      if (window.DuckNative) window.DuckNative.disconnect();
-      startSession();
+      forceReconnect('链路无响应，正在重连');
     });
     rpc('pad.status', {}).then(function (pad) {
       var driver = pad && pad.driver ? String(pad.driver) : '';
@@ -682,9 +688,10 @@
   };
   FakeSocket.prototype.close = function () {
     this.readyState = 2;
-    // App 内导航（驾驶页 ↔ 网络页）时把 GATT 留给下一个页面，不要断；只有页面自己
-    // 主动关连接（重连、退出）才真的 disconnect。
-    if (window.DuckNative && !link.navigating) window.DuckNative.disconnect();
+    // 只关页面这一侧。**不能**在这里碰原生链路：重连时构造函数会把上一条 socket
+    // 再 close 一次，以前那句 `DuckNative.disconnect()` 就会把刚连好的 GATT 拆掉，
+    // 日志里表现为 `ready` 后约 0.6 s 又 `down` 一次再重连。真断链只有三处显式调用：
+    // `duckBle.disconnect()`、认证失败/健康检查强拆、`MainActivity.onPause`。
     this._close();
   };
 
@@ -859,11 +866,14 @@
         try { link.socket.close(); } catch (_) {}
         link.socket = null;
       }
+      // 用户/页面主动重连：链路还活着时才显式断一次，确保是全新会话。已经是 down 就
+      // 别再断——冷启动时那次多余的 disconnect 会让连接页先闪一条「连接失败」。
+      if (window.DuckNative && link.state !== 'down') window.DuckNative.disconnect();
       startSession();
     },
     disconnect: function () {
       if (link.socket) link.socket.close();
-      else if (window.DuckNative) window.DuckNative.disconnect();
+      if (window.DuckNative) window.DuckNative.disconnect();
     },
     config: function () {
       return { address: config.address, name: config.name, pinSet: !!config.pin };
@@ -959,6 +969,21 @@
   setInterval(function () {
     if (link.state === 'ready') refreshWifi();
   }, 5000);
+
+  // 回前台先探活：后台被冻结时 GATT 可能已经失效，但 link.state 还是 ready，
+  // 不探这一下就要等健康检查连续 5 次超时或 Android 报 status=133，20–50 s 才恢复。
+  var probing = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (probing || link.state !== 'ready' || !available()) return;
+    probing = true;
+    rpc('robot.health', {}, 2500).then(function () {
+      probing = false;
+    }).catch(function () {
+      probing = false;
+      if (link.state === 'ready') forceReconnect('回到前台后链路无响应，正在重连');
+    });
+  });
 
   // 页面要走了（返回连接页、刷新、关闭 WebView）：只关页面这一侧的 socket。
   // Activity 与 GATT 都还在，下一个页面会直接接管；真的退出时 Activity.onPause

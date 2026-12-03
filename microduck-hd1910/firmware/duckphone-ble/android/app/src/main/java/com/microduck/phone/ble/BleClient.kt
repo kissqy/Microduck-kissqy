@@ -70,6 +70,15 @@ class BleClient(private val context: Context, private val listener: Listener) {
     @Volatile
     private var linkAddress = ""
 
+    /** 上次连过的地址；回前台自愈、冷启动复用都要它。 */
+    val lastAddress: String
+        get() = linkAddress
+
+    /** 链路是否还在（连接中/已连上/可用）。 */
+    val isLinkUp: Boolean
+        get() = gatt != null &&
+            (linkState == "ready" || linkState == "connected" || linkState == "connecting")
+
     private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
     private val main = Handler(Looper.getMainLooper())
 
@@ -169,9 +178,22 @@ class BleClient(private val context: Context, private val listener: Listener) {
         gatt = null
     }
 
+    /**
+     * 回调是不是属于当前这条连接。
+     *
+     * `callback` 是全局对象，旧连接的 `STATE_DISCONNECTED` 可能在新连接建立之后才到；
+     * 以前它会让 `closeGatt()` 关掉**新**连接并 `emitLink("down")`，表现就是刚 ready
+     * 又掉线。所有回调先过这一关，晚到的旧连接只关掉它自己。
+     */
+    private fun isCurrent(gatt: BluetoothGatt): Boolean = this.gatt === gatt
+
     private val callback = object : BluetoothGattCallback() {
 
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
+            if (!isCurrent(gatt)) {
+                runCatching { gatt.close() }
+                return
+            }
             when (newState) {
                 BluetoothProfile.STATE_CONNECTED -> {
                     emitLink("connected", "status=$status")
@@ -189,6 +211,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
         }
 
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
+            if (!isCurrent(gatt)) return
             val service = gatt.getService(SERVICE_UUID)
             val char = service?.getCharacteristic(RPC_UUID)
             if (char == null) {
@@ -206,6 +229,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
         }
 
         override fun onMtuChanged(gatt: BluetoothGatt, mtu: Int, status: Int) {
+            if (!isCurrent(gatt)) return
             this@BleClient.mtu = if (status == BluetoothGatt.GATT_SUCCESS) mtu else 23
             val char = characteristic ?: return
             enableNotifications(gatt, char)
@@ -216,6 +240,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
             descriptor: BluetoothGattDescriptor,
             status: Int,
         ) {
+            if (!isCurrent(gatt)) return
             val char = characteristic ?: return
             readVersion(gatt, char)
         }
@@ -226,6 +251,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
             value: ByteArray,
             status: Int,
         ) {
+            if (!isCurrent(gatt)) return
             finishRead(value)
         }
 
@@ -236,6 +262,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
             char: BluetoothGattCharacteristic,
             status: Int,
         ) {
+            if (!isCurrent(gatt)) return
             @Suppress("DEPRECATION")
             finishRead(char.value ?: ByteArray(0))
         }
@@ -245,6 +272,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
             gatt: BluetoothGatt,
             char: BluetoothGattCharacteristic,
         ) {
+            if (!isCurrent(gatt)) return
             val data = char.value ?: return
             for (line in reassembler.feed(data)) listener.onLine(line)
         }
@@ -254,6 +282,7 @@ class BleClient(private val context: Context, private val listener: Listener) {
             char: BluetoothGattCharacteristic,
             status: Int,
         ) {
+            if (!isCurrent(gatt)) return
             synchronized(outbound) {
                 sending = false
             }

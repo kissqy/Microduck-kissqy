@@ -277,6 +277,16 @@
     hint = true;
   }
   startScan();
+
+  // 进程被系统清掉后回来是冷启动（华为 iAware 会这么做）：有上次设备就自动续上，
+  // 不用再手动点「连接」。从驾驶页按返回键回到这里是 back_forward，保持原样不自动连，
+  // 否则「返回选机器人」会被立刻拉回原来那台。
+  try {
+    var navType = (performance.getEntriesByType('navigation')[0] || {}).type || 'navigate';
+    if (configured.address && configured.pinSet && navType !== 'back_forward') {
+      setTimeout(connect, 0);
+    }
+  } catch (_) { /* 老 WebView 没有 navigation timing：不自动连 */ }
 })();
 </script>
 </body>

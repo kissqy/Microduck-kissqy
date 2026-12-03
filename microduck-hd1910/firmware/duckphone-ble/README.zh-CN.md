@@ -211,11 +211,11 @@ tools/.venv-ble/bin/python tools/acceptance.py --name duck-3f9c --pin 000000 --a
 
 ### 应用图标与跨页状态
 
-- **图标**：用用户提供的机器人插画（`design/app-icon-source.png`），品牌黄底 `#FFC53D`。
-  前景 `drawable-xxxhdpi/ic_launcher_foreground.png` 为 432×432 透明图，主体按 62% 居中，
-  四周留出圆形遮罩余量；背景 `ic_launcher_background.xml` 纯黄，由
-  `mipmap-anydpi-v26/ic_launcher*.xml` 组成自适应图标。最小 SDK 26，不需要 PNG 兜底。
-  选型预览留在 `design/app-icon-preview.png`。
+- **图标**：用户选定人像方案 D（`design/icon-candidates/icon-D.png`），深底 `#2A2F3A`。
+  前景 `drawable-xxxhdpi/ic_launcher_foreground.png` 为 432×432 透明人像（抠图源
+  `design/icon-candidates/cutout-banana.png`），头部落在 72dp 可视圆形内、肩部出血到画布底边；
+  背景 `ic_launcher_background.xml` 纯深色，由 `mipmap-anydpi-v26/ic_launcher*.xml` 组成自适应图标。
+  最小 SDK 26，不需要 PNG 兜底。其余候选与遮罩对比图留在 `design/icon-candidates/`。
 - **App 内导航不断连**：`pagehide` 只关页面这一侧的替身 socket，不调 `DuckNative.disconnect()`；
   `BleClient.connect()` 遇到同地址且链路还活着时直接回报当前状态（日志 `ready 复用已有连接`）。
   「连接页 → 驾驶页」也不再先断开。

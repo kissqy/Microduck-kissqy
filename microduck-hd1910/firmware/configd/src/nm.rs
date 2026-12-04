@@ -10,6 +10,7 @@
 //! intent until it runs on the board.
 
 use std::collections::{HashMap, HashSet};
+use std::path::Path;
 use std::time::{Duration, Instant};
 
 use async_trait::async_trait;
@@ -92,6 +93,14 @@ trait Manager {
         device: &zbus::zvariant::ObjectPath<'_>,
         specific_object: &zbus::zvariant::ObjectPath<'_>,
     ) -> zbus::Result<(OwnedObjectPath, OwnedObjectPath)>;
+
+    #[zbus(name = "ActivateConnection")]
+    fn activate_connection(
+        &self,
+        connection: &OwnedObjectPath,
+        device: &zbus::zvariant::ObjectPath<'_>,
+        specific_object: &zbus::zvariant::ObjectPath<'_>,
+    ) -> zbus::Result<OwnedObjectPath>;
 }
 
 #[zbus::proxy(
@@ -371,6 +380,82 @@ fn failure_of(state: u32, reason: u32) -> (proto::ConnectFailure, Option<String>
         _ => proto::ConnectFailure::Other,
     };
     (failure, detail)
+}
+
+/// wlan0 的旧 systemd-networkd 配置是换网后「连上但上不了网」的根因：
+/// 静态默认路由 metric 0 会压过 NM 的 DHCP 路由，旧 DNS 也会留在 resolved 里。
+/// 这些配置在 NetworkManager 接管 Wi-Fi 后没有存在意义，换网前统一停用。
+fn disable_networkd_wlan_configs() -> usize {
+    // /etc 是持久配置（本机旧静态文件就在这里）；/run 是 netplan 等生成的临时配置。
+    let changed = disable_networkd_wlan_in(Path::new("/etc/systemd/network"))
+        + disable_networkd_wlan_in(Path::new("/run/systemd/network"));
+    if changed > 0 {
+        let _ = std::process::Command::new("networkctl")
+            .arg("reload")
+            .status();
+    }
+    changed
+}
+
+fn disable_networkd_wlan_in(dir: &Path) -> usize {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return 0;
+    };
+    let mut changed = 0;
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("network") {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        if !matches_wlan(&text) {
+            continue;
+        }
+        let disabled = path.with_extension("network.duck-disabled");
+        match std::fs::rename(&path, &disabled) {
+            Ok(()) => {
+                changed += 1;
+                tracing::warn!(
+                    path = %path.display(),
+                    disabled = %disabled.display(),
+                    "disabled networkd wlan config before switching wifi"
+                );
+            }
+            Err(error) => {
+                tracing::warn!(path = %path.display(), %error, "cannot disable networkd wlan config")
+            }
+        }
+    }
+    changed
+}
+
+fn matches_wlan(text: &str) -> bool {
+    let mut in_match = false;
+    for raw in text.lines() {
+        let line = raw.trim();
+        if line.starts_with('[') {
+            in_match = line.eq_ignore_ascii_case("[Match]");
+            continue;
+        }
+        if !in_match {
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if !key.trim().eq_ignore_ascii_case("Name") {
+            continue;
+        }
+        if value
+            .split_whitespace()
+            .any(|name| name == "wlan0" || name.starts_with("wl"))
+        {
+            return true;
+        }
+    }
+    false
 }
 
 /// Dotted quad → the big-endian `u32` NM's settings carry.
@@ -666,6 +751,22 @@ impl Net for NetworkManager {
             });
         };
 
+        // 只有确认 NM 接管了 Wi-Fi，才停用 systemd-networkd 的 wlan 配置。旧静态配置会留下
+        // metric 0 的默认路由和旧 DNS，NM 的 DHCP 路由 metric 600 抢不过它：表面连上了新
+        // Wi-Fi，实际流量仍走旧网关，云端语音/更新全部超时。纯 netplan/networkd 的板子不能动。
+        disable_networkd_wlan_configs();
+
+        // 已保存的网络由 NM 记着密码。手机这次没带新密码时，下面会直接激活旧配置，
+        // 而不是删掉再用空密码重建——后者是「每次换网都要重新输密码」的根因。
+        let saved_profile = if psk.is_none() {
+            self.saved_connections(ssid)
+                .await
+                .ok()
+                .and_then(|paths| paths.into_iter().next())
+        } else {
+            None
+        };
+
         // Refuse what we cannot do, before changing anything. An enterprise network needs a
         // username and certificate flow this API has no shape for, and half-attempting it would
         // leave a broken profile behind.
@@ -690,7 +791,10 @@ impl Net for NetworkManager {
                         ),
                     });
                 }
-                if found.security != proto::Security::Open && psk.is_none() {
+                if found.security != proto::Security::Open
+                    && psk.is_none()
+                    && saved_profile.is_none()
+                {
                     return Ok(proto::ConnectResult::Failed {
                         reason: proto::ConnectFailure::Unsupported,
                         detail: Some("this network needs a passphrase".into()),
@@ -731,6 +835,13 @@ impl Net for NetworkManager {
             },
         };
 
+        // 只有「没带新密码 + 没要求改静态 IP」才复用旧配置；改密码或改固定 IP 仍走重建。
+        let reuse_saved = if static_v4.is_none() {
+            saved_profile
+        } else {
+            None
+        };
+
         // Replace any profile this SSID already has, rather than adding a second one.
         //
         // `AddAndActivateConnection` always *adds*, and NM allows two profiles with the same id. The
@@ -747,12 +858,14 @@ impl Net for NetworkManager {
         //
         // This disconnects the robot if that profile is the active one. Unavoidable: changing a key
         // means re-associating, and a client on BLE is unaffected by design.
-        match self.delete_saved(ssid).await {
-            Ok(0) => {}
-            Ok(n) => tracing::info!(ssid, replaced = n, "replacing saved profile(s)"),
-            // Not fatal. A stale profile is a problem for the *next* boot; refusing to connect at
-            // all is a problem right now, and a robot in a new place needs to get online.
-            Err(e) => tracing::warn!(ssid, error = %e, "could not remove the saved profile(s)"),
+        if reuse_saved.is_none() {
+            match self.delete_saved(ssid).await {
+                Ok(0) => {}
+                Ok(n) => tracing::info!(ssid, replaced = n, "replacing saved profile(s)"),
+                // Not fatal. A stale profile is a problem for the *next* boot; refusing to connect at
+                // all is a problem right now, and a robot in a new place needs to get online.
+                Err(e) => tracing::warn!(ssid, error = %e, "could not remove the saved profile(s)"),
+            }
         }
 
         // 等网卡从「上一个配置」里退干净，再开新的 activation。
@@ -765,11 +878,12 @@ impl Net for NetworkManager {
         // 客户端只看到一个 45 秒的 timeout。换配置本来就要断开，先等干净是免费的。
         //
         // 有上限而不死等：网卡真卡住时，让后面的 activation 自己去超时、报出原因。
-        if let Ok(proxy) = DeviceProxy::builder(&self.bus)
-            .path(&device_path)
-            .map_err(bus_err)?
-            .build()
-            .await
+        if reuse_saved.is_none()
+            && let Ok(proxy) = DeviceProxy::builder(&self.bus)
+                .path(&device_path)
+                .map_err(bus_err)?
+                .build()
+                .await
         {
             let deadline = tokio::time::Instant::now() + DISCONNECT_TIMEOUT;
             loop {
@@ -835,17 +949,31 @@ impl Net for NetworkManager {
             .await
             .map_err(bus_err)?;
 
-        let (added, activation) = match manager
-            .add_and_activate_connection(settings, &device, &root)
-            .await
-        {
-            Ok(paths) => paths,
-            Err(e) => {
-                return Ok(proto::ConnectResult::Failed {
-                    reason: proto::ConnectFailure::Other,
-                    detail: Some(format!("{e}")),
-                });
+        let (added, activation) = match &reuse_saved {
+            Some(path) => {
+                tracing::info!(ssid, profile = %path, "activating saved profile");
+                match manager.activate_connection(path, &device, &root).await {
+                    Ok(activation) => (path.clone(), activation),
+                    Err(e) => {
+                        return Ok(proto::ConnectResult::Failed {
+                            reason: proto::ConnectFailure::Other,
+                            detail: Some(format!("{e}")),
+                        });
+                    }
+                }
             }
+            None => match manager
+                .add_and_activate_connection(settings, &device, &root)
+                .await
+            {
+                Ok(paths) => paths,
+                Err(e) => {
+                    return Ok(proto::ConnectResult::Failed {
+                        reason: proto::ConnectFailure::Other,
+                        detail: Some(format!("{e}")),
+                    });
+                }
+            },
         };
 
         // NM returns as soon as activation *starts*, so the outcome has to be waited for. This
@@ -873,6 +1001,10 @@ impl Net for NetworkManager {
             let state = active.state().await.unwrap_or(ids::ACTIVE_DEACTIVATED);
 
             if state == ids::ACTIVE_ACTIVATED {
+                // 新连接已经拿到地址；把旧的否定缓存清掉，换网后第一次解析立即走新 DNS。
+                let _ = std::process::Command::new("resolvectl")
+                    .arg("flush-caches")
+                    .status();
                 let status = self.status().await?;
                 return Ok(proto::ConnectResult::Connected {
                     // The requested SSID, not whatever `status` reports. They agree here by
@@ -902,13 +1034,16 @@ impl Net for NetworkManager {
                 // when the activation fails, so a mistyped passphrase would otherwise leave a saved
                 // profile that autoconnect retries forever — and leave `net.status` claiming the
                 // network is `saved`.
-                if let Ok(connection) = ConnectionProxy::builder(&self.bus)
-                    .path(&added)
-                    .map_err(bus_err)?
-                    .build()
-                    .await
-                {
-                    let _ = connection.delete().await;
+                // 复用的旧配置失败时不要删：保留它，UI 会弹密码框；用户输入新密码后走重建路径。
+                if reuse_saved.is_none() {
+                    if let Ok(connection) = ConnectionProxy::builder(&self.bus)
+                        .path(&added)
+                        .map_err(bus_err)?
+                        .build()
+                        .await
+                    {
+                        let _ = connection.delete().await;
+                    }
                 }
 
                 return Ok(proto::ConnectResult::Failed {
@@ -1154,5 +1289,47 @@ mod tests {
             failure_of(ids::STATE_FAILED, 999).0,
             proto::ConnectFailure::Other
         );
+    }
+
+    #[test]
+    fn networkd_wlan_match_is_narrow() {
+        assert!(matches_wlan("[Match]\nName=wlan0\n"));
+        assert!(matches_wlan("[Match]\nName=wl*\n"));
+        assert!(matches_wlan("[Match]\nName=eth0 wlan0\n"));
+        assert!(!matches_wlan("[Match]\nName=eth0\n"));
+        assert!(!matches_wlan("[Network]\nAddress=192.168.110.240/23\n"));
+        // Name= outside [Match] must not count.
+        assert!(!matches_wlan("[Network]\nName=wlan0\n"));
+    }
+
+    #[test]
+    fn disables_only_wlan_network_files() {
+        let dir = std::env::temp_dir().join(format!("configd-net-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("25-wlan0.network"),
+            "[Match]\nName=wlan0\n\n[Network]\nAddress=192.168.110.240/23\nGateway=192.168.110.1\n",
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("20-eth.network"),
+            "[Match]\nName=eth0\n\n[Network]\nDHCP=yes\n",
+        )
+        .unwrap();
+
+        assert_eq!(disable_networkd_wlan_in(&dir), 1);
+        assert!(!dir.join("25-wlan0.network").exists());
+        let disabled = dir.join("25-wlan0.network.duck-disabled");
+        assert!(disabled.exists());
+        assert!(
+            std::fs::read_to_string(&disabled)
+                .unwrap()
+                .contains("192.168.110.240")
+        );
+        assert!(dir.join("20-eth.network").exists());
+        // Idempotent: nothing left to disable.
+        assert_eq!(disable_networkd_wlan_in(&dir), 0);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

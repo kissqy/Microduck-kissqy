@@ -144,6 +144,7 @@
   var networks = [];
   var selected = null;
   var ready = false;
+  var busy = false;
 
   function msg(el, text, kind) {
     el.textContent = text || '';
@@ -190,9 +191,25 @@
       var right = document.createElement('div');
       right.className = 'rssi';
       right.textContent = (typeof net.signal === 'number' ? net.signal + '%' : '');
+      if (net.saved) {
+        // 已保存的网络点整行直接连；「管理」保留改密码/忘记的入口。
+        var manage = document.createElement('button');
+        manage.type = 'button';
+        manage.textContent = '管理';
+        manage.style.cssText =
+          'background:none;border:0;color:#8b95a5;font-size:12px;padding:0 0 0 8px;cursor:pointer';
+        manage.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          openSheet(net);
+        });
+        right.appendChild(manage);
+      }
       item.appendChild(left);
       item.appendChild(right);
-      item.addEventListener('click', function () { openSheet(net); });
+      item.addEventListener('click', function () {
+        if (net.saved) joinSaved(net);
+        else openSheet(net);
+      });
       list.appendChild(item);
     });
   }
@@ -239,8 +256,34 @@
     selected = null;
   }
 
+  /** 已保存网络：直接让机器人用 NM 里的密码连，失败再弹密码框。 */
+  async function joinSaved(net) {
+    if (!net || busy) return;
+    busy = true;
+    msg($('statusMsg'), '正在连接 ' + net.ssid + '…', '');
+    try {
+      var result = await window.duckBle.call('net.connect', { ssid: net.ssid }, 60000);
+      if (result && result.outcome === 'connected') {
+        net.saved = true;
+        msg($('statusMsg'), '已连接 ' + net.ssid + (result.ip4 ? ' · ' + result.ip4 : ''), 'ok');
+        await refreshStatus();
+        renderList();
+      } else {
+        var reason = result && result.reason;
+        openSheet(net);
+        msg($('sheetMsg'), FAILURE_TEXT[reason] || ('连接失败：' + (reason || '未知')), 'bad');
+        if (net.security && net.security !== 'open') $('psk').focus();
+      }
+    } catch (e) {
+      openSheet(net);
+      msg($('sheetMsg'), '连接失败：' + e.message, 'bad');
+    } finally {
+      busy = false;
+    }
+  }
+
   async function join() {
-    if (!selected) return;
+    if (!selected || busy) return;
     var params = { ssid: selected.ssid };
     var secured = selected.security && selected.security !== 'open';
     var psk = $('psk').value;
@@ -265,11 +308,14 @@
       if (gateway) params.ipv4.gateway = gateway;
     }
 
+    busy = true;
     $('join').disabled = true;
     msg($('sheetMsg'), '连接中…（最长约 45 秒）', '');
     try {
       var result = await window.duckBle.call('net.connect', params, 60000);
       if (result && result.outcome === 'connected') {
+        selected.saved = true;
+        renderList();
         msg($('sheetMsg'), '已连接' + (result.ip4 ? ' · ' + result.ip4 : '') , 'ok');
         await refreshStatus();
         setTimeout(closeSheet, 600);
@@ -280,6 +326,7 @@
     } catch (e) {
       msg($('sheetMsg'), '连接失败：' + e.message, 'bad');
     } finally {
+      busy = false;
       $('join').disabled = false;
     }
   }

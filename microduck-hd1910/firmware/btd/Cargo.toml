@@ -14,6 +14,8 @@ description = "BLE transport adapter — a GATT front door onto the robot's JSON
 # stays unprivileged while `configd` is the one running as root.
 [dependencies]
 duck-ipc-proto = { path = "../duck-ipc-proto" }
+# The forwarding half is shared with other transport front doors — see that crate's manifest.
+duck-bridge = { path = "../duck-bridge" }
 # The wire contract, shared with every client rather than exported to them.
 # It used to live here, which made a phone app depend on a daemon to agree
 # about chunking — see that crate's manifest.

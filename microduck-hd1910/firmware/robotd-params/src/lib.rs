@@ -965,9 +965,80 @@ pub struct SkillDef {
     #[serde(default)]
     pub chain: bool,
 
+    /// A phase schedule instead of a constant twist, for a gait-shaped skill.
+    ///
+    /// The trained march policy reads `[support sign, sole clearance, phase / 3]` and expects
+    /// the support side to flip every cycle: a constant command cannot express that. When this
+    /// is set the daemon generates the twist from its own clock and `command` is ignored.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub phase: Option<MarchPhase>,
+
     /// What this skill changes about the robot while it runs, and only while it runs.
     #[serde(default)]
     pub params: SkillOverrides,
+}
+
+/// One alternating lift cycle, matching the `Mjlab-MarchCycle` training command.
+///
+/// The policy was trained with `[support sign, clearance target, phase / 3]` and a 1.3 s cycle
+/// (0.25 s weight shift, 0.30 s lift, 0.35 s hold, 0.30 s return, 0.10 s settle). Values are
+/// data rather than constants so tuning a slightly different gait needs no daemon release.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MarchPhase {
+    /// Sole clearance at the top of the swing, metres.
+    pub lift_height_m: f64,
+    /// Weight transfer before the lift, seconds.
+    #[serde(default = "default_march_init_s")]
+    pub init_s: f64,
+    /// Ramp to full clearance, seconds.
+    #[serde(default = "default_march_lift_s")]
+    pub lift_s: f64,
+    /// Full clearance held, seconds.
+    #[serde(default = "default_march_hold_s")]
+    pub hold_s: f64,
+    /// Ramp back to the ground, seconds.
+    #[serde(default = "default_march_return_s")]
+    pub return_s: f64,
+    /// Both feet down before the support side flips, seconds.
+    #[serde(default = "default_march_settle_s")]
+    pub settle_s: f64,
+}
+
+fn default_march_init_s() -> f64 {
+    0.25
+}
+fn default_march_lift_s() -> f64 {
+    0.30
+}
+fn default_march_hold_s() -> f64 {
+    0.35
+}
+fn default_march_return_s() -> f64 {
+    0.30
+}
+fn default_march_settle_s() -> f64 {
+    0.10
+}
+
+impl MarchPhase {
+    /// One left-right step, seconds.
+    pub fn cycle_seconds(&self) -> f64 {
+        (self.init_s + self.lift_s + self.hold_s + self.return_s + self.settle_s).max(1e-3)
+    }
+}
+
+impl Default for MarchPhase {
+    fn default() -> Self {
+        Self {
+            lift_height_m: 0.015,
+            init_s: default_march_init_s(),
+            lift_s: default_march_lift_s(),
+            hold_s: default_march_hold_s(),
+            return_s: default_march_return_s(),
+            settle_s: default_march_settle_s(),
+        }
+    }
 }
 
 /// Parameters a skill changes for its duration, restored when it ends.
@@ -1320,6 +1391,7 @@ fn fallback_skills() -> Vec<SkillDef> {
         command: [0.0; 3],
         unwind: [0.0; 3],
         unwind_s: 0.0,
+        phase: None,
         params: SkillOverrides::default(),
     };
     vec![
@@ -1334,6 +1406,7 @@ fn fallback_skills() -> Vec<SkillDef> {
             command: [0.0; 3],
             unwind: [0.0; 3],
             unwind_s: 0.0,
+            phase: None,
             params: SkillOverrides::default(),
         },
         kick("kick_left", "ball_kick_left.onnx"),
@@ -2567,6 +2640,31 @@ mod tests {
         assert_eq!(resolved.skills[0].duration, 2.5);
         assert_eq!(resolved.skills[0].params.action_scale, Some(0.7));
         assert_eq!(resolved.skills.len(), 3, "and nothing was added");
+    }
+
+    /// The march schedule is a nested table on its skill; a config that names only the lift
+    /// height still gets the trained cycle timings.
+    #[test]
+    fn a_march_schedule_parses_with_the_trained_defaults() {
+        let text = "\
+[[policy.skill]]
+name = \"march\"
+duration = 7.8
+[policy.skill.phase]
+lift_height_m = 0.015
+";
+        let params: super::Params = toml::from_str(text).unwrap();
+        let skill = params
+            .policy
+            .skills
+            .into_iter()
+            .find(|s| s.name == "march")
+            .expect("the march entry parses");
+        let phase = skill.phase.expect("the schedule rides with the skill");
+        assert_eq!(phase.lift_height_m, 0.015);
+        assert!((phase.cycle_seconds() - 1.3).abs() < 1e-9);
+        assert_eq!(phase.init_s, 0.25);
+        assert_eq!(phase.settle_s, 0.10);
     }
 
     /// The `"none"` sentinel removes a built-in, so taking one away needs no second mechanism —

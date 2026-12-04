@@ -392,6 +392,26 @@ impl Model {
             entry["unwind"] = toml_edit::value(array_of(skill.unwind));
             entry["unwind_s"] = toml_edit::value(skill.unwind_s);
         }
+        // A phase-scheduled skill (the march) is a table of its own. Only what differs from
+        // the trained cycle is written, so the file says the decisions rather than the defaults.
+        if let Some(phase) = &skill.phase {
+            let routine = crate::MarchPhase::default();
+            let mut table = toml_edit::Table::new();
+            table["lift_height_m"] = toml_edit::value(phase.lift_height_m);
+            for (key, value, default) in [
+                ("init_s", phase.init_s, routine.init_s),
+                ("lift_s", phase.lift_s, routine.lift_s),
+                ("hold_s", phase.hold_s, routine.hold_s),
+                ("return_s", phase.return_s, routine.return_s),
+                ("settle_s", phase.settle_s, routine.settle_s),
+            ] {
+                if value != default {
+                    table[key] = toml_edit::value(value);
+                }
+            }
+            table.set_implicit(false);
+            entry["phase"] = toml_edit::Item::Table(table);
+        }
 
         let mut overrides = toml_edit::Table::new();
         for (key, value) in [
@@ -427,6 +447,15 @@ impl Model {
         let existing = skills
             .iter()
             .position(|t| t.get("name").and_then(|n| n.as_str()) == Some(skill.name.as_str()));
+        // The march schedule is not something this writer's callers can express, so a retune
+        // that says nothing about it keeps the table the file already carries.
+        if skill.phase.is_none()
+            && let Some(phase) = existing
+                .and_then(|at| skills.get(at))
+                .and_then(|t| t.get("phase"))
+        {
+            entry["phase"] = phase.clone();
+        }
         match existing {
             Some(at) => *skills.get_mut(at).expect("just found it") = entry,
             None => skills.push(entry),
@@ -1254,6 +1283,49 @@ mod tests {
         assert!(!written.contains("command"), "{written}");
         assert!(!written.contains("unwind"), "{written}");
         assert!(!written.contains("chain"), "{written}");
+    }
+
+    /// The march schedule survives the writer: it is written as its own table with the
+    /// trained defaults omitted, and a retune that cannot express it keeps it.
+    #[test]
+    fn a_march_schedule_round_trips_through_the_writer() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let config = dir.path().join("robotd.toml");
+        std::fs::write(&config, "[policy]\n").expect("write");
+
+        let skill = |duration: f64| crate::SkillDef {
+            name: "march".into(),
+            path: Some(PathBuf::from("/srv/march.onnx")),
+            duration,
+            phase: Some(crate::MarchPhase::default()),
+            ..Default::default()
+        };
+        set_skill(&config, &skill(7.8)).expect("added");
+        // `robotctl policy add` cannot express the schedule; it must not drop it.
+        set_skill(
+            &config,
+            &crate::SkillDef {
+                duration: 5.2,
+                ..skill(7.8)
+            },
+        )
+        .expect("retuned");
+
+        let written = std::fs::read_to_string(&config).expect("read");
+        assert!(written.contains("[policy.skill.phase]"), "{written}");
+        assert!(
+            !written.contains("init_s"),
+            "defaults are omitted: {written}"
+        );
+        let parsed = Params::load(&config, true).expect("robotd would accept it");
+        let march = parsed
+            .policy
+            .skills
+            .iter()
+            .find(|s| s.name == "march")
+            .expect("still there");
+        assert_eq!(march.duration, 5.2);
+        assert_eq!(march.phase, Some(crate::MarchPhase::default()));
     }
 
     /// A policy that holds until told otherwise writes both halves, and what is written is

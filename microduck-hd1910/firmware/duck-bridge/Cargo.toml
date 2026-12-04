@@ -1,0 +1,22 @@
+[package]
+name = "duck-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Connections to the robot's services — a lazy pool and a one-shot question"
+
+# The half of a transport adapter that is not transport. Every front door — BLE today,
+# the LAN phone page's Rust backend next — forwards JSON-RPC lines to the same daemon
+# sockets with the same timeouts, so the pool lives here rather than being copied.
+#
+# Deliberately free of `bluer`/`dbus`: this crate must build anywhere, while the radio
+# stays behind `btd`'s `cfg(target_os = "linux")`.
+[dependencies]
+duck-ipc-proto = { path = "../duck-ipc-proto" }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "net", "io-util", "time", "sync"] }
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+tempfile = "3.27.0"

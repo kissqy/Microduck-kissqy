@@ -1,0 +1,18 @@
+[Unit]
+Description=duckvoice PipeWire PulseAudio compatibility
+After=duckvoice-wireplumber.service
+Requires=duckvoice-pipewire.service
+
+[Service]
+Type=simple
+User=duck
+Group=duck
+Environment=XDG_RUNTIME_DIR=/run/duckvoice-pipewire
+Environment=PIPEWIRE_RUNTIME_DIR=/run/duckvoice-pipewire
+Environment=PULSE_RUNTIME_PATH=/run/duckvoice-pipewire/pulse
+ExecStart=/usr/bin/pipewire-pulse
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

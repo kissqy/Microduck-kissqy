@@ -10,6 +10,7 @@
 //! intent until it runs on the board.
 
 use std::collections::{HashMap, HashSet};
+use std::path::Path;
 use std::time::{Duration, Instant};
 
 use async_trait::async_trait;
@@ -64,6 +65,11 @@ mod ids {
 /// slow one, short enough that a phone gets an answer instead of a spinner — and a `Timeout` is
 /// a reportable outcome rather than a hang, which is the point.
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(45);
+
+/// 换配置前等网卡真的停下来要多久。
+///
+/// 正常只要几百毫秒；这个上限只是保证「网卡卡住」不会把配网也卡住。
+const DISCONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 /// How long to wait for a requested scan to complete before answering with what NM already has.
 ///
 /// A sweep of both bands takes a few seconds on this radio. The cap matters because a client is
@@ -87,6 +93,14 @@ trait Manager {
         device: &zbus::zvariant::ObjectPath<'_>,
         specific_object: &zbus::zvariant::ObjectPath<'_>,
     ) -> zbus::Result<(OwnedObjectPath, OwnedObjectPath)>;
+
+    #[zbus(name = "ActivateConnection")]
+    fn activate_connection(
+        &self,
+        connection: &OwnedObjectPath,
+        device: &zbus::zvariant::ObjectPath<'_>,
+        specific_object: &zbus::zvariant::ObjectPath<'_>,
+    ) -> zbus::Result<OwnedObjectPath>;
 }
 
 #[zbus::proxy(
@@ -368,6 +382,180 @@ fn failure_of(state: u32, reason: u32) -> (proto::ConnectFailure, Option<String>
     (failure, detail)
 }
 
+/// wlan0 的旧 systemd-networkd 配置是换网后「连上但上不了网」的根因：
+/// 静态默认路由 metric 0 会压过 NM 的 DHCP 路由，旧 DNS 也会留在 resolved 里。
+/// 这些配置在 NetworkManager 接管 Wi-Fi 后没有存在意义，换网前统一停用。
+fn disable_networkd_wlan_configs() -> usize {
+    // /etc 是持久配置（本机旧静态文件就在这里）；/run 是 netplan 等生成的临时配置。
+    let changed = disable_networkd_wlan_in(Path::new("/etc/systemd/network"))
+        + disable_networkd_wlan_in(Path::new("/run/systemd/network"));
+    if changed > 0 {
+        let _ = std::process::Command::new("networkctl")
+            .arg("reload")
+            .status();
+    }
+    changed
+}
+
+fn disable_networkd_wlan_in(dir: &Path) -> usize {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return 0;
+    };
+    let mut changed = 0;
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|ext| ext.to_str()) != Some("network") {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        if !matches_wlan(&text) {
+            continue;
+        }
+        let disabled = path.with_extension("network.duck-disabled");
+        match std::fs::rename(&path, &disabled) {
+            Ok(()) => {
+                changed += 1;
+                tracing::warn!(
+                    path = %path.display(),
+                    disabled = %disabled.display(),
+                    "disabled networkd wlan config before switching wifi"
+                );
+            }
+            Err(error) => {
+                tracing::warn!(path = %path.display(), %error, "cannot disable networkd wlan config")
+            }
+        }
+    }
+    changed
+}
+
+fn matches_wlan(text: &str) -> bool {
+    let mut in_match = false;
+    for raw in text.lines() {
+        let line = raw.trim();
+        if line.starts_with('[') {
+            in_match = line.eq_ignore_ascii_case("[Match]");
+            continue;
+        }
+        if !in_match {
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else {
+            continue;
+        };
+        if !key.trim().eq_ignore_ascii_case("Name") {
+            continue;
+        }
+        if value
+            .split_whitespace()
+            .any(|name| name == "wlan0" || name.starts_with("wl"))
+        {
+            return true;
+        }
+    }
+    false
+}
+
+/// Dotted quad → the big-endian `u32` NM's settings carry.
+///
+/// Strict on purpose. `192.168.110.256` read leniently becomes `192.168.110.0`, and a profile
+/// holding that is a robot that boots onto an address nobody is looking for — with BLE as the
+/// only way back in.
+fn parse_ipv4(text: &str) -> Option<u32> {
+    let parts: Vec<&str> = text.trim().split('.').collect();
+    if parts.len() != 4 {
+        return None;
+    }
+    let mut value: u32 = 0;
+    for part in parts {
+        if part.is_empty() || part.len() > 3 || !part.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        let octet: u32 = part.parse().ok()?;
+        if octet > 255 {
+            return None;
+        }
+        value = (value << 8) | octet;
+    }
+    Some(value)
+}
+
+/// Back to the canonical dotted form, so a gateway typed as `192.168.110.001` still reads
+/// `192.168.110.1` in the `nmcli` output a support call asks for.
+fn dotted(value: u32) -> String {
+    format!(
+        "{}.{}.{}.{}",
+        value >> 24,
+        (value >> 16) & 0xff,
+        (value >> 8) & 0xff,
+        value & 0xff
+    )
+}
+
+/// The `ipv4` half of an NM settings dictionary, or the reason the configuration is unusable.
+///
+/// Validated before NM sees it because NM writes what it is given into a root-only profile that
+/// `autoconnect` then uses on every boot: a bad address is not a failed call, it is a robot that
+/// comes up unreachable.
+fn static_ipv4(cfg: &proto::Ipv4Config) -> Result<HashMap<&'static str, Value<'static>>, String> {
+    let address = parse_ipv4(&cfg.address)
+        .ok_or_else(|| format!("`{}` is not an IPv4 address", cfg.address))?;
+    if !(1..=32).contains(&cfg.prefix) {
+        return Err(format!("the prefix {} is outside 1-32", cfg.prefix));
+    }
+
+    let mut settings: HashMap<&'static str, Value<'static>> = HashMap::new();
+    settings.insert("method", Value::from("manual"));
+
+    // `address-data` and not the older `addresses`, whose tuple also carries a per-address
+    // gateway that `gateway` below states once. The type is `aa{sv}` — a list of vardicts, each
+    // with `address` and `prefix` — and getting that wrong is not a rejected *property*: NM
+    // fails to parse the whole settings dictionary, `802-11-wireless` included, and reports
+    // `A 'wireless' setting is required if no AP path was given` from the device. That is how
+    // this was found, on a board, after the profile it replaced had already been deleted.
+    let mut entry: HashMap<&'static str, Value<'static>> = HashMap::new();
+    entry.insert("address", Value::from(dotted(address)));
+    entry.insert("prefix", Value::from(u32::from(cfg.prefix)));
+    settings.insert("address-data", Value::from(vec![entry]));
+
+    if let Some(gateway) = cfg
+        .gateway
+        .as_deref()
+        .map(str::trim)
+        .filter(|g| !g.is_empty())
+    {
+        let gateway =
+            parse_ipv4(gateway).ok_or_else(|| format!("`{gateway}` is not an IPv4 gateway"))?;
+        settings.insert("gateway", Value::from(dotted(gateway)));
+    }
+
+    // `dns` (`au`) rather than the newer `dns-data` (`as`): NM 1.40 and later accept both, older
+    // ones accept only this, and this daemon ships to boards that are not all the same vintage.
+    //
+    // The u32 is **native-endian**, not the big-endian value the dotted quad reads as. NM stores
+    // the address bytes in a `guint32` and hands `nm_inet4_ntop` a pointer to them, so the value
+    // has to have those bytes in memory: sending `0xC0A86E01` for 192.168.110.1 lands in the
+    // profile as `1.110.168.192`. Corrected on a board, against NM 1.52, after seeing exactly
+    // that.
+    let mut dns: Vec<u32> = Vec::new();
+    for entry in &cfg.dns {
+        let entry = entry.trim();
+        if entry.is_empty() {
+            continue;
+        }
+        let parsed =
+            parse_ipv4(entry).ok_or_else(|| format!("`{entry}` is not an IPv4 resolver"))?;
+        dns.push(u32::from_ne_bytes(parsed.to_be_bytes()));
+    }
+    if !dns.is_empty() {
+        settings.insert("dns", Value::from(dns));
+    }
+
+    Ok(settings)
+}
+
 #[async_trait]
 impl Net for NetworkManager {
     async fn status(&self) -> NetResult<proto::NetStatusResult> {
@@ -547,7 +735,12 @@ impl Net for NetworkManager {
         Ok(proto::NetScanResult { networks })
     }
 
-    async fn connect(&self, ssid: &str, psk: Option<&str>) -> NetResult<proto::ConnectResult> {
+    async fn connect(
+        &self,
+        ssid: &str,
+        psk: Option<&str>,
+        ipv4: Option<&proto::Ipv4Config>,
+    ) -> NetResult<proto::ConnectResult> {
         let Some(device_path) = self.wifi_device().await? else {
             return Ok(proto::ConnectResult::Failed {
                 reason: proto::ConnectFailure::Unsupported,
@@ -556,6 +749,22 @@ impl Net for NetworkManager {
                         .into(),
                 ),
             });
+        };
+
+        // 只有确认 NM 接管了 Wi-Fi，才停用 systemd-networkd 的 wlan 配置。旧静态配置会留下
+        // metric 0 的默认路由和旧 DNS，NM 的 DHCP 路由 metric 600 抢不过它：表面连上了新
+        // Wi-Fi，实际流量仍走旧网关，云端语音/更新全部超时。纯 netplan/networkd 的板子不能动。
+        disable_networkd_wlan_configs();
+
+        // 已保存的网络由 NM 记着密码。手机这次没带新密码时，下面会直接激活旧配置，
+        // 而不是删掉再用空密码重建——后者是「每次换网都要重新输密码」的根因。
+        let saved_profile = if psk.is_none() {
+            self.saved_connections(ssid)
+                .await
+                .ok()
+                .and_then(|paths| paths.into_iter().next())
+        } else {
+            None
         };
 
         // Refuse what we cannot do, before changing anything. An enterprise network needs a
@@ -582,7 +791,10 @@ impl Net for NetworkManager {
                         ),
                     });
                 }
-                if found.security != proto::Security::Open && psk.is_none() {
+                if found.security != proto::Security::Open
+                    && psk.is_none()
+                    && saved_profile.is_none()
+                {
                     return Ok(proto::ConnectResult::Failed {
                         reason: proto::ConnectFailure::Unsupported,
                         detail: Some("this network needs a passphrase".into()),
@@ -606,6 +818,30 @@ impl Net for NetworkManager {
             }
         }
 
+        // A fixed configuration is validated here, not by NetworkManager: NM takes the settings
+        // dictionary as gospel, writes it root-only, and autoconnects with it on every boot. A
+        // typo that NM stores would therefore survive the reboot that BLE is the only way out of.
+        // Refusing before the profile is replaced also leaves the robot on whatever it is using.
+        let static_v4 = match ipv4 {
+            None => None,
+            Some(cfg) => match static_ipv4(cfg) {
+                Ok(settings) => Some(settings),
+                Err(detail) => {
+                    return Ok(proto::ConnectResult::Failed {
+                        reason: proto::ConnectFailure::Unsupported,
+                        detail: Some(detail),
+                    });
+                }
+            },
+        };
+
+        // 只有「没带新密码 + 没要求改静态 IP」才复用旧配置；改密码或改固定 IP 仍走重建。
+        let reuse_saved = if static_v4.is_none() {
+            saved_profile
+        } else {
+            None
+        };
+
         // Replace any profile this SSID already has, rather than adding a second one.
         //
         // `AddAndActivateConnection` always *adds*, and NM allows two profiles with the same id. The
@@ -622,12 +858,45 @@ impl Net for NetworkManager {
         //
         // This disconnects the robot if that profile is the active one. Unavoidable: changing a key
         // means re-associating, and a client on BLE is unaffected by design.
-        match self.delete_saved(ssid).await {
-            Ok(0) => {}
-            Ok(n) => tracing::info!(ssid, replaced = n, "replacing saved profile(s)"),
-            // Not fatal. A stale profile is a problem for the *next* boot; refusing to connect at
-            // all is a problem right now, and a robot in a new place needs to get online.
-            Err(e) => tracing::warn!(ssid, error = %e, "could not remove the saved profile(s)"),
+        if reuse_saved.is_none() {
+            match self.delete_saved(ssid).await {
+                Ok(0) => {}
+                Ok(n) => tracing::info!(ssid, replaced = n, "replacing saved profile(s)"),
+                // Not fatal. A stale profile is a problem for the *next* boot; refusing to connect at
+                // all is a problem right now, and a robot in a new place needs to get online.
+                Err(e) => tracing::warn!(ssid, error = %e, "could not remove the saved profile(s)"),
+            }
+        }
+
+        // 等网卡从「上一个配置」里退干净，再开新的 activation。
+        //
+        // 不等就会撞上 NetworkManager 1.52 自己的一处崩溃：旧 activation 还在 deactivating 时
+        // 开始新的，`nm-l3cfg.c` 里 `_l3_acd_defend_type_to_nacd` 会拿一个还没初始化的 ACD
+        // defend type 去查表，default 分支是 `nm_assert(0)`，整个 NM 进程 ABRT。在板上复现过
+        // （删掉正在用的 profile → 立刻 add+activate），journal 里是
+        // `nm:ERROR:../src/core/nm-l3cfg.c:459: assertion failed`，随后 systemd 重启 NM，
+        // 客户端只看到一个 45 秒的 timeout。换配置本来就要断开，先等干净是免费的。
+        //
+        // 有上限而不死等：网卡真卡住时，让后面的 activation 自己去超时、报出原因。
+        if reuse_saved.is_none()
+            && let Ok(proxy) = DeviceProxy::builder(&self.bus)
+                .path(&device_path)
+                .map_err(bus_err)?
+                .build()
+                .await
+        {
+            let deadline = tokio::time::Instant::now() + DISCONNECT_TIMEOUT;
+            loop {
+                let state = proxy.state().await.unwrap_or(ids::STATE_DISCONNECTED);
+                if state == ids::STATE_DISCONNECTED || state == ids::STATE_UNAVAILABLE {
+                    break;
+                }
+                if tokio::time::Instant::now() >= deadline {
+                    tracing::warn!(ssid, state, "device still busy; activating anyway");
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(100)).await;
+            }
         }
 
         let manager = ManagerProxy::new(&self.bus).await.map_err(bus_err)?;
@@ -657,6 +926,13 @@ impl Net for NetworkManager {
             settings.insert("802-11-wireless-security", security);
         }
 
+        // Static addressing lives in the profile with everything else, so `autoconnect` keeps the
+        // robot on the address it was provisioned with — no client, no BLE session, no DHCP lease
+        // needed for the robot to come back where the client expects it.
+        if let Some(ipv4_settings) = static_v4 {
+            settings.insert("ipv4", ipv4_settings);
+        }
+
         let root = zbus::zvariant::ObjectPath::try_from("/").map_err(bus_err)?;
         let device = zbus::zvariant::ObjectPath::try_from(device_path.as_str()).map_err(bus_err)?;
 
@@ -673,17 +949,31 @@ impl Net for NetworkManager {
             .await
             .map_err(bus_err)?;
 
-        let (added, activation) = match manager
-            .add_and_activate_connection(settings, &device, &root)
-            .await
-        {
-            Ok(paths) => paths,
-            Err(e) => {
-                return Ok(proto::ConnectResult::Failed {
-                    reason: proto::ConnectFailure::Other,
-                    detail: Some(format!("{e}")),
-                });
+        let (added, activation) = match &reuse_saved {
+            Some(path) => {
+                tracing::info!(ssid, profile = %path, "activating saved profile");
+                match manager.activate_connection(path, &device, &root).await {
+                    Ok(activation) => (path.clone(), activation),
+                    Err(e) => {
+                        return Ok(proto::ConnectResult::Failed {
+                            reason: proto::ConnectFailure::Other,
+                            detail: Some(format!("{e}")),
+                        });
+                    }
+                }
             }
+            None => match manager
+                .add_and_activate_connection(settings, &device, &root)
+                .await
+            {
+                Ok(paths) => paths,
+                Err(e) => {
+                    return Ok(proto::ConnectResult::Failed {
+                        reason: proto::ConnectFailure::Other,
+                        detail: Some(format!("{e}")),
+                    });
+                }
+            },
         };
 
         // NM returns as soon as activation *starts*, so the outcome has to be waited for. This
@@ -711,6 +1001,10 @@ impl Net for NetworkManager {
             let state = active.state().await.unwrap_or(ids::ACTIVE_DEACTIVATED);
 
             if state == ids::ACTIVE_ACTIVATED {
+                // 新连接已经拿到地址；把旧的否定缓存清掉，换网后第一次解析立即走新 DNS。
+                let _ = std::process::Command::new("resolvectl")
+                    .arg("flush-caches")
+                    .status();
                 let status = self.status().await?;
                 return Ok(proto::ConnectResult::Connected {
                     // The requested SSID, not whatever `status` reports. They agree here by
@@ -740,13 +1034,16 @@ impl Net for NetworkManager {
                 // when the activation fails, so a mistyped passphrase would otherwise leave a saved
                 // profile that autoconnect retries forever — and leave `net.status` claiming the
                 // network is `saved`.
-                if let Ok(connection) = ConnectionProxy::builder(&self.bus)
-                    .path(&added)
-                    .map_err(bus_err)?
-                    .build()
-                    .await
-                {
-                    let _ = connection.delete().await;
+                // 复用的旧配置失败时不要删：保留它，UI 会弹密码框；用户输入新密码后走重建路径。
+                if reuse_saved.is_none() {
+                    if let Ok(connection) = ConnectionProxy::builder(&self.bus)
+                        .path(&added)
+                        .map_err(bus_err)?
+                        .build()
+                        .await
+                    {
+                        let _ = connection.delete().await;
+                    }
                 }
 
                 return Ok(proto::ConnectResult::Failed {
@@ -843,6 +1140,131 @@ mod tests {
         );
     }
 
+    /// Strict parsing is the difference between "one failed call" and "a profile that boots the
+    /// robot onto an address nobody is looking for".
+    #[test]
+    fn addresses_parse_strictly() {
+        assert_eq!(parse_ipv4("192.168.110.50"), Some(0xC0A8_6E32));
+        assert_eq!(parse_ipv4(" 0.0.0.0 "), Some(0));
+        assert_eq!(dotted(0xC0A8_6E32), "192.168.110.50");
+
+        for bad in [
+            "192.168.110",
+            "192.168.110.50.1",
+            "192.168.110.256",
+            "192.168..1",
+            "192.168.110.-1",
+            "192.168.110.1o",
+            "",
+        ] {
+            assert_eq!(parse_ipv4(bad), None, "{bad} should not parse");
+        }
+    }
+
+    /// The `ipv4` settings NM is handed, and the refusals that keep a typo out of a saved profile.
+    #[test]
+    fn a_fixed_configuration_becomes_nm_settings() {
+        let cfg = proto::Ipv4Config {
+            address: "192.168.110.50".into(),
+            prefix: 24,
+            gateway: Some("192.168.110.001".into()),
+            dns: vec!["192.168.110.1".into(), " ".into()],
+        };
+        let settings = static_ipv4(&cfg).unwrap();
+        assert_eq!(settings.get("method").unwrap(), &Value::from("manual"));
+        assert_eq!(
+            settings.get("gateway").unwrap(),
+            &Value::from("192.168.110.1"),
+            "a gateway is normalised, not echoed"
+        );
+        assert!(
+            settings.contains_key("dns"),
+            "the blank resolver is dropped"
+        );
+
+        // The signature is the test. `aau` here — the older `addresses` shape, which is what a
+        // reasonable person reaches for — makes NM reject the *entire* settings dictionary and
+        // answer from the device with "a 'wireless' setting is required if no AP path was
+        // given", which reads like a bug in the wifi half of this function and is not.
+        let address_data = settings.get("address-data").unwrap();
+        assert_eq!(address_data.value_signature().to_string(), "aa{sv}");
+        let mut expected: HashMap<&str, Value<'_>> = HashMap::new();
+        expected.insert("address", Value::from("192.168.110.50"));
+        // The prefix is a uint32, not a string NM would have to parse.
+        expected.insert("prefix", Value::from(24u32));
+        assert_eq!(address_data, &Value::from(vec![expected]));
+
+        // No gateway and no DNS is a link with no router, which is legal — just an address.
+        let bare = proto::Ipv4Config {
+            address: "10.0.0.2".into(),
+            prefix: 8,
+            gateway: None,
+            dns: Vec::new(),
+        };
+        let settings = static_ipv4(&bare).unwrap();
+        assert!(!settings.contains_key("gateway"));
+        assert!(!settings.contains_key("dns"));
+
+        // A resolver is sent native-endian, so that the value's *memory* is the address: NM
+        // prints the u32 through `inet4_ntop`, and the big-endian integer comes out reversed
+        // (`1.110.168.192`). Pinned because that bug is invisible until the profile is read back.
+        let dns = static_ipv4(&proto::Ipv4Config {
+            address: "192.168.110.50".into(),
+            prefix: 24,
+            gateway: None,
+            dns: vec!["192.168.110.1".into()],
+        })
+        .unwrap();
+        assert_eq!(
+            dns.get("dns").unwrap(),
+            &Value::from(vec![u32::from_ne_bytes([192, 168, 110, 1])])
+        );
+
+        // Every one of these is refused with a message a client can act on, before the profile
+        // currently in use is replaced.
+        let broken = [
+            (
+                proto::Ipv4Config {
+                    address: "192.168.110.300".into(),
+                    ..bare.clone()
+                },
+                "address",
+            ),
+            (
+                proto::Ipv4Config {
+                    prefix: 0,
+                    ..bare.clone()
+                },
+                "prefix",
+            ),
+            (
+                proto::Ipv4Config {
+                    prefix: 33,
+                    ..bare.clone()
+                },
+                "prefix",
+            ),
+            (
+                proto::Ipv4Config {
+                    gateway: Some("192.168.110".into()),
+                    ..bare.clone()
+                },
+                "gateway",
+            ),
+            (
+                proto::Ipv4Config {
+                    dns: vec!["name.local".into()],
+                    ..bare.clone()
+                },
+                "resolver",
+            ),
+        ];
+        for (cfg, needle) in broken {
+            let err = static_ipv4(&cfg).unwrap_err();
+            assert!(err.contains(needle), "{err} should mention {needle}");
+        }
+    }
+
     /// The reason mapping is why NetworkManager was chosen over netplan, so the one that matters
     /// most is pinned: a rejected key must be `BadKey` and nothing else.
     #[test]
@@ -867,5 +1289,47 @@ mod tests {
             failure_of(ids::STATE_FAILED, 999).0,
             proto::ConnectFailure::Other
         );
+    }
+
+    #[test]
+    fn networkd_wlan_match_is_narrow() {
+        assert!(matches_wlan("[Match]\nName=wlan0\n"));
+        assert!(matches_wlan("[Match]\nName=wl*\n"));
+        assert!(matches_wlan("[Match]\nName=eth0 wlan0\n"));
+        assert!(!matches_wlan("[Match]\nName=eth0\n"));
+        assert!(!matches_wlan("[Network]\nAddress=192.168.110.240/23\n"));
+        // Name= outside [Match] must not count.
+        assert!(!matches_wlan("[Network]\nName=wlan0\n"));
+    }
+
+    #[test]
+    fn disables_only_wlan_network_files() {
+        let dir = std::env::temp_dir().join(format!("configd-net-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("25-wlan0.network"),
+            "[Match]\nName=wlan0\n\n[Network]\nAddress=192.168.110.240/23\nGateway=192.168.110.1\n",
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("20-eth.network"),
+            "[Match]\nName=eth0\n\n[Network]\nDHCP=yes\n",
+        )
+        .unwrap();
+
+        assert_eq!(disable_networkd_wlan_in(&dir), 1);
+        assert!(!dir.join("25-wlan0.network").exists());
+        let disabled = dir.join("25-wlan0.network.duck-disabled");
+        assert!(disabled.exists());
+        assert!(
+            std::fs::read_to_string(&disabled)
+                .unwrap()
+                .contains("192.168.110.240")
+        );
+        assert!(dir.join("20-eth.network").exists());
+        // Idempotent: nothing left to disable.
+        assert_eq!(disable_networkd_wlan_in(&dir), 0);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

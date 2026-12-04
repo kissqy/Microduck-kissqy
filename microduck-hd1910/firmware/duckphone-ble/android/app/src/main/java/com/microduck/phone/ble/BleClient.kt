@@ -9,14 +9,12 @@ import android.bluetooth.BluetoothGattDescriptor
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.bluetooth.le.ScanCallback
-import android.bluetooth.le.ScanFilter
 import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.Context
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.os.ParcelUuid
 import java.util.UUID
 
 /**
@@ -98,6 +96,9 @@ class BleClient(private val context: Context, private val listener: Listener) {
     private val scanCallback = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult) {
             val record = result.scanRecord
+            // 扫描不带过滤（见 `startScan`），这里按服务 UUID 认出机器人。
+            val uuids = record?.serviceUuids?.map { it.uuid } ?: emptyList()
+            if (SERVICE_UUID !in uuids) return
             val ipv4 = record?.getManufacturerSpecificData(COMPANY_ID)?.let(::decodeIpv4)
             val name = record?.deviceName ?: result.device.name ?: ""
             listener.onScan(name, result.device.address, result.rssi, ipv4)
@@ -116,14 +117,13 @@ class BleClient(private val context: Context, private val listener: Listener) {
             emitLink("down", "这台设备没有 BLE")
             return
         }
-        val filters = listOf(
-            ScanFilter.Builder().setServiceUuid(ParcelUuid(SERVICE_UUID)).build(),
-        )
         val settings = ScanSettings.Builder()
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build()
         scanning = true
-        scanner.startScan(filters, settings, scanCallback)
+        // 不过滤：部分机型（实测华为 HarmonyOS）在按服务 UUID 过滤时收不到机器人同时发出的
+        // 扩展广播，回调一次都不进；拿到结果再按 SERVICE_UUID 自己筛。
+        scanner.startScan(null, settings, scanCallback)
         main.postDelayed({ stopScan() }, seconds * 1000)
     }
 

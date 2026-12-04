@@ -132,7 +132,7 @@ graph TB
 
 | 参数 | 选择 | 原因 |
 | --- | --- | --- |
-| 扫描 | 按 Service UUID 过滤 | 不依赖名字；同时解析广播 IPv4 |
+| 扫描 | 不带过滤器，收到结果后按 Service UUID 自筛 | 华为 HarmonyOS 在按 UUID 过滤时收不到机器人同时发出的扩展广播（2026-12-04 实测）；自筛仍不依赖名字，同时解析广播 IPv4 |
 | 连接 | `connectGatt(TRANSPORT_LE)` + `requestConnectionPriority(HIGH)` | 降低连接间隔 |
 | MTU | `requestMtu(517)` | 控制帧一包发完；状态帧 1–2 包 |
 | 写方式 | **控制用 `WRITE_TYPE_NO_RESPONSE`**；命令请求可用有应答写 | 实测有应答 541 ms/帧，无应答 3 ms/帧 |

@@ -90,9 +90,11 @@
   <div class="foot">
     停住驾驶前不要离开本页。连接后进入驾驶页；返回键回到这里重新选机器人。<br>
     找不到机器人：确认它已上电、<code>systemctl is-active btd</code> 为 active，并已授予本 App 的蓝牙权限。
+    <div id="appVersion" style="margin-top:8px;font-size:11px;color:#8b95a5"></div>
   </div>
 
 <script src="ble-bridge.js"></script>
+<script src="version.js"></script>
 <script>
 (function () {
   var listEl = document.getElementById('list');

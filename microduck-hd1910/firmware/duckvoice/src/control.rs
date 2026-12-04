@@ -81,18 +81,26 @@ impl Control {
     pub fn new(config: Config) -> Self {
         let saved = state::load(&config.state_path);
         Self {
-            config,
             inner: Mutex::new(Inner {
-                enabled: saved.enabled,
+                // 开机偏好只决定“开局怎么打招呼”，不决定麦克风开不开：偏好为“只播启动音”时
+                // 仍然要能听唤醒词，否则机器人就彻底不听人说话了（2026-12-04 实机踩到）。
+                // 上次退出时用户显式关掉语音（`set enabled=false`）则保持关闭。
+                enabled: saved.enabled || config.startup_interactive,
                 onboarded: saved.onboarded,
                 generation: 0,
             }),
+            config,
             started: Instant::now(),
         }
     }
 
     pub fn config(&self) -> &Config {
         &self.config
+    }
+
+    /// 开机是否要播放唤醒提示音并直接开始对话；只影响开局，不影响唤醒词监听。
+    pub fn startup_interactive(&self) -> bool {
+        self.config.startup_interactive
     }
 
     pub fn status(&self) -> Status {
@@ -275,6 +283,19 @@ mod tests {
     use crate::config::{AsrConfig, LlmConfig, RealtimeConfig, TtsConfig};
 
     fn control() -> Control {
+        control_with(false)
+    }
+
+    fn control_with(startup_interactive: bool) -> Control {
+        build(startup_interactive, None)
+    }
+
+    /// 预置上次退出时的语音开关，用来区分“从没开过”和“开过、只是开机偏好为启动音”。
+    fn control_seeded(startup_interactive: bool, saved_enabled: bool) -> Control {
+        build(startup_interactive, Some(saved_enabled))
+    }
+
+    fn build(startup_interactive: bool, saved_enabled: Option<bool>) -> Control {
         use std::sync::atomic::{AtomicU64, Ordering};
         static NEXT: AtomicU64 = AtomicU64::new(0);
         let unique = NEXT.fetch_add(1, Ordering::Relaxed);
@@ -283,10 +304,18 @@ mod tests {
             std::process::id()
         ));
         let _ = std::fs::create_dir_all(&dir);
+        if let Some(enabled) = saved_enabled {
+            std::fs::write(
+                dir.join("state.json"),
+                format!(r#"{{"enabled":{enabled},"onboarded":true}}"#),
+            )
+            .unwrap();
+        }
         Control::new(Config {
             env_path: dir.join("env"),
             socket_path: dir.join("control.sock"),
             state_path: dir.join("state.json"),
+            startup_interactive,
             tts: TtsConfig {
                 api_key: String::new(),
                 resource_id: "seed-tts-2.0".into(),
@@ -368,5 +397,22 @@ mod tests {
         let reply = control().process("not json");
         assert!(!reply.ok);
         assert!(reply.error.unwrap().starts_with("invalid request"));
+    }
+
+    #[test]
+    fn the_startup_preference_opens_the_microphone() {
+        let control = control_with(true);
+        let status = control.status();
+        assert!(status.enabled);
+        assert!(control.startup_interactive());
+        assert_eq!(status.phase, "idle");
+    }
+
+    /// 偏好为“只播启动音”时麦克风仍然要开：唤醒词不能因为开机偏好而失效。
+    #[test]
+    fn the_greeting_preference_keeps_the_wake_word_listening() {
+        let control = control_seeded(false, true);
+        assert!(!control.startup_interactive());
+        assert!(control.status().enabled);
     }
 }

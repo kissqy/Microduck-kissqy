@@ -456,7 +456,19 @@ pub const JSONRPC_VERSION: &str = "2.0";
 /// the frame it saw before — and bumps for the reason the constant exists: a `btd` from before this
 /// release refuses `robot.action`, and the phone app must be able to tell that old robot from one
 /// it can drive.
-pub const API_VERSION: u32 = 42;
+///
+/// # v43 — the boot voice preference
+///
+/// `system.voiceStartup` reads and `system.setVoiceStartup` writes one preference: whether a boot
+/// opens the interactive voice (and plays its wake cue) or keeps the older greeting sound. It is
+/// stored by `configd` and read by `robotd` and `duckvoice` at start, which is why it lives in the
+/// protocol rather than in either daemon's own config: both need the same answer before either has
+/// a client to ask.
+///
+/// Bumps for the reason the constant exists: a `btd` from before this release refuses both
+/// methods, and the phone app must be able to tell that old robot from one whose boot voice it can
+/// configure.
+pub const API_VERSION: u32 = 43;
 
 /// The observation width every policy this robot family runs is built against.
 ///
@@ -879,6 +891,10 @@ pub mod method {
     pub const SYSTEM_PAIRING_PIN: &str = "system.pairingPin";
     /// Set the Bluetooth pairing PIN.
     pub const SYSTEM_SET_PAIRING_PIN: &str = "system.setPairingPin";
+    /// Whether a boot opens the interactive voice instead of the older greeting sound. (v43)
+    pub const SYSTEM_VOICE_STARTUP: &str = "system.voiceStartup";
+    /// Set that boot preference. (v43)
+    pub const SYSTEM_SET_VOICE_STARTUP: &str = "system.setVoiceStartup";
     /// Prove knowledge of the pairing PIN. Answered by the transport, not by a service.
     pub const SYSTEM_AUTHENTICATE: &str = "system.authenticate";
 
@@ -1144,6 +1160,9 @@ pub enum Call {
     /// table has a test saying so.
     SystemPairingPin,
     SystemSetPairingPin(SetPairingPinParams),
+    /// Whether boot opens the interactive voice; see [`method::SYSTEM_VOICE_STARTUP`]. (v43)
+    SystemVoiceStartup,
+    SystemSetVoiceStartup(SetVoiceStartupParams),
     /// Prove knowledge of the robot's pairing PIN.
     ///
     /// Answered by the **transport** rather than by any service, which makes it unlike every
@@ -1287,6 +1306,8 @@ impl Call {
             Call::SystemServiceAction(_) => method::SYSTEM_SERVICE_ACTION,
             Call::SystemPairingPin => method::SYSTEM_PAIRING_PIN,
             Call::SystemSetPairingPin(_) => method::SYSTEM_SET_PAIRING_PIN,
+            Call::SystemVoiceStartup => method::SYSTEM_VOICE_STARTUP,
+            Call::SystemSetVoiceStartup(_) => method::SYSTEM_SET_VOICE_STARTUP,
             Call::SystemAuthenticate(_) => method::SYSTEM_AUTHENTICATE,
             Call::PadStatus => method::PAD_STATUS,
             Call::PadPair(_) => method::PAD_PAIR,
@@ -1325,6 +1346,8 @@ impl Call {
                 // flag, so leaving it off would let any socket peer stop `padd`.
                 | Call::SystemServiceAction(_)
                 | Call::SystemSetPairingPin(_)
+                // The boot voice preference changes what the robot does on every later start.
+                | Call::SystemSetVoiceStartup(_)
                 // Powering the machine off is at least as disruptive as rebooting it.
                 | Call::RobotShutdown
                 // Bonding a pad to this robot changes what may drive it, which is the most
@@ -1466,6 +1489,8 @@ impl Call {
             | Call::SystemReboot
             | Call::SystemPairingPin
             | Call::SystemSetPairingPin(_)
+            | Call::SystemVoiceStartup
+            | Call::SystemSetVoiceStartup(_)
             | Call::PadStatus
             | Call::PadForget(_) => (Config, Prompt),
 
@@ -1578,6 +1603,7 @@ impl Call {
             Call::SystemSetName(p) => encode(p),
             Call::SystemServiceAction(p) => encode(p),
             Call::SystemSetPairingPin(p) => encode(p),
+            Call::SystemSetVoiceStartup(p) => encode(p),
             Call::SystemAuthenticate(p) => encode(p),
             Call::PadPair(p) => encode(p),
             Call::PadForget(p) => encode(p),
@@ -1608,6 +1634,7 @@ impl Call {
             | Call::SystemServices
             | Call::SystemReboot
             | Call::SystemPairingPin
+            | Call::SystemVoiceStartup
             | Call::PadStatus
             | Call::PadBindings
             | Call::RobotSkills
@@ -1699,6 +1726,8 @@ impl Call {
             method::SYSTEM_SERVICE_ACTION => Call::SystemServiceAction(decode(params)?),
             method::SYSTEM_PAIRING_PIN => Call::SystemPairingPin,
             method::SYSTEM_SET_PAIRING_PIN => Call::SystemSetPairingPin(decode(params)?),
+            method::SYSTEM_VOICE_STARTUP => Call::SystemVoiceStartup,
+            method::SYSTEM_SET_VOICE_STARTUP => Call::SystemSetVoiceStartup(decode(params)?),
             method::SYSTEM_AUTHENTICATE => Call::SystemAuthenticate(decode(params)?),
             method::PAD_STATUS => Call::PadStatus,
             // The only method here whose parameters are *all* optional, so an absent `params`
@@ -1900,6 +1929,10 @@ pub mod test_support {
             Call::SystemPairingPin,
             Call::SystemSetPairingPin(SetPairingPinParams {
                 pin: "042042".into(),
+            }),
+            Call::SystemVoiceStartup,
+            Call::SystemSetVoiceStartup(SetVoiceStartupParams {
+                interactive: true,
             }),
             Call::SystemAuthenticate(AuthenticateParams {
                 pin: "000000".into(),
@@ -3291,6 +3324,17 @@ pub struct SetPairingPinParams {
     pub pin: String,
 }
 
+/// Set whether a boot opens the interactive voice.
+///
+/// `true` means the boot enters the interactive voice directly and plays its wake cue; `false`
+/// means it stays out of the microphone and plays the older greeting sound instead. Stored by
+/// `configd` and read by `robotd` and `duckvoice` before either has a client to ask.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SetVoiceStartupParams {
+    pub interactive: bool,
+}
+
 // ── pad.* parameters ─────────────────────────────────────────────────────────
 
 /// Pair the gamepad that is in pairing mode now.
@@ -4426,6 +4470,13 @@ pub struct PairingPinResult {
     /// authorises nothing, because everyone in radio range knows it, and every client should be
     /// able to say so without hardcoding the value.
     pub is_default: bool,
+}
+
+/// Answer to [`Call::SystemVoiceStartup`] and [`Call::SystemSetVoiceStartup`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct VoiceStartupResult {
+    /// Whether a boot opens the interactive voice.
+    pub interactive: bool,
 }
 
 /// Answer to [`Call::SystemReboot`].
@@ -5900,7 +5951,7 @@ mod tests {
     fn every_call_covers_every_variant() {
         assert_eq!(
             every_call().len(),
-            70,
+            72,
             "a Call variant was added or removed — update every_call() and this count"
         );
     }
@@ -6155,6 +6206,9 @@ mod tests {
                 // gates on this flag, so leaving it off would let any socket peer stop `padd`.
                 method::SYSTEM_SERVICE_ACTION,
                 method::SYSTEM_SET_PAIRING_PIN,
+                // The boot voice preference decides what every later start sounds like, so it is
+                // on this list. `system.voiceStartup` reads it and is not.
+                method::SYSTEM_SET_VOICE_STARTUP,
                 // Bonding a pad decides what may drive this robot. `pad.status` must stay off this
                 // list: reading which pads are paired is exactly the kind of inspection support
                 // needs on a robot it is not allowed to reconfigure.

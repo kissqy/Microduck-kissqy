@@ -4,6 +4,7 @@ mod commands;
 mod config;
 mod control;
 mod dialog;
+mod errors;
 mod llm;
 mod motion;
 mod protocol;
@@ -103,6 +104,11 @@ enum SelftestTarget {
         #[arg(long, default_value_t = 180)]
         max_seconds: u64,
     },
+    /// 播放某类错误的本地提示音（network/auth/audio/time/cloud）
+    Error {
+        #[arg(long, default_value = "network")]
+        kind: String,
+    },
     /// 把一句话合成成 16k 单声道 wav，作自测注入语料
     #[command(name = "tts-file")]
     TtsFile {
@@ -164,6 +170,9 @@ async fn main() -> Result<()> {
         Command::Selftest {
             target: SelftestTarget::Motion,
         } => selftest_motion(),
+        Command::Selftest {
+            target: SelftestTarget::Error { kind },
+        } => selftest_error(&kind),
         Command::Selftest {
             target:
                 SelftestTarget::TtsFile {
@@ -332,6 +341,23 @@ fn join(values: &[String]) -> String {
     } else {
         values.join(",")
     }
+}
+
+fn selftest_error(kind: &str) -> Result<()> {
+    let kind = match kind {
+        "network" => errors::ErrorKind::Network,
+        "auth" => errors::ErrorKind::Auth,
+        "audio" => errors::ErrorKind::Audio,
+        "time" => errors::ErrorKind::Time,
+        "cloud" => errors::ErrorKind::Cloud,
+        other => anyhow::bail!(
+            "unknown error kind {other}; expected network|auth|audio|time|cloud"
+        ),
+    };
+    println!("playing {kind:?} ...");
+    let played = errors::ErrorPrompts::new().play(kind);
+    println!("played={played}");
+    Ok(())
 }
 
 fn selftest_wake(path: &std::path::Path) -> Result<()> {

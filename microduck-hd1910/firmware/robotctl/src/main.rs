@@ -465,6 +465,20 @@ enum SystemCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Read or set whether a boot opens the interactive voice.
+    ///
+    /// With no flag it prints the stored preference; `--on` sets it, `--off` clears it. Takes
+    /// effect at the next start of `robotd`/`duckvoice`, not now.
+    VoiceStartup {
+        /// Boot into the interactive voice (microphone open, wake cue played).
+        #[arg(long, conflicts_with = "off")]
+        on: bool,
+        /// Boot without the microphone, playing the older greeting sound instead.
+        #[arg(long)]
+        off: bool,
+        #[arg(long)]
+        json: bool,
+    },
     /// Reboot, cleanly, through systemd.
     Reboot {
         /// Reboot without asking.
@@ -3113,6 +3127,14 @@ fn run_system(socket: &Path, command: SystemCommand) -> Result<(), Failure> {
             proto::Call::SystemSetPairingPin(proto::SetPairingPinParams { pin: pin.clone() }),
             *json,
         ),
+        SystemCommand::VoiceStartup { on, off, json } => (
+            if *on || *off {
+                proto::Call::SystemSetVoiceStartup(proto::SetVoiceStartupParams { interactive: *on })
+            } else {
+                proto::Call::SystemVoiceStartup
+            },
+            *json,
+        ),
         SystemCommand::Reboot { json, .. } => (proto::Call::SystemReboot, *json),
     };
 
@@ -3161,6 +3183,18 @@ fn run_system(socket: &Path, command: SystemCommand) -> Result<(), Failure> {
                      knows it. Set a per-robot PIN:  sudo robotctl system set-pin <6 digits>"
                 );
             }
+        }
+        SystemCommand::VoiceStartup { .. } => {
+            let preference: proto::VoiceStartupResult = decode(&result)?;
+            println!(
+                "boot voice  {}",
+                if preference.interactive {
+                    "interactive (wake cue)"
+                } else {
+                    "greeting sound"
+                }
+            );
+            println!("takes effect at the next start of robotd and duckvoice");
         }
         SystemCommand::Reboot { .. } => {
             let reboot: proto::RebootResult = decode(&result)?;
@@ -3973,9 +4007,6 @@ fn run_policy_skill(
         unwind_s: unwind
             .or_else(|| from_manifest.as_ref().and_then(|m| m.unwind_s))
             .unwrap_or(0.0),
-        // The march schedule is not in a manifest encoding yet; a robot adopting it writes
-        // the `phase` table by hand (or through `robot.setSkill`, which preserves it).
-        phase: None,
         params: robotd_params::SkillOverrides {
             action_scale: from_manifest.as_ref().and_then(|m| m.action_scale),
             ..Default::default()

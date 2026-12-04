@@ -405,6 +405,7 @@ graph LR
 | --- | --- |
 | `duckphone-ble/android/` | Kotlin 工程：`MainActivity`、`BleClient`、`RobotLink`、`JsBridge` |
 | `duckphone-ble/assets/duckphone/` | 从原版**单向复制**的页面 + 新增 `ble-bridge.js` |
+| `duckphone-ble/assets/ble-voice.html` | BLE 专属「开机语音」页；驾驶页链路条「语音启动 ›」进入，读写 `system.voiceStartup` |
 | `duckphone-ble/tools/sync-web.sh` | 从原版单向复制基线，不回写 |
 | `duckphone-ble/README.md` | 工程说明、构建、安装 |
 | 不改 | `firmware/duckphone/`、`firmware/console/static/` |

@@ -2,6 +2,7 @@ use crate::asr::{Asr, FakeAsr, FlashAsr};
 use crate::audio::{self, AudioLock, Source};
 use crate::commands;
 use crate::control::Control;
+use crate::errors;
 use crate::llm::{ArkLlm, FakeLlm, Llm};
 use crate::motion::Motion;
 use crate::realtime::RealtimeConfig;
@@ -18,8 +19,6 @@ use tracing::{info, warn};
 
 const GREETING: &str =
     "小悠悠上线啦～喊我『小悠悠』、『小悠小悠』、『你好小悠』或『小悠你好』，就能跟我说话啦。";
-const ASR_FALLBACK: &str = "我没听清，再说一次？";
-const LLM_FALLBACK: &str = "我脑子卡了一下，等会儿再问我吧";
 const DEFAULT_CUE: &str = "/home/duck/duckvoice/prompts/wake.wav";
 const DEFAULT_BYE: &str = "/home/duck/duckvoice/prompts/bye.wav";
 
@@ -59,6 +58,7 @@ pub struct Engine {
     asr: Box<dyn Asr>,
     llm: Box<dyn Llm>,
     tts: Option<Box<dyn Tts>>,
+    error_prompts: errors::ErrorPrompts,
     wake: Option<Arc<WakeWord>>,
     realtime: Option<RealtimeConfig>,
     motion: Option<Arc<Motion>>,
@@ -70,6 +70,8 @@ pub struct Engine {
     suppress_until: Option<Instant>,
     audio_lock: Option<AudioLock>,
     greeted: bool,
+    /// 开机时是否还要补播一次唤醒提示音；只在进程启动后播一次。
+    startup_cue_pending: bool,
     level_peak: u16,
     level_frames: usize,
 }
@@ -136,12 +138,16 @@ impl Engine {
             None
         };
         info!(motion = motion.is_some(), "motion backend selected");
+        // 开机即交互：偏好开启且引擎在监听时才播唤醒提示音并直接开始对话；
+        // 偏好关闭时只开麦等唤醒词，由 robotd 播旧的启动音。
+        let startup_cue_pending = control.startup_interactive() && control.status().enabled;
         Ok(Self {
             control,
             source: None,
             asr,
             llm,
             tts,
+            error_prompts: errors::ErrorPrompts::new(),
             wake,
             realtime,
             motion,
@@ -153,6 +159,7 @@ impl Engine {
             suppress_until: None,
             audio_lock: None,
             greeted: false,
+            startup_cue_pending,
             level_peak: 0,
             level_frames: 0,
         })
@@ -174,11 +181,14 @@ impl Engine {
                 }
                 self.audio_lock = None;
                 self.greeted = false;
+                self.startup_cue_pending = false;
                 std::thread::sleep(Duration::from_millis(100));
                 continue;
             }
             if status.first_run && !self.greeted {
                 self.greeted = true;
+                // 首次开机的问候已经报了“我上线了”，不要再补唤醒提示音。
+                self.startup_cue_pending = false;
                 self.greet();
             }
             if self.source.is_none() {
@@ -189,6 +199,7 @@ impl Engine {
                     }
                     Err(error) => {
                         warn!(%error, "cannot open audio; retrying");
+                        self.play_error(errors::ErrorKind::Audio);
                         std::thread::sleep(Duration::from_secs(1));
                         continue;
                     }
@@ -198,6 +209,25 @@ impl Engine {
                 self.generation = status.generation;
                 self.reset();
                 info!(generation = status.generation, state = "idle", "round reset");
+            }
+            // 开机提示音：一次，音频打开之后。`play_wake_prompt` 会先放掉麦克风，下一轮再打开。
+            // 播完要和真唤醒一样进入会话，否则用户听到提示音后说话只会被当成非唤醒词丢掉。
+            if self.startup_cue_pending {
+                self.startup_cue_pending = false;
+                info!("interactive boot; playing the wake cue");
+                self.ensure_audio_lock();
+                self.play_wake_prompt();
+                if self.realtime.is_some() {
+                    self.run_realtime();
+                    self.reset();
+                    self.audio_lock = None;
+                    continue;
+                }
+                self.phase = Phase::Listening;
+                self.listen_started = Some(Instant::now());
+                self.vad.reset();
+                self.suppress_until = Some(Instant::now() + Duration::from_millis(200));
+                continue;
             }
             if self.phase == Phase::Listening && !self.vad.is_speaking() {
                 if let Some(started) = self.listen_started {
@@ -256,12 +286,14 @@ impl Engine {
                     // 采集进程退出：丢掉旧音源重建，不要让主循环空转而没有声音。
                     warn!("microphone stream ended; reopening");
                     self.source = None;
+                    self.play_error(errors::ErrorKind::Audio);
                     std::thread::sleep(Duration::from_millis(200));
                     continue;
                 }
                 Err(error) => {
                     warn!(%error, "audio read failed; reopening");
                     self.source = None;
+                    self.play_error(errors::ErrorKind::Audio);
                     std::thread::sleep(Duration::from_millis(200));
                     continue;
                 }
@@ -336,19 +368,8 @@ impl Engine {
             Ok(text) => text,
             Err(error) => {
                 warn!(%error, "asr failed");
-                info!(state = "speaking", "asr fallback");
-                // 有 TTS 就用话术告知，否则用提示音；两条路都保证能回待机。
-                if self.tts.is_some() {
-                    self.pause_input();
-                    let control = self.control.clone();
-                    let cancel = || {
-                        let status = control.status();
-                        status.generation != generation || !status.enabled
-                    };
-                    self.speak(ASR_FALLBACK, &cancel);
-                } else {
-                    let _ = audio::play_tone(440.0, 150);
-                }
+                let kind = errors::classify(&error);
+                self.play_error(kind);
                 return Ok(());
             }
         };
@@ -390,11 +411,13 @@ impl Engine {
         }
         info!(state = "thinking", "llm");
         let started = Instant::now();
-        let (reply, llm_failed) = match self.llm.reply(&question) {
-            Ok(reply) => (reply, false),
+        let reply = match self.llm.reply(&question) {
+            Ok(reply) => reply,
             Err(error) => {
                 warn!(%error, "llm failed");
-                (LLM_FALLBACK.to_string(), true)
+                let kind = errors::classify(&error);
+                self.play_error(kind);
+                return Ok(());
             }
         };
         let llm_ms = started.elapsed().as_millis() as u64;
@@ -405,7 +428,6 @@ impl Engine {
                 state = "thinking",
                 ms = llm_ms,
                 chars = reply.chars().count(),
-                failed = llm_failed,
                 "llm ok"
             );
         }
@@ -460,7 +482,7 @@ impl Engine {
             Ok(source) => source,
             Err(error) => {
                 warn!(%error, "cannot open audio for realtime");
-                let _ = audio::play_tone(330.0, 160);
+                self.play_error(errors::ErrorKind::Audio);
                 return;
             }
         };
@@ -486,14 +508,24 @@ impl Engine {
                 info!(?reason, state = "idle", "realtime session ended");
                 if reason.is_normal() {
                     self.play_bye();
+                } else if let session::EndReason::Failed(message) = &reason {
+                    let kind = errors::classify_text(message);
+                    self.play_error(kind);
                 }
             }
             Err(error) => {
                 warn!(%error, "realtime session failed");
-                let _ = audio::play_tone(330.0, 160);
+                let kind = errors::classify(&error);
+                self.play_error(kind);
             }
         }
         // 不再 suspend 声卡：待机监听也走 aec_source，挂起后反而采不到音。
+    }
+
+    /// 语音不可用时播一段本地错误提示；同类错误由 ErrorPrompts 限流。
+    fn play_error(&mut self, kind: errors::ErrorKind) {
+        self.pause_input();
+        self.error_prompts.play(kind);
     }
 
     /// 会话结束时的告别提示，本地播放、不走云端。

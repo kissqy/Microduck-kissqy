@@ -251,13 +251,23 @@
       '<span style="color:#3a414d">|</span>' +
       '<span id="wifiChip" role="button" style="display:inline-flex;align-items:center;gap:5px">' +
       '<i style="width:6px;height:6px;border-radius:50%;background:#8b95a5"></i>' +
-      '<span>机器人 Wi-Fi</span><span style="color:#5b6472">›</span></span>';
+      '<span>机器人 Wi-Fi</span><span style="color:#5b6472">›</span></span>' +
+      '<span style="color:#3a414d">|</span>' +
+      '<span id="voiceChip" role="button" style="display:inline-flex;align-items:center;gap:5px">' +
+      '<span>语音启动</span><span style="color:#5b6472">›</span></span>';
     topbar.parentNode.insertBefore(strip, topbar.nextSibling);
     // 点 Wi-Fi 这条去配网；机器人自己的网络与手机蓝牙无关。
     var wifiChip = document.getElementById('wifiChip');
     if (wifiChip) {
       wifiChip.addEventListener('click', function () {
         location.href = '../ble-network.html';
+      });
+    }
+    // 开机语音偏好；只影响下一次启动，不打断驾驶。
+    var voiceChip = document.getElementById('voiceChip');
+    if (voiceChip) {
+      voiceChip.addEventListener('click', function () {
+        location.href = '../ble-voice.html';
       });
     }
     renderLinkStrip();
@@ -529,9 +539,9 @@
     authenticate()
       .then(function (authResult) {
         logEvent('authed', JSON.stringify(authResult));
-        if (link.apiVersion < 42) {
+        if (link.apiVersion < 43) {
           throw new Error(link.apiVersion
-            ? '机器人固件是 API ' + link.apiVersion + '，需要 42；等新固件部署后再连'
+            ? '机器人固件是 API ' + link.apiVersion + '，需要 43；等新固件部署后再连'
             : '读不到机器人的 API 版本；断开后重新连接一次');
         }
         // 系统页（网络/维护）只需要一条已认证的会话，不订阅状态——那 10 Hz 的帧是

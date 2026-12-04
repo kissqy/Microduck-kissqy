@@ -141,6 +141,9 @@ fn permits(call: &proto::Call) -> bool {
         // Name and identity. Renaming from the app is the reason `system.setName` exists.
         SystemInfo => true,
         SystemSetName(_) => true,
+        // Which voice the robot boots into. Stored by `configd`, read by `robotd` and
+        // `duckvoice` at start; a preference, not a credential, so BLE may set it.
+        SystemVoiceStartup | SystemSetVoiceStartup(_) => true,
 
         // Which daemons are up and which release each is running. Routed because an app that can
         // trigger an update should be able to show whether it took — and because the one daemon it
@@ -620,6 +623,9 @@ mod tests {
                 // it changes what the robot is running, and permitted because the alternative is
                 // an ssh session a phone does not have.
                 proto::method::SYSTEM_SERVICE_ACTION,
+                // Which voice a boot opens into. A preference, but a mutating one: it decides
+                // what the robot does on every later start, and the app is where it is set.
+                proto::method::SYSTEM_SET_VOICE_STARTUP,
                 // Bonding a gamepad, which afterwards can enable the walking policy. Allowed for
                 // the same reason as provisioning: it takes a pad held in pairing mode next to the
                 // robot, so BLE's physical-presence claim (§4.2) is not being stretched — and the

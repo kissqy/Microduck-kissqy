@@ -539,6 +539,32 @@ async fn dispatch(
                 ),
             }
         }
+        proto::Call::SystemVoiceStartup => proto::Response::ok(
+            Some(id),
+            &proto::VoiceStartupResult {
+                interactive: service.store.voice_startup_interactive(),
+            },
+        ),
+        proto::Call::SystemSetVoiceStartup(params) => {
+            // It only changes the *next* boot; the running `duckvoice` is not restarted from here.
+            // Logged because "why did it not change now" is the obvious next question.
+            match service
+                .store
+                .set_voice_startup_interactive(params.interactive)
+            {
+                Ok(interactive) => {
+                    tracing::info!(interactive, "boot voice preference stored; takes effect at next start");
+                    proto::Response::ok(
+                        Some(id),
+                        &proto::VoiceStartupResult { interactive },
+                    )
+                }
+                Err(e) => proto::Response::err(
+                    Some(id),
+                    proto::Error::new(proto::code::INTERNAL_ERROR, e.to_string()),
+                ),
+            }
+        }
         proto::Call::PadStatus => match service.pads.status().await {
             Ok(pads) => proto::Response::ok(
                 Some(id),

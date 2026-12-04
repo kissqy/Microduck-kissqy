@@ -1,14 +1,17 @@
 use anyhow::{Context, Result};
+use serde::Deserialize;
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 const DEFAULT_ENV: &str = "/home/duck/duckvoice/env";
 const DEFAULT_SOCKET: &str = "/run/duckvoice/control.sock";
 const DEFAULT_STATE: &str = "/home/duck/duckvoice/state.json";
 const DEFAULT_ROBOT_SOCKET: &str = "/run/robotd.sock";
 const DEFAULT_DENY_WAV: &str = "/home/duck/duckvoice/prompts/motion-deny.wav";
+/// `configd` 的偏好文件；`robotd` 启动时也读同一个键，决定要不要播旧的 greet。
+const DEFAULT_ROBOT_CONFIG: &str = "/var/lib/robot/config/config.json";
 
 #[derive(Debug, Clone)]
 pub struct TtsConfig {
@@ -63,6 +66,10 @@ pub struct Config {
     pub env_path: PathBuf,
     pub socket_path: PathBuf,
     pub state_path: PathBuf,
+    /// 开机是否直接进入交互式语音（打开麦克风、播唤醒提示音）。
+    ///
+    /// 来自 `configd` 的偏好文件；`robotd` 启动时读同一个键，决定是否跳过旧的 greet。
+    pub startup_interactive: bool,
     pub tts: TtsConfig,
     pub asr: AsrConfig,
     pub llm: LlmConfig,
@@ -106,6 +113,10 @@ impl Config {
             state_path: PathBuf::from(
                 std::env::var("DUCKVOICE_STATE").unwrap_or_else(|_| DEFAULT_STATE.to_string()),
             ),
+            startup_interactive: startup_interactive(Path::new(
+                &std::env::var("DUCKVOICE_ROBOT_CONFIG")
+                    .unwrap_or_else(|_| DEFAULT_ROBOT_CONFIG.to_string()),
+            )),
             tts: TtsConfig {
                 api_key: tts_api_key,
                 resource_id: value(&values, "VOLC_TTS_RESOURCE_ID", "seed-tts-2.0"),
@@ -219,8 +230,22 @@ impl Config {
     }
 }
 
-fn value(values: &BTreeMap<String, String>, key: &str, fallback: &str) -> String {
-    values
+/// 读 `configd` 的偏好：缺文件、坏文件或没有这个键都按“开”处理。
+fn startup_interactive(path: &Path) -> bool {
+    #[derive(Deserialize)]
+    struct Preference {
+        #[serde(default)]
+        voice_startup_interactive: Option<bool>,
+    }
+
+    fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str::<Preference>(&text).ok())
+        .and_then(|preference| preference.voice_startup_interactive)
+        .unwrap_or(true)
+}
+
+fn value(values: &BTreeMap<String, String>, key: &str, fallback: &str) -> String {    values
         .get(key)
         .filter(|value| !value.is_empty())
         .cloned()
@@ -319,6 +344,20 @@ mod tests {
         assert!(!missing.contains(&"VOLC_TTS_API_KEY"));
         let view = serde_json::to_string(&config.view()).unwrap();
         assert!(!view.contains("secret"));
+        let _ = fs::remove_file(path);
+    }
+
+    #[test]
+    fn startup_interactive_defaults_on_and_reads_the_preference() {
+        let missing = std::env::temp_dir().join(format!(
+            "duckvoice-missing-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        assert!(startup_interactive(&missing));
+
+        let path = temp_env(r#"{"voice_startup_interactive": false}"#);
+        assert!(!startup_interactive(&path));
         let _ = fs::remove_file(path);
     }
 }

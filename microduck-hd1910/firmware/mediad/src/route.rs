@@ -228,6 +228,8 @@ fn permits(call: &proto::Call) -> bool {
 
         // ── identity and status ─────────────────────────────────────────────
         SystemInfo | SystemServices | SystemSetName(_) => true,
+        // The boot voice preference is a harmless preference, useful from the console too.
+        SystemVoiceStartup | SystemSetVoiceStartup(_) => true,
         // A daemon's journal tail. Read-only, and the question that follows a unit reported as
         // `failed` — which `SystemServices` above can now say and could not explain. Permitted
         // here for the reason `Show` is: a datachannel has room for a reply BLE has to trim,
@@ -420,6 +422,9 @@ mod tests {
                 // The unit is whitelisted to `padd` inside `configd`, so routing it here grants
                 // the request rather than the target.
                 proto::method::SYSTEM_SERVICE_ACTION,
+                // Which voice a boot opens into. A preference, but a mutating one; the console is
+                // a reasonable second place to set it.
+                proto::method::SYSTEM_SET_VOICE_STARTUP,
                 // Forgetting a gamepad. `pad.pair` is refused — it needs a pad in the room in a
                 // fifteen-second window, which a remote peer cannot satisfy — but unbonding one
                 // is a thing you do *because* the pad is not there.

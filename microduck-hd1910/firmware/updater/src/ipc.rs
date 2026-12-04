@@ -829,6 +829,8 @@ impl Server {
             | Call::SystemServiceAction(_)
             | Call::SystemPairingPin
             | Call::SystemSetPairingPin(_)
+            | Call::SystemVoiceStartup
+            | Call::SystemSetVoiceStartup(_)
             // `pad.*` is `configd`'s for the same reason: pairing a gamepad is a root-only question
             // about the radio's configuration, and it must be answerable when the robot is not
             // working.

@@ -79,6 +79,56 @@ const SOCKET_MODE: u32 = 0o660;
 
 const MAX_LINE: usize = 64 * 1024;
 
+/// `configd`'s preference file, read here because the greeting decision is made before any
+/// client exists. `duckvoice` parses the same key at its own start.
+const ROBOT_CONFIG: &str = "/var/lib/robot/config/config.json";
+
+/// Whether a boot should open the interactive voice instead of the greeting.
+///
+/// `true` means `duckvoice` will announce itself with its wake cue, so quacking here too would be
+/// two hellos; `false` keeps the older behaviour. Absent or unreadable means `true`, matching
+/// `configd`'s default — a robot with no stored preference comes up ready to talk.
+fn voice_startup_interactive_from(path: &Path) -> bool {
+    #[derive(serde::Deserialize)]
+    struct Preference {
+        #[serde(default)]
+        voice_startup_interactive: Option<bool>,
+    }
+
+    std::fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str::<Preference>(&text).ok())
+        .and_then(|preference| preference.voice_startup_interactive)
+        .unwrap_or(true)
+}
+
+fn voice_startup_interactive() -> bool {
+    voice_startup_interactive_from(Path::new(ROBOT_CONFIG))
+}
+
+#[cfg(test)]
+mod voice_startup_tests {
+    use super::voice_startup_interactive_from;
+
+    #[test]
+    fn an_unreadable_or_missing_file_means_interactive() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(voice_startup_interactive_from(&dir.path().join("missing.json")));
+        let corrupt = dir.path().join("corrupt.json");
+        std::fs::write(&corrupt, "{not json").unwrap();
+        assert!(voice_startup_interactive_from(&corrupt));
+    }
+
+    #[test]
+    fn a_stored_false_is_honoured() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("config.json");
+        std::fs::write(&path, r#"{"voice_startup_interactive":false}"#).unwrap();
+        assert!(!voice_startup_interactive_from(&path));
+    }
+}
+
+
 /// How often the loop logs a summary at `info`.
 ///
 /// Per-tick logging would be ~4.3M lines a day at 50 Hz. That is not merely noise: under a
@@ -2356,10 +2406,17 @@ async fn control_loop<T: RobotIo>(
     // own switch, because the reason to want it gone (restarting the daemon all day) is
     // not a reason to give up the triggers and the mic that `audio.enabled = false` takes
     // with it.
+    //
+    // Skipped when this boot opens the interactive voice: `duckvoice` then plays its wake cue,
+    // and both would be two hellos one after the other.
     if let Some(voice) = voice.as_mut()
         && params.audio.greet
     {
-        voice.play("greet", false);
+        if voice_startup_interactive() {
+            tracing::info!("boot voice is interactive; skipping the greeting");
+        } else {
+            voice.play("greet", false);
+        }
     }
 
     // When the joints in `sensors` were actually read, `CLOCK_MONOTONIC` ns — the clock
@@ -5122,9 +5179,6 @@ fn set_skill_request(
             .chain
             .or(existing.as_ref().map(|s| s.chain))
             .unwrap_or(false),
-        // The protocol has no phase fields, so a client editing a march skill must not
-        // silently drop the schedule its file carries.
-        phase: existing.as_ref().and_then(|s| s.phase),
         params: params::SkillOverrides {
             action_scale: p
                 .action_scale

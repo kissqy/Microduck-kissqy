@@ -12,17 +12,35 @@
         "enhance photographic clarity"
       ]
     },
-    "docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp": {
-      "kind": "imagegen edit from user-supplied wiring photograph",
-      "source_filename": "1121fa810f9d09ce016437edaf6838d2.webp",
-      "source_sha256": "3fad4e25a29ac4176577b3e220517fce38f8ee3075b76a2feee53e02202567ce",
-      "sha256": "76cab100ed389c70a7fd2ef0571d54e3cf5cc22d94ad33938d76e6368f1ae8f4",
-      "bytes": 196676,
+    "docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp": {
+      "sha256": "9107aa6d7342a8c27e96498997ee39d7cb31ea650f9da891a48d0c5f2fbf59a8",
+      "bytes": 276970,
+      "width": 1209,
+      "height": 1300,
+      "kind": "imagegen edit from user-selected latest test-wiring photograph",
+      "source_filename": "b885dad8cb3be104dd6259f5fbd45f03.webp",
+      "source_sha256": "899bca8bff3974586854fc86b5feeafc6b85358583393c3e173d7a459c3eb7d0",
       "edits": [
         "crop to white background",
         "brighten exposure and neutralize white balance",
         "enhance photographic clarity"
       ]
+    },
+    "docs/assets/tutorials/hardware-power-wiring-white-20261206.webp": {
+      "sha256": "8f8a3d0ab8f9dd96193badc7a98d05cd0f97badfb5a914e54c9b8cc53ebe2e25",
+      "bytes": 248946,
+      "width": 1086,
+      "height": 1448,
+      "kind": "WebP conversion of existing wiring photograph",
+      "source_path": "docs/assets/tutorials/hardware-wiring-white-v268.png"
+    },
+    "docs/assets/tutorials/numbering-power-wiring-white-20261206.webp": {
+      "sha256": "68ea9910962af4f7251381b9d025cc244d83b4ceb632c5dae2e7db7a688dddd1",
+      "bytes": 179282,
+      "width": 1448,
+      "height": 1086,
+      "kind": "WebP conversion of existing wiring photograph",
+      "source_path": "docs/assets/tutorials/numbering-wiring-white-v268.png"
     }
   }
 }

@@ -60,11 +60,11 @@ IMU update, 2026-11-13: J1 footprint pads 1 and 3 exchange physical positions. E
 
 ### Power supply mode
 
-<a href="../docs/assets/tutorials/hardware-wiring-white-v268.png"><img src="../docs/assets/tutorials/hardware-wiring-white-v268.png" alt="Hardware test: IMU, HAT, HUB and speaker wiring on a white background" width="420" /></a>
+<a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="Hardware test: IMU, HAT, HUB and speaker wiring on a white background" width="420" /></a>
 
 ### Battery mode
 
-<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp" alt="Hardware test: battery-powered wiring reference" width="720" /></a>
+<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Hardware test: battery-powered wiring reference" width="720" /></a>
 
 Battery supply through the pickup board and HUB. The setup includes the IMU and speaker.
 
@@ -76,7 +76,7 @@ With power disconnected, connect the HAT, HUB, IMU and speaker as shown. Check s
 
 ### Power supply mode
 
-<a href="../docs/assets/tutorials/numbering-wiring-white-v268.png"><img src="../docs/assets/tutorials/numbering-wiring-white-v268.png" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="720" /></a>
+<a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="720" /></a>
 
 ### Battery mode
 

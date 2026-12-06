@@ -57,11 +57,11 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ### 电源模式
 
-<a href="../docs/assets/tutorials/hardware-wiring-white-v268.png"><img src="../docs/assets/tutorials/hardware-wiring-white-v268.png" alt="测试模式：IMU、HAT、HUB 与扬声器白底接线实拍" width="420" /></a>
+<a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="测试模式：IMU、HAT、HUB 与扬声器白底接线实拍" width="420" /></a>
 
 ### 电池模式
 
-<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp" alt="测试模式：电池供电白底接线参考" width="720" /></a>
+<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="测试模式：电池供电白底接线参考" width="720" /></a>
 
 电池经取电板与 HUB 供电。图示包含 IMU、扬声器与单颗舵机。
 
@@ -73,7 +73,7 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ### 电源模式
 
-<a href="../docs/assets/tutorials/numbering-wiring-white-v268.png"><img src="../docs/assets/tutorials/numbering-wiring-white-v268.png" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线实拍" width="720" /></a>
+<a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线实拍" width="720" /></a>
 
 ### 电池模式
 

@@ -9,3 +9,6 @@
 @media(max-width:420px){.route-grid{grid-template-columns:1fr}.route-nav a{font-size:11px}.latest-link{font-size:10px}.self-solder-link{margin-left:10px}.page-next{flex-wrap:wrap}.duck-king-video strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important}}
 @media print{.site-header,.duck-king-video,.project-notice,.toc,.page-next,.language-toggle,#training-demo{display:none!important}body{background:white;color:black}body>main.wrap{max-width:none;padding:0}.panel,.chapter,.purchase-group,.content-foldout{background:white;color:black;break-inside:avoid}.content-foldout:not([open]){display:none}a{color:black}.site-footer{font-size:10px}}
+
+/* Project advantages use the same cards and typography as the four chapters. */
+.comparison-content .advantage{background:var(--bg);border-color:var(--line);border-left-color:var(--green)}.comparison-content .advantage h2{color:var(--text);font-size:20px}.comparison-content .advantage-main{color:var(--text);font-size:15px}.comparison-content .advantage-detail{color:var(--muted);font-size:13px}

@@ -9,6 +9,7 @@ from html import escape as E
 from head_assembly_content import render_gallery
 from body_assembly_content import render_photo_group
 from shopping_details_content import render_self_solder_fragment
+from first_connection_content import sync_first_connection
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -170,6 +171,7 @@ advanced+='<section class="panel"><h2>想训练新动作，或了解模型怎么
 advanced+='<section class="panel"><h2>从一个任务开始</h2><ol><li>按指南准备训练环境，选择想探索的动作与配方。</li><li>设置训练参数，加入队列并开始；通过曲线和日志观察训练进展。</li><li>保存检查点，在仿真里评估，通过后再导出模型包。</li><li>核对模型部署要求和本机标定，再进行实机验证。</li></ol><p>仿真通过不等于真机已经通过。自己的训练成果、上游代码和教师模型分别遵循对应许可。</p>'+actions(link(FILE+'microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.md','软件与自训模型许可','btn'),link(FILE+'microduck-hd1910/docs/MODEL-PROVENANCE.md','查看已发布模型来源','btn'))+'</section>'
 (OUT/'advanced.html').write_text(shell('advanced.html','进阶玩法 · 训练可选','正常复刻无需训练。仅当想自训新动作或学习训练流程时，使用独立训练中控探索进阶玩法。',advanced,3))
 
+sync_first_connection(ROOT)
 print('Updated four canonical build pages; homepage and retired routes remain unchanged.')
 
 

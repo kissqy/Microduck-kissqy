@@ -16,7 +16,7 @@ The website has five content pages. All detailed content opens within its owning
 
 Robot Console downloads always use [the latest released version](https://github.com/kissqy/Microduck-kissqy/releases/latest). Current published console: V340; new-card image: R3. Existing version directories remain engineering archives.
 
-Project status: documentation consolidation completed. Known-Good firmware, models, geometry and hardware validation remain governed by [the existing baseline](../microduck-hd1910/docs/BASELINE.en.md). This website change adds no hardware validation claim. The next task for this documentation change is to verify the deployed five-page flow.
+Project status: documentation consolidation completed. Known-Good firmware, models, geometry and hardware validation remain governed by [the existing baseline](../microduck-hd1910/docs/BASELINE.en.md). This website change adds no hardware validation claim. The deployed five-page flow has been verified. Future documentation updates use this structure and the unified download entry.
 
 ## Larger files
 

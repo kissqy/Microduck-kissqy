@@ -1,17 +1,17 @@
 /* Fluid desktop scale shared by the homepage and all four chapters. */
 @media screen and (min-width:761px){
-  html{font-size:clamp(16px,calc(11px + .38vw),26px);scroll-padding-top:9rem}
+  html{font-size:clamp(16px,calc(13px + .2vw),20px);scroll-padding-top:9rem}
   body{font-size:1rem}
-  body>main.wrap{width:94%;max-width:none;padding:1.875rem 0 0}
-  .header-main{width:94%;max-width:none;padding:.875rem 0}
-  .site-header .route-nav{width:94%;max-width:none;gap:.5rem}
+  body>main.wrap{width:min(90%,2400px);max-width:none;padding:1.875rem 0 0}
+  .header-main{width:min(90%,2400px);max-width:none;padding:.875rem 0}
+  .site-header .route-nav{width:min(90%,2400px);max-width:none;gap:.5rem}
   .site-header .brand{font-size:1.2rem;gap:.625rem}
   .brand svg{width:2.25rem;height:2.25rem}
   .brand small,.language-toggle{font-size:.8rem}
   .header-tools{gap:1rem}
   .latest-link{font-size:.875rem}
   .language-toggle{padding:.4rem .75rem}
-  .route-nav a{font-size:.95rem;padding:.75rem .5rem}
+  .route-nav a{font-size:.95rem;padding:.75rem .5rem;justify-content:center}
   .page-head{padding:1.4rem 0 1.75rem}
   .page-head h1,h1{font-size:2.5rem;max-width:40em}
   h2{font-size:1.7rem}h3{font-size:1.25rem}
@@ -104,8 +104,8 @@
   .wiring-photo figcaption{font-size:.925rem;padding:1rem 1.25rem}
   .wiring-power-modes figcaption strong{font-size:1.15rem}
   #training-demo{height:clamp(1000px,84svh,1900px)}
-  :where(#assembly-3d,#viewer-dialog) .workspace{grid-template-columns:minmax(0,1fr) clamp(320px,24vw,36rem);gap:1.25rem}
-  #assembly-3d .stage{height:clamp(500px,72svh,1700px)}
+  :where(#assembly-3d,#viewer-dialog) .workspace{grid-template-columns:minmax(0,1fr) clamp(300px,22vw,30rem);gap:1.25rem}
+  #assembly-3d .stage{height:clamp(500px,72svh,1200px)}
   :where(#assembly-3d,#viewer-dialog) .inspector{padding:1.25rem;font-size:.95rem}
   :where(#assembly-3d,#viewer-dialog) .inspector h2{font-size:1.4rem}
   :where(#assembly-3d,#viewer-dialog) .inspector-heading p,

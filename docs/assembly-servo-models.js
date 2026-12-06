@@ -97,7 +97,9 @@ export function attachServoModel(servo,id){
   const mirrorX=[11,12,13,21,22,23,30,31,34].includes(id),mirrorZ=false;
   const mirroredCase=mirrorX||mirrorZ;
   let caseGeometry=mirroredCase?mirrorServoCase(assets.geometries[0],mirrorX?-1:1,mirrorZ?-1:1):(turnedCase?assets.geometries[0].clone().rotateZ(Math.PI):(uprightHip?assets.hipGeometry:assets.geometries[0]));
-  if(id===32){const full=caseGeometry;caseGeometry=withoutPassiveHorn(full);full.dispose();}
+  // These installations omit the passive disc, like the upright 10/20 hips.
+  // Trim after the case reflection/turn so only the passive (+X) side is cut.
+  if([12,13,22,23,32,33].includes(id)){const full=caseGeometry;caseGeometry=withoutPassiveHorn(full);full.dispose();}
   servo.geometry=caseGeometry;
   const group=new T.Group();group.name=`servo-${id}-identification-and-ports`;servo.add(group);
   if(turnedCase||uprightHip)group.rotation.z=Math.PI;

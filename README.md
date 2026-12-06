@@ -60,6 +60,19 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 ---
 
+### 手机中控：电脑可以关掉，鸭鸭继续玩
+
+手机和鸭鸭连同一个 Wi-Fi 或手机热点，浏览器直接打开中控，不用另装 App。首次在电脑完成设备端安装／升级后，手机即可独立访问 ZERO。
+
+- **行走、动作和表情：** 手机摇杆控制行走、转向与头部，音量和关机也在手机上完成。
+- **实时鸭鸭视角：** 在手机查看机载摄像头画面，边操控边看前方。
+- **电脑与手机共用 AI：** 同一份配置、Key 和对话记录，换到手机继续聊。
+- **蓝牙查 IP，热点也能玩：** 从蓝牙名称读取地址，无需配对；出门可连接手机热点。
+
+[手机连接与使用教程 →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [查看网页版手机中控展示 →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
+
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="kissqyduck 手机中控实拍：摄像头、行走摇杆、转向、HOME、卸力以及操控、AI、系统入口" /></a>
+
 ### 🖨️ 鸭子全套打印件 · 缝合怪版
 
 整合社区优化与作者实机改进，提供**飞特 HD1910 适配的全套结构模型和参考摆盘**。支持普通脚掌与滑轮玩法，方便从打印、装配一路做到实机运行。

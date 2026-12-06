@@ -54,6 +54,19 @@ Skip stages you have already completed. **The first three stages complete a norm
 
 ---
 
+### Phone console: turn the computer off and keep playing
+
+Use a phone browser on the same Wi-Fi or phone hotspot as the duck. After installing the device components once, the phone connects directly to ZERO; no extra phone app is needed.
+
+- **Walking, actions and expressions:** phone joystick, head control, volume and shutdown.
+- **Live duck view:** watch the onboard camera from the phone.
+- **Shared AI:** the desktop and phone use the same settings, saved key and conversation history on ZERO.
+- **Bluetooth IP lookup:** read the current address without pairing; use a phone hotspot when outdoors.
+
+[Phone setup and usage →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [See the phone console on the website →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
+
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="Actual kissqyduck phone console: camera, joystick, actions, AI and system tabs" /></a>
+
 ### 🖨️ Complete printing set · FrankenDuck
 
 Community improvements and the author's real-robot modifications are collected into a **complete set of structural models and reference plate layouts**. Explore standard feet and roller setups, from printing and assembly to a working robot.

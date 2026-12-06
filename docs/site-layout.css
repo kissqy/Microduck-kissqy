@@ -18,3 +18,20 @@
 .repo-home-link{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border:1px solid #43524a;border-radius:7px;background:var(--panel);color:var(--text);font-size:12px;line-height:1.5;text-decoration:none;white-space:nowrap}
 .repo-home-link:hover{border-color:var(--green);color:var(--green)}
 @media(max-width:760px){.header-tools{gap:7px}.repo-home-link{font-size:11px;padding:5px 8px}.site-header .brand{flex-shrink:0}}
+
+/* Phone control is a first-class project feature, using the existing reading scale. */
+.mobile-showcase{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:32px;border-color:#4c6640}
+.mobile-showcase__copy{min-width:0}.mobile-showcase__copy>h2{margin:14px 0}.mobile-showcase__copy>p{max-width:76ch}
+.mobile-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.mobile-feature-grid article{padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.mobile-feature-grid h3{font-size:16px;margin:0 0 8px}.mobile-feature-grid p{font-size:13px;color:var(--muted);line-height:1.75;margin:0}
+.mobile-showcase__visual{margin:0;text-align:center}.mobile-showcase__visual>a{display:block;width:100%;max-width:300px;margin:auto}
+.mobile-showcase__visual img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.mobile-showcase__visual figcaption{font-size:12px}.mobile-showcase-jump{display:inline-flex;align-items:center;font-size:13px;text-underline-offset:4px;padding:8px 4px}
+.mobile-connection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mobile-connection-grid figure{min-width:0;margin:0;text-align:center}.mobile-connection-grid h3{font-size:16px}
+.mobile-connection-grid img{display:block;width:100%;max-width:320px;height:auto;margin:16px auto;border:1px solid var(--line);border-radius:10px}
+.mobile-connection-grid figcaption{font-size:13px}.mobile-connection-photos{margin-top:24px}
+@media(max-width:900px){.mobile-showcase{grid-template-columns:minmax(0,1fr) 280px;gap:22px}.mobile-feature-grid{grid-template-columns:1fr;gap:10px}.mobile-feature-grid article{padding:13px}}
+@media(max-width:760px){.mobile-showcase{grid-template-columns:1fr;gap:22px}.mobile-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-feature-grid h3{font-size:15px}.mobile-showcase__visual>a{max-width:260px}.mobile-connection-grid{grid-template-columns:1fr;gap:26px}.mobile-connection-grid img{max-width:280px}}
+@media(max-width:380px){.mobile-feature-grid{grid-template-columns:1fr}}

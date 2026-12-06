@@ -12,3 +12,9 @@
 
 /* Project advantages use the same cards and typography as the four chapters. */
 .comparison-content .advantage{background:var(--bg);border-color:var(--line);border-left-color:var(--green)}.comparison-content .advantage h2{color:var(--text);font-size:20px}.comparison-content .advantage-main{color:var(--text);font-size:15px}.comparison-content .advantage-detail{color:var(--muted);font-size:13px}
+
+/* Return to the source repository from the sticky header on every chapter. */
+.header-tools{min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+.repo-home-link{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border:1px solid #43524a;border-radius:7px;background:var(--panel);color:var(--text);font-size:12px;line-height:1.5;text-decoration:none;white-space:nowrap}
+.repo-home-link:hover{border-color:var(--green);color:var(--green)}
+@media(max-width:760px){.header-tools{gap:7px}.repo-home-link{font-size:11px;padding:5px 8px}.site-header .brand{flex-shrink:0}}

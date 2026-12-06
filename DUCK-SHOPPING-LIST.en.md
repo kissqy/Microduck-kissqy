@@ -103,7 +103,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |
 | --- | --- | ---: | ---: | --- |
-| **SH1.0 4P ToF-to-HAT cable**<br>SH1.0 / 4P / 100mm / 5 cables/pack | pack (5 cables) | 1 | ¥3.38 | [Product](https://detail.tmall.com/item.htm?id=624787779569&skuId=5070155728412) |
+| **SH1.0 4P ToF-to-HAT cable**<br>SH1.0 / 4P / single-ended / 100mm / 5 cables/pack | pack (5 cables) | 1 | ¥3.38 | [Product](https://detail.tmall.com/item.htm?id=624787779569&skuId=5070155728412) |
 | **AMP2.0 3P 舵机线 20cm（双头反向）**<br>200mm;1007/24#;3P;AMP2.0；200mm / 1007 / 24AWG / 3P / AMP2.0 | 条 | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
 | **AMP2.0 3P 舵机线 10cm（双头反向）**<br>100mm;1007/24#;3P;AMP2.0；100mm / 1007 / 24AWG / 3P / AMP2.0 | 条 | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
 | **彩色热缩管套装**<br>袋装 164片 彩色 【2倍收缩】；164片 / 彩色 / 2倍收缩 | 个 | 1 | ¥0.99 | 圣佰路旗舰店<br>[Product](https://item.taobao.com/item.htm?id=945215173380) |
@@ -128,7 +128,7 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **M2×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **M2×12 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **M2.6×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
-- **SH1.0 4P ToF-to-HAT cable**: 100 mm, 5 cables per pack at CNY 3.38 per pack, connecting the ToF module to HAT J5. Check the pin order at both ends before connecting.
+- **SH1.0 4P ToF-to-HAT cable**: 100 mm, single-ended, 5 cables per pack at CNY 3.38 per pack, connecting the ToF module to HAT J5. Check the pin order at both ends before connecting.
 - **AMP2.0 3P 舵机线 20cm（双头反向）**：按订单参考采购数量计入，包含备料；用于飞特舵机线束；10cm和20cm按实际走线位置选择。
 - **AMP2.0 3P 舵机线 10cm（双头反向）**：按订单参考采购数量计入，包含备料；与20cm线是不同长度选项，数量按实际线束方案准备。
 - **彩色热缩管套装**：用于接线处绝缘及整理。

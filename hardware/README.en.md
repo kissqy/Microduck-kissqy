@@ -58,7 +58,15 @@ IMU update, 2026-11-13: J1 footprint pads 1 and 3 exchange physical positions. E
 
 ## Hardware test: IMU / HAT / HUB wiring
 
+### Power supply mode
+
 <a href="../docs/assets/tutorials/hardware-wiring-white-v268.png"><img src="../docs/assets/tutorials/hardware-wiring-white-v268.png" alt="Hardware test: IMU, HAT, HUB and speaker wiring on a white background" width="420" /></a>
+
+### Battery mode
+
+<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp" alt="Hardware test: battery-powered wiring reference" width="720" /></a>
+
+Battery supply through the pickup board and HUB. The setup includes the IMU and speaker.
 
 With power disconnected, connect the HAT, HUB, IMU and speaker as shown. Check supply polarity, connector orientation and board markings. The clips are power leads; the power source is outside the photo. In the console, open **Hardware tests** and check IMU orientation, microphone input and the speaker's duck sound. An IMU-only test needs no servos, numbering or calibration. The HUB passively distributes power and bus connections.
 
@@ -66,7 +74,15 @@ With power disconnected, connect the HAT, HUB, IMU and speaker as shown. Check s
 
 ## Servo numbering: HAT / HUB and one servo
 
+### Power supply mode
+
 <a href="../docs/assets/tutorials/numbering-wiring-white-v268.png"><img src="../docs/assets/tutorials/numbering-wiring-white-v268.png" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="720" /></a>
+
+### Battery mode
+
+<a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Servo numbering: battery-powered wiring reference" width="720" /></a>
+
+Battery supply through the pickup board and HUB. One servo is connected.
 
 **Connect one servo at a time if its ID is unknown or may conflict.** Open **Servo numbering**, scan, select the servo and save its target joint ID. Devices with verified distinct IDs can be chained. After numbering, reconnect the complete chain, scan to verify IDs, then calibrate each joint on your robot.
 

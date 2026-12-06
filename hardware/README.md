@@ -55,7 +55,15 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ## 测试模式：IMU / HAT / HUB 接线
 
+### 电源模式
+
 <a href="../docs/assets/tutorials/hardware-wiring-white-v268.png"><img src="../docs/assets/tutorials/hardware-wiring-white-v268.png" alt="测试模式：IMU、HAT、HUB 与扬声器白底接线实拍" width="420" /></a>
+
+### 电池模式
+
+<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp" alt="测试模式：电池供电白底接线参考" width="720" /></a>
+
+电池经取电板与 HUB 供电。图示包含 IMU、扬声器与单颗舵机。
 
 先断电，按图连接 HAT、HUB、IMU 与扬声器，并核对供电极性、接口方向和实板丝印。鳄鱼夹仅为供电引线，电源主体未入镜。连接中控后进入 **IMU / HAT / HUB 测试**，依次检查 IMU 姿态、麦克风电平和扬声器鸭叫。单 IMU 测试无需舵机、编号或标定；HUB 为被动供电分线板。
 
@@ -63,7 +71,15 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ## 编号模式：HAT / HUB 与单颗舵机接线
 
+### 电源模式
+
 <a href="../docs/assets/tutorials/numbering-wiring-white-v268.png"><img src="../docs/assets/tutorials/numbering-wiring-white-v268.png" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线实拍" width="720" /></a>
+
+### 电池模式
+
+<a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="编号模式：电池供电白底接线参考" width="720" /></a>
+
+电池经取电板与 HUB 供电。图示为单颗舵机接线。
 
 **未编号或可能重号的舵机，一次只接一颗。** 在中控进入 **舵机编号**，手动扫描、选择舵机，再保存目标关节编号。已确认编号不同的设备可以串联；全部编号完成后接回整链扫描核对，再做本机关节标定。
 

@@ -1,0 +1,28 @@
+{
+  "assets": {
+    "docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp": {
+      "kind": "imagegen edit from user-supplied wiring photograph",
+      "source_filename": "3665cf025444a67c5978af25c254db4b.webp",
+      "source_sha256": "33cda8c406635804ce13d6227e626c22ef6e82d8b2f6d1bfba7bd48d0fd5b12b",
+      "sha256": "0415ba2b4d5c6745fd052ca3a1c2f345dd30b6424e0b34f2ab09edd2cf8fd687",
+      "bytes": 197956,
+      "edits": [
+        "crop to white background",
+        "brighten exposure and neutralize white balance",
+        "enhance photographic clarity"
+      ]
+    },
+    "docs/assets/tutorials/hardware-battery-wiring-white-20261206.webp": {
+      "kind": "imagegen edit from user-supplied wiring photograph",
+      "source_filename": "1121fa810f9d09ce016437edaf6838d2.webp",
+      "source_sha256": "3fad4e25a29ac4176577b3e220517fce38f8ee3075b76a2feee53e02202567ce",
+      "sha256": "76cab100ed389c70a7fd2ef0571d54e3cf5cc22d94ad33938d76e6368f1ae8f4",
+      "bytes": 196676,
+      "edits": [
+        "crop to white background",
+        "brighten exposure and neutralize white balance",
+        "enhance photographic clarity"
+      ]
+    }
+  }
+}

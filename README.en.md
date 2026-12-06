@@ -54,14 +54,14 @@ Skip stages you have already completed. **The first three stages complete a norm
 
 ---
 
-### Phone console: turn the computer off and keep playing
+### Phone console: outdoor play with AI on your phone
 
-Use a phone browser on the same Wi-Fi or phone hotspot as the duck. After installing the device components once, the phone connects directly to ZERO; no extra phone app is needed.
+Connect the duck to your phone hotspot and enable mobile data. Take it outside for remote control, live camera viewing, AI chat and photo recognition. At home, use the same Wi-Fi. After installing the device components once, open the phone browser console and turn the computer off; no extra phone app is needed.
 
 - **Walking, actions and expressions:** phone joystick, head control, volume and shutdown.
 - **Live duck view:** watch the onboard camera from the phone.
-- **Shared AI:** the desktop and phone use the same settings, saved key and conversation history on ZERO.
-- **Bluetooth IP lookup:** read the current address without pairing; use a phone hotspot when outdoors.
+- **AI outdoors:** use mobile data through the phone hotspot for chat and photo recognition, with the same settings, saved key and conversation history on ZERO.
+- **Bluetooth IP lookup:** read the current address without pairing, then open the console in your phone browser.
 
 [Phone setup and usage →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [See the phone console on the website →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
 

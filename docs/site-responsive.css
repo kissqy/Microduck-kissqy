@@ -2,9 +2,9 @@
 @media screen and (min-width:761px){
   html{font-size:clamp(16px,calc(13px + .2vw),20px);scroll-padding-top:9rem}
   body{font-size:1rem}
-  body>main.wrap{width:min(90%,2400px);max-width:none;padding:1.875rem 0 0}
-  .header-main{width:min(90%,2400px);max-width:none;padding:.875rem 0}
-  .site-header .route-nav{width:min(90%,2400px);max-width:none;gap:.5rem}
+  body>main.wrap{width:min(90%,1920px);max-width:none;padding:1.875rem 0 0}
+  .header-main{width:min(90%,1920px);max-width:none;padding:.875rem 0}
+  .site-header .route-nav{width:min(90%,1920px);max-width:none;gap:.5rem}
   .site-header .brand{font-size:1.2rem;gap:.625rem}
   .brand svg{width:2.25rem;height:2.25rem}
   .brand small,.language-toggle{font-size:.8rem}

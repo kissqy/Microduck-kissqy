@@ -2,13 +2,14 @@
 (()=>{
   'use strict';
   const nativeFetch=window.fetch.bind(window);
-  const urlOf=input=>new URL(input instanceof Request?input.url:String(input),location.href);
+  const previewBase=new URL(document.baseURI);
+  const urlOf=input=>new URL(input instanceof Request?input.url:String(input),previewBase.href);
   const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
   const unavailable=()=>json({accepted:false,error:'在线演示：该操作需要在下载的本地中控中执行。 / Available in the local console only.'},403);
   function transport(route){
     window.fetch=async(input,options)=>{
       const url=urlOf(input),method=(options?.method||(input instanceof Request?input.method:'GET')).toUpperCase();
-      if(url.origin!==location.origin)return unavailable();
+      if(url.origin!==previewBase.origin)return unavailable();
       if(url.pathname.startsWith('/api/'))return await route(url,method,options)||unavailable();
       if(method!=='GET')return unavailable();
       return nativeFetch(input,options);
@@ -29,7 +30,7 @@
       const url=urlOf(input);this.cursor=Number(url.searchParams.get('after'))||0;
       queueMicrotask(()=>{
         if(this.readyState===2)return;
-        if(url.origin!==location.origin||url.pathname!=='/api/ai/stream'){
+        if(url.origin!==previewBase.origin||url.pathname!=='/api/ai/stream'){
           this.readyState=2;this.dispatchEvent(new Event('error'));return;
         }
         this.readyState=1;streams.add(this);this.dispatchEvent(new Event('open'));

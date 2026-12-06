@@ -8,7 +8,7 @@ from pathlib import Path
 from html import escape as E
 from head_assembly_content import render_gallery
 from body_assembly_content import render_photo_group
-from shopping_details_content import render_self_solder, legacy_budget_page
+from shopping_details_content import render_self_solder_fragment
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,9 +18,9 @@ REPO='https://github.com/kissqy/Microduck-kissqy'
 FILE=REPO+'/blob/main/'
 RAW=REPO+'/raw/refs/heads/main/'
 IMAGE=REPO+'/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz'
-CONSOLE=REPO+'/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip'
+CONSOLE=REPO+'/releases/latest'
 IMAGE_RELEASE=REPO+'/releases/tag/console-studio-v313'
-CONSOLE_RELEASE=REPO+'/releases/tag/console-studio-v340'
+CONSOLE_RELEASE=CONSOLE
 PRINTS=RAW+'hardware/3d-print-frankenduck/Microduck-Print-FrankenDuck-20261120.rar'
 MAKERWORLD='https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553'
 PARTS_PURCHASE='https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS'
@@ -51,7 +51,7 @@ def printing_panel(identifier,checklist=False):
  return f'<section class="panel printing-edition" id="{identifier}"><div class="edition-head"><div><span class="badge">缝合怪版本</span><h2>为飞特鸭鸭优化的整套打印件</h2></div></div>'+check+'<div class="printing-features">'+features+'</div><p class="source-line">改版特点与电池仓实测由作者提供。</p>'+actions(link(PRINTS,'下载完整打印包','btn primary'),link(MAKERWORLD,'MakerWorld 模型与打印配置 ↗','btn'),link(edition['url'],'联系作者代打','btn'),link(FILE+'hardware/3d-print-frankenduck/README.md','查看打印版本说明 ↗','btn'))+'</section>'
 
 def next_page(index):
- if index>=2:return '<section class="page-next"><div><small>完成第一次行走后</small><strong>继续熟悉日常操作</strong><p>摄像头、声音、手柄动作与关机，在中控教程里继续看。正常复刻无需训练。</p></div>'+link('../console-guide.html#buttons','打开中控使用教程 →','btn primary')+'</section>'
+ if index>=2:return '<section class="page-next"><div><small>完成第一次行走后</small><strong>继续熟悉日常操作</strong><p>摄像头、声音、手柄动作与关机，在中控教程里继续看。正常复刻无需训练。</p></div>'+link('start.html#buttons','打开中控使用教程 →','btn primary')+'</section>'
  f,_,title,desc=ROUTES[index+1]
  return '<section class="page-next"><div><small>下一步 · '+str(index+2).zfill(2)+'</small><strong>'+title+'</strong><p>'+desc+'</p></div>'+link(f,'继续下一步 →','btn primary')+'</section>'
 
@@ -79,17 +79,12 @@ def shell(filename,title,description,content,index=-1):
      if horns and 'id="metal-horn"' not in content:
       content=content.replace('<div class="two-col parts-overview-row">',horns.group()+'<div class="two-col parts-overview-row">')
       content=content.replace('<a href="#parts-overview">','<a href="#metal-horn">金属舵盘与平纹螺丝</a><a href="#parts-overview">')
+   solder=re.search(r'<!-- site-self-solder:start -->.*?<!-- site-self-solder:end -->',old_content,re.S)
+   if filename=='shopping.html' and solder:
+    content=content.replace('<section class="page-next">',solder.group()+'<section class="page-next">',1)
    page=prefix+content+footer
    return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-shopping-links',page)
- nav=''.join(f'<a href="{f}"'+(' aria-current="page"' if index==i else '')+f'><b>{i+1:02}</b><span>{label}</span></a>' for i,(f,label,_,_) in enumerate(ROUTES))
- release_note = CONSOLE_RELEASE_NOTE if filename in ('index.html', 'start.html') else ''
- extra_style=''
- if filename=='assembly.html':
-  extra_style+='<link rel="stylesheet" href="head-assembly.css?v=20261109-body-photos">'
- return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1113"><title>{E(title)} · Microduck 飞特版 · kissqy</title><meta name="description" content="{E(description,quote=True)}"><link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/build/{filename if filename!='index.html' else ''}"><link rel="stylesheet" href="build.css?v={'20261110-parts-overview' if filename=='shopping.html' else '20261030-screen'}"><link rel="stylesheet" href="../project-notice.css?v=20261028">{extra_style}</head>
-<body><header class="site-header"><div class="header-main"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>microduck · kissqy <small>三步复刻 · 进阶可选</small></a><nav class="header-links" aria-label="其他入口"><a href="{REPO}">项目首页 ↗</a><a href="../console-guide.html">中控教程</a></nav></div><nav class="route-nav" aria-label="复刻三步与可选进阶">{nav}</nav></header>
-<main class="wrap">{release_note}{PROJECT_NOTICE}{content}<footer class="site-footer"><div>Microduck 飞特版 · kissqy<br>使用配套现成动作模型，日常操作使用机器人中控。</div><div><a href="{FILE}docs/MICRODUCK-FAQ.md">常见问题</a> · <a href="{FILE}docs/assets/purchase-wechat-qr.jpg">联系作者</a> · <a href="{FILE}LICENSE">分项许可</a></div></footer></main><script type="module" src="build.js?v=20261130-shopping-links"></script></body></html>'''
+ raise RuntimeError('Canonical build page missing: '+filename)
 
 def head(number,title,lead,badge=''):
  return '<section class="page-head"><p class="eyebrow">'+number+'</p><div class="head-line"><div><h1>'+title+'</h1><p class="lead">'+lead+'</p></div>'+(f'<span class="badge">{badge}</span>' if badge else '')+'</div></section>'
@@ -97,10 +92,8 @@ def head(number,title,lead,badge=''):
 cards=''.join(f'<a class="route-card" href="{f}"><b>{i+1:02}'+(' · 可选' if i==3 else '')+f'</b><h2>{title}</h2><p>{desc}</p><span>'+('了解进阶玩法 →' if i==3 else '进入这一步 →')+'</span></a>' for i,(f,_,title,desc) in enumerate(ROUTES))
 overview=head('MICRODUCK · kissqy / BUILD','三步，让鸭子走起来。','① 预算与采购 → ② 装配与接线 → ③ 刷机、标定与行走。项目提供系统镜像、中文机器人中控与现成动作模型；第④项为可选进阶。','正常复刻无需训练')+f'<div class="route-grid">{cards}</div>'
 overview+='''<section class="panel"><h2>已经做了一部分？从当前进度继续</h2><div class="pill-row"><a href="shopping.html">准备采购</a><a href="assembly.html">零件已买齐</a><a href="start.html#flash">结构已经装好</a><a href="start.html#network">已刷好镜像</a><a href="start.html#calibration">已连接中控</a></div></section><a href="../one-leg-balance.html"><img class="feature-photo" src="../assets/community-one-leg-banner.webp?v=20261122-group4" alt="Microduck 实机与单脚独立成果，点击观看视频" width="1586" height="992"></a><section class="panel"><h2>这条路线会用到什么</h2><div class="complete-grid"><div><strong>完整制作资料</strong><p>采购链接、打印文件、板卡说明和装配参考。</p></div><div><strong>中文机器人中控</strong><p>连接、标定、观察反馈、操作与维护。</p></div><div><strong>配套现成模型</strong><p>先体验行走和已有动作，再探索更多玩法。</p></div></div></section>'''
-(OUT/'index.html').write_text(shell('index.html','从零复刻路线','Microduck 从预算、采购、装配到第一次行走，使用配套现成模型，无须自己训练。',overview))
 
 # Keep old budget URLs useful without another selection page.
-(OUT/'budget.html').write_text(legacy_budget_page())
 
 def group_price(group_id):
  return money(sum(item['subtotalCents'] for item in D['items']+D['boards'] if item['group']==group_id and item.get('subtotalCents') is not None))
@@ -137,7 +130,7 @@ for group in D['groups']:
  shop+=f'<section class="purchase-group" id="{group["id"]}">'
  heading=f'<h2>{group["name"]} <span class="small">{group_price(group["id"])}{subtotal_note}</span>'
  if group['id']=='boards':
-  heading+=link('self-solder.html','手工焊','self-solder-link')+'</h2>'
+  heading+=link('#self-solder','手工焊','self-solder-link')+'</h2>'
   shop+='<div class="board-purchase-heading">'+heading+link(PARTS_PURCHASE,'整机零件购买 ↗','btn primary')+'</div>'
  else:shop+=heading+'</h2>'
  shop+='<div class="table-wrap"><table class="shopping-table"><thead><tr><th>物品与指定规格</th><th>参考采购量</th><th class="amount">小计</th><th>购买入口</th></tr></thead><tbody>'+''.join(purchase_row(item) for item in D['boards']+D['items'] if item['group']==group['id'])+''.join(purchase_row(item,True) for item in optional_items)+'</tbody></table></div></section>'
@@ -145,7 +138,11 @@ shop+=printing_panel('printing-kit',True)
 
 shop+='<div class="two-col parts-overview-row">'+PARTS_OVERVIEW_HTML+'<section class="panel parts-ready"><h2>准备好了再开始装</h2><p>确认打印件、舵机、主控、HAT／IMU、电池接入、轴承螺丝和匹配线材都已到手。按电池仓方案补齐 HUB。</p><p class="small">未勾选的已列价项目参考合计：<strong id="remaining-total">'+money(BASE)+'</strong>；待报价项目另计。</p>'+actions('<button class="btn" id="print-list" type="button">打印这份清单</button>')+'</section></div>'+next_page(0)
 (OUT/'shopping.html').write_text(shell('shopping.html','我要买什么','Microduck 成品板路线的完整参考采购清单：型号、数量、价格、购买链接和待补项目。',shop,0))
-render_self_solder(ROOT,D)
+shopping_path=OUT/'shopping.html'
+shopping_page=shopping_path.read_text()
+import re
+shopping_page=re.sub(r'<!-- site-self-solder:start -->.*?<!-- site-self-solder:end -->',lambda _:render_self_solder_fragment(ROOT,D),shopping_page,flags=re.S)
+shopping_path.write_text(shopping_page)
 
 assembly=head('02 / ASSEMBLY','我要怎么装？','先看整机结构，再按部位组装，最后接线和核对。','实物图＋按部位查看 3D')
 assembly+='''<div class="instruction-grid"><section class="panel" style="margin-top:0"><h2>按这六步完成装配</h2><nav class="toc" aria-label="装配步骤"><a href="#prepare">01 打印与准备</a><a href="#legs">02 两条腿</a><a href="#body">03 躯干与电池仓</a><a href="#head">04 头颈与板卡</a><a href="#wiring">05 接线</a><a href="#check">06 上电前核对</a></nav><div class="actions"><a class="btn primary" href="#prepare">从第一步开始 →</a><a class="btn" href="../assembly.html#wiring-guide">先看接线总图</a></div><p class="small" style="margin-top:16px">每一步都提供需要的部件、对应 3D 视角和完成检查点。3D 可旋转、开盖及爆炸展开。</p></section><figure><img src="../assets/build-robot.jpg" alt="作者完成装配的 Microduck 飞特机器人鸭" width="1536" height="1152"><figcaption>作者实机外观。安装时按自己的打印件、接口版本和机械位置核对。</figcaption></figure></div>'''
@@ -173,7 +170,7 @@ advanced+='<section class="panel"><h2>想训练新动作，或了解模型怎么
 advanced+='<section class="panel"><h2>从一个任务开始</h2><ol><li>按指南准备训练环境，选择想探索的动作与配方。</li><li>设置训练参数，加入队列并开始；通过曲线和日志观察训练进展。</li><li>保存检查点，在仿真里评估，通过后再导出模型包。</li><li>核对模型部署要求和本机标定，再进行实机验证。</li></ol><p>仿真通过不等于真机已经通过。自己的训练成果、上游代码和教师模型分别遵循对应许可。</p>'+actions(link(FILE+'microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.md','软件与自训模型许可','btn'),link(FILE+'microduck-hd1910/docs/MODEL-PROVENANCE.md','查看已发布模型来源','btn'))+'</section>'
 (OUT/'advanced.html').write_text(shell('advanced.html','进阶玩法 · 训练可选','正常复刻无需训练。仅当想自训新动作或学习训练流程时，使用独立训练中控探索进阶玩法。',advanced,3))
 
-print('Rendered 6 build pages: three build steps and optional advanced play.')
+print('Updated four canonical build pages; homepage and retired routes remain unchanged.')
 
 
 

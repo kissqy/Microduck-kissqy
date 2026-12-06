@@ -14,6 +14,6 @@ Connect the matching premade power cable to HUB V3 CN1: VIN → pin 2, GND → p
 | --- | --- |
 | ![Battery contacts](../docs/assets/boards/banana-battery-front-white.jpg) | ![Installed wiring](../docs/assets/boards/banana-battery-rear-white.jpg) |
 
-[3D assembly](https://kissqy.github.io/Microduck-kissqy/assembly.html?component=hub) · [Shopping list](../DUCK-SHOPPING-LIST.en.md)
+[3D assembly](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?component=hub#assembly-3d) · [Shopping list](../DUCK-SHOPPING-LIST.en.md)
 
 The 3D board is an assembly display approximation based on these photographs and the recorded board envelope; it is not a fabrication model.

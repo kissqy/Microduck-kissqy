@@ -1,8 +1,8 @@
 [简体中文](START-HERE.txt) | **English**
 
-# Get started with kissqyduck Console V340
+# Get started with the latest kissqyduck Console
 
-**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download V340 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [V340 guide](versions/v340/README.en.md)
+**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download the latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [V340 guide](versions/v340/README.en.md)
 
 ## What's new since V322
 
@@ -19,18 +19,5 @@
 
 Before first movement, verify this robot's calibration and follow **HOME → hold → walk**.
 
-## Versions
 
-- [V340 · current console](versions/v340/README.en.md)
-- [R3 / V315 · archive](versions/v315/README.en.md)
-- [V302 · archive](versions/v302/README.en.md)
-- [R2 / V260 · archive](versions/v260/README.md)
-
-## Historical releases
-
-- [R1 image](https://github.com/kissqy/Microduck-kissqy/releases/tag/public-image-r1): control.40 and first-boot Wi-Fi R5.
-- [Robot Console V167](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Console-R17-V167.zip): matching control.43 firmware.
-- V167 / control.43 source is grouped in `versions/v167/microduck-hd1910/firmware/`; its console is in `console/`.
-- Training Studio source remains in `microduck-hd1910/training-console/`.
-
-V167 and V260 occupy separate directories under `versions/` and do not trigger automatic upgrades. The original root `microduck-hd1910/` source path remains available. The root `release-assets/` directory has moved to `versions/v167/release-assets/`; use the updated download links. See [Known-Good and validation scope](microduck-hd1910/docs/BASELINE.en.md). All three freshly flashed TF cards booted and opened the setup hotspot on first power-on. See `microduck-hd1910/LICENSE` for component licensing; third-party content retains its original terms.
+[Website home](https://kissqy.github.io/Microduck-kissqy/?lang=en) · [Complete operation guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en)

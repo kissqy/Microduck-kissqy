@@ -19,7 +19,7 @@
 
 ## Microduck 飞特 HD1910 版需要下载什么？
 
-首次安装系统时，下载[系统镜像 R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)（[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)，提取码 `km52`）和[V340 机器人中控](../versions/v340/README.md)。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
+首次安装系统时，下载[系统镜像 R3](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)（[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)，提取码 `km52`）和[V340 机器人中控](../versions/v340/README.md)。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
 
 用 V340 电脑中控通过 SSH 连接 ZERO，在 **系统维护** 选择随包固件，点击 **升级所选固件**。R3 自带的 `control.127` 会升级到 `control.128`，同时安装配套模型和手机中控。已使用 V322／`control.128` 的鸭子只更新应用组件。两种情况都保留本机标定。 使用更早的 R2 卡时，可参考 [V315 历史迁移说明](../versions/v315/README.md)。
 

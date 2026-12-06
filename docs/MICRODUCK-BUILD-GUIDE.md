@@ -15,18 +15,18 @@ Microduck-kissqy 是 kissqy 基于 Pollen Robotics Microduck 0.15.1、已完成�
 
 | 现在要解决的问题 | 直接入口 |
 | --- | --- |
-| **我要花多少钱？** | [先看各种方案合计，再看费用明细](https://kissqy.github.io/Microduck-kissqy/build/budget.html) |
+| **我要花多少钱？** | [先看各种方案合计，再看费用明细](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) |
 | **我要买什么？** | [按型号、数量与购买链接备齐零件](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) |
 | **我要怎么装？** | [按部位完成打印、装配与接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) |
 | **我要让鸭子走起来** | [使用现成模型完成刷机、配网、标定与行走](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
 
-已经装好可直接从第 4 步开始；刷好系统后不知道 IP，先看[配网与查 IP 图文教程](https://kissqy.github.io/Microduck-kissqy/console-guide.html#network)。
+已经装好可直接从第 4 步开始；刷好系统后不知道 IP，先看[配网与查 IP 图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#network)。
 
 ## 1. 我要花多少钱？
 
 **成品板路线已列价参考合计为 ¥2996.62**：本体参考采购 ¥2709.62（含忆捷 32GB TF 卡 ¥39.90、山泽双头高速读卡器 ¥22.90）＋HAT ¥119＋IMU ¥99＋HUB ¥69。自焊并预留基础工具的已列价参考区间为 ¥3672.84～3912.84。
 
-TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@)按 1 个、作者参考价 ¥22.90 计入，已有可复用。打印费用按实际报价或耗材预算另计，选择代打无需购买打印机。HUB ¥69 已计入，电池接入配件与运费另计；历史采购数量含备料。[打开预算页，先看总额并补充自己的费用 →](https://kissqy.github.io/Microduck-kissqy/build/budget.html)
+TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@)按 1 个、作者参考价 ¥22.90 计入，已有可复用。打印费用按实际报价或耗材预算另计，选择代打无需购买打印机。HUB ¥69 已计入，电池接入配件与运费另计；历史采购数量含备料。[打开预算页，先看总额并补充自己的费用 →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
 ## 2. 我要买什么？
 
@@ -66,13 +66,13 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 ## 4. 我要让鸭子走起来
 
-**[打开首次行走六步路线 →](https://kissqy.github.io/Microduck-kissqy/build/start.html)** · [中控图文教程](https://kissqy.github.io/Microduck-kissqy/console-guide.html)
+**[打开首次行走六步路线 →](https://kissqy.github.io/Microduck-kissqy/build/start.html)** · [中控图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads)
 
 用 V340 电脑中控通过 SSH 连接 ZERO，在 **系统维护** 选择随包固件，点击 **升级所选固件**。R3 自带的 `control.127` 会升级到 `control.128`，同时安装配套模型和手机中控。已使用 V322／`control.128` 的鸭子只更新应用组件。两种情况都保留本机标定。 旧版 R2 卡的迁移步骤见 [V315 历史升级说明](../versions/v315/README.md)。
 
 1. 下载[R3 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz)，或使用[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`），用 Armbian Imager 将压缩镜像直接刷入 TF 卡。
 2. ZERO 启动时先等待网卡与网络服务就绪并尝试已保存的 Wi-Fi；没有可连接网络或连接失败时，连接其 `Microduck-kissqy` 热点，按提示配置家庭 Wi-Fi 和新的登录密码；未自动弹出页面时访问 `http://10.42.0.1:8088`。运行中断网不会自动切换热点，可在中控手动开启。
-3. 下载 [V340 电脑中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip)，完整解压后运行 `start.cmd`（Windows）或 `start.command`（macOS）。
+3. 下载 [V340 电脑中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/latest)，完整解压后运行 `start.cmd`（Windows）或 `start.command`（macOS）。
 4. 在中控填写 ZERO 的 SSH 地址和登录信息，按上面的系统维护步骤升级。新刷 R3 首次配网时，可先从路由器的已连接设备列表找到 ZERO 的 IP。
 5. V340 安装完成后，在手机或电脑的蓝牙设备列表找到 `kissqy <当前 IP>`。在同一网络的手机浏览器输入 `http://<当前 IP>:8091`，即可操控鸭鸭。GitHub Pages 在线演示使用模拟数据。[V340 使用指南](../versions/v340/README.md)
 
@@ -82,7 +82,7 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 ### 实体手柄配对
 
-首次使用盖世小鸡启明星2，按图完成配对后再进行 HOME 与行走操作。[打开中控配对教程](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)。
+首次使用盖世小鸡启明星2，按图完成配对后再进行 HOME 与行走操作。[打开中控配对教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)。
 
 <a href="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp"><img src="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp" alt="盖世小鸡启明星2实体手柄配对：A＋HOME 开机、HOME＋截图键快闪配对，以及中控手柄连接修复步骤" width="780" /></a>
 

@@ -1,0 +1,235 @@
+/* Scoped source styling; shared site-layout.css owns the shell and palette. */
+.guide-content * {box-sizing: border-box;}
+.guide-content {scroll-behavior: smooth; scroll-padding-top: 90px;}
+.guide-content {margin: 0; background: #0d1113; color: #e2e8e8; font: 16px/1.8 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;}
+.guide-content a {color: inherit; text-underline-offset: 4px;}
+.guide-content button,.guide-content a {touch-action: manipulation;}
+.guide-content a:focus-visible,.guide-content button:focus-visible,.guide-content summary:focus-visible {outline: 3px solid #528461; outline-offset: 4px;}
+.guide-content header {position: sticky; top: 0; z-index: 5; background: #0d1113f5; border-bottom: 1px solid #283135; backdrop-filter: blur(12px);}
+.guide-content .bar {max-width: 1240px; margin: auto; padding: 13px 28px; display: flex; justify-content: space-between; gap: 20px; align-items: center;}
+.guide-content .brand {text-decoration: none; font-weight: 800;}
+.guide-content .bar nav {display: flex; gap: 24px; font-size: 14px;}
+.guide-content .wrap {max-width: 1240px; margin: auto; padding: 48px 28px;}
+.guide-content .hero {display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; padding-bottom: 36px;}
+.guide-content .eyebrow {font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #81918f;}
+.guide-content h1 {font-size: clamp(34px,4.7vw,58px); line-height: 1.22; letter-spacing: -2px; margin: 14px 0 22px;}
+.guide-content h1 span {color: #c1f577;}
+.guide-content h2 {font-size: 28px; line-height: 1.4; letter-spacing: -.6px; margin: 0 0 16px;}
+.guide-content h3 {font-size: 18px; margin: 0 0 10px;}
+.guide-content p {margin: 10px 0;}
+.guide-content .muted {color: #81918f;}
+.guide-content .pill {display: inline-block; border: 1px solid #354044; border-radius: 99px; padding: 3px 12px; font-size: 12px; margin-bottom: 14px;}
+.guide-content .actions {display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0;}
+.guide-content .btn {display: inline-block; border: 1px solid #bfceba; border-radius: 9px; padding: 10px 18px; text-decoration: none; font-size: 14px; font-weight: 650; background: #151c1f;}
+.guide-content .btn.primary {background: #c1f577; color: #fff; border-color: #c1f577;}
+.guide-content .small {font-size: 13px;}
+.guide-content .hero-art {position: relative; background: #151c1f; border: 1px solid #283135; border-radius: 24px; padding: 26px; min-height: 325px; overflow: hidden;}
+.guide-content .hero-art img {width: 120px; position: absolute; right: 18px; bottom: 8px; filter: drop-shadow(0 10px 10px #344c3520);}
+.guide-content .window {background: #15231d; color: #d8e4ce; border-radius: 13px; padding: 18px; font-size: 12px; box-shadow: 0 16px 35px #263a2f20;}
+.guide-content .window .chrome {border-bottom: 1px solid #354b39; padding-bottom: 10px; margin-bottom: 16px; color: #9aaf8f;}
+.guide-content .ui-row {display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 11px 0;}
+.guide-content .ui-box {background: #203528; border: 1px solid #3f5a3c; border-radius: 6px; padding: 9px 12px;}
+.guide-content .ui-green {background: #bcdf8c; color: #193320; border: 1px solid #bcdf8c;}
+.guide-content .bubble {display: inline-flex; justify-content: center; align-items: center; background: #c3df91; color: #213829; font-size: 12px; font-weight: 800; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;}
+.guide-content .ui-note {color: #acc197; font-size: 12px; margin-top: 16px;}
+.guide-content .layout {display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 40px;}
+.guide-content .toc {position: sticky; top: 90px; align-self: start; font-size: 14px;}
+.guide-content .toc a {display: block; padding: 9px 12px; text-decoration: none; border-left: 2px solid #283135; color: #94a39b;}
+.guide-content .toc a:hover {border-color: #638b4d; color: #c1f577; background: #24311f;}
+.guide-content .toc strong {display: block; padding: 0 12px 14px; font-size: 12px; letter-spacing: 1px;}
+.guide-content .chapter {background: #151c1f; border: 1px solid #283135; border-radius: 18px; padding: 30px; margin-bottom: 22px; scroll-margin-top: 90px;}
+.guide-content .chapter-head {display: flex; align-items: center; gap: 14px; margin-bottom: 18px;}
+.guide-content .chapter-head h2 {margin: 0;}
+.guide-content .num {font-size: 14px; background: #22301f; color: #c1f577; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; font-weight: 800; flex-shrink: 0;}
+.guide-content .split {display: grid; grid-template-columns: 1fr 1fr; gap: 24px;}
+.guide-content .steps {margin: 0; padding-left: 22px;}
+.guide-content .steps li {padding: 5px 0 8px 5px;}
+.guide-content .steps b {color: #c1f577;}
+.guide-content code,.guide-content kbd {background: #101719; border: 1px solid #354044; border-radius: 5px; padding: 2px 6px; font-size: .88em; overflow-wrap: anywhere;}
+.guide-content figure {margin: 14px 0 20px;}
+.guide-content figcaption {font-size: 12px; color: #81918f; margin: 9px 2px;}
+.guide-content .callout {padding: 14px 18px; border-left: 3px solid #c1f577; background: #1e2d20; border-radius: 0 8px 8px 0; margin: 18px 0;}
+.guide-content .callout.warm {background: #29251b; border-color: #e2b977;}
+.guide-content .mini-grid {display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin: 15px 0;}
+.guide-content .metric {padding: 14px; background: #192321; border-radius: 9px; text-align: center;}
+.guide-content .metric b {font-size: 22px; display: block;}
+.guide-content .metric small {font-size: 12px; color: #81918f;}
+.guide-content .table-scroll {overflow: auto;}
+.guide-content table {border-collapse: collapse; width: 100%; font-size: 14px;}
+.guide-content th,.guide-content td {padding: 12px 13px; border-bottom: 1px solid #283135; text-align: left;}
+.guide-content th {background: #192321; font-size: 12px; color: #81918f;}
+.guide-content td:first-child {font-weight: 650; white-space: nowrap;}
+.guide-content .flow {display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin: 18px 0;}
+.guide-content .flow span {padding: 10px 14px; background: #22301f; border: 1px solid #354a2d; border-radius: 9px; font-weight: 650; font-size: 14px;}
+.guide-content .flow i {color: #8c9b83; font-style: normal;}
+.guide-content .pad-map {display: grid; grid-template-columns: 1fr 1fr; gap: 14px;}
+.guide-content .pad-map div {border: 1px solid #405b3a; border-radius: 10px; padding: 15px; text-align: center;}
+.guide-content .pad-map b {display: block; color: #c3df91; font-size: 15px;}
+.guide-content .pad-map .wide {grid-column: 1/-1;}
+.guide-content .axis-svg {display: block; width: 100%; max-width: 350px; margin: auto;}
+.guide-content details {border-bottom: 1px solid #283135; padding: 15px 0;}
+.guide-content summary {cursor: pointer; font-weight: 650;}
+.guide-content details p {color: #a4b19f; padding-left: 2px;}
+.guide-content .footer {padding: 25px 0 5px; color: #81918f; font-size: 13px;}
+.guide-content .backtop {float: right;}
+.guide-content .preview {width: 100%; height: 460px; border: 1px solid #d5dfcb; border-radius: 12px; background: #17211d;}
+.guide-content .print {background: none; cursor: pointer; font: inherit; color: inherit;}
+.guide-content .legend-line {display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 14px;}
+@media (max-width:950px){.guide-content .hero {grid-template-columns: 1fr 1fr; gap: 22px;}
+.guide-content .hero-art {padding: 16px; min-height: 290px;}
+.guide-content .layout {grid-template-columns: 160px minmax(0,1fr); gap: 20px;}
+.guide-content .split {grid-template-columns: 1fr;}}
+@media (max-width:700px){.guide-content .bar {padding: 12px 18px; align-items: flex-start;}
+.guide-content .bar nav {gap: 14px; font-size: 12px;}
+.guide-content .bar nav a:last-child {display: none;}
+.guide-content .wrap {padding: 27px 16px;}
+.guide-content .hero {grid-template-columns: 1fr; gap: 10px;}
+.guide-content .hero-art {min-height: 270px;}
+.guide-content .hero-art img {width: 100px;}
+.guide-content .layout {display: block;}
+.guide-content .toc {position: static; display: flex; overflow: auto; gap: 8px; padding-bottom: 15px; margin: 0 -2px 8px;}
+.guide-content .toc strong {display: none;}
+.guide-content .toc a {white-space: nowrap; border: 1px solid #283135; border-radius: 30px; padding: 6px 13px; font-size: 12px;}
+.guide-content .chapter {padding: 22px 18px; border-radius: 14px;}
+.guide-content .chapter-head {gap: 10px;}
+.guide-content h2 {font-size: 23px;}
+.guide-content .mini-grid {gap: 6px;}
+.guide-content .metric {padding: 10px 5px;}
+.guide-content .metric b {font-size: 20px;}
+.guide-content .preview {height: 380px;}
+.guide-content .pad-map {gap: 8px;}
+.guide-content .pad-map div {padding: 12px 5px;}}
+@media (prefers-reduced-motion:reduce){.guide-content {scroll-behavior: auto;}}
+@media print{.guide-content header,.guide-content .toc,.guide-content .actions,.guide-content .preview,.guide-content .no-print {display: none !important;}
+.guide-content {background: #151c1f; color: black; font-size: 11pt;}
+.guide-content .wrap {padding: 0;}
+.guide-content .hero {display: block;}
+.guide-content .hero-art {display: none;}
+.guide-content .layout {display: block;}
+.guide-content .chapter {break-inside: avoid; border-color: #ddd; padding: 18px; margin-bottom: 15px;}
+.guide-content .window {background: #edf1e8; color: #1d3726; box-shadow: none;}
+.guide-content .ui-note,.guide-content .window .chrome {color: #455c3e;}
+.guide-content .ui-box {background: #e6eddd; color: #193320;}
+.guide-content .pad-map b {color: #c1f577;}
+.guide-content a {text-decoration: none;}
+.guide-content .footer {border-top: 1px solid #aaa;}}
+.guide-content {--green: #c1f577; --muted: #81918f; --line: #283135; --panel: #151c1f; font-size: 15px; line-height: 1.75;}
+.guide-content header {background: #111719f5;}
+.guide-content .bar {min-height: 65px;}
+.guide-content .brand {letter-spacing: -.6px;}
+.guide-content .brand .muted {font-weight: 450;}
+.guide-content h1 {font-size: clamp(30px,4vw,46px); letter-spacing: -1px; font-weight: 650;}
+.guide-content h2 {font-size: 23px; font-weight: 600;}
+.guide-content h3 {font-size: 16px;}
+.guide-content a:focus-visible,.guide-content button:focus-visible,.guide-content summary:focus-visible {outline-color: var(--green);}
+.guide-content .hero {grid-template-columns: 1.05fr 1fr;}
+.guide-content .hero-real {min-width: 0;}
+.guide-content .chapter {border-radius: 10px; background: var(--panel); padding: 26px;}
+.guide-content .num {border-radius: 6px;}
+.guide-content .btn {background: #1c2920; color: #c1f577; border-color: #465a35; border-radius: 6px;}
+.guide-content .btn.primary {background: var(--green); color: #1b2815; border-color: var(--green);}
+.guide-content .toc a:hover {border-color: var(--green); color: var(--green);}
+.guide-content .pill {color: var(--green); border-color: #465a35; background: #1c2920;}
+.guide-content .callout {color: #b7c9a8;}
+.guide-content .muted,.guide-content figcaption {color: var(--muted);}
+.guide-content .actual-figure {min-width: 0; margin: 0;}
+.guide-content .actual-label {display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #1b2525; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; font-size: 12px; color: #c5d6bd;}
+.guide-content .actual-label small {color: #81918f; font-size: 11px;}
+.guide-content .actual-frame {display: block; width: 100%; border: 1px solid var(--line); border-radius: 0 0 8px 8px; background: #0d1113;}
+.guide-content .actual-connection {height: 170px;}
+.guide-content .actual-pad {height: 545px;}
+.guide-content .hero-real .actual-pad {height: 400px;}
+.guide-content .actual-calibration {height: 600px;}
+.guide-content .actual-firmware {height: 280px;}
+.guide-content .split {grid-template-columns: 1fr 1.15fr;}
+.guide-content .legend-line .bubble {background: var(--green); color: #1b2815;}
+.guide-content .flow span {border-radius: 6px;}
+.guide-content .axis-svg {border: 1px solid var(--line); border-radius: 10px;}
+.guide-content .axis-svg rect:first-child {fill: #192321;}
+.guide-content .footer {color: var(--muted);}
+.guide-content .backtop {color: var(--green);}
+@media (max-width:1000px){.guide-content .split {grid-template-columns: 1fr;}}
+@media (max-width:700px){.guide-content .hero {grid-template-columns: 1fr;}
+.guide-content .hero-real .actual-pad {height: 490px;}
+.guide-content .chapter {padding: 20px 16px;}
+.guide-content h2 {font-size: 21px;}
+.guide-content .toc a {background: #151c1f; color: #a4b19f;}
+.guide-content .actual-calibration {height: 650px;}}
+@media print{.guide-content {background: white !important; color: black !important;}
+.guide-content .chapter {background: white !important; color: black !important;}
+.guide-content .actual-frame {height: 550px;}
+.guide-content .hero-real {display: none;}
+.guide-content .callout {color: black;}
+.guide-content .btn {color: black;}}
+.guide-content .hero.getting-started {display: block; padding-bottom: 30px;}
+.guide-content .getting-started h1 {font-size: clamp(31px,4.3vw,49px); margin-bottom: 18px;}
+.guide-content .getting-started .muted {font-size: 15px;}
+.guide-content .getting-started .version-note {font-size: 12px; margin-top: 20px;}
+.guide-content .start-route {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; font-size: 13px; color: #a9b8ad;}
+.guide-content .start-route span {display: flex; align-items: center; gap: 8px;}
+.guide-content .start-route b {display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid #465a35; background: #1c2920; color: #c1f577; border-radius: 5px; font-size: 12px;}
+.guide-content .start-route i {color: #56665c; font-style: normal;}
+.guide-content .start-branch {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 24px;}
+.guide-content .start-branch>div {padding: 15px 17px; background: #101719; border: 1px solid #354044; border-radius: 8px;}
+.guide-content .branch-label {color: #c1f577; font-weight: 600; font-size: 14px;}
+.guide-content .start-branch p {font-size: 13px; color: #a4b19f;}
+.guide-content .start-branch a,.guide-content .steps a,.guide-content .network-step a,.guide-content .credential-check a {color: #c1f577; text-decoration: underline;}
+.guide-content .network-step {padding: 22px 0; border-top: 1px solid #283135; scroll-margin-top: 90px;}
+.guide-content .step-heading {display: flex; align-items: center; gap: 10px; margin-bottom: 13px;}
+.guide-content .step-heading h3 {margin: 0; font-size: 18px;}
+.guide-content .step-dot {width: 25px; height: 25px; border-radius: 5px; background: #22301f; color: #c1f577; display: grid; place-items: center; flex: none; font-size: 13px; font-weight: 700;}
+.guide-content .wifi-info {display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin: 16px 0;}
+.guide-content .wifi-info>div {padding: 14px 17px; border: 1px solid #354044; background: #101719; border-radius: 7px;}
+.guide-content .wifi-info span {display: block; font-size: 12px; color: #81918f; margin-bottom: 7px;}
+.guide-content .wifi-info code {background: none; border: 0; padding: 0; font-size: 17px; color: #c1f577; overflow-wrap: anywhere;}
+.guide-content .address-line {display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; margin: 16px 0; background: #101719; border: 1px solid #354044; border-radius: 7px;}
+.guide-content .address-line code {padding: 0; border: 0; color: #c1f577; font-size: 16px; background: none;}
+.guide-content .address-line span {font-size: 12px; color: #81918f;}
+.guide-content .compact {font-size: 13px;}
+.guide-content .ip-example {display: grid; grid-template-columns: 1fr auto 1.2fr; gap: 12px; align-items: center; padding: 18px; margin: 18px 0; background: #1b281d; border: 1px solid #415932; border-radius: 8px;}
+.guide-content .example-label {display: block; font-size: 12px; color: #a4b19f; margin-bottom: 9px;}
+.guide-content .ip-example code {padding: 0; border: 0; background: transparent; font-size: 17px; color: #c1f577;}
+.guide-content .ip-to {font-size: 22px; color: #81918f;}
+.guide-content .ip-example p {grid-column: 1/-1; font-size: 12px; color: #a4b19f; margin: 0; padding-top: 9px; border-top: 1px solid #354a2d;}
+.guide-content .credential-check {padding: 15px 18px; border: 1px solid #354044; background: #101719; border-radius: 8px; margin-top: 20px; font-size: 13px;}
+.guide-content .credential-check strong {color: #c1f577;}
+.guide-content .credential-check ul {padding-left: 19px; margin: 9px 0 0;}
+.guide-content .credential-check li {padding: 4px 0;}
+.guide-content .network-chapter td code {white-space: normal;}
+.guide-content .network-chapter td:first-child {white-space: normal; min-width: 175px;}
+.guide-content .network-chapter a.btn {color: #1b2815;}
+.guide-content .network-chapter details p {color: #a4b19f;}
+.guide-content .network-chapter details summary {font-size: 14px;}
+.guide-content .network-chapter>p.small {margin-top: 18px;}
+.guide-content #control>.split {align-items: start;}
+@media (max-width:700px){.guide-content .start-branch {grid-template-columns: 1fr;}
+.guide-content .wifi-info {grid-template-columns: 1fr;}
+.guide-content .start-route {gap: 10px; font-size: 12px;}
+.guide-content .start-route i {display: none;}
+.guide-content .start-route span {width: calc(50% - 10px);}
+.guide-content .network-step {padding: 19px 0;}
+.guide-content .step-heading h3 {font-size: 16px;}
+.guide-content .ip-example {grid-template-columns: 1fr; padding: 15px;}
+.guide-content .ip-to {display: none;}
+.guide-content .ip-example p {grid-column: 1;}
+.guide-content .ip-example code {font-size: 16px;}
+.guide-content .wifi-info code {font-size: 16px;}
+.guide-content .address-line code {font-size: 15px;}
+.guide-content .network-chapter td {min-width: 160px;}
+.guide-content .getting-started .muted {font-size: 14px;}}
+@media print{.guide-content .start-branch>div,.guide-content .wifi-info>div,.guide-content .address-line,.guide-content .ip-example,.guide-content .credential-check {background: white; color: black; border-color: #999;}
+.guide-content .ip-example code,.guide-content .wifi-info code,.guide-content .address-line code,.guide-content .branch-label {color: black;}}
+@media screen{.guide-content .bar,.guide-content .wrap {width: 100%; max-width: none; padding-inline: clamp(16px,2.2vw,64px);}
+.guide-content .layout {grid-template-columns: 220px minmax(0,1fr); gap: clamp(24px,2.5vw,56px);}
+.guide-content .layout>*,.guide-content .split>*,.guide-content .hero>* {min-width: 0;}
+.guide-content .chapter>p,.guide-content .steps {max-width: 100ch;}}
+@media screen and (min-width:1001px){.guide-content {font-size: 16px;}
+.guide-content .split {grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);}
+.guide-content .chapter {padding: clamp(24px,2vw,40px);}}
+@media screen and (min-width:1600px){.guide-content .actual-calibration {height: 720px;}
+.guide-content .actual-pad {height: 650px;}}
+@media screen and (max-width:1000px){.guide-content .layout {grid-template-columns: 170px minmax(0,1fr); gap: 20px;}}
+@media screen and (max-width:700px){.guide-content .layout {display: block;}
+.guide-content .bar,.guide-content .wrap {padding-inline: 16px;}}
+.guide-content .gamepad-buttons-guide a {display: inline-block; max-width: 100%; vertical-align: top;}
+.guide-content .gamepad-buttons-guide img {display: block; width: auto; max-width: 100%; height: auto; max-height: 400px; border: 1px solid var(--line); border-radius: 8px;}

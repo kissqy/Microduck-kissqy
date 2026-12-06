@@ -2,30 +2,27 @@
 
 # Repository layout and versions
 
-## Choose a version directory
+## Current website structure · 2026-12-06
 
-Choose the current release or an archived version in [versions/](../versions/).
+The website has five content pages. All detailed content opens within its owning chapter; the 404 handler and Google verification file are technical files.
 
-| Directory | Version and contents |
+| Page | Content |
 | --- | --- |
-| [versions/v340/](../versions/v340/README.en.md) | Current V340 console, bundled control.128, R3 upgrade path and mobile access. |
-| [versions/v315/](../versions/v315/README.en.md) | R3 image and historical V315 / control.127 materials. |
-| [versions/v260/](../versions/v260/) | Archive: Studio V260 / control.102 / Image R2 / Wi-Fi R10. Console source is in `console/`; firmware source is in `firmware/`. |
-| [versions/v167/](../versions/v167/README.en.md) | Historical R17 V167 / control.43. Preserves the relative layout of `microduck-hd1910/` source and `release-assets/` build resources. Image R1 originally includes control.40. |
-| `microduck-hd1910/` | Preserved source compatibility path. The root `release-assets/` directory is retired; packages and build baselines now use `versions/v167/release-assets/`. |
-| `microduck-hd1910/training-console/` | Independent Training Studio R1.5.27; its version number is separate from Robot Console versions. |
-| `hardware/` | Shared board projects, 3D printing files and hardware documentation. |
-| `docs/` | Shared guides and GitHub Pages demos using simulated data. |
+| [Home](https://kissqy.github.io/Microduck-kissqy/) | Project overview, four chapters, print set, videos, photos and community |
+| [01 Shopping](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) | Assembled boards, robot parts and the full hand-soldering checklist |
+| [02 Assembly](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) | 3D model, numbering, hardware tests and wiring |
+| [03 Operation](https://kissqy.github.io/Microduck-kissqy/build/start.html) | Latest download, R3 image, connection, calibration, gamepad, phone and AI |
+| [04 Training](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) | Training workflow, source guide and embedded preview |
 
-V167 console source is in [microduck-hd1910/firmware/console/](../versions/v167/microduck-hd1910/firmware/console/), and firmware source in [microduck-hd1910/firmware/](../versions/v167/microduck-hd1910/firmware/). See [BUILD.en.md](../versions/v167/microduck-hd1910/docs/BUILD.en.md). Preserving their relative depth lets packaging scripts locate the pinned build baseline at the original relative path.
+Robot Console downloads always use [the latest released version](https://github.com/kissqy/Microduck-kissqy/releases/latest). Current published console: V340; new-card image: R3. Existing version directories remain engineering archives.
 
-See [the release baseline](../microduck-hd1910/docs/BASELINE.en.md) for dated hardware checks.
+Project status: documentation consolidation completed. Known-Good firmware, models, geometry and hardware validation remain governed by [the existing baseline](../microduck-hd1910/docs/BASELINE.en.md). This website change adds no hardware validation claim. The next task for this documentation change is to verify the deployed five-page flow.
 
 ## Larger files
 
 | Content | Location and purpose |
 | --- | --- |
-| Ready-to-use downloads | [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [V340 console (.zip)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [Release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
+| Ready-to-use downloads | [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [V340 console (.zip)](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Release notes](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
 | Training configuration and references | `microduck-hd1910/training-console/data/`, for the independent training console; the V167 snapshot retains its original training material. |
 | Online-demo resources | `docs/`, the GitHub Pages publication directory; copied geometry and training parameters keep the demo independent. |
 | Build baseline | One pinned V164 ZIP in `versions/v167/release-assets/build-baselines/`, used to reproduce V167. The root copy is removed; updated links and the legacy source packaging tools use this archive. |

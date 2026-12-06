@@ -1,7 +1,7 @@
 中文：START-HERE.txt
 English: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.en.md
 
-kissqyduck 中控 V340 快速开始
+kissqyduck 最新版中控快速开始
 适用 Radxa ZERO 3W / 飞特 HD1910。新卡沿用 R3 镜像，已有 R3 可直接在电脑中控升级。
 
 【V322 → V340 更新要点】
@@ -10,7 +10,7 @@ kissqyduck 中控 V340 快速开始
 蓝牙名称显示 IP：鸭鸭连上 Wi-Fi 或手机热点后，在手机或电脑的系统蓝牙列表找「kissqy 当前IP」，无需配对。首次配网后、换网络或忘记 IP 时都可以用（ZERO 须已安装 V340 设备端组件）。
 
 【下载与升级】
-V340 电脑中控：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip
+最新版电脑中控：https://github.com/kissqy/Microduck-kissqy/releases/latest
 V340 更新与使用：https://github.com/kissqy/Microduck-kissqy/tree/main/versions/v340
 R3 镜像（仅新卡需要）：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz
 R3 镜像百度网盘（提取码 km52）：https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52
@@ -23,16 +23,7 @@ R3 镜像百度网盘（提取码 km52）：https://pan.baidu.com/s/1mGu_SiBGiYl
 
 首次运动前核对本机标定，按 HOME → 保持 → 行走 使用。
 
-历史版本保留：
-R2 / V260：https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v260
-V302：https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v302
-R1 镜像：https://github.com/kissqy/Microduck-kissqy/releases/tag/public-image-r1
-V167 中控：https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Console-R17-V167.zip
-V167 / control.43 源码：versions/v167/microduck-hd1910/firmware/，其中中控为 console/。
-R1 仍预装 control.40 / 配网 R5；需要旧线升级时使用 V167 的随包 control.43。
-训练中控源码：microduck-hd1910/training-console/
-V167、V260 在 versions/ 内分目录保存，不触发旧线自动升级。
-原 microduck-hd1910/ 源码路径保留；根 release-assets/ 已归并到 versions/v167/release-assets/，使用本页的新下载地址。
 
-Known-Good 与验证范围见 microduck-hd1910/docs/BASELINE.md；三张新 TF 卡分别写入 R3，三张均在第一次上电时启动并开启配网热点。
-分项授权见 microduck-hd1910/LICENSE；第三方内容保留原许可。
+完整教程：首页与四部曲
+https://kissqy.github.io/Microduck-kissqy/
+https://kissqy.github.io/Microduck-kissqy/build/start.html

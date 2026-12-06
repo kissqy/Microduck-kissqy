@@ -1,4 +1,4 @@
-[简体中文](MICRODUCK-COMPARISON.md) | **English** · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/compare/en.html?v=20261118-short)
+[简体中文](MICRODUCK-COMPARISON.md) | **English** · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/?lang=en#why-us)
 
 # Why Microduck-kissqy: our advantages and gaps in other repositories
 
@@ -14,7 +14,7 @@ For personal builds using ZERO 3W, Feetech HD1910 and the Chinese workflow.
 
 **Software, hardware, supplied policies, HD1910-adapted print files, tutorials and a separate Training Studio are provided together.**
 
-Start with purchasing, printing, assembly, flashing, networking and local calibration; continue with everyday play, Chinese AI and new-skill training. [Full build route](https://kissqy.github.io/Microduck-kissqy/build/)
+Start with purchasing, printing, assembly, flashing, networking and local calibration; continue with everyday play, Chinese AI and new-skill training. [Full build route](https://kissqy.github.io/Microduck-kissqy/)
 
 ### 2. Supplied motions: no self-training for a normal build
 
@@ -104,7 +104,7 @@ The author’s training/adaptation builds on upstream frameworks, tasks and comm
 ## Usage and verification scope
 
 - Supported hardware is the published HAT / IMU / HUB configuration. Other boards, servos and mechanical changes require compatibility checks. Establish the reference configuration first, then verify one change at a time.
-- The [R3 image](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) was tested on three freshly flashed TF cards. All three booted and opened the setup hotspot on first power-on.
+- The [R3 image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) was tested on three freshly flashed TF cards. All three booted and opened the setup hotspot on first power-on.
 - Physical demonstrations, simulation results and shipped weights have separate scopes. One-legged balance has been demonstrated physically; the provenance page has not matched that demonstration to a separately identified published weight. The video is not a promise that the current package contains it.
 - Normal operation needs no training. Listed recipes are not proof that every task has completed long training and physical acceptance.
 - Project, upstream and third-party material retain their component licenses. Some original material is restricted to personal noncommercial use; see [licenses](../LICENSE) and [software/model rights](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md).
@@ -112,7 +112,7 @@ The author’s training/adaptation builds on upstream frameworks, tasks and comm
 
 ## Start building
 
-[① Shopping](https://kissqy.github.io/Microduck-kissqy/build/budget.html) → [② Assembly](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) → [③ First walk](https://kissqy.github.io/Microduck-kissqy/build/start.html)
+[① Shopping](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) → [② Assembly](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) → [③ First walk](https://kissqy.github.io/Microduck-kissqy/build/start.html)
 
 <details>
 <summary>Reviewed snapshots and sources</summary>

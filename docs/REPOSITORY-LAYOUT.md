@@ -2,30 +2,27 @@
 
 # 仓库目录与版本
 
-## 从版本目录进入
+## 当前网站结构 · 2026-12-06
 
-从 [versions/](../versions/) 选择当前正式版或历史版本。
+网站只保留五个内容页面，详细内容在所属页面内展开。404 兼容跳转与 Google 验证文件属于技术文件。
 
-| 目录 | 版本与内容 |
+| 页面 | 内容归属 |
 | --- | --- |
-| [versions/v340/](../versions/v340/README.md) | 当前 V340 中控、随包 control.128、R3 升级和手机访问指南。 |
-| [versions/v315/](../versions/v315/) | R3 镜像与 V315／control.127 历史资料。 |
-| [versions/v260/](../versions/v260/) | 历史版本：Studio V260 / control.102 / 系统镜像 R2 / 配网 R10；中控源码在 `console/`，固件源码在 `firmware/`。 |
-| [versions/v167/](../versions/v167/) | 历史发布：R17 V167 / control.43；保留 `microduck-hd1910/` 源码和 `release-assets/` 构建资源的原相对结构。R1 镜像原预装 control.40。 |
-| `microduck-hd1910/` | 保留的源码兼容位置。根 `release-assets/` 已退休，运行包和构建基线统一使用 `versions/v167/release-assets/`。 |
-| `microduck-hd1910/training-console/` | 独立训练中控 R1.5.27，版本号不与机器人中控混用。 |
-| `hardware/` | 共享的板卡、3D 打印件和硬件资料。 |
-| `docs/` | 共享教程与 GitHub Pages 在线演示；演示使用模拟数据。 |
+| [首页](https://kissqy.github.io/Microduck-kissqy/) | 项目介绍、四部曲、打印件、实机视频照片与交流群 |
+| [01 采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) | 全部成品板、整机零件、完整手工焊 PCB／元件／工具明细 |
+| [02 装配接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) | 3D 爆炸模型、编号、中位、分部装配与测试接线 |
+| [03 让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) | 最新中控、R3 刷卡、连接、标定、手柄、手机与 AI |
+| [04 训练新动作](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) | 训练流程、源码说明与页内训练预览 |
 
-V167 的中控源码位于 [microduck-hd1910/firmware/console/](../versions/v167/microduck-hd1910/firmware/console/)，固件位于 [microduck-hd1910/firmware/](../versions/v167/microduck-hd1910/firmware/)。构建说明见 [BUILD.md](../versions/v167/microduck-hd1910/docs/BUILD.md)。保留内部目录深度，是为了让打包脚本和固定基线继续按原相对路径定位。
+机器人中控只使用 [最新版正式发布入口](https://github.com/kissqy/Microduck-kissqy/releases/latest)。当前已发布中控为 V340，新卡使用 R3 镜像；已有版本目录保留为工程归档。
 
-各版本的实测范围见[发布基线](../microduck-hd1910/docs/BASELINE.md)。
+项目状态：网站内容合并完成。Known-Good 固件、模型、几何与实机验收继续以[既有基线](../microduck-hd1910/docs/BASELINE.md)为准，本次网站修改不增加实机验收结论。本次文档任务的下一步唯一主任务是复核上线后的五页使用流程。
 
 ## 为什么还会看到较大的文件
 
 | 内容 | 位置与用途 |
 | --- | --- |
-| 成品下载 | [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [下载 V340 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [V340 更新说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
+| 成品下载 | [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [下载 V340 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [V340 更新说明](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
 | 训练配置与参考数据 | `microduck-hd1910/training-console/data/`，供独立训练中控查看参数；V167 冻结源码也保留原训练资料。 |
 | 在线演示资源 | `docs/`，GitHub Pages 从此目录发布；3D 资源和训练参数副本为演示独立运行所需。 |
 | 构建基线 | `versions/v167/release-assets/build-baselines/`，一份固定 V164 ZIP，用于复现 V167 安装包。旧根目录已移除，现有链接与旧源码包装工具使用此归档位置。 |

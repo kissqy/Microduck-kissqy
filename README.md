@@ -20,7 +20,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 </div>
 
-**🦆 V340 中控更新**　[下载 V340 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [更新说明与图文教程](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [查看源码](versions/v340/console/)
+**🦆 最新版机器人中控**　[下载最新版中控](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [更新说明与图文教程](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [查看源码](versions/v340/console/)
 
 - **手机独立操控**　手机浏览器直连鸭鸭，控制行走、头部和表情，查看实时视频与系统状态。使用时可以关掉电脑。
 - **手机和电脑共用 AI**　两端使用 Zero 上同一份 AI 配置和对话记录，已保存在 Zero 的 Key 直接可用。
@@ -55,9 +55,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 已经完成的步骤可以直接跳过。**前三步完成正常复刻，第 4 步为可选进阶。**
 
-[完整复刻路线](https://kissqy.github.io/Microduck-kissqy/build/) · [项目概览与完整教程](https://kissqy.github.io/Microduck-kissqy/guides/) · [从零复刻文字指南](docs/MICRODUCK-BUILD-GUIDE.md) · [材料采购清单](DUCK-SHOPPING-LIST.md) · [常见问题](docs/MICRODUCK-FAQ.md)
-
-<sub>[Gitee 国内仓库](https://gitee.com/kissqy/microduck-kissqy) · [R3 镜像国内下载](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） · [V340 中控正式版（GitHub）](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)</sub>
+[网站首页](https://kissqy.github.io/Microduck-kissqy/) · [采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) · [装配接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) · [让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [训练新动作](https://kissqy.github.io/Microduck-kissqy/build/advanced.html)
 
 
 ---
@@ -76,7 +74,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 作者自训的单脚平衡动作已在飞特 HD1910 实机上演示。下方视频展示真实机器人表现；训练、装配和标定资料均可从本仓库继续查阅。
 
-<a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery"><img width="900" alt="Microduck 单脚独立实机视频与微信交流群，点击图片观看视频，扫码加群交流" src="docs/assets/community-one-leg-banner-group4-20261130.jpg" /></a>
+<a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#showcase"><img width="900" alt="Microduck 单脚独立实机视频与微信交流群，点击图片观看视频，扫码加群交流" src="docs/assets/community-one-leg-banner-group4-20261130.jpg" /></a>
 
 <sub>四群二维码在 2026 年 12 月 7 日前有效。</sub>
 
@@ -106,17 +104,17 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 [🎬 查看全部实机视频 · 抖音 →](https://www.douyin.com/user/MS4wLjABAAAAreAIt9HOU709zTxGNJO0eClwbaTKpDbItTruNTEnfiGiXNJjB2y7YdNndIN6mlk-)
 
-<p><b>📷 小鸭出游</b> · <a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-gallery">7 张照片 · 点击进入滑动相册 →</a></p>
+<p><b>📷 小鸭出游</b> · <a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-gallery">7 张照片 · 点击进入滑动相册 →</a></p>
 
 <table>
 <tr>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-04"><img width="90" alt="侧前方站立的白橙色 Microduck，背景是橙黄色大鸭子" src="docs/assets/showcase/outdoor-04-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-07"><img width="90" alt="白橙色 Microduck 在蓝天下的乐园广场正面站立" src="docs/assets/showcase/outdoor-07-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-03"><img width="90" alt="阳光下的白橙色 Microduck，完整展示头部、身体与双腿" src="docs/assets/showcase/outdoor-03-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-05"><img width="90" alt="白橙色 Microduck 的侧面，展示躯干和腿部结构" src="docs/assets/showcase/outdoor-05-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-02"><img width="90" alt="绿植和彩色建筑前站立的白橙色 Microduck" src="docs/assets/showcase/outdoor-02-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-06"><img width="90" alt="白橙色 Microduck 坐在木质长椅上，双脚朝向镜头" src="docs/assets/showcase/outdoor-06-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/one-leg-balance.html?v=20261119-gallery#photo-01"><img width="90" alt="绿植和彩色建筑前坐着的白橙色 Microduck 正面合影" src="docs/assets/showcase/outdoor-01-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-04"><img width="90" alt="侧前方站立的白橙色 Microduck，背景是橙黄色大鸭子" src="docs/assets/showcase/outdoor-04-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-07"><img width="90" alt="白橙色 Microduck 在蓝天下的乐园广场正面站立" src="docs/assets/showcase/outdoor-07-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-03"><img width="90" alt="阳光下的白橙色 Microduck，完整展示头部、身体与双腿" src="docs/assets/showcase/outdoor-03-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-05"><img width="90" alt="白橙色 Microduck 的侧面，展示躯干和腿部结构" src="docs/assets/showcase/outdoor-05-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-02"><img width="90" alt="绿植和彩色建筑前站立的白橙色 Microduck" src="docs/assets/showcase/outdoor-02-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-06"><img width="90" alt="白橙色 Microduck 坐在木质长椅上，双脚朝向镜头" src="docs/assets/showcase/outdoor-06-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-01"><img width="90" alt="绿植和彩色建筑前坐着的白橙色 Microduck 正面合影" src="docs/assets/showcase/outdoor-01-thumb.webp" /></a></td>
 </tr>
 </table>
 
@@ -147,7 +145,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，并记录保留原始权重。[查看对方的来源说明](https://github.com/fanhao375/microduck-replica/blob/master/software/image/overlay/usr/share/doc/microduck/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.txt)。
 
-**[先看我们的优势，再看其他仓库缺少什么 →](https://kissqy.github.io/Microduck-kissqy/compare/?v=20261118-short)**
+**[先看我们的优势，再看其他仓库缺少什么 →](https://kissqy.github.io/Microduck-kissqy/#why-us)**
 
 <sub>对比资料核查截至 <b>2026-11-18</b>；只对应当日公开版本。<br>[文字版与逐项依据](docs/MICRODUCK-COMPARISON.md) · 含官方 Microduck、陆吾 XGO-Duck、AI-FanGe、fanhao375、OpenMicroDuck 与本项目。</sub>
 <!-- replica-choice:end -->
@@ -157,34 +155,17 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 
 ## 下载与版本
 
-**最新中控为 V340，刷卡镜像沿用 R3。已有 R3 可直接用原卡升级。**
 
-适用于 Radxa ZERO 3W 与飞特 HD1910。R3 使用单分区 MBR，内置 11 个 ONNX 模型，沿用 R10 开机配网。
+**中控只保留最新版入口，系统镜像沿用 R3。已有 R3 可用原卡升级。**
 
-| 使用场景 | 配套版本 | 下载 | 使用说明 |
-| --- | --- | --- | --- |
-| 给新卡装系统 | R3 · 开机配网 R10 | [下载 R3 镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） | [刷机与首次启动](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
-| 升级原卡，开启手机中控与蓝牙查 IP | V340 · 随包固件 `control.128` | [下载 V340 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) | [升级与使用指南](versions/v340/README.md) |
-| **独立训练中控 · 可选** | R1.5.27 | [下载训练中控 ZIP](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip) | [训练指南](microduck-hd1910/training-console/README.zh-CN.md) |
+| 要做什么 | 直接入口 |
+| --- | --- |
+| 下载机器人中控 | [最新版正式发布](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
+| 给新 TF 卡刷系统 | [R3 镜像与刷卡步骤](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
+| 已有 R3，升级原卡 | [中控升级与固件维护](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
+| 训练新动作 | [第四部：训练流程、预览与源码](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
-在电脑上用 V340 连接 Zero，打开 **系统维护 → 随包固件 → 升级**。R3 的 `control.127` 会升到 `control.128`，保留标定并恢复随包模型。已经运行 `control.128` 的设备只更新 Zero 端应用，保留模型和标定。
-
-首次刷新卡，按配网教程让鸭鸭联网，再从路由器的已连接设备中找到 IP，连接电脑中控完成首次升级。此后可直接从蓝牙名称查看 IP。
-
-<details>
-<summary>历史版本 · V315、V302、R2／V260 与 R1／V167</summary>
-
-- [V315 使用说明与 HAT 编号图解](https://kissqy.github.io/Microduck-kissqy/console-v315/) · [R3 镜像与 V260 至 V315 更新记录](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313)
-- [V302 中控](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v302) · [R2 / V260](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v260) · [R2 国内历史版本](https://gitee.com/kissqy/microduck-kissqy/releases/tag/console-studio-v260)
-
-- [系统镜像 R1](https://github.com/kissqy/Microduck-kissqy/releases/download/public-image-r1/microduck-zero3w-0.15.1-R1.img.xz)：预装 control.40，开机配网 R5。
-- [机器人中控 R17 V167](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Console-R17-V167.zip)：随包固件 control.43；[历史固件说明](versions/v167/release-assets/README.md)。
-- V167 固件与中控源码统一从 [versions/v167/](versions/v167/) 进入；V260 源码从 [versions/v260/](versions/v260/) 进入。原根目录源码保留兼容；旧根 `release-assets/` 已归并到 V167 版本目录，下载以新入口为准。
-
-</details>
-
-
----
+当前已发布中控为 V340。R3/control.127 可升级到 control.128 并安装手机端，保留标定；已经使用 control.128 时只更新设备应用，保留模型和标定。
 
 ## 硬件与打印资料
 
@@ -237,11 +218,11 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 | **中文 AI 交互** | 通过豆包服务进行中文语音对话、音色与角色配置，并调用已有动作。 |
 | **系统维护** | 配套固件升级、Wi-Fi 管理及设备状态查看。 |
 
-**实机标定与升级用电脑中控。** 升级后，手机浏览器在同一网络打开 `http://鸭鸭的IP:8091`，即可独立操控、查看视频和使用 AI。 [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/console-guide.html) · [实体手柄配对图](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing)
+**实机标定与升级用电脑中控。** 升级后，手机浏览器在同一网络打开 `http://鸭鸭的IP:8091`，即可独立操控、查看视频和使用 AI。 [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [实体手柄配对图](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
 
-[在线体验电脑中控界面](https://kissqy.github.io/Microduck-kissqy/) · [V340 更新说明与手机连接图解](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+[中控操作教程](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 更新说明与手机连接图解](https://github.com/kissqy/Microduck-kissqy/releases/latest)
 
-<sub>在线演示使用模拟数据，不连接实机。中文 AI 需自行配置对应服务的凭据，并保持 ZERO 能够访问服务；不是本地离线大模型。</sub>
+<sub>训练预览使用模拟数据，不连接实机。中文 AI 需自行配置对应服务的凭据，并保持 ZERO 能够访问服务；不是本地离线大模型。</sub>
 
 
 ---
@@ -252,7 +233,7 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 
 选择任务与配方，观察训练队列和奖励曲线，在仿真中评估检查点，再导出 ONNX 模型做实机验证。先跑通配套参考配置，再一次验证一个新变量。
 
-[训练中控 R1.5.27 指南](microduck-hd1910/training-console/README.zh-CN.md) · [训练中控在线演示](https://kissqy.github.io/Microduck-kissqy/training/) · [下载训练中控](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip)
+[训练中控 R1.5.27 指南](microduck-hd1910/training-console/README.zh-CN.md) · [训练中控在线演示](https://kissqy.github.io/Microduck-kissqy/build/advanced.html#training-console) · [下载训练中控](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip)
 
 <sub>训练任务和配方不等于每个动作都已完成长训与实机验收；具体权重、来源与展示范围见[模型来源清单](microduck-hd1910/docs/MODEL-PROVENANCE.md)。</sub>
 

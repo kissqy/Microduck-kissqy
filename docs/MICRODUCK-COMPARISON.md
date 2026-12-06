@@ -1,4 +1,4 @@
-**简体中文** | [English](MICRODUCK-COMPARISON.en.md) · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/compare/?v=20261118-short)
+**简体中文** | [English](MICRODUCK-COMPARISON.en.md) · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/#why-us)
 
 # 为什么选择 Microduck-kissqy：我们的优势与其他仓库的缺项
 
@@ -14,7 +14,7 @@
 
 **软件、硬件、现成运动模型、飞特 HD1910 适配打印件、各类教程和训练中控集中提供。**
 
-按采购、打印装配、刷机配网和本机标定开始，再继续日常玩法、中文 AI 与自训新动作。 [完整制作路线](https://kissqy.github.io/Microduck-kissqy/build/)
+按采购、打印装配、刷机配网和本机标定开始，再继续日常玩法、中文 AI 与自训新动作。 [完整制作路线](https://kissqy.github.io/Microduck-kissqy/)
 
 ### 2. 配套现成动作，正常复刻无需训练
 
@@ -104,7 +104,7 @@ fanhao 的[镜像模型说明](https://github.com/fanhao375/microduck-replica/bl
 ## 使用与验证范围
 
 - 本项目保证的适配范围是公布版本的 HAT／IMU／HUB；第三方板卡、不同舵机和机械改动需要重新确认兼容性。新手先按配套参考配置跑通，再一次验证一个改动。
-- [R3 镜像](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) 的首启记录来自三张新 TF 卡，三张均在第一次上电时启动并开启配网热点。
+- [R3 镜像](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) 的首启记录来自三张新 TF 卡，三张均在第一次上电时启动并开启配网热点。
 - 实机展示、仿真结果与随包权重分别说明。单脚平衡已有实机演示；模型来源页尚未将该演示与独立发布权重一一对应，不能据视频承诺当前包已包含该模型。
 - 普通使用无需训练；训练工具中的任务与配方不等于全部已经完成长训练和实机验收。不同动作按各自记录核对。
 - 本项目及官方、第三方内容按各自许可使用。部分原创内容限个人非商业用途，见[分项许可](../LICENSE)与[软件及模型权利说明](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.md)。
@@ -112,7 +112,7 @@ fanhao 的[镜像模型说明](https://github.com/fanhao375/microduck-replica/bl
 
 ## 开始制作
 
-[① 预算采购](https://kissqy.github.io/Microduck-kissqy/build/budget.html) → [② 装配接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) → [③ 刷机与行走](https://kissqy.github.io/Microduck-kissqy/build/start.html)
+[① 预算采购](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) → [② 装配接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) → [③ 刷机与行走](https://kissqy.github.io/Microduck-kissqy/build/start.html)
 
 <details>
 <summary>核查快照与来源</summary>

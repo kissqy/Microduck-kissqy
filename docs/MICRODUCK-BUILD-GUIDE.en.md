@@ -17,18 +17,18 @@ The interactive build pages below are in **Chinese**. This English guide retains
 
 | Your question | Direct entry |
 | --- | --- |
-| **How much will it cost?** | [Scheme totals and cost breakdown (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/budget.html) |
+| **How much will it cost?** | [Scheme totals and cost breakdown (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) |
 | **What should I buy?** | [Specifications, quantities and purchase links (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) |
 | **How do I assemble it?** | [Printing, mechanical assembly and wiring (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) |
 | **How do I make it walk?** | [Image, network, calibration and first walking (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
 
-An assembled robot can start at step 4. For finding the robot's IP after imaging, see the [illustrated network guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/console-guide.html#network).
+An assembled robot can start at step 4. For finding the robot's IP after imaging, see the [illustrated network guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#network).
 
 ## 1. How much will it cost?
 
 **The assembled-board option has a priced reference subtotal of CNY 2996.62**: CNY 2709.62 for the reference body purchases (including the EAGET 32GB microSD card at CNY 39.90 and SAMZHE dual-head high-speed card reader at CNY 22.90), HAT CNY 119, IMU CNY 99 and HUB CNY 69. DIY board materials plus a basic tool allowance produce a reference range of CNY 3672.84–3912.84.
 
-A 32GB microSD card is sufficient. One [SAMZHE dual-head high-speed card reader with simultaneous SD / TF card reading](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) is included at the author's reference price of CNY 22.90; reuse an existing reader if available. Printing costs are additional, based on an actual quote or filament budget; no printer purchase is needed when using a printing service. The HUB is included at CNY 69; add battery-connection parts, other unpriced items and shipping. Historical quantities include spare stock. [Open the budget page to add your costs (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/budget.html)
+A 32GB microSD card is sufficient. One [SAMZHE dual-head high-speed card reader with simultaneous SD / TF card reading](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) is included at the author's reference price of CNY 22.90; reuse an existing reader if available. Printing costs are additional, based on an actual quote or filament budget; no printer purchase is needed when using a printing service. The HUB is included at CNY 69; add battery-connection parts, other unpriced items and shipping. Historical quantities include spare stock. [Open the budget page to add your costs (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
 ## 2. What should I buy?
 
@@ -68,13 +68,13 @@ Follow the [assembly notes](ASSEMBLY-NOTES.en.md) for 5 GHz Wi-Fi and power conn
 
 ## 4. How do I make it walk?
 
-**[Open the six-step first-walking route (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/start.html)** · [Illustrated console guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/console-guide.html)
+**[Open the six-step first-walking route (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/start.html)** · [Illustrated console guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads)
 
 Connect V340 to ZERO over SSH. Under **系统维护 (System Maintenance)**, select the bundled firmware and click **升级所选固件 (Upgrade selected firmware)**. On stock R3, this upgrades `control.127` to `control.128` and installs the matching models and mobile console. On V322 with `control.128`, it updates only the application components. Both paths retain the robot’s calibration. For older R2 cards, see the [archived V315 migration guide](../versions/v315/README.en.md).
 
 1. Download [System Image R3](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) ([Baidu Netdisk mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and write the compressed image directly to a microSD card using Armbian Imager.
 2. At boot, wait for the Wi-Fi adapter and network service, then let ZERO try its saved networks. If no saved network connects, join the `Microduck-kissqy` hotspot and configure home Wi-Fi and a new login password. If setup does not open automatically, visit `http://10.42.0.1:8088`. A later disconnection does not automatically enable the hotspot; use the console to enable it manually.
-3. Download the [V340 desktop console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip), extract it and run `start.cmd` on Windows or `start.command` on macOS.
+3. Download the [V340 desktop console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/latest), extract it and run `start.cmd` on Windows or `start.command` on macOS.
 4. Enter ZERO’s SSH address and login details, then run the System Maintenance upgrade described above. On a freshly flashed R3 card, find ZERO’s first IP in the router’s connected-device list.
 5. After installing V340, look for `kissqy <current IP>` in the Bluetooth device list on a phone or computer. Open `http://<current IP>:8091` on a phone on the same network to control the duck. The GitHub Pages demos use simulated data. [V340 usage guide](../versions/v340/README.en.md)
 
@@ -84,7 +84,7 @@ Check **zero position, direction and limits for all 15 joints, plus IMU mounting
 
 ### Pair the physical gamepad
 
-For GameSir Nova 2 Lite, complete pairing before HOME and walking. [Open the illustrated PC console pairing guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/console-guide.html#gamepad-pairing).
+For GameSir Nova 2 Lite, complete pairing before HOME and walking. [Open the illustrated PC console pairing guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing).
 
 <a href="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp"><img src="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp" alt="GameSir Nova 2 Lite physical gamepad pairing steps (Chinese illustration)" width="780" /></a>
 

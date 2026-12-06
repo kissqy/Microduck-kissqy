@@ -45,7 +45,7 @@ function currentState(){
     failure_policy:"pause",message:"[DEMO] 训练队列为静态示例，不能启动新任务"},
   };
 }
-const config={token:"DEMO-READONLY",version:"Studio R1.5.27 · ONLINE DEMO",
+const config={token:"DEMO-READONLY",version:"Training Studio · ONLINE DEMO",
  platform:"linux",release:"R1.5.27",remote_workspace:""};
 const D=window.MicroduckDemo;
 const dataReady=Promise.all(['baseline_official0151','hardware','servo_references','pins'].map(name=>D.asset('./data/'+name+'.json'))).then(([baseline,hardware,servo_references,pins])=>{
@@ -81,7 +81,8 @@ D.transport(async(url,method,options)=>{
 });
 document.addEventListener('DOMContentLoaded',()=>{
   document.body.classList.add('pages-training-demo');
-  D.banner('.train-top','ONLINE DEMO · Training Studio R1.5.27 · 新版界面；奖励曲线、GPU 与训练记录均为示例，配置只保留在当前页面，不能实际训练或连接 SSH。','../','← 返回机器人中控演示');
+  D.banner('.train-top','训练中控预览 · 奖励曲线、GPU 与训练记录均为示例，不能实际训练或连接 SSH。','../build/advanced.html#training-console','训练教程');
+  document.querySelector('#online-demo-notice a')?.setAttribute('target','_top');
   D.lock('#train-start,#train-stop,#queue-add,#queue-clear,[data-queue-action],#environment-setup,#probe,#preview-start,#play-start,#recovery-eval-start,#export-model,#calibration-zero,#calibration-file,#calibration-bundled,#ssh-connect,#ssh-deploy,#ssh-disconnect,#ssh-save,#ssh-restore,#ssh-trust-host,#ssh-password,#wsl-test,#server-model-upload,#delete-model,#training-target,[data-delete-model],[data-download-model]');
   document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();},true);
   document.addEventListener('click',e=>{

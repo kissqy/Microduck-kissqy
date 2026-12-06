@@ -1,0 +1,194 @@
+/* Scoped source styling; shared site-layout.css owns the shell and palette. */
+.comparison-content {color-scheme: dark; --bg: #101317; --panel: #191e24; --line: #30363f; --text: #eef0f3; --muted: #aeb6c2; --orange: #ffad70; --orange-soft: #ffc798;}
+.comparison-content * {box-sizing: border-box;}
+.comparison-content {scroll-behavior: smooth; scroll-padding-top: 110px;}
+.comparison-content {margin: 0; background: var(--bg); color: var(--text); font: 15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+.comparison-content a {color: inherit; text-decoration: none;}
+.comparison-content a:focus-visible,.comparison-content button:focus-visible,.comparison-content summary:focus-visible {outline: 2px solid var(--orange); outline-offset: 5px;}
+.comparison-content button {font: inherit; cursor: pointer;}
+.comparison-content h1,.comparison-content h2,.comparison-content h3,.comparison-content p,.comparison-content figure {margin: 0;}
+.comparison-content img {display: block; max-width: 100%;}
+.comparison-content .wrap {width: min(1160px,calc(100% - 80px)); margin-inline: auto;}
+.comparison-content .skip-link {position: fixed; left: 16px; top: -70px; background: var(--orange); color: #24170d; padding: 8px 14px; z-index: 100;}
+.comparison-content .skip-link:focus {top: 12px;}
+.comparison-content .site-header {position: sticky; top: 0; z-index: 20; background: #101317ed; backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);}
+.comparison-content .header-row {display: flex; align-items: center; gap: 34px; min-height: 78px;}
+.comparison-content .brand {display: flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 750; white-space: nowrap; letter-spacing: -.5px;}
+.comparison-content .brand svg {width: 36px; height: 36px;}
+.comparison-content .brand b {color: var(--orange); font-weight: 750;}
+.comparison-content .site-header nav {display: flex; gap: 25px; margin-left: auto; color: #aab4c1; font-size: 13px;}
+.comparison-content .site-header nav a:hover,.comparison-content .footer-row a:hover {color: var(--orange);}
+.comparison-content .header-actions {display: flex; align-items: center; gap: 24px; margin-left: auto; font-size: 12px; white-space: nowrap;}
+.comparison-content .github-link {padding: 6px 12px; border: 1px solid #424953; border-radius: 8px;}
+.comparison-content .language {color: #aab4c1;}
+.comparison-content .section {padding-block: 62px;}
+.comparison-content .section-heading {max-width: 900px; margin-bottom: 28px;}
+.comparison-content .eyebrow {color: var(--orange); font: 650 11px/1.7 ui-monospace,monospace; letter-spacing: 1.2px;}
+.comparison-content .project-owner {display: inline-block; color: #ffd2ad; background: #ffad7010; border: 1px solid #a7775155; border-radius: 6px; padding: 3px 10px; margin-top: 17px; font-size: 12px; font-weight: 750;}
+.comparison-content h1 {font-size: clamp(32px,4.1vw,48px); line-height: 1.35; letter-spacing: -1.2px; font-weight: 800; margin: 15px 0 17px;}
+.comparison-content h1 span {color: var(--orange-soft);}
+.comparison-content .section-heading>h2 {font-size: clamp(28px,3.2vw,37px); line-height: 1.4; margin: 12px 0 14px; letter-spacing: -.7px;}
+.comparison-content .section-heading>p:last-child {font-size: 15px; line-height: 1.9; color: var(--muted);}
+.comparison-content .advantages-section {padding-top: 36px; padding-bottom: 42px;}
+.comparison-content .advantage-grid {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px;}
+.comparison-content .advantage {display: flex; gap: 17px; padding: 24px; border: 1px solid #65503f; border-left: 3px solid #c58b5c; border-radius: 12px; background: linear-gradient(125deg,#30251c,#1c2025); min-width: 0;}
+.comparison-content .advantage-number {flex: none; font: 12px/2 ui-monospace,monospace; color: var(--orange);}
+.comparison-content .advantage h2 {font-size: 19px; line-height: 1.55; font-weight: 750; letter-spacing: -.3px; margin: 0 0 11px; color: #ffd2af;}
+.comparison-content .advantage-main {font-size: 14px; line-height: 1.85; color: #e4e0da; margin-bottom: 9px;}
+.comparison-content .advantage-detail {font-size: 12px; line-height: 1.85; color: #aba69f; margin-bottom: 14px;}
+.comparison-content .text-link {display: inline-block; color: var(--orange-soft); font-size: 12px; font-weight: 650; text-decoration: underline; text-decoration-color: #ffad7055; text-underline-offset: 4px;}
+.comparison-content .text-link:hover {color: #ffdabd; text-decoration-color: currentColor;}
+.comparison-content .actions {display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px;}
+.comparison-content .button {display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 10px 18px; border: 1px solid #48505a; border-radius: 8px; font-size: 13px; font-weight: 700;}
+.comparison-content .button.primary {background: var(--orange); color: #2c1c10; border-color: var(--orange);}
+.comparison-content .button.secondary {background: #191e24;}
+.comparison-content .section-note {font-size: 11px; line-height: 1.9; color: #929eac; margin-top: 16px;}
+.comparison-content .comparison-section {border-top: 1px solid var(--line);}
+.comparison-content .comparison-toolbar {display: flex; justify-content: space-between; gap: 18px; align-items: center; margin: 25px 0 18px;}
+.comparison-content .filters {display: flex; gap: 8px; flex-wrap: wrap;}
+.comparison-content .filters button {padding: 7px 12px; font-size: 12px; border: 1px solid #3b4551; background: #191e24; color: #b7c2cf; border-radius: 7px; line-height: 1.6;}
+.comparison-content .filters button[aria-pressed=true] {background: #ffad701a; color: var(--orange-soft); border-color: #a77750;}
+.comparison-content .filter-status {font-size: 11px; color: #91a0b1; white-space: nowrap;}
+.comparison-content .gap-cards {display: grid; gap: 18px;}
+.comparison-content .gap-card {padding: 25px 28px; border: 1px solid #39424e; border-radius: 12px; background: #191f27; min-width: 0;}
+.comparison-content .gap-card[hidden] {display: none;}
+.comparison-content .gap-heading {display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 17px; border-bottom: 1px solid #ffffff12;}
+.comparison-content .gap-index {color: #8d9aac; font: 10px/1.8 ui-monospace,monospace; letter-spacing: .6px;}
+.comparison-content .gap-heading h3 {font-size: 25px; line-height: 1.45; margin-top: 5px; letter-spacing: -.5px; overflow-wrap: anywhere;}
+.comparison-content .gap-heading h3 a:hover {color: var(--orange-soft);}
+.comparison-content .hardware {font: 11px/1.7 ui-monospace,monospace; color: #a2b1c2; border: 1px solid #45515e; border-radius: 6px; padding: 5px 10px; white-space: nowrap;}
+.comparison-content .gap-list {margin: 20px 0 0; padding-left: 20px; color: #8291a3;}
+.comparison-content .gap-list li {padding-left: 7px;}
+.comparison-content .gap-list li+li {margin-top: 17px;}
+.comparison-content .gap-list strong {display: block; color: #e2e8ef; font-size: 16px; line-height: 1.65; font-weight: 700;}
+.comparison-content .gap-list p {color: #a8b4c3; font-size: 13px; line-height: 1.9; margin-top: 5px;}
+.comparison-content .source-links {font-size: 11px; line-height: 1.9; color: #93a1b3; border-top: 1px solid #ffffff12; margin-top: 19px; padding-top: 13px; overflow-wrap: anywhere;}
+.comparison-content .source-links a {text-decoration: underline; text-underline-offset: 3px;}
+.comparison-content .source-links a:hover {color: var(--orange);}
+.comparison-content .comparison-text {margin-top: 12px;}
+.comparison-content .proof-section {background: linear-gradient(115deg,#292019,#1b1b1d 75%); border-block: 1px solid #7d5b3c50; padding: 53px 0;}
+.comparison-content .proof-layout {display: grid; grid-template-columns: .62fr 1.38fr; gap: 65px; align-items: center;}
+.comparison-content .proof-number {border-right: 1px solid #765d464d; padding: 10px 40px 10px 0;}
+.comparison-content .proof-number>span {display: block; font: 500 135px/1 ui-monospace,monospace; letter-spacing: -9px; color: var(--orange);}
+.comparison-content .proof-number p {font-size: 13px; color: #c1ae9c; max-width: 220px; margin-top: 16px;}
+.comparison-content .proof-copy h2 {font-size: 29px; line-height: 1.45; margin: 10px 0 16px;}
+.comparison-content .proof-copy>p:not(.eyebrow) {font-size: 14px; color: #c1bdba; line-height: 1.9; margin-bottom: 11px;}
+.comparison-content .proof-copy .proof-scope {font-size: 11px !important; color: #9b938b !important; margin: 16px 0 0 !important;}
+.comparison-content .start-section {background: #14191f; border-bottom: 1px solid var(--line); padding: 60px 0;}
+.comparison-content .start-grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px;}
+.comparison-content .start-card {display: flex; flex-direction: column; padding: 25px; border: 1px solid #3a4450; border-radius: 12px; background: #1a2027;}
+.comparison-content .start-card:hover {border-color: var(--orange);}
+.comparison-content .start-number {color: var(--orange); font: 12px ui-monospace,monospace;}
+.comparison-content .start-card h3 {font-size: 21px; line-height: 1.5; margin: 16px 0 12px;}
+.comparison-content .start-card p {font-size: 13px; color: var(--muted); line-height: 1.85; margin-bottom: 23px;}
+.comparison-content .start-link {margin-top: auto; font-size: 12px; color: var(--orange-soft); font-weight: 700;}
+.comparison-content .start-link>span {float: right;}
+.comparison-content .scope-section {padding-block: 60px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px;}
+.comparison-content .scope-section h2 {font-size: 23px; line-height: 1.5; margin: 7px 0 12px;}
+.comparison-content .scope-section>div>p {font-size: 13px; color: #939eac; line-height: 1.85;}
+.comparison-content .scope-list details {border-bottom: 1px solid var(--line);}
+.comparison-content .scope-list details:first-child {border-top: 1px solid var(--line);}
+.comparison-content summary {display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; list-style: none; font-size: 13px; color: #c6ced8; font-weight: 600; padding: 17px 0;}
+.comparison-content summary::-webkit-details-marker {display: none;}
+.comparison-content .plus {color: var(--orange); font: 19px/1 ui-monospace,monospace;}
+.comparison-content details[open] .plus {transform: rotate(45deg);}
+.comparison-content .scope-answer {padding: 0 10px 20px 0; font-size: 13px; line-height: 1.9; color: #a5afbd;}
+.comparison-content .scope-answer a {color: var(--orange-soft); text-decoration: underline; text-underline-offset: 4px;}
+.comparison-content footer {border-top: 1px solid var(--line); padding: 24px 0 30px;}
+.comparison-content .footer-row {display: flex; align-items: center; justify-content: space-between; gap: 22px; color: #8995a5; font-size: 11px;}
+.comparison-content .footer-row p>span {display: block; color: #677485; font: 10px/2 ui-monospace,monospace;}
+.comparison-content .footer-row nav {display: flex; gap: 20px; flex-wrap: wrap;}
+@media (max-width:1050px){.comparison-content .wrap {width: calc(100% - 48px);}
+.comparison-content .header-row {gap: 18px;}
+.comparison-content .brand {font-size: 17px;}
+.comparison-content .site-header nav {gap: 16px; font-size: 12px;}
+.comparison-content .header-actions {gap: 14px;}
+.comparison-content .advantage {padding: 22px 20px; gap: 13px;}
+.comparison-content .advantage h2 {font-size: 18px;}
+.comparison-content .comparison-toolbar {align-items: flex-start; flex-direction: column; gap: 10px;}
+.comparison-content .filter-status {align-self: flex-end;}
+.comparison-content .proof-layout,.comparison-content .scope-section {gap: 38px;}}
+@media (max-width:760px){.comparison-content {scroll-padding-top: 125px;}
+.comparison-content .wrap {width: calc(100% - 36px);}
+.comparison-content .header-row {flex-wrap: wrap; gap: 0; min-height: 78px; padding: 11px 0 10px;}
+.comparison-content .brand {font-size: 16px;}
+.comparison-content .brand svg {width: 31px; height: 31px;}
+.comparison-content .header-actions {font-size: 11px; gap: 13px;}
+.comparison-content .site-header nav {order: 3; width: 100%; justify-content: space-between; margin: 9px 0 0; font-size: 11px; gap: 10px;}
+.comparison-content .github-link {padding: 4px 9px;}
+.comparison-content .section {padding-block: 43px;}
+.comparison-content .advantages-section {padding-top: 26px; padding-bottom: 35px;}
+.comparison-content .section-heading {margin-bottom: 24px;}
+.comparison-content .eyebrow {font-size: 10px; letter-spacing: .8px;}
+.comparison-content .project-owner {margin-top: 14px; font-size: 11px;}
+.comparison-content h1 {font-size: clamp(29px,7.7vw,38px); line-height: 1.4; letter-spacing: -.7px; margin: 14px 0;}
+.comparison-content .section-heading>h2 {font-size: 27px;}
+.comparison-content .section-heading>p:last-child {font-size: 13px;}
+.comparison-content .advantage-grid {grid-template-columns: 1fr; gap: 12px;}
+.comparison-content .advantage {padding: 21px 18px; gap: 13px;}
+.comparison-content .advantage-number {font-size: 11px;}
+.comparison-content .advantage h2 {font-size: 18px;}
+.comparison-content .advantage-main {font-size: 13px;}
+.comparison-content .advantage-detail {font-size: 11px;}
+.comparison-content .actions {gap: 10px; margin-top: 20px;}
+.comparison-content .button {font-size: 11px; padding: 10px 12px;}
+.comparison-content .section-note {font-size: 10px;}
+.comparison-content .filters {gap: 7px;}
+.comparison-content .filters button {font-size: 10px; padding: 6px 10px;}
+.comparison-content .filter-status {font-size: 10px;}
+.comparison-content .gap-cards {gap: 14px;}
+.comparison-content .gap-card {padding: 20px 18px;}
+.comparison-content .gap-heading {display: block; padding-bottom: 14px;}
+.comparison-content .gap-index {font-size: 9px;}
+.comparison-content .gap-heading h3 {font-size: 23px;}
+.comparison-content .hardware {display: inline-block; font-size: 9px; margin-top: 9px; padding: 3px 8px; white-space: normal;}
+.comparison-content .gap-list {padding-left: 15px; margin-top: 17px;}
+.comparison-content .gap-list li {padding-left: 4px;}
+.comparison-content .gap-list strong {font-size: 14px;}
+.comparison-content .gap-list p {font-size: 12px; line-height: 1.85;}
+.comparison-content .source-links {font-size: 10px;}
+.comparison-content .text-link {font-size: 11px;}
+.comparison-content .proof-section {padding: 35px 0;}
+.comparison-content .proof-layout {grid-template-columns: 1fr; gap: 23px;}
+.comparison-content .proof-number {display: flex; align-items: center; gap: 25px; border-right: 0; border-bottom: 1px solid #765d464d; padding: 0 0 20px;}
+.comparison-content .proof-number>span {font-size: 95px; letter-spacing: -6px;}
+.comparison-content .proof-number p {font-size: 12px; margin: 0; max-width: 170px;}
+.comparison-content .proof-copy h2 {font-size: 26px;}
+.comparison-content .proof-copy>p:not(.eyebrow) {font-size: 13px;}
+.comparison-content .start-section {padding: 40px 0;}
+.comparison-content .start-grid {grid-template-columns: 1fr; gap: 12px;}
+.comparison-content .start-card {padding: 22px;}
+.comparison-content .start-card h3 {font-size: 20px; margin: 11px 0 9px;}
+.comparison-content .start-card p {margin-bottom: 17px;}
+.comparison-content .scope-section {grid-template-columns: 1fr; gap: 20px; padding-block: 40px;}
+.comparison-content .scope-section h2 {font-size: 22px;}
+.comparison-content .scope-section>div>p,.comparison-content summary,.comparison-content .scope-answer {font-size: 12px;}
+.comparison-content .footer-row {display: block; font-size: 10px;}
+.comparison-content .footer-row nav {margin-top: 15px; gap: 17px;}}
+@media (prefers-reduced-motion:reduce){.comparison-content {scroll-behavior: auto;}
+.comparison-content *,.comparison-content *:before,.comparison-content *:after {transition: none !important; animation: none !important;}}
+.comparison-content .audit-cutoff {margin: 0 0 22px; padding: 15px 19px; border: 1px solid #8f694b; border-radius: 10px; background: #2d231b;}
+.comparison-content .audit-cutoff>strong {display: block; color: #ffd0a9; font-size: 14px;}
+.comparison-content .audit-cutoff p {color: #bcae9f; font-size: 12px; line-height: 1.9; margin-top: 3px;}
+.comparison-content .compact-gap-card {padding: 23px 27px;}
+.comparison-content .compact-gap-card .gap-heading {padding-bottom: 13px;}
+.comparison-content .compact-gap-card .gap-index {font-size: 10px;}
+.comparison-content .compact-gap-card h3 {margin-top: 2px; font-size: 24px;}
+.comparison-content .compact-gap-list {margin: 18px 0 0; padding-left: 20px; color: #c9d2de; font-size: 14px; line-height: 1.9;}
+.comparison-content .compact-gap-list li {padding-left: 5px;}
+.comparison-content .compact-gap-list li+li {margin-top: 7px;}
+.comparison-content .compact-gap-list strong {color: #f0d2ba; font-weight: 700;}
+.comparison-content .compact-gap-sources {display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 17px; margin-top: 17px; padding-top: 11px; border-top: 1px solid #ffffff12; color: #7e91a8; font-size: 10px; line-height: 1.8;}
+.comparison-content .compact-gap-sources strong {font-size: 10px; font-weight: 600; color: #a3afbd; white-space: nowrap;}
+.comparison-content .compact-gap-sources span {overflow-wrap: anywhere;}
+.comparison-content .compact-gap-sources a {text-decoration: underline; text-underline-offset: 3px;}
+.comparison-content .compact-gap-sources a:hover {color: var(--orange-soft);}
+@media (max-width:760px){.comparison-content .audit-cutoff {padding: 14px 16px;}
+.comparison-content .audit-cutoff>strong {font-size: 12px;}
+.comparison-content .audit-cutoff p {font-size: 10px;}
+.comparison-content .compact-gap-card {padding: 20px 18px;}
+.comparison-content .compact-gap-card h3 {font-size: 23px;}
+.comparison-content .compact-gap-list {font-size: 12px; padding-left: 16px; margin-top: 16px;}
+.comparison-content .compact-gap-list li+li {margin-top: 8px;}
+.comparison-content .compact-gap-sources {display: block; font-size: 9px;}
+.comparison-content .compact-gap-sources strong {display: block; font-size: 9px; margin-bottom: 4px;}}

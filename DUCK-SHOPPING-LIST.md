@@ -11,7 +11,7 @@
 
 **成品板路线已列价参考合计：¥2992.53**，已含 32GB TF 卡与读卡器；打印费用按实际报价或耗材预算另计。已含 HUB ¥69，已含香蕉取电板 ¥39，额外线束与运费另计。
 
-**[打开可勾选的在线采购清单 →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [先看各方案预算与明细](https://kissqy.github.io/Microduck-kissqy/build/budget.html)
+**[打开可勾选的在线采购清单 →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [先看各方案预算与明细](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
 在线页面先给金额，再给规格、数量和购买入口；下面是按成品板默认路线整理的参考采购明细。日常操作使用配套现成模型和机器人中控。
 

@@ -19,7 +19,7 @@ The [FrankenDuck printing page](../hardware/3d-print-frankenduck/README.en.md) p
 
 ## What do I download for the HD1910 build?
 
-For a fresh installation, download [System Image R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v313) ([Baidu mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and [Robot Console V340](../versions/v340/README.en.md). Add Training Studio R1.5.27 when training your own movements. Use the [Downloads table](../README.en.md#downloads-and-versions).
+For a fresh installation, download [System Image R3](https://github.com/kissqy/Microduck-kissqy/releases/latest) ([Baidu mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and [Robot Console V340](../versions/v340/README.en.md). Add Training Studio R1.5.27 when training your own movements. Use the [Downloads table](../README.en.md#downloads-and-versions).
 
 Connect V340 to ZERO over SSH. Under **系统维护 (System Maintenance)**, select the bundled firmware and click **升级所选固件 (Upgrade selected firmware)**. On stock R3, this upgrades `control.127` to `control.128` and installs the matching models and mobile console. On V322 with `control.128`, it updates only the application components. Both paths retain the robot’s calibration. For older R2 cards, see the [archived V315 migration guide](../versions/v315/README.en.md).
 

@@ -48,22 +48,15 @@ Skip stages you have already completed. **The first three stages complete a norm
 
 ### Phone console: outdoor play with AI on your phone
 
-Connect the duck to your phone hotspot and enable mobile data. Take it outside for remote control, live camera viewing, AI chat and photo recognition. At home, use the same Wi-Fi. After installing the device components once, open the phone browser console and turn the computer off; no extra phone app is needed.
+Use the same Wi-Fi or a phone hotspot and open the browser console. No extra app or running computer is needed. Enable mobile data when outdoors.
 
-- **Walking, actions and expressions:** phone joystick, head control, expressions, volume, shutdown and system status.
-- **Live duck view:** watch the onboard camera from the phone.
-- **AI outdoors:** use mobile data through the phone hotspot for chat and photo recognition. The phone and desktop share the settings, saved key and conversation history on ZERO; the saved key can be reused directly.
-- **Bluetooth IP lookup:** look for `kissqy current-IP` (for example `kissqy 10.18.142.145`) in the Bluetooth list on a phone or computer. Read the address without pairing, then open the console in your phone browser.
+- **Phone controls:** walking, head movement, expressions, live video and system status.
+- **AI outdoors:** voice chat and photo recognition, sharing settings, key and history with the desktop.
+- **Find the IP:** read `kissqy current-IP` in Bluetooth without pairing, then enter the address in the browser.
 
-[Download the latest console and release notes →](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Console source](versions/v340/console/)
+R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 image](#downloads-and-versions).
 
-Existing R3 owners can upgrade their card from **System Maintenance** in V340. For a new card, use the [R3 image](#downloads-and-versions).
-
-[Phone setup and usage →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [See the phone console on the website →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
-
-[AI activation guide: real-time voice + image recognition →](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation)
-
-You can enable another suitable image-input model and enter its own complete Model ID; the guide explains where to copy it.
+[Download console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [Source](versions/v340/console/)
 
 <table>
 <tr>

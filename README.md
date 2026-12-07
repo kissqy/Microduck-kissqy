@@ -54,22 +54,15 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 ### 手机中控：户外也能玩，出门也能用 AI
 
-手机开热点，让鸭鸭连上；开启移动数据，户外也能遥控、看摄像头、AI 聊天和拍照识别。在家也可连接同一个 Wi-Fi，浏览器打开即用，不用另装 App。首次完成设备端安装／升级后，手机直接访问 ZERO，电脑可以关掉。
+手机和鸭鸭连接同一 Wi-Fi 或手机热点，浏览器打开即用，无需 App，电脑可以关掉；户外用热点时开启移动数据。
 
-- **行走、动作和表情：** 手机摇杆控制行走、转向、头部与表情，音量、关机和系统状态也可在手机上操作。
-- **实时鸭鸭视角：** 在手机查看机载摄像头画面，边操控边看前方。
-- **户外也能用 AI：** 通过手机热点和移动数据继续聊天、拍照识别；与电脑共用 ZERO 上的配置、Key 和对话记录，已保存的 Key 直接可用。
-- **蓝牙找 IP，浏览器直接开：** 在手机或电脑的蓝牙设备列表读取 `kissqy 当前IP`（例如 `kissqy 10.18.142.145`），无需配对；手机浏览器输入地址即可。
+- **手机操控：** 行走、头部、表情、实时视频与系统状态。
+- **户外 AI：** 语音聊天、拍照识别，与电脑共用配置、Key 和记录。
+- **蓝牙查 IP：** 找到 `kissqy 当前IP`，无需配对，浏览器输入地址即可。
 
-[下载最新版中控与更新说明 →](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [查看中控源码](versions/v340/console/)
+已有 R3：在中控 **系统维护** 中升级原卡；首次刷卡用 [R3 镜像](#下载与版本)。
 
-已有 R3 的用户直接用 V340 在 **系统维护** 中升级原卡。首次刷卡仍使用 [R3 镜像](#下载与版本)。
-
-[手机连接与使用教程 →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [查看网页版手机中控展示 →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
-
-[🧠 AI 开通图文教程：实时语音＋图片识别 →](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation)
-
-也可按自己的需求开通其他支持图片输入的模型，填写对应的完整 Model ID；教程已标出复制位置。
+[下载中控](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [手机使用教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI 开通教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [源码](versions/v340/console/)
 
 <table>
 <tr>

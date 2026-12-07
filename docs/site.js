@@ -43,6 +43,8 @@
   const bilibili = document.querySelector('main > .actions a.demo-video-link');
   if (bilibili) addLink(bilibili.parentElement, 'build/face.html', 'M4 补光鸭脸专题', 'M4 face board and fill light', bilibili);
   const printing = document.getElementById('printing');
+  const facePrint = printing?.querySelector('a[href$="face.html#print"]');
+  if (facePrint) addLink(facePrint.parentElement, 'https://makerworld.com.cn/zh/models/3415902-ledya-lian-ji-cheng-tou-gai-da-yin-mo-xing#profileId-4046694', 'MakerWorld 鸭脸打印配置 ↗', 'M4 face print profile on MakerWorld ↗', facePrint);
   const footer = document.querySelector('main > .site-footer');
   if (printing && footer) footer.before(printing);
  } else if (document.getElementById('control') && document.getElementById('camera')) {

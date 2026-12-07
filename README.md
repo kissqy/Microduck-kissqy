@@ -280,4 +280,4 @@ HAT、IMU、HUB 和香蕉取电板由作者设计，经实机验证，由**嘉�
   </tr>
 </table>
 
-**M4 补光鸭脸打印包** · [下载 4 个 STL＋双盘 3MF](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)
+**M4 补光鸭脸打印包** · [MakerWorld 鸭脸打印配置](https://makerworld.com.cn/zh/models/3415902-ledya-lian-ji-cheng-tou-gai-da-yin-mo-xing#profileId-4046694) · [下载 4 个 STL＋双盘 3MF](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)

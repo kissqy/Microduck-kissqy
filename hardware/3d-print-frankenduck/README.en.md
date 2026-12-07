@@ -6,7 +6,7 @@
 
 The files below are available for self-printing. [Contact the author about printed parts and colors](../../docs/assets/purchase-wechat-qr.jpg).
 
-For the M4 face and matching head shells, use the separate head upgrade pack. [Download the M4 face print pack (RAR)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [Plate layout and printing notes](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)
+For the M4 face and matching head shells, use the separate head upgrade pack. [M4 face print profile on MakerWorld](https://makerworld.com.cn/zh/models/3415902-ledya-lian-ji-cheng-tou-gai-da-yin-mo-xing#profileId-4046694) · [Download the M4 face print pack (RAR)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [Plate layout and printing notes](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)
 
 **[MakerWorld model and print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
 

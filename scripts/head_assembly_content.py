@@ -87,7 +87,7 @@ FACE_M4_STEPS = [
 def render_face_m4_gallery():
     cards = []
     for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
-        version = "source5" if slug in {"01-lens", "02-board"} else "studio4"
+        version = {"01-lens": "source5", "02-board": "photo6"}.get(slug, "studio4")
         photo = f"../assets/face-m4/install/{slug}.webp?v={version}"
         cards.append(
             '<article class="head-step">'

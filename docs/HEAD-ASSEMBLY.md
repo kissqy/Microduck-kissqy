@@ -6,6 +6,8 @@
 
 [在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
+[含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
+
 ## 01 · 先固定 ToF 模块
 
 将 ToF 固定在鸭脸内侧的小板安装位，四根线从侧面引出，给摄像头和上层板卡留出空间。

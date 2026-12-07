@@ -62,6 +62,53 @@ def render_gallery():
     )
 
 
+FACE_M4_STEPS = [
+    ("01-lens", "装补光灯透镜", "Install the fill-light lens",
+     "从鸭脸内侧把透镜压入圆形灯座，确认镜片边缘贴合。中央大孔留给摄像头。",
+     "From the inside of the face panel, seat the lens in the round fill-light holder. Leave the large centre opening clear for the camera."),
+    ("02-board", "装鸭脸集成板", "Mount the face board",
+     "将 M4 脸板套入定位柱，让补光灯对准灯座、ToF 对准测距窗口，再固定板卡。带 4P 接口的一面朝向你。",
+     "Fit the M4 board onto the posts with the four-pin socket facing you. Align the fill LED with the lens and the ToF sensor with its window, then secure the board."),
+    ("03-camera", "装 IMX219 摄像头", "Install the IMX219 camera",
+     "先把随板 4P 线插入脸板 J1。将镜头对准中央开孔，固定摄像头四角，让金色排线从板边引出。",
+     "Plug the supplied four-pin cable into J1 on the face board. Centre the lens in the opening, fasten the four camera corners and lead the ribbon out past the board edge."),
+    ("04-zero", "接排线，装 ZERO 3W", "Connect the ribbon and mount the ZERO 3W",
+     "将摄像头排线插入 ZERO 的 CSI 接口并扣好锁扣，再把 ZERO 固定到立柱上。把脸板 4P 线留在侧面。",
+     "Seat the camera ribbon in the ZERO’s CSI connector and close the latch. Fasten the ZERO to the standoffs, leaving the face board cable accessible at the side."),
+    ("05-hat", "叠装 HAT，接好脸板线", "Fit the HAT and connect the face board",
+     "核对 1 脚方向，将 HAT 底部 J4 对准 ZERO 的 40 针排针插合。把脸板 J1 引出的 4P 线插入 HAT J5（ToF）。",
+     "Check pin 1, align J4 under the HAT with the ZERO’s 40-pin header and seat the boards together. Plug the four-pin lead from face board J1 into HAT J5 (ToF)."),
+    ("06-head", "把鸭脸总成装入头壳", "Fit the assembled face into the head",
+     "将整套鸭脸装入头壳，按图将线束收在侧面。合盖前确认排线和插头避开壳边与活动件，给头部转动留出余量。",
+     "Fit the assembled face into the head shell and tuck the wiring to the side as shown. Before closing, keep the ribbon and plugs clear of shell edges and moving parts, and leave slack for head movement."),
+]
+
+
+def render_face_m4_gallery():
+    cards = []
+    for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
+        photo = f"../assets/face-m4/install/{slug}.webp"
+        cards.append(
+            '<article class="head-step">'
+            f'<a class="head-step__photo" href="{photo}" target="_blank" rel="noopener">'
+            f'<img src="{photo}" alt="第 {step} 步实拍：{escape(title)}" '
+            'width="1200" height="800" loading="lazy" decoding="async"></a>'
+            '<div class="head-step__copy">'
+            f'<span class="head-step__number">{step:02}</span>'
+            f'<h4 data-en="{escape(title_en, quote=True)}">{escape(title)}</h4>'
+            f'<p data-en="{escape(text_en, quote=True)}">{escape(text)}</p></div></article>'
+        )
+    return (
+        '<section class="head-photos" id="face-m4-install" aria-labelledby="face-m4-install-title">'
+        '<div class="head-photos__heading"><h3 id="face-m4-install-title" '
+        'data-en="Face assembly with the M4 integrated board">含集成脸板安装教程</h3></div>'
+        '<p class="head-photos__intro" '
+        'data-en="For the M4 face board and matching face panel. Disconnect power before assembly. Tap any photo to enlarge it.">'
+        '适用于 M4 鸭脸集成板和配套鸭脸面板。先断电再装配，点开实拍可放大看接口与走线。</p>'
+        '<div class="head-photo-grid">' + ''.join(cards) + '</div></section>'
+    )
+
+
 def render_markdown(language):
     english = language == "en"
     lines = [
@@ -74,6 +121,7 @@ def render_markdown(language):
         ('[Open the web photo guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/assembly.html?part=head)' if english else '[在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/assembly.html?part=head)'),
         '',
     ]
+    lines += ['[Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)' if english else '[含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)', '']
     for number, step in enumerate(STEPS, 1):
         title, body, detail = step[language]
         image = 'assets/head-assembly/' + step['slug'] + '.jpg'

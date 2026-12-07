@@ -13,7 +13,7 @@
 
 Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
-**[▶️ 自由探索模式实机视频 · B 站](https://www.bilibili.com/video/BV1h1k9z8E1G/)**
+**[▶️ 自由探索模式实机视频 · B 站](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html)**
 
 </div>
 
@@ -284,3 +284,4 @@ HAT、IMU、HUB 和香蕉取电板由作者设计，经实机验证，由**嘉�
   </tr>
 </table>
 
+**M4 补光鸭脸打印包** · [下载 4 个 STL＋双盘 3MF](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)

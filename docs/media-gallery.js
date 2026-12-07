@@ -2,6 +2,51 @@
   'use strict';
   const wall = document.getElementById('photo-track');
   if (!wall) return;
+  const demos = [
+    {id: 'laser-tracking', title: '激光追踪实机视频', english: 'Laser tracking in action',
+      attachment: '7d3de91b-db72-484d-b417-99568fbe9a33', width: 480, height: 864, duration: '0:31'},
+    {id: 'free-exploration', title: '自由探索模式实机片段', english: 'Free exploration in action',
+      attachment: 'faea869c-b8e3-4fc9-ad3b-96ac602b4937', width: 390, height: 854, duration: '0:51'},
+    {id: 'face-light-demo', title: 'LED 脸板实机演示', english: 'Face board lights in action',
+      attachment: '28848904-d696-4fec-bedf-225c60e9df86', width: 480, height: 864, duration: '0:34',
+      file: 'assets/face-m4/led-demo.mp4', poster: 'assets/face-m4/led-demo.webp'},
+    {id: 'duck-running', title: '奔跑吧鸭鸭', english: 'Duck on the run',
+      attachment: '8abb521b-f9b8-4ba3-8710-97dcf2b73a70', width: 480, height: 864, duration: '0:36',
+      file: 'assets/showcase/running-duck.mp4'}
+  ];
+  const demoCards = demos.map(demo => {
+    const source = 'https://github.com/user-attachments/assets/' + demo.attachment;
+    const poster = demo.poster || 'assets/showcase/video-posters/' + demo.attachment + '.webp';
+    const card = document.createElement('article');
+    card.id = demo.id;
+    card.className = 'media-card video-card';
+    card.dataset.mediaCard = '';
+    card.dataset.kind = 'video';
+    card.innerHTML = `
+      <div class="video-stage"><video controls playsinline preload="none"
+        width="${demo.width}" height="${demo.height}" style="--media-ratio:${demo.width}/${demo.height}"
+        poster="${poster}" src="${demo.file || source}"></video></div>
+      <div class="card-caption"><h2></h2><span class="media-kind">${demo.duration}</span></div>
+      <a class="media-open" href="${source}" target="_blank" rel="noopener noreferrer"></a>
+      <p class="media-error" hidden></p>`;
+    return card;
+  });
+  wall.prepend(...demoCards);
+  function labelDemos() {
+    const english = document.documentElement.lang === 'en';
+    demoCards.forEach((card, index) => {
+      const label = english ? demos[index].english : demos[index].title;
+      card.setAttribute('aria-label', label);
+      card.querySelector('video').setAttribute('aria-label', label);
+      card.querySelector('h2').textContent = label;
+      card.querySelector('.media-open').textContent = english ? 'Open original video ↗' : '打开原视频 ↗';
+      card.querySelector('.media-error').textContent = english
+        ? 'Video unavailable. Open the original video to watch.' : '视频暂未加载成功，可打开原视频查看。';
+    });
+  }
+  labelDemos();
+  document.querySelector('[data-language-toggle]')?.addEventListener('click', labelDemos);
+
   const cards = Array.from(wall.querySelectorAll('[data-media-card]'));
   const videos = Array.from(wall.querySelectorAll('video'));
   const filters = Array.from(document.querySelectorAll('[data-media-filter]'));
@@ -210,11 +255,28 @@
   }
   function openHash() {
     const hash = location.hash;
+    const demo = demoCards.find(card => '#' + card.id === hash);
+    if (demo) {
+      if (dialog?.open) dialog.close();
+      if (demo.hidden) filterMedia('video');
+      scheduleLayout();
+      // The initial fragment can be resolved before these cards exist. Align after masonry.
+      requestAnimationFrame(() => {
+        if (location.hash === hash) demo.scrollIntoView({block: 'start', behavior: 'auto'});
+      });
+      return;
+    }
     const photoIndex = photos.findIndex(photo => `#${photo.id}` === hash);
     if (photoIndex >= 0) { filterMedia('photo'); openPhoto(photoIndex, false); }
     else if (hash === '#photo-gallery') filterMedia('photo');
     else if (hash === '#more-videos' || hash === '#balance-video') filterMedia('video');
   }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash && demoCards.some(card => '#' + card.id === link.hash)) {
+      openHash();
+    }
+  });
   window.addEventListener('hashchange', openHash);
   filterMedia('all');
   openHash();

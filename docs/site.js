@@ -25,6 +25,41 @@
    fullPack.after(printLink);
   }
  }
+ const pageNumber = document.body.dataset.sitePage;
+ const homeLink = pageNumber === '0' ? './' : '../';
+ const addLink = (parent, href, label, english, after) => {
+  if (!parent || Array.from(parent.querySelectorAll('a')).some(link => link.getAttribute('href') === href)) return;
+  const link = document.createElement('a');
+  link.className = 'btn';
+  link.href = href;
+  link.textContent = label;
+  link.dataset.en = english;
+  if (after) after.after(link);
+  else parent.append(link);
+ };
+ const addExploreClip = parent => addLink(parent, homeLink + '#free-exploration', '自由探索实机片段', 'Free exploration clip');
+ const addLaserClip = parent => addLink(parent, homeLink + '#laser-tracking', '激光追踪实机视频', 'Laser tracking video');
+ if (pageNumber === '0') {
+  const bilibili = document.querySelector('main > .actions a.demo-video-link');
+  if (bilibili) addLink(bilibili.parentElement, 'build/face.html', 'M4 补光鸭脸专题', 'M4 face board and fill light', bilibili);
+  const printing = document.getElementById('printing');
+  const footer = document.querySelector('main > .site-footer');
+  if (printing && footer) footer.before(printing);
+ } else if (document.getElementById('control') && document.getElementById('camera')) {
+  const controls = document.querySelector('#control .demo-video-link')?.parentElement;
+  addExploreClip(controls);
+  addLaserClip(controls);
+  const camera = document.getElementById('camera');
+  let actions = camera.querySelector('.actions');
+  if (!actions) {
+   actions = document.createElement('div');
+   actions.className = 'actions';
+   camera.append(actions);
+  }
+  addLaserClip(actions);
+ } else if (pageNumber === '5') {
+  addExploreClip(document.querySelector('#board .demo-video-link')?.parentElement);
+ }
  const originals=new WeakMap();
  const summaries=[
   'Follow the four chapters: buy the parts, assemble and wire the robot, flash and calibrate it, then optionally train new movements. The printing pack, real robot gallery and community are all on this homepage.',

@@ -213,6 +213,15 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 
 [硬件工程与制作说明](hardware/README.md) · [HUB V3 完整工程](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) · [自焊 IMU 固件与烧录](hardware/IMU-FIRMWARE.md) · [IMU 手工制作视频](https://www.bilibili.com/video/BV1qapz6PERs/) · [购买 HAT／IMU／HUB 成品板](https://item.taobao.com/item.htm?id=1095121548583)
 
+### 鸭脖集成板 · ¥39（成品选配）
+
+颈部线束集中整理，背面固定、侧面走线，减少夹线、走线更整洁。**仅提供成品，未开源。**
+
+[购买鸭脖集成板 · ¥39](https://item.taobao.com/item.htm?id=1095121548583) · [安装实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html#neck-integrated)
+
+<a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board"><img src="docs/assets/boards/neck-integrated-main-20261207.jpg" width="360" alt="鸭脖集成板商品主图，含背面固定、插接细节与侧面走线" /></a>
+
+
 
 ---
 

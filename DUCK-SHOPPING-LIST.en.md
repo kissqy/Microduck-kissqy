@@ -52,6 +52,10 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 | Assembled IMU (FT6 preflashed)<br><sub><strong>AMP2.0 interface</strong>; stable orientation <strong>without drift</strong>; <strong>FT6 preflashed</strong>.<br>Mount against the repository battery holder backplate with J1 pointing up to <strong>use the author&#x27;s IMU calibration</strong>.</sub> | 1 | CNY 99 | [Select IMU](https://item.taobao.com/item.htm?id=1095121548583) |
 | Assembled HUB V3 (buffer capacitor included)<br><sub>Servo and battery-power distribution; onboard <strong>1000 µF buffer capacitor</strong> <strong>helps prevent ZERO resets</strong> from transient supply dips.<br>Mount above servos 10 and 20; every V3 connector, including power, uses AMP2.0. Match wiring and polarity to the board markings.</sub> | 1 | CNY 69 | [Select HUB](https://item.taobao.com/item.htm?id=1095121548583) |
 | AMP2.0 banana power board | 1 board | ¥39 | [Photos and wiring](hardware/BANANA-POWER.en.md) |
+| **Neck integration board (optional assembled board)**<br><sub>Back-mounted neck harness organization and side routing. Assembled only; not open source.</sub> | 1 board (optional) | ¥39 | [Select neck integration board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
+
+The neck integration board is an optional ¥39 item, excluded from the base subtotal above.
+
 
 ### Battery power connection
 

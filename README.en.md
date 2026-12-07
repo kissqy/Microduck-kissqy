@@ -204,6 +204,15 @@ Designed and laid out by the author, refined through real-robot use and **SMT as
 
 [Hardware and fabrication](hardware/README.en.md) · [Complete HUB V3 project](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) · [DIY IMU firmware and flashing](hardware/IMU-FIRMWARE.en.md) · [IMU fabrication video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Assembled HAT / IMU / HUB](https://item.taobao.com/item.htm?id=1095121548583)
 
+### Neck integration board · ¥39 (assembled option)
+
+Organizes the neck harness with back mounting and side routing to reduce pinched wires. **Assembled board only; the design is not open source.**
+
+[Buy the neck board · ¥39](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [Shopping list](https://kissqy.github.io/Microduck-kissqy/build/shopping.html#neck-integrated)
+
+<a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board"><img src="docs/assets/boards/neck-integrated-main-20261207.jpg" width="360" alt="Microduck neck integration board product photo with back mounting, connector and side-routing details" /></a>
+
+
 
 ---
 

@@ -7,7 +7,7 @@
 >
 > No commercial organization has been authorized. For commercial use, [contact the author](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg) and follow the [license terms](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE).
 
-> 🛒 **[Buy HAT / IMU / HUB boards from the author](https://item.taobao.com/item.htm?id=1095121548583)**
+> 🛒 **[Buy assembled HAT / IMU / HUB / neck integration boards](https://item.taobao.com/item.htm?id=1095121548583)**
 >
 > **The author's assembled HAT / IMU boards are designed and laid out by the author, refined through extended real-robot use, and SMT assembled by JLCPCB, with a focus on stability and easier replication.**
 >
@@ -28,6 +28,15 @@
 | **HAT** | **Plug-in speaker**; **AMP2.0 servo connectors**; **no manual jumpers**; stable communication **without packet loss**. |
 | **IMU** | **AMP2.0 interface**; stable orientation **without drift**; **use the author's IMU calibration** with the matching repository battery holder to reduce walking problems caused by incorrect calibration. |
 | **HUB V3** | **All connectors use AMP2.0, including power**; **1000 µF buffer capacitor**. Use matching pre-made cables for plug-in connections; the banana power board also uses AMP2.0. |
+
+### Neck integration board · assembled product, not open source
+
+**¥39 per board**, available from the [same product page](https://item.taobao.com/item.htm?id=1095121548583); select the neck integration board variant. Optional neck-harness organization with back mounting and side routing.
+
+This board is sold assembled; its schematic, PCB, BOM and project files are not published. [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [Shopping list](https://kissqy.github.io/Microduck-kissqy/build/shopping.html#neck-integrated)
+
+<a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board"><img src="../docs/assets/boards/neck-integrated-white-20261207.jpg" width="480" alt="Neck integration board front, back and installed views" /></a>
+
 
 **[🔧 Assembly notes: 5 GHz Wi-Fi for ZERO; the HUB includes the 1000 µF main-power buffer capacitor, with no separate purchase needed; wiring and precautions](../docs/ASSEMBLY-NOTES.en.md)**
 
@@ -149,6 +158,7 @@ The following amounts preserve the October 13 order-cost record. Current AMP2.0 
 | **HAT + IMU subtotal** | **¥37.11** | **¥45.11** | **¥218** |
 | Assembled HUB (buffer capacitor included) | — | — | [¥69](https://item.taobao.com/item.htm?id=1095121548583) |
 | Banana power board (AMP2.0) | — | — | [¥39](BANANA-POWER.en.md) |
+| Neck integration board (assembled option; not open source) | — | — | [¥39](https://item.taobao.com/item.htm?id=1095121548583) |
 | **All four assembled boards** | — | — | **¥326** |
 
 DIY amounts above cover parts fitted to the boards, excluding tools and labor. For the first purchase, use full-pack amounts below and add **¥800–1000** for [tools and consumables](../docs/BUILD-TOOLS.en.md#budgeting-for-tools-from-scratch); assembled boards are ready to use.

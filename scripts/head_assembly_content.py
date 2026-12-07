@@ -87,7 +87,7 @@ FACE_M4_STEPS = [
 def render_face_m4_gallery():
     cards = []
     for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
-        photo = f"../assets/face-m4/install/{slug}.webp?v=studio3"
+        photo = f"../assets/face-m4/install/{slug}.webp?v=studio4"
         cards.append(
             '<article class="head-step">'
             f'<a class="head-step__photo" href="{photo}" target="_blank" rel="noopener">'

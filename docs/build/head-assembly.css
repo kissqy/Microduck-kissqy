@@ -35,6 +35,3 @@
   aspect-ratio: 3 / 2;
   max-height: none;
 }
-@media screen and (min-width: 1050px) {
-  #face-m4-install .head-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}

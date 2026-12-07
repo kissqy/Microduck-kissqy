@@ -15,7 +15,7 @@ const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify({...readState
 
 if(document.getElementById('prepared-count')){
  try{
-  const response=await fetch(new URL('./data.json?v=20261130-shopping-links',import.meta.url));
+  const response=await fetch(new URL('./data.json',import.meta.url),{cache:'no-cache'});
   if(!response.ok)throw new Error('Price data unavailable');
   const data=await response.json();
   const shopping=configureShopping(data);

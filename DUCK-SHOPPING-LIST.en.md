@@ -9,7 +9,7 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 2992.53**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3031.53**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -29,10 +29,11 @@ Check the servos, boards, printed parts, cables and accessories before assembly.
 | HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | Assembled HUB (buffer capacitor included) | ¥69 | ¥69 |
 | Banana power board (AMP2.0) | ¥39 | ¥39 |
+| Neck integration board | ¥39 | ¥39 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥2992.53** | **¥3668.75–3908.75** |
+| **Total without a printer** | **¥3031.53** | **¥3707.75–3947.75** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6492.53** | **¥7168.75–7408.75** |
+| **Total including a printer** | **¥6531.53** | **¥7207.75–7447.75** |
 
 Printing-service costs are additional, based on an actual quote. No printer purchase is needed. [Edition features and printing instructions](hardware/3d-print-frankenduck/README.en.md).
 
@@ -52,10 +53,7 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 | Assembled IMU (FT6 preflashed)<br><sub><strong>AMP2.0 interface</strong>; stable orientation <strong>without drift</strong>; <strong>FT6 preflashed</strong>.<br>Mount against the repository battery holder backplate with J1 pointing up to <strong>use the author&#x27;s IMU calibration</strong>.</sub> | 1 | CNY 99 | [Select IMU](https://item.taobao.com/item.htm?id=1095121548583) |
 | Assembled HUB V3 (buffer capacitor included)<br><sub>Servo and battery-power distribution; onboard <strong>1000 µF buffer capacitor</strong> <strong>helps prevent ZERO resets</strong> from transient supply dips.<br>Mount above servos 10 and 20; every V3 connector, including power, uses AMP2.0. Match wiring and polarity to the board markings.</sub> | 1 | CNY 69 | [Select HUB](https://item.taobao.com/item.htm?id=1095121548583) |
 | AMP2.0 banana power board | 1 board | ¥39 | [Photos and wiring](hardware/BANANA-POWER.en.md) |
-| **Neck integration board (optional assembled board)**<br><sub>Back-mounted neck harness organization and side routing. Assembled only; not open source.</sub> | 1 board (optional) | ¥39 | [Select neck integration board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
-
-The neck integration board is an optional ¥39 item, excluded from the base subtotal above.
-
+| Neck integration board | 1 board | ¥39 | [Select neck integration board](https://item.taobao.com/item.htm?id=1095121548583) |
 
 ### Battery power connection
 

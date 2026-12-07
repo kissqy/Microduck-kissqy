@@ -29,15 +29,6 @@
 | **IMU** | **AMP2.0 接口**；姿态稳定**不漂移**；搭配本仓库电池仓，可**直接使用作者 IMU 标定参数**，减少误标定导致的行走问题。 |
 | **HUB V3** | **全部接口统一为 AMP2.0，含电源输入**；**1000 µF 缓冲电容**。配套成品线直接插接，新版香蕉取电板也使用 AMP2.0。 |
 
-### 鸭脖集成板 · 未开源成品
-
-**¥39／块**，沿用[原商品链接](https://item.taobao.com/item.htm?id=1095121548583)，在商品页选择鸭脖集成板款式。作为颈部走线选配件，集中整理线束，背面固定、侧面走线。
-
-该板仅提供成品，未公开原理图、PCB、BOM 和工程文件。[安装实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html#neck-integrated)
-
-<a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board"><img src="../docs/assets/boards/neck-integrated-white-20261207.jpg" width="480" alt="鸭脖集成板正反面与颈部背面、侧面安装参考" /></a>
-
-
 **[🔧 装机提醒：ZERO 使用 5 GHz Wi-Fi；HUB 已带 1000 µF 总电源缓冲电容，无需另购。接线与注意事项](../docs/ASSEMBLY-NOTES.md)**
 
 **当前 HAT 和独立躯干 IMU 采用 AMP2.0 总线接口，HAT 音频使用 HP1.25；HUB V3 全部接口（含电源）使用 AMP2.0。**
@@ -155,8 +146,8 @@ V3 使用匹配的 AMP2.0 成品电源线，按实板丝印核对接线和极性
 | **HAT＋IMU 小计** | **¥37.11** | **¥45.11** | **¥218** |
 | HUB 成品分线板（含缓冲电容） | — | — | [¥69](https://item.taobao.com/item.htm?id=1095121548583) |
 | 香蕉取电板（AMP2.0） | — | — | [¥39](BANANA-POWER.md) |
-| 鸭脖集成板（未开源成品，选配） | — | — | [¥39](https://item.taobao.com/item.htm?id=1095121548583) |
-| **四块成品板合计** | — | — | **¥326** |
+| 鸭脖集成板 | — | — | [¥39](https://item.taobao.com/item.htm?id=1095121548583) |
+| **五块成品板合计** | — | — | **¥365** |
 
 手焊价格仅为板上实际用料，**不含工具与人工**。第一次采购按下表整包预算，并另加 **¥800～1000** [工具与耗材](../docs/BUILD-TOOLS.md#从零配工具预算)；成品板已贴片、到手即用。
 

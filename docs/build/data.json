@@ -340,12 +340,26 @@
         "AMP2.0 卧式接口",
         "成品线直插免焊"
       ]
+    },
+    {
+      "id": "neck-integrated",
+      "name": "鸭脖集成板",
+      "spec": "",
+      "quantity": 1,
+      "unit": "块",
+      "subtotalCents": 3900,
+      "unitQuote": "39.00",
+      "url": "https://item.taobao.com/item.htm?id=1095121548583",
+      "group": "boards",
+      "anchorId": "neck-integrated",
+      "note": "",
+      "diyRequired": true
     }
   ],
   "groups": [
     {
       "id": "boards",
-      "name": "HAT、IMU、HUB 与香蕉取电板"
+      "name": "成品板"
     },
     {
       "id": "electronics",
@@ -372,21 +386,6 @@
   "source": "https://github.com/kissqy/Microduck-kissqy/blob/main/DUCK-SHOPPING-LIST.md",
   "unpriced": [],
   "optional": [
-    {
-      "id": "neck-integrated",
-      "name": "鸭脖集成板",
-      "spec": "仅提供成品，未开源；颈部线束整理，背面固定、侧面走线。",
-      "quantity": 1,
-      "unit": "块",
-      "subtotalCents": 3900,
-      "unitQuote": "39.00",
-      "url": "https://item.taobao.com/item.htm?id=1095121548583",
-      "group": "boards",
-      "badge": "颈部选配",
-      "anchorId": "neck-integrated",
-      "note": "减少夹线；在同商品页选择鸭脖集成板款式，不计入基础采购合计。",
-      "detailsUrl": "assembly.html#neck-board"
-    },
     {
       "id": "rollers",
       "name": "623ZZ 微型轴承",

@@ -9,7 +9,7 @@
 
 [🏠 返回项目首页](README.md)
 
-**成品板路线已列价参考合计：¥2992.53**，已含 32GB TF 卡与读卡器；打印费用按实际报价或耗材预算另计。已含 HUB ¥69，已含香蕉取电板 ¥39，额外线束与运费另计。
+**成品板路线已列价参考合计：¥3031.53**，已含 32GB TF 卡与读卡器；打印费用按实际报价或耗材预算另计。已含 HUB ¥69，已含香蕉取电板 ¥39，额外线束与运费另计。
 
 **[打开可勾选的在线采购清单 →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [先看各方案预算与明细](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -29,10 +29,11 @@
 | HAT＋IMU | [HAT ¥119＋IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22～134.22 · 首批材料 |
 | HUB 成品分线板（含缓冲电容） | ¥69 | ¥69 |
 | 香蕉取电板（AMP2.0） | ¥39 | ¥39 |
+| 鸭脖集成板 | ¥39 | ¥39 |
 | 焊接、烧录工具与耗材 | 无需焊板工具；成品 IMU 已烧录 FT6 | ¥800～1000 |
-| **不买打印机合计** | **¥2992.53** | **¥3668.75～3908.75** |
+| **不买打印机合计** | **¥3031.53** | **¥3707.75～3947.75** |
 | 3D 打印机预算 | ＋¥3500 | ＋¥3500 |
-| **含打印机合计** | **¥6492.53** | **¥7168.75～7408.75** |
+| **含打印机合计** | **¥6531.53** | **¥7207.75～7447.75** |
 
 选择代打时，费用按实际报价另计，无需购买打印机。[版本特点与打印说明](hardware/3d-print-frankenduck/README.md)。
 
@@ -50,10 +51,7 @@
 | IMU 成品板（已烧录 FT6）<br><sub><strong>AMP2.0 接口</strong>；姿态稳定<strong>不漂移</strong>；<strong>已预烧录 FT6</strong>，无需另行烧录。<br>配套仓库电池仓，贴合背部主安装板、J1 端子朝上固定，可<strong>直接使用作者 IMU 标定参数</strong>。</sub> | 1 块 | ¥99 | [选择 IMU 款式](https://item.taobao.com/item.htm?id=1095121548583) |
 | HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) |
 | AMP2.0 香蕉取电板 | 1 块 | ¥39 | [实拍与接线](hardware/BANANA-POWER.md) |
-| **鸭脖集成板（成品选配）**<br><sub>颈部线束整理，背面固定、侧面走线；仅提供成品，未开源。</sub> | 1 块（选配） | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) · [安装实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
-
-鸭脖集成板为 ¥39 选配件，未计入上方基础参考合计。
-
+| 鸭脖集成板 | 1 块 | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) |
 
 ### 电池接入
 

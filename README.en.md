@@ -170,17 +170,18 @@ The current release is V340. Its upgrade installs control.128 and the mobile app
 
 ## Hardware and printing
 
-### 🔧 DIY HAT, IMU and HUB
+### 🔧 Robot boards
 
-Designed and laid out by the author, refined through real-robot use and **SMT assembled by JLCPCB**. Design projects, parts lists and fabrication records are available.
+The author designed and tested the HAT, IMU, HUB and banana power board on the robot. **JLCPCB** handles SMT assembly. The hardware guide includes circuit designs, parts lists and build notes for the HAT, IMU and HUB.
 
 <table width="100%">
   <thead>
     <tr>
-      <th width="25%" align="center">HAT</th>
-      <th width="25%" align="center">HUB</th>
-      <th width="25%" align="center">IMU</th>
-      <th width="25%" align="center">Banana power board</th>
+      <th width="20%" align="center">HAT</th>
+      <th width="20%" align="center">HUB</th>
+      <th width="20%" align="center">IMU</th>
+      <th width="20%" align="center">Banana power board</th>
+      <th width="20%" align="center">Neck integration board</th>
     </tr>
   </thead>
   <tbody>
@@ -189,9 +190,12 @@ Designed and laid out by the author, refined through real-robot use and **SMT as
       <td align="center"><a href="docs/assets/boards/hub-white.webp"><img src="docs/assets/boards/hub-white.webp" width="200" alt="HUB board, three views on a white background" /></a></td>
       <td align="center"><a href="docs/assets/boards/imu-white.webp"><img src="docs/assets/boards/imu-white.webp" width="200" alt="IMU board on a white background" /></a></td>
       <td align="center"><a href="hardware/BANANA-POWER.en.md"><img src="docs/assets/boards/banana-white.png" width="200" alt="AMP2.0 banana power board / 香蕉取电板三视图 · ¥39" /></a></td>
+      <td align="center"><a href="docs/assets/boards/neck-integrated-white-20261207.jpg"><img src="docs/assets/boards/neck-integrated-white-20261207.jpg" width="200" alt="Neck integration board" /></a></td>
     </tr>
   </tbody>
 </table>
+
+Neck integration board × 1, face integration board × 1, switched banana power board × 1.
 
 | Board | Purpose and configuration |
 | --- | --- |
@@ -202,17 +206,7 @@ Designed and laid out by the author, refined through real-robot use and **SMT as
 
 **Matching assembled boards and cables support plug-in assembly without soldering.** Use the assembled HAT / IMU / HUB V3, matching pre-made cables and banana power board as one configuration.
 
-[Hardware and fabrication](hardware/README.en.md) · [Complete HUB V3 project](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) · [DIY IMU firmware and flashing](hardware/IMU-FIRMWARE.en.md) · [IMU fabrication video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Assembled HAT / IMU / HUB](https://item.taobao.com/item.htm?id=1095121548583)
-
-### Neck integration board · ¥39 (assembled option)
-
-Organizes the neck harness with back mounting and side routing to reduce pinched wires. **Assembled board only; the design is not open source.**
-
-[Buy the neck board · ¥39](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [Shopping list](https://kissqy.github.io/Microduck-kissqy/build/shopping.html#neck-integrated)
-
-<a href="https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board"><img src="docs/assets/boards/neck-integrated-main-20261207.jpg" width="360" alt="Microduck neck integration board product photo with back mounting, connector and side-routing details" /></a>
-
-
+[Hardware and fabrication](hardware/README.en.md) · [Complete HUB V3 project](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) · [DIY IMU firmware and flashing](hardware/IMU-FIRMWARE.en.md) · [IMU fabrication video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Buy assembled boards](https://item.taobao.com/item.htm?id=1095121548583)
 
 ---
 

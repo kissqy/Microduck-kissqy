@@ -83,8 +83,8 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 </td>
 <td width="50%" align="center" valign="middle">
 <b>💬 微信扫码，加群交流</b><br><br>
-<a href="docs/assets/community-wechat-qr-group4-20261130.png"><img src="docs/assets/community-wechat-qr-group4-20261130.png" width="280" alt="Microduck 开源四群二维码" /></a><br>
-<sub>装配、标定与开发交流<br>点击二维码查看大图</sub>
+<a href="docs/assets/community-wechat-qr-source-group4-20261207.webp"><img src="docs/assets/community-wechat-qr-group4-20261207.png" width="280" alt="Microduck 开源四群二维码" /></a><br>
+<sub>装配、标定与开发交流<br>四群二维码在 12 月 14 日前有效<br>点击二维码查看原图</sub>
 </td>
 </tr>
 </table>

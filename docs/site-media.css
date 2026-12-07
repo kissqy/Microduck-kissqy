@@ -99,3 +99,44 @@
 .photo-dialog__nav--previous {left: 6px;}
 .photo-dialog__nav--next {right: 6px;}}
 @media (prefers-reduced-motion:reduce){.showcase-content * {scroll-behavior: auto !important; transition: none !important; animation: none !important;}}
+
+/* Board photos follow the same order as the feature table below them. */
+.board-views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+.board-views figure { min-width: 0; margin: 0; }
+.board-views a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.board-views img {
+  display: block;
+  width: 100%;
+  height: clamp(116px, 13vw, 190px);
+  object-fit: contain;
+}
+.board-views figcaption {
+  margin-top: 5px;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+}
+.board-features th[scope="row"] {
+  width: 22%;
+  min-width: 6.5em;
+  vertical-align: top;
+  white-space: normal;
+  background: transparent;
+  color: var(--text);
+}
+@media (max-width: 600px) {
+  .board-views { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .board-views img { height: clamp(108px, 30vw, 165px); }
+  .board-features th, .board-features td { padding: 8px; }
+}

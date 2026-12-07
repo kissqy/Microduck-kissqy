@@ -181,33 +181,29 @@ The current release is V340. Its upgrade installs control.128 and the mobile app
 The author designed and tested the HAT, IMU, HUB and banana power board on the robot. **JLCPCB** handles SMT assembly. The hardware guide includes circuit designs, parts lists and build notes for the HAT, IMU and HUB.
 
 <table width="100%">
-  <thead>
-    <tr>
-      <th width="20%" align="center">HAT</th>
-      <th width="20%" align="center">HUB</th>
-      <th width="20%" align="center">IMU</th>
-      <th width="20%" align="center">Banana power board</th>
-      <th width="20%" align="center">Neck integration board</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="docs/assets/boards/hat-white.webp"><img src="docs/assets/boards/hat-white.webp" width="200" alt="HAT board, front and back on a white background" /></a></td>
-      <td align="center"><a href="docs/assets/boards/hub-white.webp"><img src="docs/assets/boards/hub-white.webp" width="200" alt="HUB board, three views on a white background" /></a></td>
-      <td align="center"><a href="docs/assets/boards/imu-white.webp"><img src="docs/assets/boards/imu-white.webp" width="200" alt="IMU board on a white background" /></a></td>
-      <td align="center"><a href="hardware/BANANA-POWER.en.md"><img src="docs/assets/boards/banana-white.png" width="200" alt="AMP2.0 banana power board / 香蕉取电板三视图 · ¥39" /></a></td>
-      <td align="center"><a href="docs/assets/boards/neck-integrated-white-20261207.jpg"><img src="docs/assets/boards/neck-integrated-white-20261207.jpg" width="200" alt="Neck integration board" /></a></td>
-    </tr>
-  </tbody>
+  <tr>
+    <td width="25%" align="center" valign="top"><strong>HAT</strong><br /><a href="docs/assets/boards/hat-white.webp"><img src="docs/assets/boards/hat-white.webp" width="200" alt="Front and back of the HAT" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>HUB</strong><br /><a href="docs/assets/boards/hub-white.webp"><img src="docs/assets/boards/hub-white.webp" width="200" alt="Three views of the HUB V3 distribution board" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>IMU</strong><br /><a href="docs/assets/boards/imu-white.webp"><img src="docs/assets/boards/imu-white.webp" width="200" alt="Torso IMU board" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>Banana power board</strong><br /><a href="hardware/BANANA-POWER.en.md"><img src="docs/assets/boards/banana-white.png" width="200" alt="Banana power board with two battery pins and a right-angle connector" /></a></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><strong>Neck integration board</strong><br /><a href="docs/assets/boards/neck-integrated-white-20261207.jpg"><img src="docs/assets/boards/neck-integrated-white-20261207.jpg" width="200" alt="Neck board and its mounting position on the neck servos" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>Latching-switch power board</strong><br /><a href="docs/assets/boards/banana-switch-white.webp"><img src="docs/assets/boards/banana-switch-white.webp" width="200" alt="Latching pushbutton, connector and two banana pins on the switched power board" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>LED face board (front)</strong><br /><a href="docs/assets/boards/face-m4-front-white.webp"><img src="docs/assets/boards/face-m4-front-white.webp" width="200" alt="Front of the M4 face board with its fill light, status LEDs and ToF sensor" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>LED face board (back)</strong><br /><a href="docs/assets/boards/face-m4-back-white.webp"><img src="docs/assets/boards/face-m4-back-white.webp" width="200" alt="Back of the same M4 face board with the head IMU and four-pin connector" /></a></td>
+  </tr>
 </table>
 
 | Board | Purpose and configuration |
 | --- | --- |
-| **HAT** | Connects ZERO 3W and the servo bus; provides power, communication and audio peripherals. |
-| **Torso IMU** | Body-orientation feedback. Assembled IMUs are preflashed with FT6; robot-specific calibration is still required. |
-| **Power-distribution HUB** | Branches servo and power connections, with a 1000 µF buffer capacitor. Every HUB V3 connector uses AMP2.0. |
-| **Banana power board** | **¥39 each**; dual banana contacts and right-angle AMP2.0 connector, with a matching premade cable to HUB V3. [Photos and wiring](hardware/BANANA-POWER.en.md). |
-| **Neck integration board** | The board mounts behind the two neck servos and routes the cables out to the side, reducing the chance of pinching a wire as the head turns or tilts. [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
+| **HAT** | Connects the ZERO 3W to the servo bus and provides power, communication and audio connections. |
+| **HUB V3 distribution board** | Distributes battery power and the servo bus through AMP2.0 connectors, with a 1000 µF buffer capacitor. |
+| **Torso IMU** | Measures body orientation. The assembled board comes with FT6 and can use the author’s calibration when fitted to the project’s printed battery bay. |
+| **Banana power board** | Two banana pins draw power from the NP-F550 battery. The matching AMP2.0 cable plugs directly into HUB V3 without soldering. [Photos and wiring](hardware/BANANA-POWER.en.md) |
+| **Neck integration board** | Mounts behind the two neck servos and routes the cables out to the side to keep them clear when the head turns or tilts. [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
+| **Latching-switch power board** | Switches robot power with the battery in place. Two banana pins draw power from the NP-F550. Press the latching button once for power and again to disconnect it. |
+| **M4 LED face board** | The seven-color fill light has adjustable brightness. Status LEDs show battery level, connectivity, controller status and video transmission. The front ToF sensor measures distance ahead and the rear IMU senses head motion. One four-pin cable connects the board to the existing HAT. [Face board guide and installation photos](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#board) |
 
 **Matching assembled boards and cables support plug-in assembly without soldering.** Use the assembled HAT / IMU / HUB V3, matching pre-made cables and banana power board as one configuration.
 

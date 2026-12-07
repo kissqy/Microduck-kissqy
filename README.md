@@ -184,33 +184,29 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 HAT、IMU、HUB 和香蕉取电板由作者设计，经实机验证，由**嘉立创 SMT 贴片生产**。下方可查 HAT、IMU 与 HUB 的电路工程、材料清单和制作记录。
 
 <table width="100%">
-  <thead>
-    <tr>
-      <th width="20%" align="center">HAT</th>
-      <th width="20%" align="center">HUB</th>
-      <th width="20%" align="center">IMU</th>
-      <th width="20%" align="center">香蕉板</th>
-      <th width="20%" align="center">鸭脖集成板</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="docs/assets/boards/hat-white.webp"><img src="docs/assets/boards/hat-white.webp" width="200" alt="HAT 电路板正反面白底图" /></a></td>
-      <td align="center"><a href="docs/assets/boards/hub-white.webp"><img src="docs/assets/boards/hub-white.webp" width="200" alt="HUB 分线板三视图白底图" /></a></td>
-      <td align="center"><a href="docs/assets/boards/imu-white.webp"><img src="docs/assets/boards/imu-white.webp" width="200" alt="IMU 姿态传感器板白底图" /></a></td>
-      <td align="center"><a href="hardware/BANANA-POWER.md"><img src="docs/assets/boards/banana-white.png" width="200" alt="AMP2.0 banana power board / 香蕉取电板三视图" /></a></td>
-      <td align="center"><a href="docs/assets/boards/neck-integrated-white-20261207.jpg"><img src="docs/assets/boards/neck-integrated-white-20261207.jpg" width="200" alt="鸭脖集成板" /></a></td>
-    </tr>
-  </tbody>
+  <tr>
+    <td width="25%" align="center" valign="top"><strong>HAT</strong><br /><a href="docs/assets/boards/hat-white.webp"><img src="docs/assets/boards/hat-white.webp" width="200" alt="HAT 主板正反面" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>HUB</strong><br /><a href="docs/assets/boards/hub-white.webp"><img src="docs/assets/boards/hub-white.webp" width="200" alt="HUB V3 分线供电板三视图" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>IMU</strong><br /><a href="docs/assets/boards/imu-white.webp"><img src="docs/assets/boards/imu-white.webp" width="200" alt="独立躯干 IMU 板" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>香蕉取电板</strong><br /><a href="hardware/BANANA-POWER.md"><img src="docs/assets/boards/banana-white.png" width="200" alt="香蕉取电板的双插针和卧式接口" /></a></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><strong>鸭脖集成板</strong><br /><a href="docs/assets/boards/neck-integrated-white-20261207.jpg"><img src="docs/assets/boards/neck-integrated-white-20261207.jpg" width="200" alt="鸭脖集成板与颈部舵机上的安装位置" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>自锁开关香蕉板</strong><br /><a href="docs/assets/boards/banana-switch-white.webp"><img src="docs/assets/boards/banana-switch-white.webp" width="200" alt="自锁开关香蕉板的按键、插座和双香蕉插针" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>LED 鸭脸板（正面）</strong><br /><a href="docs/assets/boards/face-m4-front-white.webp"><img src="docs/assets/boards/face-m4-front-white.webp" width="200" alt="M4 鸭脸板正面的七色补光灯、状态灯和 ToF 测距窗口" /></a></td>
+    <td width="25%" align="center" valign="top"><strong>LED 鸭脸板（背面）</strong><br /><a href="docs/assets/boards/face-m4-back-white.webp"><img src="docs/assets/boards/face-m4-back-white.webp" width="200" alt="M4 鸭脸板背面的头部 IMU 和 4P 接口" /></a></td>
+  </tr>
 </table>
 
 | 板卡 | 作用与配置 |
 | --- | --- |
-| **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信及音频外围。 |
-| **独立躯干 IMU** | 提供身体姿态反馈。成品 IMU 已预烧录 FT6，到手无需另行烧录；打印仓库电池仓可直接复用作者标定。 |
-| **HUB 分线供电板** | 分接舵机与电源，带 1000 µF 缓冲电容；HUB V3 的所有接口均为 AMP2.0。 |
-| **香蕉取电板** | AMP2.0 卧式接口，双香蕉插针插入电池触点，配套成品线直插 HUB V3，免焊。 [实拍与接线](hardware/BANANA-POWER.md)。 |
-| **鸭脖集成板** | 板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。 [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
+| **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信和音频接口。 |
+| **HUB V3 分线供电板** | 通过 AMP2.0 接口分接电池供电和舵机总线，板载 1000 µF 缓冲电容。 |
+| **独立躯干 IMU** | 测量躯干姿态。成品已烧录 FT6，装在仓库配套的打印电池仓上可沿用作者标定。 |
+| **香蕉取电板** | 双香蕉插针从 NP-F550 电池取电，配套线从 AMP2.0 接口直插 HUB V3，免焊。 [实拍与接线](hardware/BANANA-POWER.md) |
+| **鸭脖集成板** | 固定在两只颈部舵机背面，线束集中从侧面引出，转头、抬头时不易夹线。 [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
+| **自锁开关香蕉板** | 电池留在仓内即可开关整机电源。双香蕉插针从 NP-F550 取电，按下按键接通供电，再按一次断电。 |
+| **LED 鸭脸板 M4** | 七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。正面 ToF 测前方距离，背面 IMU 感知头部姿态，一根 4P 线即可连接原有 HAT。 [鸭脸专题与安装实拍](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
 
 **配套成品线束可直插，免焊装配。** 选择成品 HAT／IMU／HUB V3、配套成品线与香蕉取电板，板卡和取电线束可直接插接。
 

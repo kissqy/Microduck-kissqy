@@ -401,6 +401,7 @@
   "optional": [
     {
       "id": "face-m4",
+      "includeWhenChecked": true,
       "name": "LED 鸭脸集成板 M4",
       "spec": "七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。",
       "note": "前向 ToF 测距与头部 IMU 集成在同一块板上，随板 4P 线直连原有 HAT。",

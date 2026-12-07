@@ -86,7 +86,7 @@ def shell(filename,title,description,content,index=-1):
     content=content.replace('<section class="page-next">',solder.group()+'<section class="page-next">',1)
    page=prefix+content+footer
    if filename=='shopping.html':
-    page=re.sub(r'build\.js\?v=[\w-]+','build.js?v=20261207-boards',page)
+    page=re.sub(r'build\.js\?v=[\w-]+','build.js?v=20261208-checklist',page)
     return page
    return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-shopping-links',page)
  raise RuntimeError('Canonical build page missing: '+filename)
@@ -114,7 +114,7 @@ def purchase_row(item,optional=False):
  descriptions=[highlight_spec(item[key],item) for key in ('spec','note') if item.get(key)]
  details='<span class="spec">'+'<br>'.join(descriptions)+'</span>' if descriptions else ''
  name=f'<strong>{E(item["name"])}</strong>'
- if optional:
+ if optional and not item.get('includeWhenChecked'):
   body=name+' <span class="badge">'+('滑轮选配' if item['id']=='rollers' else '选配')+'</span>'+details
  else:
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+details+'</span></label>'
@@ -134,15 +134,18 @@ def purchase_row(item,optional=False):
 
 
 shop=head('01 / SHOPPING DETAILS','我要买什么？','下面就是成品板路线的采购清单：按型号、数量和购买入口准备。','完整参考配置 · 含备料')
-shop+=f'<div class="summary-bar"><div><small>{QUOTED_COUNT} 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'+link('#boards','查看采购明细 ↓','btn')+'</div>'
+shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'+link('#boards','查看采购明细 ↓','btn')+'</div>'
 shop+=f'<div class="check-status"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
 shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。下表保留作者的历史采购数量，包含整包备料；相同规格的实际装机数量按打印件与走线核对。</p>'
 shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],g['name']) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件实拍')+'</nav>'
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]
- subtotal_note='（必选小计，选配另计）' if optional_items else ''
+ subtotal=group_price(group['id'])
+ if any(item.get('includeWhenChecked') for item in optional_items):
+  subtotal=f'<span data-group-total="{group["id"]}">{subtotal}</span>'
+ subtotal_note='（必选小计，选配另计）' if any(not item.get('includeWhenChecked') for item in optional_items) else ''
  shop+=f'<section class="purchase-group" id="{group["id"]}">'
- heading=f'<h2>{group["name"]} <span class="small">{group_price(group["id"])}{subtotal_note}</span>'
+ heading=f'<h2>{group["name"]} <span class="small">{subtotal}{subtotal_note}</span>'
  if group['id']=='boards':
   heading+=link('#self-solder','手工焊','self-solder-link')+'</h2>'
   shop+='<div class="board-purchase-heading">'+heading+link(PARTS_PURCHASE,'整机零件购买 ↗','btn primary')+'</div>'

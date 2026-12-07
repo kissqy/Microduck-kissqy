@@ -1,4 +1,4 @@
-import {configureShopping} from './build-shopping-route.js?v=20261130-shopping-links';
+import {configureShopping} from './build-shopping-route.js?v=20261208-checklist';
 
 const storageKey='microduck-build-v1';
 const money=cents=>'¥'+(cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -18,15 +18,22 @@ if(document.getElementById('prepared-count')){
   const response=await fetch(new URL('./data.json',import.meta.url),{cache:'no-cache'});
   if(!response.ok)throw new Error('Price data unavailable');
   const data=await response.json();
-  const shopping=configureShopping(data);
-  const requiredIds=new Set(shopping.required.map(item=>item.id));
   function update(){
+   const shopping=configureShopping(data,prepared);
+   const requiredIds=new Set(shopping.required.map(item=>item.id));
    const done=new Set([...prepared].filter(id=>requiredIds.has(id)));
    document.querySelectorAll('[data-prepared]').forEach(input=>{
     input.checked=done.has(input.dataset.prepared);
     input.closest('tr')?.classList.toggle('prepared-row',input.checked);
    });
    document.querySelectorAll('[data-base-total]').forEach(element=>element.textContent=money(shopping.total));
+   const pricedCount=document.querySelector('[data-priced-count]');
+   if(pricedCount)pricedCount.textContent=shopping.priced.length;
+   document.querySelectorAll('[data-group-total]').forEach(element=>{
+    const group=element.dataset.groupTotal;
+    const cents=shopping.priced.filter(item=>item.group===group).reduce((sum,item)=>sum+item.subtotalCents,0);
+    element.textContent=money(cents);
+   });
    document.getElementById('prepared-count').textContent=done.size+' / '+shopping.required.length+' 项已备齐';
    const bar=document.getElementById('prepared-bar');if(bar)bar.style.width=(done.size/shopping.required.length*100)+'%';
    const left=shopping.priced.filter(item=>!done.has(item.id)).reduce((sum,item)=>sum+item.subtotalCents,0);

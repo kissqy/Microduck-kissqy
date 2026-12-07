@@ -14,14 +14,6 @@ Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
 </div>
 
-**🦆 Latest Robot Console**　[Download the latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Release notes and illustrated guide](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Source](versions/v340/console/)
-
-- **Control the duck from a phone.** Walk, move its head, trigger expressions, watch live video and check system status from a browser. The computer can be turned off.
-- **Use the same AI from either device.** The phone and desktop share the AI settings, saved key and conversation history on Zero.
-- **Find the duck’s IP by Bluetooth.** Once the duck joins home Wi-Fi or a phone hotspot, look for a name like `kissqy 10.18.142.145` in the Bluetooth list on a nearby phone or computer. You can read the address without pairing.
-
-Existing R3 owners can upgrade their card from **System Maintenance** in V340. For a new card, use the [R3 image](#downloads-and-versions).
-
 **Microduck-kissqy** is kissqy's personal Feetech HD1910 biped robot duck replica, based on [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck) **0.15.1**.
 
 - **Building and operation:** system image, Chinese Robot Console, supplied ONNX motion policies, DIY HAT / torso IMU / HUB and HD1910-adapted 3D printing files (STL / 3MF).
@@ -58,10 +50,14 @@ Skip stages you have already completed. **The first three stages complete a norm
 
 Connect the duck to your phone hotspot and enable mobile data. Take it outside for remote control, live camera viewing, AI chat and photo recognition. At home, use the same Wi-Fi. After installing the device components once, open the phone browser console and turn the computer off; no extra phone app is needed.
 
-- **Walking, actions and expressions:** phone joystick, head control, volume and shutdown.
+- **Walking, actions and expressions:** phone joystick, head control, expressions, volume, shutdown and system status.
 - **Live duck view:** watch the onboard camera from the phone.
-- **AI outdoors:** use mobile data through the phone hotspot for chat and photo recognition, with the same settings, saved key and conversation history on ZERO.
-- **Bluetooth IP lookup:** read the current address without pairing, then open the console in your phone browser.
+- **AI outdoors:** use mobile data through the phone hotspot for chat and photo recognition. The phone and desktop share the settings, saved key and conversation history on ZERO; the saved key can be reused directly.
+- **Bluetooth IP lookup:** look for `kissqy current-IP` (for example `kissqy 10.18.142.145`) in the Bluetooth list on a phone or computer. Read the address without pairing, then open the console in your phone browser.
+
+[Download the latest console and release notes →](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Console source](versions/v340/console/)
+
+Existing R3 owners can upgrade their card from **System Maintenance** in V340. For a new card, use the [R3 image](#downloads-and-versions).
 
 [Phone setup and usage →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [See the phone console on the website →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
 

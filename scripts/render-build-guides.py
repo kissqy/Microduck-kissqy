@@ -118,14 +118,18 @@ def purchase_row(item,optional=False):
   body=name+' <span class="badge">'+('滑轮选配' if item['id']=='rollers' else '选配')+'</span>'+details
  else:
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+details+'</span></label>'
- video=item.get('demoVideo')
- if video:
-  body+=(f'<a class="btn demo-video-link" href="{E(video["url"],quote=True)}" target="_blank" rel="noopener noreferrer">'
-         f'<span aria-hidden="true">▶</span><span data-en="{E(video["en"],quote=True)}">{E(video["zh"])}</span></a>')
+ buy_label='购买 ↗'
+ choice=item.get('purchaseAlternative')
+ if choice:
+  alternative=next(option for option in D['optional'] if option['id']==choice['itemId'])
+  price='¥'+E(alternative['unitQuote'])
+  buy_label=f'<span data-en="{E(choice["standaloneEn"],quote=True)}">{E(choice["standaloneZh"])}</span>'
+  body+=(f'<div class="spec purchase-alternative"><span data-en="{E(choice["en"],quote=True)}">{E(choice["zh"])}</span> '
+         f'<a href="{E(alternative["url"],quote=True)}"><span data-en="{E(choice["buyEn"],quote=True)}">选购 {E(alternative["name"])}</span> · {price} ↗</a></div>')
  row_id='optional' if optional and item['id']=='rollers' else item.get('anchorId')
  anchor=f' id="{E(row_id,quote=True)}"' if row_id else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
- purchase=link(item['url'],'购买 ↗')
+ purchase=link(item['url'],buy_label)
  if item.get('detailsUrl'):
   purchase+=' · '+link(item['detailsUrl'],'装配实拍')
  if item.get('guideUrl'):

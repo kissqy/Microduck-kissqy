@@ -78,18 +78,22 @@
     {
       "id": "part-05",
       "name": "8×8 ToF 测距模块",
-      "spec": "VL53L5X V2模块配盖片；VL53L5X V2模块配盖片（商品标题 VL53L5CX）",
+      "spec": "VL53L5CX 成品模块，选「VL53L5X V2模块配盖片」。",
       "unit": "个",
       "quantity": 1,
       "unitQuote": "49.50",
       "subtotalCents": 4950,
       "group": "electronics",
       "url": "https://item.taobao.com/item.htm?id=737603917521",
-      "note": "用于测距；采购的是模块，不是裸芯片。",
-      "demoVideo": {
-        "url": "https://www.bilibili.com/video/BV1h1k9z8E1G/",
-        "zh": "自由探索模式实机视频 · B 站",
-        "en": "Free exploration mode in action · Bilibili"
+      "note": "",
+      "anchorId": "tof-module",
+      "purchaseAlternative": {
+        "itemId": "face-m4",
+        "zh": "这款独立模块需手焊 4 根线。想免焊？M4 鸭脸集成板自带 ToF，随板 4P 线直插 HAT，无需另买测距模块。",
+        "en": "The standalone module needs four hand-soldered wires. For solder-free ToF, the M4 face board includes the sensor and plugs straight into the HAT with its four-pin cable. No separate module is needed.",
+        "buyEn": "Buy the M4 LED face board",
+        "standaloneZh": "购买独立模块 ↗",
+        "standaloneEn": "Buy the standalone module ↗"
       }
     },
     {

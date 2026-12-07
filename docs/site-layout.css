@@ -75,7 +75,12 @@ main.wrap[id],main.wrap [id]{scroll-margin-top:0}
   color: #ffad68;
   font-size: .85em;
 }
-.shopping-table .demo-video-link {
+.shopping-table .purchase-alternative {
   margin: 6px 0 0 22px;
-  max-width: calc(100% - 22px);
+  color: var(--text);
+}
+.shopping-table .purchase-alternative a {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 600;
 }

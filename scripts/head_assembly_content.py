@@ -24,7 +24,7 @@ STEPS = [
         "en": ("Connect the ToF and speaker to the HAT", "Connect the four-wire ToF harness to HAT J5 and the red/black speaker lead to J1. J2 and J9 are microphone connectors. Check the mating orientation before joining the HAT and ZERO.", "Match connector numbers and signal names. The ToF and speaker pin tables are below."),
     },
     {
-        "slug": "05-head-overview",
+        "slug": "05-head-overview", "anchor": "hat-installation",
         "zh": ("装入头壳，整理并固定线束", "将叠装好的 ZERO／HAT 和喇叭装入头部，余线收进两侧空隙，参照照片固定。给舵机、嘴部活动和开盖留出余量。", "合盖前检查：排线不卡立柱，线束不碰活动件，插头未被拉扯。"),
         "en": ("Fit the head shell and secure the wiring", "Fit the stacked ZERO/HAT assembly and speaker into the head. Tuck spare cable into the side gaps and secure it as shown. Leave slack for the servos, mouth and opening the cover.", "Before closing: keep the ribbon clear of standoffs, wiring clear of moving parts, and plugs free of tension."),
     },
@@ -40,8 +40,9 @@ def render_gallery():
             image += "?v=20261109-retouched"
         featured = " head-step--overview" if number == 5 else ""
         photo_style = " head-step__photo--wiring" if number == 4 else ""
+        anchor = f' id="{escape(step["anchor"], quote=True)}"' if "anchor" in step else ""
         cards.append(
-            f'<article class="head-step{featured}">'
+            f'<article{anchor} class="head-step{featured}">'
             f'<a class="head-step__photo{photo_style}" href="{image}" target="_blank" rel="noopener" aria-label="放大查看：{title}">'
             f'<img src="{image}" alt="步骤 {number}：{title}的实机安装照片" width="1086" height="1448" loading="lazy" decoding="async"></a>'
             '<div class="head-step__copy">'

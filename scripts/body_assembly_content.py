@@ -4,7 +4,7 @@ from pathlib import Path
 
 STEPS = [
     {
-        "slug": "01-hub-harness", "group": "body",
+        "slug": "01-hub-harness", "anchor": "hub-installation", "group": "body",
         "zh": ("先接好 HUB 四路分线", "将四组三芯线束接入 HUB，插头插到底。四路总线分别用于头颈、左腿、右腿和 IMU，按实际装配位置安排线长。", "四个总线口电气共网，不限定哪一个口接哪条支路。全黑线束按 GND、电源、DATA 信号核对，不凭线色判断。"),
         "en": ("Prepare the four HUB branches", "Seat four three-wire harnesses in the HUB. The branches serve the head/neck, left leg, right leg and IMU. Choose cable lengths for their installed locations.", "The four bus ports share the same electrical nets; branch-to-port positions are not fixed. Match GND, power and DATA signals rather than relying on the all-black wire colors."),
     },
@@ -14,12 +14,12 @@ STEPS = [
         "en": ("Prewire the torso and leave the branches accessible", "Connect the HUB, torso servos and IMU branch as shown. Route the harnesses through the bracket gaps before installing the battery holder, while the wiring is still accessible.", "This is the prewiring stage: the IMU is temporarily loose. Secure it to the battery-holder mounting position in the next step before operation."),
     },
     {
-        "slug": "03-imu-holder", "group": "body",
+        "slug": "03-imu-holder", "anchor": "imu-installation", "group": "body",
         "zh": ("固定电池仓与 IMU，收好余线", "将电池仓装到躯干总成，把 IMU 贴合固定在背板定位位，保持规定的安装方向。线束沿两侧收纳，给电池滑入和卡扣动作留出空间。", "板卡与插头固定后再整理余线，避开舵机、轴承和连接件的活动区；IMU 的朝向与 3D 装配说明一致。"),
         "en": ("Secure the battery holder and IMU, then tuck the wiring", "Install the battery holder on the torso and fasten the IMU flat against its locating position on the backplate, in the specified orientation. Tuck spare cable to the sides, clear of the battery slide and latch.", "Secure the board and plugs before tucking spare cable. Keep wiring clear of servos, bearings and moving brackets, and match the IMU orientation in the 3D assembly reference."),
     },
     {
-        "slug": "banana-battery-front-white", "group": "body", "image": "../assets/boards/banana-battery-front-white.jpg",
+        "slug": "banana-battery-front-white", "anchor": "banana-installation", "group": "body", "image": "../assets/boards/banana-battery-front-white.jpg",
         "zh": ("插入香蕉取电板，核对电池触点", "将双香蕉插针插入 NP-F550 电池触点，取电板位于电池仓顶部。新版香蕉取电板 ¥39，白色 AMP2.0 卧式插口留出插线空间。", "图为实拍白底处理，保留实际插针、电池、支架与线束。"),
         "en": ("Fit the banana board to the battery contacts", "Insert the dual banana contacts into the NP-F550 battery at the top of the holder. The board is ¥39; leave space at its right-angle AMP2.0 socket.", "The original photographed hardware is shown on a cleaned white background."),
     },

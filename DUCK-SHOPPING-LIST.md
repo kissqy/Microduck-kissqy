@@ -47,10 +47,10 @@
 
 | 板卡 | 数量 | 参考单价 | 购买入口 |
 | --- | ---: | --- | --- |
-| HAT 成品板<br><sub><strong>AMP2.0 舵机接口</strong>；<strong>喇叭直插即用</strong>，<strong>无需自行短接</strong>；通信稳定<strong>不丢包</strong>。<br>配套 ZERO 使用，提供供电、舵机通信与音频连接。</sub> | 1 块 | ¥119 | [选择 HAT 款式](https://item.taobao.com/item.htm?id=1095121548583) |
-| IMU 成品板（已烧录 FT6）<br><sub><strong>AMP2.0 接口</strong>；姿态稳定<strong>不漂移</strong>；<strong>已预烧录 FT6</strong>，无需另行烧录。<br>配套仓库电池仓，贴合背部主安装板、J1 端子朝上固定，可<strong>直接使用作者 IMU 标定参数</strong>。</sub> | 1 块 | ¥99 | [选择 IMU 款式](https://item.taobao.com/item.htm?id=1095121548583) |
-| HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) |
-| AMP2.0 香蕉取电板 | 1 块 | ¥39 | [实拍与接线](hardware/BANANA-POWER.md) |
+| HAT 成品板<br><sub><strong>AMP2.0 舵机接口</strong>；<strong>喇叭直插即用</strong>，<strong>无需自行短接</strong>；通信稳定<strong>不丢包</strong>。<br>配套 ZERO 使用，提供供电、舵机通信与音频连接。</sub> | 1 块 | ¥119 | [选择 HAT 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-installation) |
+| IMU 成品板（已烧录 FT6）<br><sub><strong>AMP2.0 接口</strong>；姿态稳定<strong>不漂移</strong>；<strong>已预烧录 FT6</strong>，无需另行烧录。<br>配套仓库电池仓，贴合背部主安装板、J1 端子朝上固定，可<strong>直接使用作者 IMU 标定参数</strong>。</sub> | 1 块 | ¥99 | [选择 IMU 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#imu-installation) |
+| HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) |
+| AMP2.0 香蕉取电板 | 1 块 | ¥39 | [实拍与接线](hardware/BANANA-POWER.md) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#banana-installation) |
 | 鸭脖集成板<br><sub>板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。</sub> | 1 块 | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
 
 ### 电池接入

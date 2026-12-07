@@ -12,6 +12,8 @@
 
 Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
+**[▶️ Free exploration in action · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)**
+
 </div>
 
 **Microduck-kissqy** is kissqy's personal Feetech HD1910 biped robot duck replica, based on [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck) **0.15.1**.

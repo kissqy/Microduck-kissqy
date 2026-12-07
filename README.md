@@ -22,6 +22,8 @@
 
 Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
+**[▶️ 自由探索实机视频 · B 站](https://www.bilibili.com/video/BV1h1k9z8E1G/)**
+
 </div>
 
 **Microduck-kissqy** 是 kissqy 基于 [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck) **0.15.1** 完成的飞特 HD1910 双足机器人鸭个人复刻项目。

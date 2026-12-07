@@ -52,3 +52,30 @@
 
 /* Root scroll padding is the only anchor offset; site.js measures the sticky header. */
 main.wrap[id],main.wrap [id]{scroll-margin-top:0}
+
+/* Links to real-robot video demos. */
+.btn.demo-video-link {
+  gap: .45em;
+  max-width: 100%;
+  border-color: #a76740;
+  background: #38271b;
+  color: #ffd1a6;
+}
+.btn.demo-video-link:hover,
+.btn.demo-video-link:focus-visible {
+  border-color: #ffb471;
+  background: #4a3020;
+  color: #ffe1c4;
+}
+.btn.demo-video-link:focus-visible {
+  outline: 2px solid #ffb471;
+  outline-offset: 2px;
+}
+.btn.demo-video-link > [aria-hidden] {
+  color: #ffad68;
+  font-size: .85em;
+}
+.shopping-table .demo-video-link {
+  margin: 6px 0 0 22px;
+  max-width: calc(100% - 22px);
+}

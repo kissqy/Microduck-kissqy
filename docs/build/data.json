@@ -85,7 +85,12 @@
       "subtotalCents": 4950,
       "group": "electronics",
       "url": "https://item.taobao.com/item.htm?id=737603917521",
-      "note": "用于测距；采购的是模块，不是裸芯片。"
+      "note": "用于测距；采购的是模块，不是裸芯片。",
+      "demoVideo": {
+        "url": "https://www.bilibili.com/video/BV1h1k9z8E1G/",
+        "zh": "自由探索实机视频 · B 站",
+        "en": "Free exploration in action · Bilibili"
+      }
     },
     {
       "id": "part-06",

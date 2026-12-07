@@ -117,6 +117,10 @@ def purchase_row(item,optional=False):
   body=name+' <span class="badge">'+('滑轮选配' if item['id']=='rollers' else '选配')+'</span>'+details
  else:
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+details+'</span></label>'
+ video=item.get('demoVideo')
+ if video:
+  body+=(f'<a class="btn demo-video-link" href="{E(video["url"],quote=True)}" target="_blank" rel="noopener noreferrer">'
+         f'<span aria-hidden="true">▶</span><span data-en="{E(video["en"],quote=True)}">{E(video["zh"])}</span></a>')
  row_id='optional' if optional and item['id']=='rollers' else item.get('anchorId')
  anchor=f' id="{E(row_id,quote=True)}"' if row_id else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'

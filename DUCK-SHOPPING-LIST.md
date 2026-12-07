@@ -73,7 +73,7 @@
 | **山泽双头高速读卡器**<br>SD／TF 卡同读；作者补充参考价；已有可复用 | 个 | 1 | ¥22.90 | 京东<br>[购买商品](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |
 | **NP-F550 电池与双充套装**<br>【NP-F550补光灯专用▲2200mAh】2电+标准双充套裝；沣标 NP-F550 / 2200mAh / 2块电池＋标准双充 | 套 | 1 | ¥84.59 | fb数码旗舰店<br>[购买商品](https://item.taobao.com/item.htm?id=585415365001) |
 | **IMX219 160度摄像头**<br>SKU：**IMX219 160度摄像头** | 个 | 1 | ¥64.35 | 树莓派零售商<br>[购买商品](https://item.taobao.com/item.htm?id=1083291197130&skuId=6300750750661) |
-| **8×8 ToF 测距模块**<br>VL53L5X V2模块配盖片；VL53L5X V2模块配盖片（商品标题 VL53L5CX） | 个 | 1 | ¥49.50 | 都会明武电子<br>[购买商品](https://item.taobao.com/item.htm?id=737603917521) |
+| **8×8 ToF 测距模块**<br>VL53L5X V2模块配盖片；VL53L5X V2模块配盖片（商品标题 VL53L5CX） | 个 | 1 | ¥49.50 | 都会明武电子<br>[购买商品](https://item.taobao.com/item.htm?id=737603917521) · [▶️ 自由探索实机视频 · B 站](https://www.bilibili.com/video/BV1h1k9z8E1G/) |
 | **扬声器**<br>3525腔体-4Ω3W/喇叭；3525 腔体 / 4Ω 3W | 个 | 1 | ¥3.08 | 深圳市优信电子科技有限公司<br>[购买商品](https://item.taobao.com/item.htm?id=683920556900) |
 | **盖世小鸡启明星2无线游戏手柄**<br>启明星2；蓝牙 / Xbox 模式 | 个 | 1 | ¥89.91 | 淘宝<br>[购买商品](https://e.tb.cn/h.j3ZcczhbdezbYBk?tk=1u6dTxTGFkS) |
 

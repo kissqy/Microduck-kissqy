@@ -87,7 +87,7 @@ FACE_M4_STEPS = [
 def render_face_m4_gallery():
     cards = []
     for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
-        photo = f"../assets/face-m4/install/{slug}.webp?v=studio2"
+        photo = f"../assets/face-m4/install/{slug}.webp?v=studio3"
         cards.append(
             '<article class="head-step">'
             f'<a class="head-step__photo" href="{photo}" target="_blank" rel="noopener">'
@@ -96,9 +96,7 @@ def render_face_m4_gallery():
             '<div class="head-step__copy">'
             f'<span class="head-step__number">{step:02}</span>'
             f'<h4 id="face-m4-step-{step}" data-en="{escape(title_en, quote=True)}">{escape(title)}</h4>'
-            f'<p data-en="{escape(text_en, quote=True)}">{escape(text)}</p>'
-            f'<a class="head-step__original" href="{photo}" download="{slug}.webp" '
-            f'aria-describedby="face-m4-step-{step}" data-en="Download photo">下载原图</a></div></article>'
+            f'<p data-en="{escape(text_en, quote=True)}">{escape(text)}</p></div></article>'
         )
     return (
         '<section class="head-photos" id="face-m4-install" aria-labelledby="face-m4-install-title">'

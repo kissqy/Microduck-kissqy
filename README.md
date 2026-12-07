@@ -71,6 +71,10 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 [手机连接与使用教程 →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [查看网页版手机中控展示 →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
 
+[🧠 AI 开通图文教程：实时语音＋图片识别 →](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation)
+
+也可按自己的需求开通其他支持图片输入的模型，填写对应的完整 Model ID；教程已标出复制位置。
+
 <table>
 <tr>
 <td width="50%" align="center" valign="middle">

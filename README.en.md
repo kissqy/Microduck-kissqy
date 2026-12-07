@@ -65,6 +65,10 @@ Connect the duck to your phone hotspot and enable mobile data. Take it outside f
 
 [Phone setup and usage →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [See the phone console on the website →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
 
+[AI activation guide: real-time voice + image recognition →](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation)
+
+You can enable another suitable image-input model and enter its own complete Model ID; the guide explains where to copy it.
+
 <table>
 <tr>
 <td width="50%" align="center" valign="middle">

@@ -233,3 +233,15 @@
 .guide-content .bar,.guide-content .wrap {padding-inline: 16px;}}
 .guide-content .gamepad-buttons-guide a {display: inline-block; max-width: 100%; vertical-align: top;}
 .guide-content .gamepad-buttons-guide img {display: block; width: auto; max-width: 100%; height: auto; max-height: 400px; border: 1px solid var(--line); border-radius: 8px;}
+
+
+/* AI activation stays in Part 3, with readable source screenshots. */
+.ai-activation-guide,.ai-activation-step{scroll-margin-top:190px}
+.ai-activation-guide .ai-activation-step{margin-top:30px;padding-top:4px}
+.ai-activation-guide .ai-activation-figure{max-width:1000px;margin:18px 0 26px}
+.ai-activation-figure>a{display:block}
+.ai-activation-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.ai-activation-guide .ai-model-id-value{display:block;width:fit-content;max-width:100%;margin-top:10px;padding:9px 12px;font-size:inherit;white-space:normal;overflow-wrap:anywhere}
+.ai-config-table td:first-child{white-space:nowrap}
+.ai-activation-guide .small{overflow-wrap:anywhere}
+@media(max-width:640px){.ai-activation-guide .ai-model-id-value{width:100%}.ai-activation-guide,.ai-activation-step{scroll-margin-top:200px}}

@@ -77,7 +77,7 @@ You can enable another suitable image-input model and enter its own complete Mod
 </td>
 <td width="50%" align="center" valign="middle">
 <b>💬 WeChat community</b><br><br>
-<a href="docs/assets/community-wechat-qr-source-group4-20261207.webp"><img src="docs/assets/community-wechat-qr-group4-20261207.png" width="280" alt="Microduck WeChat Group 4 QR code" /></a><br>
+<a href="docs/assets/community-wechat-qr-source-group4-20261207.webp"><img src="docs/assets/community-wechat-qr-source-group4-20261207.webp" width="280" alt="Microduck WeChat Group 4 QR code" /></a><br>
 <sub>Assembly, calibration and development<br>Group 4 QR code: valid before December 14<br>Click for the original image</sub>
 </td>
 </tr>

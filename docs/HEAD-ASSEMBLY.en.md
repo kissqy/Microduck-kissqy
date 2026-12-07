@@ -6,6 +6,8 @@ Follow the real assembly photos: ToF → IMX219 → ZERO 3W → HAT → cable ro
 
 [Open the web photo guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
+[M4 face print files and plate layout](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)
+
 [Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
 
 ## 01 · Mount the ToF module

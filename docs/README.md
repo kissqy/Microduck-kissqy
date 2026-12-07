@@ -1,6 +1,6 @@
 # Microduck 教程与技术文档
 
-网站只保留一个首页和四部曲，详细内容在对应页内展开。
+复刻流程分为四步，M4 补光鸭脸的打印与装配单列专题。
 
 | 页面 / Page | 入口 / Entry |
 | --- | --- |
@@ -9,6 +9,7 @@
 | 02 · 我要怎么装 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) |
 | 03 · 我要让鸭子走起来 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
 | 04 · 我要训练新动作 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
+| 05 · M4 补光鸭脸 | [M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print) |
 
 [最新版中控 / Latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
 

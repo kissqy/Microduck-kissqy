@@ -37,6 +37,8 @@
 
 选择代打时，费用按实际报价另计，无需购买打印机。[版本特点与打印说明](hardware/3d-print-frankenduck/README.md)。
 
+[M4 补光鸭脸打印包与摆盘](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)
+
 **[MakerWorld 模型与打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
 
 - **上表基础合计尚未计入打印件或打印耗材，按实际报价或耗材预算另计。整机装配人工、电脑、额外线束等项目，以及运费与损耗另计。** 本体已含15只 HD1910 舵机，单价 ¥123；TF 卡与读卡器已列价计入。

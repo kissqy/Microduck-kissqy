@@ -37,6 +37,8 @@
 
 🖨️ The [complete FrankenDuck printing set and plate project](3d-print-frankenduck/README.en.md) is available separately, with two battery holders and a foot kit that accepts rollers without removing servos.
 
+[M4 face print files and plate layout](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)
+
 **[MakerWorld model and print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
 
 **Only the latest AMP2.0 projects are provided.** [Current connectors, pin assignments and parts](AMP2.0-VERSION.en.md).

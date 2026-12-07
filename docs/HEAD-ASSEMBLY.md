@@ -6,6 +6,8 @@
 
 [在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
+[M4 补光鸭脸打印包与摆盘](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)
+
 [含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
 
 ## 01 · 先固定 ToF 模块

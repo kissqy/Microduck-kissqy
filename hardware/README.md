@@ -37,6 +37,8 @@
 
 🖨️ 鸭子本体的 [全套打印件与摆盘 · 缝合怪版](3d-print-frankenduck/) 已单独发布，含两种电池仓和不用拆舵机即可装滑轮的脚部套件。
 
+[M4 补光鸭脸打印包与摆盘](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)
+
 **[MakerWorld 模型与打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
 
 **仓库只保留最新 AMP2.0 工程。** [当前接口、针序与用料说明](AMP2.0-VERSION.md)。

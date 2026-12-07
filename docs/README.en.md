@@ -1,6 +1,6 @@
 # Microduck documentation
 
-The website has one homepage and four chapters. Detailed sections open in place.
+The site includes the four-part build guide and the M4 face board guide.
 
 | 页面 / Page | 入口 / Entry |
 | --- | --- |
@@ -9,6 +9,7 @@ The website has one homepage and four chapters. Detailed sections open in place.
 | 02 · Assembly and wiring | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?lang=en) |
 | 03 · Flash, calibrate and operate | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en) |
 | 04 · Train new movements | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=en) |
+| 05 · M4 face board | [M4 face board guide](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en) · [Plate layout and printing notes](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print) |
 
 [最新版中控 / Latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
 

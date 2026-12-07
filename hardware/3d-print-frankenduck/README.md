@@ -6,6 +6,8 @@
 
 可直接下载下方文件自己打印。[联系作者了解打印件与配色](../../docs/assets/purchase-wechat-qr.jpg)。
 
+换装 M4 补光鸭脸时，使用单独的头部升级包打印面板、灯镜座与上下头壳。 [下载 M4 补光鸭脸打印包（RAR）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)
+
 **[MakerWorld 模型与打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
 
 **[⬇️ 下载完整打印包（RAR，15.34 MiB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/Microduck-Print-FrankenDuck-20261120.rar)** · [SHA256 校验](SHA256SUMS) · [包内文件清单](FILES.md) · [鸭子采购总清单](../../DUCK-SHOPPING-LIST.md) · [返回首页](../../README.md)

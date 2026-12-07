@@ -71,7 +71,19 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 [手机连接与使用教程 →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [查看网页版手机中控展示 →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
 
-<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="kissqyduck 手机中控实拍：摄像头、行走摇杆、转向、HOME、卸力以及操控、AI、系统入口" /></a>
+<table>
+<tr>
+<td width="50%" align="center" valign="middle">
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="kissqyduck 手机中控实拍：摄像头、行走摇杆、转向、HOME、卸力以及操控、AI、系统入口" /></a><br>
+<sub>手机中控实拍</sub>
+</td>
+<td width="50%" align="center" valign="middle">
+<b>💬 微信扫码，加群交流</b><br><br>
+<a href="docs/assets/community-wechat-qr-group4-20261130.png"><img src="docs/assets/community-wechat-qr-group4-20261130.png" width="280" alt="Microduck 开源四群二维码" /></a><br>
+<sub>装配、标定与开发交流<br>点击二维码查看大图</sub>
+</td>
+</tr>
+</table>
 
 ### 🖨️ 鸭子全套打印件 · 缝合怪版
 
@@ -83,15 +95,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 ## 实机视频与照片
 
-### 🏆 单脚独立 · 自训新突破
-
-作者自训的单脚平衡动作已在飞特 HD1910 实机上演示。下方视频展示真实机器人表现；训练、装配和标定资料均可从本仓库继续查阅。
-
-<a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#showcase"><img width="900" alt="Microduck 单脚独立实机视频与微信交流群，点击图片观看视频，扫码加群交流" src="docs/assets/community-one-leg-banner-group4-20261130.jpg" /></a>
-
-<sub>四群二维码在 2026 年 12 月 7 日前有效。</sub>
-
-### 🎬 更多实机视频
+### 🎬 实机视频
 
 <!-- Nonbreaking spacer keeps GitHub video columns at a consistent minimum width. -->
 <table>

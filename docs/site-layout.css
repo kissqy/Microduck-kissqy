@@ -35,3 +35,16 @@
 @media(max-width:900px){.mobile-showcase{grid-template-columns:minmax(0,1fr) 280px;gap:22px}.mobile-feature-grid{grid-template-columns:1fr;gap:10px}.mobile-feature-grid article{padding:13px}}
 @media(max-width:760px){.mobile-showcase{grid-template-columns:1fr;gap:22px}.mobile-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-feature-grid h3{font-size:15px}.mobile-showcase__visual>a{max-width:260px}.mobile-connection-grid{grid-template-columns:1fr;gap:26px}.mobile-connection-grid img{max-width:280px}}
 @media(max-width:380px){.mobile-feature-grid{grid-template-columns:1fr}}
+
+
+/* Keep phone control and the community QR together at the existing reading scale. */
+.mobile-showcase{grid-template-columns:minmax(0,1fr) minmax(480px,620px)}
+.mobile-showcase__visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;min-width:0}
+.mobile-community{min-width:0;text-align:center;scroll-margin-top:160px}
+.mobile-community h3{font-size:16px;margin:0 0 16px}
+.mobile-community__qr{display:block;max-width:280px;margin:0 auto}
+.mobile-community__qr img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mobile-community p{font-size:13px;line-height:1.75;color:var(--muted);margin:14px 0 0}
+@media(max-width:1200px){.mobile-showcase{grid-template-columns:1fr}.mobile-showcase__visuals{width:100%;max-width:620px;justify-self:center}}
+@media(max-width:760px){.mobile-showcase__visuals{gap:18px}}
+@media(max-width:520px){.mobile-showcase__visuals{grid-template-columns:1fr;gap:28px}.mobile-community{width:100%;max-width:280px;justify-self:center}}

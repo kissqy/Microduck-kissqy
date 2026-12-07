@@ -65,7 +65,19 @@ Connect the duck to your phone hotspot and enable mobile data. Take it outside f
 
 [Phone setup and usage →](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [See the phone console on the website →](https://kissqy.github.io/Microduck-kissqy/#mobile-console)
 
-<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="Actual kissqyduck phone console: camera, joystick, actions, AI and system tabs" /></a>
+<table>
+<tr>
+<td width="50%" align="center" valign="middle">
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="Actual kissqyduck phone console: camera, joystick, actions, AI and system tabs" /></a><br>
+<sub>Actual phone console</sub>
+</td>
+<td width="50%" align="center" valign="middle">
+<b>💬 WeChat community</b><br><br>
+<a href="docs/assets/community-wechat-qr-group4-20261130.png"><img src="docs/assets/community-wechat-qr-group4-20261130.png" width="280" alt="Microduck WeChat Group 4 QR code" /></a><br>
+<sub>Assembly, calibration and development<br>Click the QR code to enlarge</sub>
+</td>
+</tr>
+</table>
 
 ### 🖨️ Complete printing set · FrankenDuck
 
@@ -77,15 +89,7 @@ Community improvements and the author's real-robot modifications are collected i
 
 ## Real-robot videos and photos
 
-### 🏆 One-legged balance · A new training milestone
-
-The author’s self-trained one-legged balance has been demonstrated on a physical HD1910 robot. The video below shows the real robot; build, calibration and training references are available in this repository.
-
-<a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#showcase"><img width="900" alt="Microduck one-legged balance video and WeChat community QR code — click to watch, scan to join" src="docs/assets/community-one-leg-banner-group4-20261130.jpg" /></a>
-
-<sub>The Group 4 QR code is valid before December 7, 2026.</sub>
-
-### 🎬 More real-robot videos
+### 🎬 Real-robot videos
 
 <!-- Nonbreaking spacer keeps GitHub video columns at a consistent minimum width. -->
 <table>

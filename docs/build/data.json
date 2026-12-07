@@ -400,6 +400,26 @@
   "unpriced": [],
   "optional": [
     {
+      "id": "face-m4",
+      "name": "LED 鸭脸集成板 M4",
+      "spec": "七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。",
+      "note": "前向 ToF 测距与头部 IMU 集成在同一块板上，随板 4P 线直连原有 HAT。",
+      "unit": "块",
+      "quantity": 1,
+      "unitQuote": "198.00",
+      "subtotalCents": 19800,
+      "group": "boards",
+      "anchorId": "face-m4",
+      "url": "https://item.taobao.com/item.htm?id=1095121548583",
+      "detailsUrl": "assembly.html#face-m4-install",
+      "guideUrl": "face.html#board",
+      "highlights": [
+        "七色补光",
+        "前向 ToF 测距",
+        "头部 IMU"
+      ]
+    },
+    {
       "id": "rollers",
       "name": "623ZZ 微型轴承",
       "spec": "623 内 3 外 10 厚 4，参考采购 8 只；普通脚掌首次行走不需要。",

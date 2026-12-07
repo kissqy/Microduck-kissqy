@@ -54,6 +54,7 @@
 | HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) |
 | AMP2.0 香蕉取电板 | 1 块 | ¥39 | [实拍与接线](hardware/BANANA-POWER.md) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#banana-installation) |
 | 鸭脖集成板<br><sub>板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。</sub> | 1 块 | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
+| LED 鸭脸集成板 M4<br><sub><strong>七色补光</strong>可调亮度，状态灯显示电量、联网、主控和视频传输。<br><strong>前向 ToF 测距</strong>与<strong>头部 IMU</strong>集成在同一块板上，随板 4P 线直连原有 HAT。</sub> | 1 块 | ¥198（选配，另计） | [选择 LED 鸭脸集成板 M4 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install) · [板卡专题](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
 
 ### 电池接入
 

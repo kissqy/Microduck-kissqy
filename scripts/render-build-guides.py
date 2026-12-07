@@ -47,9 +47,10 @@ def actions(*buttons):return '<div class="actions">'+''.join(buttons)+'</div>'
 
 def printing_panel(identifier,checklist=False):
  edition=D['printingEdition']
+ face_print='<a href="face.html#print" class="btn" data-en="M4 face print files and plate layout">M4 补光鸭脸打印包与摆盘</a>'
  features=''.join('<article><h3>'+E(item['title'])+'</h3><p>'+E(item['description'])+'</p></article>' for item in edition['features'])
  check='<label class="printing-check"><input type="checkbox" data-prepared="printing"><span>整套打印件已备齐（代打或自己打印）</span></label>' if checklist else ''
- return f'<section class="panel printing-edition" id="{identifier}"><div class="edition-head"><div><span class="badge">缝合怪版本</span><h2>为飞特鸭鸭优化的整套打印件</h2></div></div>'+check+'<div class="printing-features">'+features+'</div><p class="source-line">改版特点与电池仓实测由作者提供。</p>'+actions(link(PRINTS,'下载完整打印包','btn primary'),link(MAKERWORLD,'MakerWorld 模型与打印配置 ↗','btn'),link(edition['url'],'联系作者代打','btn'),link(FILE+'hardware/3d-print-frankenduck/README.md','查看打印版本说明 ↗','btn'))+'</section>'
+ return f'<section class="panel printing-edition" id="{identifier}"><div class="edition-head"><div><span class="badge">缝合怪版本</span><h2>为飞特鸭鸭优化的整套打印件</h2></div></div>'+check+'<div class="printing-features">'+features+'</div><p class="source-line">改版特点与电池仓实测由作者提供。</p>'+actions(link(PRINTS,'下载完整打印包','btn primary'),face_print,link(MAKERWORLD,'MakerWorld 模型与打印配置 ↗','btn'),link(edition['url'],'联系作者代打','btn'),link(FILE+'hardware/3d-print-frankenduck/README.md','查看打印版本说明 ↗','btn'))+'</section>'
 
 def next_page(index):
  if index>=2:return '<section class="page-next"><div><small>完成第一次行走后</small><strong>继续熟悉日常操作</strong><p>摄像头、声音、手柄动作与关机，在中控教程里继续看。正常复刻无需训练。</p></div>'+link('start.html#buttons','打开中控使用教程 →','btn primary')+'</section>'
@@ -127,6 +128,8 @@ def purchase_row(item,optional=False):
  purchase=link(item['url'],'购买 ↗')
  if item.get('detailsUrl'):
   purchase+=' · '+link(item['detailsUrl'],'装配实拍')
+ if item.get('guideUrl'):
+  purchase+=' · '+link(item['guideUrl'],'板卡专题')
  return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
 
 

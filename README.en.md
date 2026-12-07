@@ -12,7 +12,7 @@
 
 Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
-**[▶️ Free exploration in action · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)**
+**[▶️ Free exploration mode in action · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)**
 
 </div>
 

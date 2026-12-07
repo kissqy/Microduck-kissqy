@@ -195,14 +195,13 @@ The author designed and tested the HAT, IMU, HUB and banana power board on the r
   </tbody>
 </table>
 
-Neck integration board × 1, face integration board × 1, switched banana power board × 1.
-
 | Board | Purpose and configuration |
 | --- | --- |
 | **HAT** | Connects ZERO 3W and the servo bus; provides power, communication and audio peripherals. |
 | **Torso IMU** | Body-orientation feedback. Assembled IMUs are preflashed with FT6; robot-specific calibration is still required. |
 | **Power-distribution HUB** | Branches servo and power connections, with a 1000 µF buffer capacitor. Every HUB V3 connector uses AMP2.0. |
 | **Banana power board** | **¥39 each**; dual banana contacts and right-angle AMP2.0 connector, with a matching premade cable to HUB V3. [Photos and wiring](hardware/BANANA-POWER.en.md). |
+| **Neck integration board** | The board mounts behind the two neck servos and routes the cables out to the side, reducing the chance of pinching a wire as the head turns or tilts. [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) |
 
 **Matching assembled boards and cables support plug-in assembly without soldering.** Use the assembled HAT / IMU / HUB V3, matching pre-made cables and banana power board as one configuration.
 

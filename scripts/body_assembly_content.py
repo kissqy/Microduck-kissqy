@@ -38,6 +38,12 @@ STEPS = [
         "zh": ("连接头部与颈部，预留线束活动量", "将头壳与白色颈部支架连接，核对连接件、轴承和螺丝位置。黑色总线线束从支架侧面引出，给转头和俯仰保留自然弯曲的余量。", "不要把余线夹在头壳开口与支架之间。本图为头颈连接参考，颈部总成仍需继续与躯干连接。"),
         "en": ("Connect the head and neck, leaving cable slack", "Join the head shell to the white neck bracket, checking the bracket, bearing and fastener positions. Route the black bus harness along the side with a relaxed bend for head rotation and pitch movement.", "Do not trap spare cable between the head-shell opening and the bracket. This photo shows the head/neck connection; the neck assembly must still be joined to the torso."),
     },
+    {
+        "slug": "neck-board", "anchor": "neck-board", "group": "neck",
+        "image": "../assets/boards/neck-integrated-white-20261207.jpg", "size": (1440, 1440),
+        "zh": ("鸭脖集成板装配实拍", "板卡固定在两只颈部舵机背面，线束从侧面的插座引出。", "下排照片可放大查看插头朝向和固定位置。给线束留出自然的弯曲余量，转头、抬头时不易夹线。"),
+        "en": ("Neck board installation photos", "Mount the board behind the two neck servos and route the cables from the sockets on the side.", "Enlarge the photos in the bottom row to check plug orientation and mounting position. Leave a gentle bend in the cables so they can move freely as the head turns and tilts."),
+    },
 ]
 
 GROUPS = {
@@ -54,11 +60,12 @@ def render_photo_group(group):
     for number, step in enumerate(selected, 1):
         heading, body, detail = map(escape, step["zh"])
         image = step.get("image", "../assets/body-assembly/" + step["slug"] + ".jpg")
-        overview = " head-step--overview" if len(selected) == 1 or number == len(selected) else ""
+        overview = " head-step--overview" if number == len(selected) and number % 2 == 1 else ""
         landscape = " body-step--landscape" if step.get("landscape") else ""
-        width, height = (1448, 1086) if step.get("landscape") else (1086, 1448)
+        width, height = step.get("size", (1448, 1086) if step.get("landscape") else (1086, 1448))
+        anchor = f' id="{escape(step["anchor"], quote=True)}"' if "anchor" in step else ""
         cards.append(
-            f'<article class="head-step{overview}{landscape}">'
+            f'<article{anchor} class="head-step{overview}{landscape}">'
             f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener" aria-label="放大查看：{heading}">'
             f'<img src="{image}" alt="{heading}的装配实拍" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
             f'<div class="head-step__copy"><span class="head-step__number">{number:02d}</span><h4>{heading}</h4>'
@@ -80,7 +87,7 @@ def render_markdown(language):
         '[简体中文](BODY-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md)', '',
         '# Torso, legs and head/neck connections · photo guide' if english else '# 躯干、双腿与头颈连接 · 装配实拍', '',
         ('These photos cover the four-way HUB harness, torso prewiring, battery-holder and IMU mounting, the leg/torso assembly and the head/neck connection. Assemble with power disconnected. Follow the connector signals and the actual mounting positions.' if english else '这组实拍补齐 **HUB 四路分线 → 躯干预接线 → 电池仓与 IMU 固定 → 双腿合装 → 头颈连接**。断电后装配，按接口信号与实际安装位核对。'), '',
-        ('[Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/assembly.html)' if english else '[在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/assembly.html)'), '',
+        ('[Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]
     for number, step in enumerate(STEPS, 1):
         title, body, detail = step[language]

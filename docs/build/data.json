@@ -344,7 +344,7 @@
     {
       "id": "neck-integrated",
       "name": "鸭脖集成板",
-      "spec": "",
+      "spec": "板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。",
       "quantity": 1,
       "unit": "块",
       "subtotalCents": 3900,
@@ -353,7 +353,11 @@
       "group": "boards",
       "anchorId": "neck-integrated",
       "note": "",
-      "diyRequired": true
+      "diyRequired": true,
+      "highlights": [
+        "不易夹线"
+      ],
+      "detailsUrl": "assembly.html#neck-board"
     }
   ],
   "groups": [

@@ -62,6 +62,14 @@ Join the head shell to the white neck bracket, checking the bracket, bearing and
 
 Do not trap spare cable between the head-shell opening and the bracket. This photo shows the head/neck connection; the neck assembly must still be joined to the torso.
 
+## 08 · Neck board installation photos
+
+Mount the board behind the two neck servos and route the cables from the sockets on the side.
+
+<a href="assets/boards/neck-integrated-white-20261207.jpg"><img src="assets/boards/neck-integrated-white-20261207.jpg" width="480" alt="Neck board installation photos" /></a>
+
+Enlarge the photos in the bottom row to check plug orientation and mounting position. Leave a gentle bend in the cables so they can move freely as the head turns and tilts.
+
 ## Match the branch connections
 
 | Branch | Connection reference |

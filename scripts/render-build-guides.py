@@ -121,6 +121,8 @@ def purchase_row(item,optional=False):
  anchor=f' id="{E(row_id,quote=True)}"' if row_id else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
  purchase=link(item['url'],'购买 ↗')
+ if item.get('detailsUrl'):
+  purchase+=' · '+link(item['detailsUrl'],'装配实拍')
  return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
 
 

@@ -24,7 +24,7 @@
 
 这款鸭膝支撑搭配 **1 mm 铝合金嵌片**使用。将塑料支撑按 **100% 原尺寸**打印，把铝片的两个方孔对准打印件上的凸台，让铝片平贴在承托面上。
 
-**[下载右膝塑料支撑（STL）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%90%88%E9%87%91%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%85%BF%E9%83%A8.stl)**
+**[下载鸭膝塑料支撑（STL）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%90%88%E9%87%91%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%85%BF%E9%83%A8.stl)**
 
 <p>
   <a href="previews/knee-inlay-assembly.jpg"><img src="previews/knee-inlay-assembly.jpg" width="47%" alt="装配后的右膝，灰色铝片贴在橙色打印支撑上"></a>

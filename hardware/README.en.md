@@ -48,7 +48,7 @@
 | HAT | [October 15 project](ProPrj_HAT_REVA_SCH_2026-10-15.epro2), HP1.25 audio and RX LED | [Timeline](HAT-TIMELINE.en.md) |
 | Torso IMU | [November 13 project](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | [Build video](https://www.bilibili.com/video/BV1qapz6PERs/) · [Timeline](IMU-TIMELINE.en.md) |
 | HUB V3 | [November 14 project](ProPrj_DXL_HUB_V3_2026-11-14.epro2), all-AMP2.0 connectors | [Wiring and parts](AMP2.0-VERSION.en.md) |
-| R6 neck integration board | [Download the EasyEDA Pro project (schematic and PCB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) | Thanks to lxm, whose [neck servo interconnect](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect) served as the design reference. |
+| R6 neck integration board | [Download the EasyEDA Pro project (schematic and PCB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) · [Personal non-commercial use](LICENSE) | Thanks to lxm, whose [neck servo interconnect](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect) served as the design reference. |
 
 The HAT started with a study of the official components and their surrounding circuits. Unneeded functions were removed, and the board was made using a two-layer PCB and home reflow. The IMU first established working independent hardware and the original protocol, then reused that hardware on the Feetech bus with 15 servos.
 

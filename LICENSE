@@ -26,10 +26,10 @@ Microduck-kissqy — 分项许可索引 / Mixed-License Index
    或打包目录的软件许可概括所有权重；模型清单与依据见：
    microduck-hd1910/docs/MODEL-PROVENANCE.md
 
-2. 作者原创 HAT／IMU 硬件设计资料
+2. 作者原创硬件设计资料（HAT、IMU 和鸭脖集成板 R6）
 
-   对作者拥有并有权单独授权的原创电路设计、PCB 布局及原创制作资料，
-   适用范围与个人非商业许可说明见：
+   HAT 和 IMU 的原创设计及制作资料、鸭脖集成板 R6 的原创原理图与 PCB
+   布局，均在作者拥有且有权单独授权的范围内适用个人非商业许可。详见
    hardware/LICENSE
 
    这不表示 hardware/ 中全部内容或所有三维打印文件均属作者原创。
@@ -64,9 +64,10 @@ English
 
 This is a mixed-license repository. This file is an index, not a new blanket
 license or a grant of rights in third-party material. The author's separately
-licensable original software is scoped by microduck-hd1910/LICENSE; original
-HAT/IMU design material is scoped by hardware/LICENSE. Personal non-commercial
-terms are in microduck-hd1910/LICENSES/Personal-NonCommercial.txt.
+licensable original software is scoped by microduck-hd1910/LICENSE.
+The hardware/LICENSE file identifies the covered HAT and IMU design material
+and the original schematic and PCB layout for the R6 neck integration board.
+The terms are in microduck-hd1910/LICENSES/Personal-NonCommercial.txt.
 
 Separately licensable original web UI/build-guide code in root docs/ and tools
 in scripts/ use those personal non-commercial terms; shared console code follows

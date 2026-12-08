@@ -48,7 +48,7 @@
 | HAT 主板 | [2026-10-15 工程](ProPrj_HAT_REVA_SCH_2026-10-15.epro2)，音频 HP1.25、RX 指示灯 | [制作时间线](HAT-TIMELINE.md) |
 | 独立躯干 IMU | [2026-11-13 工程](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | [制作视频](https://www.bilibili.com/video/BV1qapz6PERs/) · [时间线](IMU-TIMELINE.md) |
 | HUB V3 | [2026-11-14 工程](ProPrj_DXL_HUB_V3_2026-11-14.epro2)，全部接口 AMP2.0 | [接线与用料](AMP2.0-VERSION.md) |
-| 鸭脖集成板 R6 | [下载嘉立创 EDA 专业版工程（原理图与 PCB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) | 设计参考了 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)，感谢 lxm 分享。 |
+| 鸭脖集成板 R6 | [下载嘉立创 EDA 专业版工程（原理图与 PCB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) · [个人非商业复刻许可](LICENSE) | 设计参考了 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)，感谢 lxm 分享。 |
 
 HAT 的思路是先分析官方器件及外围，按实际需要精简，再用两层板和家庭回流完成实物。IMU 先跑通独立硬件及原版协议，再复用硬件接入飞特和 15 个舵机。
 

@@ -1,10 +1,15 @@
-HAT／IMU 原创设计资料许可范围 / Original HAT/IMU Design Scope
+HAT、IMU 与鸭脖集成板 R6 原创设计资料许可范围
+Scope of original HAT, IMU and R6 neck board designs
 
 1. 适用范围
 
-   本文件仅适用于本目录中由本项目作者拥有并有权单独授权的原创 HAT／IMU
-   电路设计、PCB 布局，以及作者原创的配套制作说明、图示和设计资料。
-   这些部分采用本项目现有《个人非商业使用许可》：
+   本项目作者将其拥有并有权单独授权的下列原创资料按《个人非商业使用许可》发布。
+
+   - HAT、IMU 的电路设计、PCB 布局及配套制作说明、图示和设计资料。
+   - 鸭脖集成板 R6 工程中的原创原理图和 PCB 布局。对应文件为
+     ProPrj_KISSQY_NECK_R6_2026-12-08.epro2
+
+   许可全文见
 
    ../microduck-hd1910/LICENSES/Personal-NonCommercial.txt
 
@@ -13,8 +18,8 @@ HAT／IMU 原创设计资料许可范围 / Original HAT/IMU Design Scope
 2. 个人复刻与商业使用
 
    自然人可依上述条款，为个人非商业学习、研究和复刻目的使用、修改及
-   免费分享本范围内的设计资料。分享时须保留许可、作者署名、第三方声明
-   和修改说明。
+   免费分享本范围内的设计资料。分享时须附上许可、适用范围、作者署名、
+   第三方声明和修改说明。
 
    使用本范围内设计资料进行商业复制、生产、销售、产品集成，或提供
    收费服务、随收费产品分发，以及公司或其他组织用途，须事先取得相关
@@ -31,6 +36,10 @@ HAT／IMU 原创设计资料许可范围 / Original HAT/IMU Design Scope
    原创 HAT／IMU 设计中如包含已有明确许可的第三方部分，该部分仍遵循
    原许可；不能仅因组合、修改或同目录分发而取消既有授权。
 
+   鸭脖集成板 R6 的设计参考了 lxm 的颈部舵机连接板，感谢 lxm 分享。
+   https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect
+   lxm 的参考设计以及工程中的第三方元件库、封装等资料保留各自的权利和许可。
+
    文件内版权头、第三方说明和原许可优先适用于相应第三方内容。本文件
    不缩减或撤销此前已有效授予的许可，不授予第三方商标或官方背书，
    也不创造超出作者依法享有权利范围的排他权。
@@ -41,9 +50,14 @@ HAT／IMU 原创设计资料许可范围 / Original HAT/IMU Design Scope
 
 English
 
-This scope applies only to the author's separately licensable original HAT/IMU
-circuit designs, PCB layouts, and original supporting design and build material.
-Those parts use the existing Personal Non-Commercial License at:
+The author grants the existing Personal Non-Commercial License for the
+following original material to the extent they hold the rights to license it.
+
+- HAT and IMU circuit designs, PCB layouts, and supporting design and build material.
+- The original schematic and PCB layout of the R6 neck integration board in
+  ProPrj_KISSQY_NECK_R6_2026-12-08.epro2
+
+The full terms are in
 ../microduck-hd1910/LICENSES/Personal-NonCommercial.txt
 
 Natural persons may use, modify and share the covered material without charge
@@ -54,6 +68,10 @@ products, and organizational use require prior written permission from the
 relevant rights holders. Personal installation and use of a purchased assembled
 board require no additional authorization; this design-material license does
 not change a lawful purchaser's statutory rights to use the product.
+
+Thanks to lxm for the neck servo interconnect used as the R6 design reference.
+https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect
+The reference design and third-party libraries and footprints retain their respective rights and licenses.
 
 This is not a blanket license for hardware/, its third-party components, or
 3d-print-frankenduck/. Upstream and other third-party designs, libraries,

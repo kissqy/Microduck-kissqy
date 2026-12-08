@@ -87,13 +87,16 @@ FACE_M4_STEPS = [
 def render_face_m4_gallery():
     cards = []
     for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
-        version = {"01-lens": "source5", "02-board": "studio7"}.get(slug, "studio4")
+        version, width, height = {
+            "01-lens": ("source5", 1200, 800),
+            "02-board": ("a33c627d", 1254, 1254),
+        }.get(slug, ("studio4", 1200, 800))
         photo = f"../assets/face-m4/install/{slug}.webp?v={version}"
         cards.append(
             '<article class="head-step">'
             f'<a class="head-step__photo" href="{photo}" target="_blank" rel="noopener">'
             f'<img src="{photo}" alt="第 {step} 步实拍：{escape(title)}" '
-            'width="1200" height="800" loading="lazy" decoding="async"></a>'
+            f'width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
             '<div class="head-step__copy">'
             f'<span class="head-step__number">{step:02}</span>'
             f'<h4 id="face-m4-step-{step}" data-en="{escape(title_en, quote=True)}">{escape(title)}</h4>'

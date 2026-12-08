@@ -35,15 +35,34 @@
 .led-dot.off{background:transparent;border:1.6px solid #9cacaa}
 .light-palette{display:flex;gap:9px 18px;flex-wrap:wrap;padding:0;margin:15px 0 0;list-style:none}
 .light-palette li{margin:0;display:flex;align-items:center}
-.face-wiring{display:grid;grid-template-columns:1.55fr .65fr;gap:20px;align-items:start}
-.face-wiring .connected img{height:clamp(170px,18vw,275px);object-fit:contain;background:#fff}
+.face-wiring {
+  display: grid;
+  grid-template-columns: minmax(0, 2.74fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.2vw, 20px);
+  align-items: start;
+}
+.face-wiring .wiring-part img,
+.face-wiring .connected img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background-color: #fff;
+}
+@media (max-width: 1199px) {
+  .face-wiring { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .face-wiring .wiring-overview { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .face-wiring { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .face-wiring .connected { grid-column: 1 / -1; }
+  .face-wiring .connected img { height: clamp(190px, 70vw, 320px); }
+}
 .face-instruction{margin:0 0 18px;font-size:1.08em}
 .face-related{margin-top:18px}
 .face-en-summary{grid-column:1 / -1}
 .face-hero .translated-summary{grid-column:1;grid-row:2}
 .face-hero:has(.translated-summary:not([hidden])) .face-hero-art{grid-column:2;grid-row:1 / 3;align-self:center}
 @media(max-width:760px){
- .face-hero,.face-board-layout,.face-wiring,.face-led-grid,.face-sensor-grid{grid-template-columns:1fr}
+ .face-hero,.face-board-layout,.face-led-grid,.face-sensor-grid{grid-template-columns:1fr}
  .face-hero{gap:0;margin-bottom:16px}
  .face-hero .page-head{padding:6px 0 14px}
  .face-hero .page-head .eyebrow{margin-bottom:5px}
@@ -53,10 +72,9 @@
  .face-guide .duck-king-video{padding:9px 12px;margin-bottom:15px;gap:6px}
  .face-guide .duck-king-video strong{font-size:14px}
  .face-guide .duck-king-video .duck-king-video-status{font-size:11px;padding:3px 8px}
- .face-board-layout,.face-wiring,.face-sensor-grid,.face-led-grid{gap:12px}
+ .face-board-layout,.face-sensor-grid,.face-led-grid{gap:12px}
  .face-sensor-grid article{padding:10px;gap:10px}
  .face-led-card{padding:12px}
- .face-wiring .connected img{height:205px}
  .face-guide .actions .btn{width:auto}
 }
 

@@ -16,6 +16,7 @@ This is an attribution index. Complete licenses, copyright headers and NOTICE fi
 | PyYAML | Original authors; MIT | `firmware/packaging/_model_yaml/LICENSE` |
 | tomli | Taneli Hukkinen; MIT | `training-console/training/_vendor/tomli/LICENSE` |
 | ST IMU and ToF drivers | STMicroelectronics; respective headers and bundled BSD terms | `firmware/firmware/imu-source/vendor/lsm6dsv16x/LICENSE`, `firmware/tof/vendor/LICENSE.txt` |
+| R6 neck integration board | Thanks to lxm, whose [neck servo interconnect](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect) served as the design reference. | [R6 EasyEDA Pro project](../../hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
 | Official geometry and display meshes | Pollen Robotics and model contributors; geometry is licensed separately from software, with historical snapshots and current upstream statements checked individually | `firmware/console/licenses/MODEL-NOTICE.md`, `firmware/console/static/assets/duck-visual.json`, and relevant provenance in root `docs/assets/` |
 | Official reference ONNX and detection models | Respective upstream model licenses; these are not the author's self-trained weights and are not covered by the author's personal terms | `firmware/verification/official-reference/`, `firmware/pet-detect/`; identify each file from its source record |
 

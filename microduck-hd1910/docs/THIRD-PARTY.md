@@ -16,6 +16,7 @@
 | PyYAML | 原作者；MIT | `firmware/packaging/_model_yaml/LICENSE` |
 | tomli | Taneli Hukkinen；MIT | `training-console/training/_vendor/tomli/LICENSE` |
 | ST IMU 与 ToF 驱动 | STMicroelectronics；依各版权头及随包 BSD 许可 | `firmware/firmware/imu-source/vendor/lsm6dsv16x/LICENSE`、`firmware/tof/vendor/LICENSE.txt` |
+| 鸭脖集成板 R6 | 设计参考了 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)，感谢 lxm 分享。 | [R6 嘉立创 EDA 工程](../../hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
 | 官方几何与显示网格 | Pollen Robotics 与模型贡献者；几何许可与软件许可分开，历史快照和当前上游声明分别核对 | `firmware/console/licenses/MODEL-NOTICE.md`、`firmware/console/static/assets/duck-visual.json` 及根目录 `docs/assets/` 的相应来源记录 |
 | 官方参考 ONNX 与检测模型 | 对应上游模型许可；不是本项目作者自训权重，不适用作者个人非商业条款 | `firmware/verification/official-reference/`、`firmware/pet-detect/`；具体文件按来源记录确认 |
 

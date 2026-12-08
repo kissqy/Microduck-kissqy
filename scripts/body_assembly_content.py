@@ -40,6 +40,7 @@ STEPS = [
     },
     {
         "slug": "neck-board", "anchor": "neck-board", "group": "neck",
+        "project_url": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2",
         "image": "../assets/boards/neck-integrated-white-20261207.jpg", "size": (1440, 1440),
         "zh": ("鸭脖集成板装配实拍", "板卡固定在两只颈部舵机背面，线束从侧面的插座引出。", "下排照片可放大查看插头朝向和固定位置。给线束留出自然的弯曲余量，转头、抬头时不易夹线。"),
         "en": ("Neck board installation photos", "Mount the board behind the two neck servos and route the cables from the sockets on the side.", "Enlarge the photos in the bottom row to check plug orientation and mounting position. Leave a gentle bend in the cables so they can move freely as the head turns and tilts."),
@@ -59,6 +60,9 @@ def render_photo_group(group):
     cards = []
     for number, step in enumerate(selected, 1):
         heading, body, detail = map(escape, step["zh"])
+        if step.get("project_url"):
+            url = escape(step["project_url"], quote=True)
+            detail += f' <a href="{url}" data-en="EasyEDA Pro project">嘉立创 EDA 工程</a>'
         image = step.get("image", "../assets/body-assembly/" + step["slug"] + ".jpg")
         overview = " head-step--overview" if number == len(selected) and number % 2 == 1 else ""
         landscape = " body-step--landscape" if step.get("landscape") else ""
@@ -91,6 +95,9 @@ def render_markdown(language):
     ]
     for number, step in enumerate(STEPS, 1):
         title, body, detail = step[language]
+        if step.get("project_url"):
+            label = "EasyEDA Pro project" if english else "嘉立创 EDA 工程"
+            detail += f' [{label}]({step["project_url"]})'
         image = step['image'].removeprefix('../') if step.get('image') else 'assets/body-assembly/' + step['slug'] + '.jpg'
         width = 680 if step.get('landscape') else 480
         lines += [f'## {number:02d} · {title}', '', body, '', f'<a href="{image}"><img src="{image}" width="{width}" alt="{escape(title, quote=True)}" /></a>', '', detail, '']

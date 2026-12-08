@@ -20,6 +20,19 @@ Current version: **November 19, 2026**. The archive contains **37 STL files and 
 - **Removed the outer counterbores from both leg shells** to retain more material around the screw holes and reduce the risk of breakage in a fall.
 - **Integrated an interchangeable-foot design based on the official roller shoes**, making it easier to swap feet and roller assemblies without removing the servos.
 
+## Aluminum-inlay duck leg
+
+This right knee support takes a **1 mm aluminum insert**. Print the plastic support at **100% scale**, then line up the two square cutouts in the insert with the raised tabs on the print so the insert sits flat.
+
+**[Download the printable right knee support (STL)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%90%88%E9%87%91%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%85%BF%E9%83%A8.stl)**
+
+<p>
+  <a href="previews/knee-inlay-assembly.jpg"><img src="previews/knee-inlay-assembly.jpg" width="47%" alt="Assembled right knee with the gray insert seated on the orange printed support"></a>
+  <a href="previews/knee-inlay-insert.jpg"><img src="previews/knee-inlay-insert.jpg" width="47%" alt="Aluminum insert showing its outline and two square locating holes"></a>
+</p>
+
+The left view shows the assembled knee with the print in orange. The right view shows the insert on its own.
+
 ## What this edition improves
 
 | Improvement | Assembly and use |

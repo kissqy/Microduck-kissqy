@@ -20,6 +20,19 @@
 - **取消左右腿外壳外侧沉孔**，保留螺丝孔周围的壁厚，降低跌落时螺丝孔断裂的风险。
 - **在官方滑轮鞋基础上整合可替换脚掌结构**，方便换装脚掌与滑轮组件，无需拆卸舵机。
 
+## 嵌入式合金鸭腿
+
+这款右膝支撑搭配 **1 mm 铝合金嵌片**使用。将塑料支撑按 **100% 原尺寸**打印，把铝片的两个方孔对准打印件上的凸台，让铝片平贴在承托面上。
+
+**[下载右膝塑料支撑（STL）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%90%88%E9%87%91%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%85%BF%E9%83%A8.stl)**
+
+<p>
+  <a href="previews/knee-inlay-assembly.jpg"><img src="previews/knee-inlay-assembly.jpg" width="47%" alt="装配后的右膝，灰色铝片贴在橙色打印支撑上"></a>
+  <a href="previews/knee-inlay-insert.jpg"><img src="previews/knee-inlay-insert.jpg" width="47%" alt="铝合金嵌片的外形与两个方形定位孔"></a>
+</p>
+
+左图为装配效果，橙色是打印件。右图为单独的铝片。
+
 ## 这一版优化了什么
 
 | 优化 | 装配和使用上的变化 |

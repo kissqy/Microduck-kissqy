@@ -41,7 +41,40 @@
   gap: clamp(12px, 1.2vw, 20px);
   align-items: start;
 }
-.face-wiring picture { display: block; }
+.face-wiring-kit {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  overflow: hidden;
+  background: #fffaf1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.face-wiring-kit img { border: 0; border-radius: 0; }
+/* The upper part of the existing wiring illustration contains the labelled board. */
+.face-wiring-kit .face-wiring-board {
+  aspect-ratio: 960 / 506;
+  object-fit: cover;
+  object-position: center top;
+}
+.face-wiring-kit .face-wiring-gifts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(4px, .6vw, 12px);
+  margin: 0;
+  padding: 12px 8px;
+  list-style: none;
+}
+.face-wiring-gifts li { margin: 0; }
+.face-wiring-gifts a { display: grid; justify-items: center; color: #133d34; text-decoration: none; text-align: center; }
+.face-wiring-gifts img { mix-blend-mode: multiply; }
+.face-wiring-gifts span { padding: 2px 8px; border-radius: 1em; background: #ffedb5; font-size: clamp(12px, .8vw, 16px); font-weight: 650; }
+.face-wiring-gifts a:hover span, .face-wiring-gifts a:focus-visible span { text-decoration: underline; }
+@media (max-width: 700px) {
+  .face-wiring-kit { grid-template-columns: minmax(0, 1fr); }
+  .face-wiring-kit .face-wiring-gifts { padding-top: 0; }
+}
 .face-wiring .connected img {
   aspect-ratio: 1;
   object-fit: contain;

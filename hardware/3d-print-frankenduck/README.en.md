@@ -23,7 +23,7 @@ Select a plate number to compare the original project layout on the left with ac
 | Plate | Parts | Selection and printing notes |
 | --- | --- | --- |
 | [01](../../docs/assets/frankenduck-print/plate-01.webp) | Lower head shell and common parts | Lower head shell, beak, eyes and both feet and footplates. Keep the saved orientations. |
-| [02](../../docs/assets/frankenduck-print/plate-02.webp) | LED face and lens holder | For the M4 LED face. Includes the panel and its separate lens holder. |
+| [02](../../docs/assets/frankenduck-print/plate-02.webp) | LED face and lens holder | Print the LED face and lens holder here. [The M4 head upgrade](https://kissqy.github.io/Microduck-kissqy/build/face.html#print) also takes the lower shell from plate 1 and the upper shell from plate 8. |
 | [03](../../docs/assets/frankenduck-print/plate-03.webp) | Standard IMX219 face | For the standard IMX219 head. Choose plate 2 or 3 to match the fitted hardware. |
 | [04](../../docs/assets/frankenduck-print/plate-04.webp) | Quick-change roller brackets | Left and right brackets. Use the four wheels from plate 9 and 623ZZ bearings to swap shoes. |
 | [05](../../docs/assets/frankenduck-print/plate-05.webp) | Hip pivots and retainers | Both hip pivots and retainers. Use black filament and preserve the project orientation and thickness. |

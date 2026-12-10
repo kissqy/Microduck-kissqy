@@ -83,6 +83,10 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 飞特 HD1910 全套结构件现在合在一份打印包内。带灯 M4 鸭脸、适配 M2 螺丝和新鸭眼的 IMX219 鸭脸、圆形或方形开关左壳、合金嵌腿和滑轮鞋都在里面。内含 46 个 STL 和十盘 Bambu Studio 工程。
 
+<p><a href="docs/assets/frankenduck-print/plate-02.webp"><img src="docs/assets/frankenduck-print/layout-02.webp" width="30%" alt="第 2 盘 · 带灯鸭脸与灯镜座"></a> <a href="docs/assets/frankenduck-print/plate-08.webp"><img src="docs/assets/frankenduck-print/layout-08.webp" width="30%" alt="第 8 盘 · 头盖上壳、躯壳与电池仓"></a> <a href="docs/assets/frankenduck-print/plate-09.webp"><img src="docs/assets/frankenduck-print/layout-09.webp" width="30%" alt="第 9 盘 · 90A TPU 脚底与滑轮"></a></p>
+
+从左到右为第 2 盘带灯鸭脸与灯镜座、第 8 盘头盖与躯壳、第 9 盘 90A TPU 脚底与滑轮。
+
 [下载全新缝合怪打印包](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [MakerWorld 打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [看优化说明、十盘选件与切片图](hardware/3d-print-frankenduck/README.md)
 
 ## 实机视频与照片

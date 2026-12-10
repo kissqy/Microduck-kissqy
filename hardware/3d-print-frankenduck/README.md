@@ -23,7 +23,7 @@
 | 盘 | 零件 | 选择与打印要点 |
 | --- | --- | --- |
 | [01](../../docs/assets/frankenduck-print/plate-01.webp) | 通用件与头盖下壳 | 头盖下壳、嘴巴、新眼睛、左右脚和脚掌。沿用工程摆放方向。 |
-| [02](../../docs/assets/frankenduck-print/plate-02.webp) | 带灯鸭脸与灯镜座 | M4 集成脸板选这盘。带灯鸭脸和独立灯镜座各一件。 |
+| [02](../../docs/assets/frankenduck-print/plate-02.webp) | 带灯鸭脸与灯镜座 | 本盘打印带灯鸭脸和灯镜座。[升级 M4 头部的四件打印件](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)还包括第 1 盘的下壳和第 8 盘的上壳。 |
 | [03](../../docs/assets/frankenduck-print/plate-03.webp) | 普通 IMX219 鸭脸 | 常规 IMX219 头部选这盘。与第 2 盘按实际脸板二选一。 |
 | [04](../../docs/assets/frankenduck-print/plate-04.webp) | 可换滑轮鞋支架 | 左右滑轮支架各一件。配第 9 盘的四个滑轮及 623ZZ 轴承，可直接换鞋。 |
 | [05](../../docs/assets/frankenduck-print/plate-05.webp) | 胯部旋转件与固定片 | 左右胯旋转件和固定片。按工程说明选黑色，保持摆放方向和厚度。 |

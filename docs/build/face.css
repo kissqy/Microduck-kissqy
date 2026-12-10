@@ -154,9 +154,21 @@
 
 .face-print > .chapter-head h2 { margin-left: 0; }
 .face-print-actions { margin: 14px 0 18px; }
-.face-plate-preview { margin: 0; }
-.face-plate-preview img { border-radius: 8px; border: 1px solid var(--line); }
-.face-plate-preview figcaption { margin-top: 6px; color: var(--muted); }
+.face-print-set {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 1200px;
+  margin: 16px 0;
+}
+.face-print-set figure { margin: 0; min-width: 0; }
+.face-print-set a { display: block; }
+.face-print-set img { border-radius: 7px; }
+.face-print-set figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; margin-top: 5px; }
+.face-print-set figcaption span { color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) {
+  .face-print-set { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+}
 .face-print-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; margin: 16px 0; }
 .face-print-notes h3, .face-print-notes p { margin: 0; }
 .face-print-notes h3 { margin-bottom: 4px; }

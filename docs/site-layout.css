@@ -84,3 +84,22 @@ main.wrap[id],main.wrap [id]{scroll-margin-top:0}
   max-width: 100%;
   font-weight: 600;
 }
+
+/* Show a few actual build plates alongside the matching print features. */
+#printing .printing-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#printing .printing-features article {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+#printing .print-plate-thumb { display: block; }
+#printing .print-plate-thumb img { display: block; width: 100%; height: auto; border-radius: 5px; }
+#printing .print-plate-caption { margin-bottom: 5px; color: var(--text); font-weight: 600; }
+@media (min-width: 721px) and (max-width: 1100px) {
+  #printing .printing-features article { grid-template-columns: 1fr; align-content: start; gap: 8px; }
+}
+@media (max-width: 720px) {
+  #printing .printing-features { grid-template-columns: 1fr; }
+  #printing .printing-features article { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 10px; }
+}

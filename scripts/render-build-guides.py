@@ -11,6 +11,7 @@ from body_assembly_content import render_photo_group
 from shopping_details_content import render_self_solder_fragment
 from first_connection_content import sync_first_connection
 import json
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/build'
@@ -44,6 +45,14 @@ def link(url,label,cls=''):
 
 def actions(*buttons):return '<div class="actions">'+''.join(buttons)+'</div>'
 
+def keep_section_links_local(path):
+    # The page's <base target="_blank"> opens references separately. Chapter links stay here.
+    fragment = r'#[^"]*'
+    local_href = rf'\shref="(?:{fragment}|{re.escape(path.name)}(?:{fragment})?)"'
+    local_anchor = rf'<a\b(?=[^>]*{local_href})(?![^>]*\starget=)'
+    page = path.read_text()
+    path.write_text(re.sub(local_anchor, '<a target="_self"', page))
+
 def printing_panel(identifier,checklist=False):
  edition=D['printingEdition']
  face_print='<a href="face.html#print" class="btn" data-en="M4 face print files and plate layout">M4 补光鸭脸打印包与摆盘</a>'
@@ -68,7 +77,6 @@ def shell(filename,title,description,content,index=-1):
   if PROJECT_NOTICE in published and '<footer class="site-footer">' in published:
    prefix=published.split(PROJECT_NOTICE,1)[0]+PROJECT_NOTICE
    footer='<footer class="site-footer">'+published.split('<footer class="site-footer">',1)[1]
-   import re
    old_content=published.split(PROJECT_NOTICE,1)[1].split('<footer class="site-footer">',1)[0]
    if filename != 'shopping.html':
     content=old_content
@@ -195,6 +203,8 @@ advanced+='<section class="panel"><h2>从一个任务开始</h2><ol><li>按指�
 (OUT/'advanced.html').write_text(shell('advanced.html','进阶玩法 · 训练可选','正常复刻无需训练。仅当想自训新动作或学习训练流程时，使用独立训练中控探索进阶玩法。',advanced,3))
 
 sync_first_connection(ROOT)
+for filename, *_ in ROUTES:
+    keep_section_links_local(OUT / filename)
 print('Updated four canonical build pages; homepage and retired routes remain unchanged.')
 
 

@@ -182,3 +182,23 @@
   .face-print-notes, .face-print-parts > div { grid-template-columns: 1fr; }
   .face-print-parts > div { gap: 3px; }
 }
+
+.face-power-media {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 42rem);
+  align-items: start;
+  gap: clamp(16px, 2vw, 32px);
+}
+.face-power-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.face-power-parts figure { margin: 0; }
+.face-power-parts h3, .face-power-parts p { margin: 0 0 8px; }
+@media (max-width: 760px) {
+  .face-power-media { grid-template-columns: 1fr; }
+  .face-power-media .face-demo { width: min(100%, 230px); }
+  .face-power-parts { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 12px; }
+}

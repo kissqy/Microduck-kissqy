@@ -10,6 +10,9 @@
     {id: 'face-light-demo', title: 'LED 脸板实机演示', english: 'Face board lights in action',
       attachment: '28848904-d696-4fec-bedf-225c60e9df86', width: 480, height: 864, duration: '0:34',
       file: 'assets/face-m4/led-demo.mp4', poster: 'assets/face-m4/led-demo.webp'},
+    {id: 'banana-switch-demo', title: '自锁开关香蕉板实机演示', english: 'Latching power switch in action',
+      attachment: 'c7b7b08a-c9b6-4a0a-bc03-21e8a450b3a7', width: 480, height: 864, duration: '0:28',
+      file: 'assets/showcase/banana-switch-demo.mp4'},
     {id: 'duck-running', title: '奔跑吧鸭鸭', english: 'Duck on the run',
       attachment: '8abb521b-f9b8-4ba3-8710-97dcf2b73a70', width: 480, height: 864, duration: '0:36',
       file: 'assets/showcase/running-duck.mp4'}
@@ -32,6 +35,13 @@
     return card;
   });
   wall.prepend(...demoCards);
+  document.querySelectorAll('a[data-video-jump]').forEach(link => {
+    const card = demoCards.find(demo => demo.id === link.dataset.videoJump);
+    if (card) {
+      link.href = '#' + card.id;
+      link.target = '_self';
+    }
+  });
   function labelDemos() {
     const english = document.documentElement.lang === 'en';
     demoCards.forEach((card, index) => {

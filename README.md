@@ -212,7 +212,7 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 | **独立躯干 IMU** | 测量躯干姿态。成品已烧录 FT6，装在仓库配套的打印电池仓上可沿用作者标定。 |
 | **香蕉取电板** | 双香蕉插针从 NP-F550 电池取电，配套线从 AMP2.0 接口直插 HUB V3，免焊。 [实拍与接线](hardware/BANANA-POWER.md) · [原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](hardware/LICENSE)<br>该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 |
 | **鸭脖集成板** | 固定在两只颈部舵机背面，线束集中从侧面引出，转头、抬头时不易夹线。 设计参考 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)。 [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 工程](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
-| **自锁开关香蕉板** | 电池留在仓内即可开关整机电源。双香蕉插针从 NP-F550 取电，按下按键接通供电，再按一次断电。 |
+| **自锁开关香蕉板** | 电池留在仓内即可开关整机电源。双香蕉插针从 NP-F550 取电，按下按键接通供电，再按一次断电。[自锁开关实机演示](https://kissqy.github.io/Microduck-kissqy/build/face.html#banana-switch-demo)。 |
 | **LED 鸭脸板 M4** | 七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。正面 ToF 测前方距离，背面 IMU 感知头部姿态，一根 4P 线即可连接原有 HAT。 [鸭脸专题与安装实拍](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
 
 **配套成品线束可直插，免焊装配。** 选择成品 HAT／IMU／HUB V3、配套成品线与香蕉取电板，板卡和取电线束可直接插接。

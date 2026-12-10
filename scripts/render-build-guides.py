@@ -136,6 +136,8 @@ def purchase_row(item,optional=False):
   purchase+=' · '+link(item['guideUrl'],'板卡专题')
  if item.get('projectUrl'):
   purchase+=' · '+link(item['projectUrl'],'<span data-en="EDA project">EDA 工程</span>')
+ if item.get('personalUseLicenseUrl'):
+  purchase+=' · '+link(item['personalUseLicenseUrl'],'<span data-en="Personal non-commercial use">个人非商业复刻许可</span>')
  return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
 
 

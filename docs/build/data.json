@@ -353,7 +353,8 @@
         "成品线直插免焊"
       ],
       "detailsUrl": "assembly.html#banana-installation",
-      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2"
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2",
+      "personalUseLicenseUrl": "https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE"
     },
     {
       "id": "neck-integrated",

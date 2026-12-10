@@ -21,6 +21,7 @@ STEPS = [
     {
         "slug": "banana-battery-front-white", "anchor": "banana-installation", "group": "body", "image": "../assets/boards/banana-battery-front-white.jpg",
         "project_url": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2",
+        "personal_use_license_url": "https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE",
         "zh": ("插入香蕉取电板，核对电池触点", "将双香蕉插针插入 NP-F550 电池触点，取电板位于电池仓顶部。新版香蕉取电板 ¥39，白色 AMP2.0 卧式插口留出插线空间。", "该板由群友 小鹏造旗舰 原创 感谢群友无私奉献"),
         "en": ("Fit the banana board to the battery contacts", "Insert the dual banana contacts into the NP-F550 battery at the top of the holder. The board is ¥39; leave space at its right-angle AMP2.0 socket.", "Original design by community member 小鹏造旗舰. Thank you for generously sharing it."),
     },
@@ -64,6 +65,9 @@ def render_photo_group(group):
         if step.get("project_url"):
             url = escape(step["project_url"], quote=True)
             detail += f' <a href="{url}" data-en="EasyEDA Pro project">嘉立创 EDA 工程</a>'
+        if step.get("personal_use_license_url"):
+            url = escape(step["personal_use_license_url"], quote=True)
+            detail += f' · <a href="{url}" data-en="Personal non-commercial use">个人非商业复刻许可</a>'
         image = step.get("image", "../assets/body-assembly/" + step["slug"] + ".jpg")
         overview = " head-step--overview" if number == len(selected) and number % 2 == 1 else ""
         landscape = " body-step--landscape" if step.get("landscape") else ""
@@ -99,6 +103,9 @@ def render_markdown(language):
         if step.get("project_url"):
             label = "EasyEDA Pro project" if english else "嘉立创 EDA 工程"
             detail += f' [{label}]({step["project_url"]})'
+        if step.get("personal_use_license_url"):
+            label = "Personal non-commercial use" if english else "个人非商业复刻许可"
+            detail += f' · [{label}]({step["personal_use_license_url"]})'
         image = step['image'].removeprefix('../') if step.get('image') else 'assets/body-assembly/' + step['slug'] + '.jpg'
         width = 680 if step.get('landscape') else 480
         lines += [f'## {number:02d} · {title}', '', body, '', f'<a href="{image}"><img src="{image}" width="{width}" alt="{escape(title, quote=True)}" /></a>', '', detail, '']

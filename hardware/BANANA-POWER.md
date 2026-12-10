@@ -4,7 +4,9 @@
 
 该板由群友 小鹏造旗舰 原创 感谢群友无私奉献
 
-[下载嘉立创 EDA 专业版工程（原理图与 PCB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)
+[下载嘉立创 EDA 专业版工程（原理图与 PCB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](LICENSE)
+
+个人可下载、修改并自行复刻，免费分享工程时须依许可保留署名和许可说明。使用本工程做板销售、随套件销售或用于其他商业及组织用途，须事先取得项目维护者 kissqy 的书面授权。
 
 ![AMP2.0 banana power board](../docs/assets/boards/banana-white.png)
 

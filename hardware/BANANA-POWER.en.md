@@ -4,7 +4,9 @@ The unswitched banana power board is **¥39 each**, with a right-angle AMP2.0 co
 
 Original design by community member 小鹏造旗舰. Thank you for generously sharing it.
 
-[Download the EasyEDA Pro project (schematic and PCB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)
+[Download the EasyEDA Pro project (schematic and PCB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [Personal non-commercial use](LICENSE)
+
+Individuals may download, modify and build the design for personal use. Free sharing must retain the attribution and license notices. Manufacturing boards for sale, selling them in kits and other commercial or organizational uses require prior written permission from project maintainer kissqy.
 
 ![AMP2.0 banana power board](../docs/assets/boards/banana-white.png)
 

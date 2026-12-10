@@ -36,7 +36,7 @@ Insert the dual banana contacts into the NP-F550 battery at the top of the holde
 
 <a href="assets/boards/banana-battery-front-white.jpg"><img src="assets/boards/banana-battery-front-white.jpg" width="480" alt="Fit the banana board to the battery contacts" /></a>
 
-Original design by community member 小鹏造旗舰. Thank you for generously sharing it. [EasyEDA Pro project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)
+Original design by community member 小鹏造旗舰. Thank you for generously sharing it. [EasyEDA Pro project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [Personal non-commercial use](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE)
 
 ## 05 · Connect power and tuck cables along the backplate
 

@@ -26,10 +26,11 @@ Microduck-kissqy — 分项许可索引 / Mixed-License Index
    或打包目录的软件许可概括所有权重；模型清单与依据见：
    microduck-hd1910/docs/MODEL-PROVENANCE.md
 
-2. 作者原创硬件设计资料（HAT、IMU 和鸭脖集成板 R6）
+2. 硬件设计资料（HAT、IMU、鸭脖集成板 R6 与普通款 AMP2.0 香蕉取电板）
 
-   HAT 和 IMU 的原创设计及制作资料、鸭脖集成板 R6 的原创原理图与 PCB
-   布局，均在作者拥有且有权单独授权的范围内适用个人非商业许可。详见
+   HAT 和 IMU 的原创设计及制作资料，以及鸭脖集成板 R6 和普通款 AMP2.0
+   香蕉取电板（无开关）的原创原理图与 PCB 布局，均适用个人非商业使用许可。
+   普通款香蕉取电板由群友小鹏造旗舰原创，项目维护者 kissqy 为该项设计的许可方。详见
    hardware/LICENSE
 
    这不表示 hardware/ 中全部内容或所有三维打印文件均属作者原创。
@@ -65,8 +66,10 @@ English
 This is a mixed-license repository. This file is an index, not a new blanket
 license or a grant of rights in third-party material. The author's separately
 licensable original software is scoped by microduck-hd1910/LICENSE.
-The hardware/LICENSE file identifies the covered HAT and IMU design material
-and the original schematic and PCB layout for the R6 neck integration board.
+The hardware/LICENSE file identifies the covered HAT and IMU design material and the
+original schematics and PCB layouts for the R6 neck board and the unswitched AMP2.0
+banana power board. The banana board was designed by community member 小鹏造旗舰
+and is licensed by project maintainer kissqy.
 The terms are in microduck-hd1910/LICENSES/Personal-NonCommercial.txt.
 
 Separately licensable original web UI/build-guide code in root docs/ and tools

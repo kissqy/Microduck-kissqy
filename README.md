@@ -200,7 +200,7 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 
 | 板卡 | 作用与配置 |
 | --- | --- |
-| **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信和音频接口。 |
+| **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信和音频接口。 [接口与线序](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring) |
 | **HUB V3 分线供电板** | 通过 AMP2.0 接口分接电池供电和舵机总线，板载 1000 µF 缓冲电容。 |
 | **独立躯干 IMU** | 测量躯干姿态。成品已烧录 FT6，装在仓库配套的打印电池仓上可沿用作者标定。 |
 | **香蕉取电板** | 双香蕉插针从 NP-F550 电池取电，配套线从 AMP2.0 接口直插 HUB V3，免焊。 [实拍与接线](hardware/BANANA-POWER.md) · [原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](hardware/LICENSE)<br>该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 |

@@ -16,7 +16,7 @@
 
 <a href="assets/head-assembly/01-tof-mount.jpg"><img src="assets/head-assembly/01-tof-mount.jpg" width="480" alt="先固定 ToF 模块" /></a>
 
-按本图朝向，模块焊孔自上而下：黄 VIN、绿 GND、红 SCL、黑 SDA。
+按这张模块实拍的朝向，四个接线焊孔自上而下是 VIN、GND、SCL、SDA。
 
 ## 02 · 安装 IMX219 与摄像头排线
 
@@ -36,7 +36,7 @@
 
 ## 04 · 连接 HAT 的 ToF 与喇叭
 
-四芯 ToF 线束接 HAT J5，红黑喇叭线接 J1。J2、J9 为麦克风接口；外围接好后，再核对 HAT 与 ZERO 的配对朝向。
+四芯 ToF 线束接 HAT J5，喇叭线接 J1。J2、J9 为麦克风接口；外围接好后，再核对 HAT 与 ZERO 的配对朝向。
 
 <a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="连接 HAT 的 ToF 与喇叭" /></a>
 
@@ -52,22 +52,19 @@
 
 ## ToF 与喇叭针序
 
-**ToF 接 HAT J5（SH1.0 / 4P）**。模块焊孔顺序与 HAT 针序不同，按信号对应接线。
+HAT Rev.A · AMP2.0。元件面朝上，40 针双排孔在上。下表按 J5 从上往下排列，按针号与两端的信号名接线。
 
-| HAT J5 针号 | 本组照片线色 | HAT 信号 | ToF 模块焊孔 |
-| --- | --- | --- | --- |
-| 1 | 绿色 | GND | GND |
-| 2 | 黄色 | 3V3（3.3 V） | VIN |
-| 3 | 黑色 | SDA | SDA |
-| 4 | 红色 | SCL | SCL |
+<a href="assets/hat-reva-amp20-tof-pinout.webp"><img src="assets/hat-reva-amp20-tof-pinout.webp" width="480" alt="HAT 接口位置与 ToF 线序，J5 从上往下为 ④ 到 ①" /></a>
 
-**喇叭接 HAT J1（HP1.25 / 2P）。**
-
-| HAT J1 针号 | 本组照片线色 | 喇叭信号 |
+| J5 针号 | HAT 信号 | ToF 模块焊孔 |
 | --- | --- | --- |
-| 1 | 红色 | SPK_R_P（＋） |
-| 2 | 黑色 | SPK_R_N（−） |
+| 4 | SCL | SCL |
+| 3 | SDA | SDA |
+| 2 | 3.3 V | VIN |
+| 1 | GND | GND |
 
-**喇叭黑线是 SPK_R_N 差分输出，不是 GND。** J2、J9 为麦克风接口。线色对应本组实拍，换线束时按针号和信号核对。
+J5（SH1.0 / 4P）可接独立 ToF 模块或鸭脸集成板。图示独立模块的 INT、LPn 留空。
 
-[HAT 接口完整说明](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)
+喇叭接 J1（HP1.25 / 2P）。① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。J2 接左麦克风，J9 接右麦克风。
+
+[HAT 接口与接线实拍](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)

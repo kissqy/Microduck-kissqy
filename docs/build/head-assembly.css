@@ -25,6 +25,21 @@
 .head-pinout-section h4{font-size:15px;margin:0 0 12px}
 .head-pinout-section .two-col{align-items:start;gap:22px}
 .head-pinout-section .two-col>div{min-width:0}
+
+.head-pinout-section .hat-pinout-layout {
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  max-width: 60rem;
+}
+.hat-pinout-figure { margin: 0; }
+.hat-pinout-figure a,
+.hat-pinout-figure img { display: block; }
+.hat-pinout-figure img { width: 100%; height: auto; border-radius: 6px; }
+.hat-pinout-figure figcaption { margin-top: 6px; }
+@media (max-width: 700px) {
+  .head-pinout-section .hat-pinout-layout { grid-template-columns: minmax(0, 1fr); }
+  .hat-pinout-figure { width: 100%; max-width: 24rem; }
+}
+
 @media(max-width:700px){.head-photo-grid{grid-template-columns:1fr;gap:16px}.head-photos__heading{display:block}.head-photos__heading .badge{margin-top:12px}.head-photos__heading h3{font-size:22px}.head-step__photo img{max-height:none}.head-step--overview{display:block}.head-step--overview .head-step__photo{border-right:0;border-bottom:1px solid var(--line)}.head-step__copy,.head-step--overview .head-step__copy{padding:19px}.head-step h4,.head-step--overview h4{font-size:18px}.head-photos__more{font-size:11px}}
 @media print{.head-photo-grid{grid-template-columns:1fr 1fr}.head-step{background:white;break-inside:avoid;border-color:#aaa}.head-step p,.head-step h4{color:#222}.head-step .head-step__detail{color:#444}.head-step__photo img{max-height:300px}.head-step__original,.head-photos__more{display:none}}
 

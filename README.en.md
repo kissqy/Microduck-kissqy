@@ -197,7 +197,7 @@ The author designed the HAT, IMU and HUB and tested them on the robot. **JLCPCB*
 
 | Board | Purpose and configuration |
 | --- | --- |
-| **HAT** | Connects the ZERO 3W to the servo bus and provides power, communication and audio connections. |
+| **HAT** | Connects the ZERO 3W to the servo bus and provides power, communication and audio connections. [Connector pinout](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring) |
 | **HUB V3 distribution board** | Distributes battery power and the servo bus through AMP2.0 connectors, with a 1000 µF buffer capacitor. |
 | **Torso IMU** | Measures body orientation. The assembled board comes with FT6 and can use the author’s calibration when fitted to the project’s printed battery bay. |
 | **Banana power board** | Two banana pins draw power from the NP-F550 battery. The matching AMP2.0 cable plugs directly into HUB V3 without soldering. [Photos and wiring](hardware/BANANA-POWER.en.md) · [Schematic and PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [Personal non-commercial use](hardware/LICENSE)<br>Original design by community member 小鹏造旗舰. Thank you for generously sharing it. |

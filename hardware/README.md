@@ -91,9 +91,9 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ## HAT：ToF 与喇叭接线
 
-<a href="AMP2.0-VERSION.md#tof-与喇叭实拍接线"><img src="../docs/assets/hat-tof-speaker-wiring.jpg" alt="ToF 与喇叭实拍接线" width="420" /></a>
+<a href="../docs/assets/hat-reva-amp20-tof-pinout.webp"><img src="../docs/assets/hat-reva-amp20-tof-pinout.webp" alt="HAT Rev.A 接口与 ToF 线序，J5 从上往下为 ④ 到 ①" width="480" /></a>
 
-**ToF → J5：**绿 GND、黄 VIN（3.3 V）、黑 SDA、红 SCL；**喇叭 → J1：**红 SPK_R_P（＋）、黑 SPK_R_N（−）。[查看完整针号、线序和照片方向说明](AMP2.0-VERSION.md#tof-与喇叭实拍接线)。
+元件面朝上、40 针双排孔在上时，J5 从上往下依次为 ④ SCL、③ SDA、② 3.3 V（接 ToF 的 VIN）、① GND。喇叭接 J1。 [查看完整针号表与接线实拍](AMP2.0-VERSION.md#tof-与喇叭实拍接线)
 
 ## HUB V3 分线板 · 2026-11-14
 

@@ -16,7 +16,7 @@ Fasten the ToF module to its mounting points inside the face panel. Route its fo
 
 <a href="assets/head-assembly/01-tof-mount.jpg"><img src="assets/head-assembly/01-tof-mount.jpg" width="480" alt="Mount the ToF module" /></a>
 
-In this photo, the module pads run top to bottom: yellow VIN, green GND, red SCL, black SDA.
+In this module photo, the four pads used are VIN, GND, SCL and SDA from top to bottom.
 
 ## 02 · Install the IMX219 and its ribbon cable
 
@@ -36,7 +36,7 @@ Keep the ribbon relaxed without sharp creases. Check the orientation of the 40-p
 
 ## 04 · Connect the ToF and speaker to the HAT
 
-Connect the four-wire ToF harness to HAT J5 and the red/black speaker lead to J1. J2 and J9 are microphone connectors. Check the mating orientation before joining the HAT and ZERO.
+Connect the four-wire ToF harness to HAT J5 and the speaker lead to J1. J2 and J9 are microphone connectors. Check the mating orientation before joining the HAT and ZERO.
 
 <a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="Connect the ToF and speaker to the HAT" /></a>
 
@@ -52,22 +52,19 @@ Before closing: keep the ribbon clear of standoffs, wiring clear of moving parts
 
 ## ToF and speaker pinout
 
-HAT J5 is the ToF connector (SH1.0 / 4P). The order of the module pads differs from the HAT pin numbering; match signals using this table.
+Look at the component side of the AMP2.0 HAT Rev.A with the 40-pin header holes at the top. The four J5 pins below run from top to bottom. Match the labels at both ends.
 
-| HAT J5 pin | Wire in these photos | HAT signal | ToF module pad |
-| --- | --- | --- | --- |
-| 1 | Green | GND | GND |
-| 2 | Yellow | 3V3 (3.3 V) | VIN |
-| 3 | Black | SDA | SDA |
-| 4 | Red | SCL | SCL |
+<a href="assets/hat-reva-amp20-tof-pinout.webp"><img src="assets/hat-reva-amp20-tof-pinout.webp" width="480" alt="HAT connector locations and J5 ToF pinout, pins 4 to 1 from top to bottom" /></a>
 
-The speaker connects to HAT J1 (HP1.25 / 2P).
-
-| HAT J1 pin | Wire in these photos | Speaker signal |
+| J5 pin | HAT signal | ToF module pad |
 | --- | --- | --- |
-| 1 | Red | SPK_R_P (+) |
-| 2 | Black | SPK_R_N (−) |
+| 4 | SCL | SCL |
+| 3 | SDA | SDA |
+| 2 | 3.3 V | VIN |
+| 1 | GND | GND |
 
-**The black speaker wire is the SPK_R_N differential output, not GND.** J2 and J9 are microphone connectors. Wire colors describe this harness; check pin numbers and signals when changing cables.
+J5 (SH1.0 / 4P) accepts a separate ToF module or the M4 face board. Leave INT and LPn open on the separate module shown here.
 
-[HAT connector reference](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)
+The speaker connects to J1 (HP1.25 / 2P). Pin 1 is SPK_R_P (+) and pin 2 is SPK_R_N (−). Keep the differential speaker output on pin 2 isolated from ground. J2 is the left microphone and J9 is the right microphone.
+
+[HAT connector reference and wiring photo](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)

@@ -20,7 +20,7 @@ nmcli -f IN-USE,SSID,FREQ,SIGNAL device wifi list
 
 ## ToF and speaker connections
 
-[View the wiring photo and pin table](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo), or [open it in the assembly guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring). ToF connects to J5: green GND, yellow VIN (3.3 V), black SDA, red SCL. Speaker connects to J1: red SPK_R_P (+), black SPK_R_N (−); the black speaker output is not GND.
+On the component side with the 40-pin header holes at the top, read J5 from top to bottom: ④ SCL, ③ SDA, ② 3.3 V (ToF VIN), ① GND. Speaker pins on J1 are ① SPK_R_P (+) and ② SPK_R_N (−). Keep pin 2 isolated from ground. [HAT pinout and wiring photo](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Online assembly guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
 
 ## Battery power and HUB connection
 

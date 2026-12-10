@@ -5,8 +5,8 @@ from pathlib import Path
 STEPS = [
     {
         "slug": "01-tof-mount",
-        "zh": ("先固定 ToF 模块", "将 ToF 固定在鸭脸内侧的小板安装位，四根线从侧面引出，给摄像头和上层板卡留出空间。", "按本图朝向，模块焊孔自上而下：黄 VIN、绿 GND、红 SCL、黑 SDA。"),
-        "en": ("Mount the ToF module", "Fasten the ToF module to its mounting points inside the face panel. Route its four wires to the side, leaving room for the camera and the boards above it.", "In this photo, the module pads run top to bottom: yellow VIN, green GND, red SCL, black SDA."),
+        "zh": ("先固定 ToF 模块", "将 ToF 固定在鸭脸内侧的小板安装位，四根线从侧面引出，给摄像头和上层板卡留出空间。", "按这张模块实拍的朝向，四个接线焊孔自上而下是 VIN、GND、SCL、SDA。"),
+        "en": ("Mount the ToF module", "Fasten the ToF module to its mounting points inside the face panel. Route its four wires to the side, leaving room for the camera and the boards above it.", "In this module photo, the four pads used are VIN, GND, SCL and SDA from top to bottom."),
     },
     {
         "slug": "02-camera-ribbon",
@@ -20,8 +20,8 @@ STEPS = [
     },
     {
         "slug": "04-hat-wiring",
-        "zh": ("连接 HAT 的 ToF 与喇叭", "四芯 ToF 线束接 HAT J5，红黑喇叭线接 J1。J2、J9 为麦克风接口；外围接好后，再核对 HAT 与 ZERO 的配对朝向。", "按接口编号和信号名核对线序；ToF 与喇叭的完整针序见下方。"),
-        "en": ("Connect the ToF and speaker to the HAT", "Connect the four-wire ToF harness to HAT J5 and the red/black speaker lead to J1. J2 and J9 are microphone connectors. Check the mating orientation before joining the HAT and ZERO.", "Match connector numbers and signal names. The ToF and speaker pin tables are below."),
+        "zh": ("连接 HAT 的 ToF 与喇叭", "四芯 ToF 线束接 HAT J5，喇叭线接 J1。J2、J9 为麦克风接口；外围接好后，再核对 HAT 与 ZERO 的配对朝向。", "按接口编号和信号名核对线序；ToF 与喇叭的完整针序见下方。"),
+        "en": ("Connect the ToF and speaker to the HAT", "Connect the four-wire ToF harness to HAT J5 and the speaker lead to J1. J2 and J9 are microphone connectors. Check the mating orientation before joining the HAT and ZERO.", "Match connector numbers and signal names. The ToF and speaker pin tables are below."),
     },
     {
         "slug": "05-head-overview", "anchor": "hat-installation",
@@ -29,6 +29,41 @@ STEPS = [
         "en": ("Fit the head shell and secure the wiring", "Fit the stacked ZERO/HAT assembly and speaker into the head. Tuck spare cable into the side gaps and secure it as shown. Leave slack for the servos, mouth and opening the cover.", "Before closing: keep the ribbon clear of standoffs, wiring clear of moving parts, and plugs free of tension."),
     },
 ]
+
+
+HAT_PINOUT_IMAGE = "hat-reva-amp20-tof-pinout.webp"
+# Component side, 40-pin header at the top. Rows follow the photograph.
+J5_PINS = (
+    (4, "SCL", "SCL"),
+    (3, "SDA", "SDA"),
+    (2, "3.3 V", "VIN"),
+    (1, "GND", "GND"),
+)
+
+
+def render_hat_wiring():
+    image = "../assets/" + HAT_PINOUT_IMAGE
+    rows = "".join(
+        f'<tr><td>{pin}</td><td>{signal}</td><td>{pad}</td></tr>'
+        for pin, signal, pad in J5_PINS
+    )
+    return f'''<section id="hat-wiring" class="head-pinout-section" aria-labelledby="hat-wiring-title">
+<h3 id="hat-wiring-title" data-en="HAT connectors and ToF pinout">HAT 接口与 ToF 线序</h3>
+<p class="small" data-en="HAT Rev.A · AMP2.0. Look at the component side with the 40-pin header holes along the top. Read J5 from top to bottom, pins 4 to 1. Match the pin number and signal at both ends.">HAT Rev.A · AMP2.0。元件面朝上，40 针双排孔在上。J5 从上往下读 ④、③、②、①，接线时核对两端的针号与信号。</p>
+<div class="two-col hat-pinout-layout">
+<figure class="hat-pinout-figure">
+<a href="{image}" target="_blank" rel="noopener"><img src="{image}" width="1465" height="2048" alt="HAT Rev.A 接口位置和 J5 针号，元件面朝上，④ SCL、③ SDA、② 3.3 V、① GND" loading="lazy" decoding="async"></a>
+<figcaption class="small" data-en="Select the diagram to see it at full resolution.">点图查看高清原图</figcaption>
+</figure>
+<div>
+<h4 data-en="J5 · ToF (SH1.0, 4-pin)">J5 · ToF 测距（SH1.0 / 4P）</h4>
+<div class="table-wrap"><table aria-label="HAT J5 ToF"><thead><tr><th scope="col" data-en="J5 pin">J5 针号</th><th scope="col" data-en="HAT signal">HAT 信号</th><th scope="col" data-en="ToF pad">ToF 焊孔</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="small" data-en="J5 accepts the M4 face board or a separate ToF module. On the module shown in step 01, wire the four labeled pads and leave INT and LPn open.">J5 可接鸭脸集成板，也可接独立 ToF 模块。使用步骤 01 的独立模块时，按表中焊孔名接四根线，INT、LPn 留空。</p>
+<h4 data-en="J1 · Speaker (HP1.25, 2-pin)">J1 · 喇叭（HP1.25 / 2P）</h4>
+<p class="small" data-en="Pin 1 is SPK_R_P (+). Pin 2 is SPK_R_N (−), the differential speaker output. Keep pin 2 isolated from ground.">① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。</p>
+<p class="small" data-en="J2 is the left microphone and J9 is the right microphone. J13 is the fitted servo bus connector in the diagram. J14 is unpopulated.">J2 接左麦克风，J9 接右麦克风。图中舵机总线使用已装座的 J13，J14 为空焊位。</p>
+<a class="btn" href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线" data-en="Board pinouts and wiring photo ↗">板卡接口与接线实拍 ↗</a>
+</div></div></section>'''
 
 
 def render_gallery():
@@ -58,7 +93,7 @@ def render_gallery():
         '<p class="head-photos__intro">从鸭脸内侧开始，按 ToF → 摄像头 → ZERO → HAT → 整理线束的顺序完成。断电后装配，点击照片可放大查看。</p>'
         '<div class="head-photo-grid">' + ''.join(cards) + '</div>'
         '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/HEAD-ASSEMBLY.md">查看完整图文说明 ↗</a> · '
-        '<a href="#hat-wiring">核对 ToF 与喇叭针序 ↓</a></p></section>'
+        '<a href="#hat-wiring">查看 HAT 接口与 ToF 线序图 ↓</a></p></section>'
     )
 
 
@@ -123,7 +158,7 @@ def render_markdown(language):
         '',
         ('Follow the real assembly photos: ToF → IMX219 → ZERO 3W → HAT → cable routing. Assemble with power disconnected. Select the face-panel print for your IMX219 camera variant.' if english else '从鸭脸内侧开始，按 **ToF → IMX219 → ZERO 3W → HAT → 整理线束** 的顺序完成。断电后装配；鸭脸打印件需与实际 IMX219 摄像头版本对应。'),
         '',
-        ('[Open the web photo guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/assembly.html?part=head)' if english else '[在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/assembly.html?part=head)'),
+        ('[Open the web photo guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)' if english else '[在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)'),
         '',
     ]
     lines += ['[M4 face print files and plate layout](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)' if english else '[M4 补光鸭脸打印包与摆盘](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)', '']
@@ -134,10 +169,34 @@ def render_markdown(language):
         if number == 4:
             image += "?v=20261109-retouched"
         lines += [f'## {number:02d} · {title}', '', body, '', f'<a href="{image}"><img src="{image}" width="480" alt="{escape(title, quote=True)}" /></a>', '', detail, '']
+    image = 'assets/' + HAT_PINOUT_IMAGE
     if english:
-        lines += ['## ToF and speaker pinout', '', 'HAT J5 is the ToF connector (SH1.0 / 4P). The order of the module pads differs from the HAT pin numbering; match signals using this table.', '', '| HAT J5 pin | Wire in these photos | HAT signal | ToF module pad |', '| --- | --- | --- | --- |', '| 1 | Green | GND | GND |', '| 2 | Yellow | 3V3 (3.3 V) | VIN |', '| 3 | Black | SDA | SDA |', '| 4 | Red | SCL | SCL |', '', 'The speaker connects to HAT J1 (HP1.25 / 2P).', '', '| HAT J1 pin | Wire in these photos | Speaker signal |', '| --- | --- | --- |', '| 1 | Red | SPK_R_P (+) |', '| 2 | Black | SPK_R_N (−) |', '', '**The black speaker wire is the SPK_R_N differential output, not GND.** J2 and J9 are microphone connectors. Wire colors describe this harness; check pin numbers and signals when changing cables.', '', '[HAT connector reference](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)']
+        lines += [
+            '## ToF and speaker pinout', '',
+            'Look at the component side of the AMP2.0 HAT Rev.A with the 40-pin header holes at the top. The four J5 pins below run from top to bottom. Match the labels at both ends.', '',
+            f'<a href="{image}"><img src="{image}" width="480" alt="HAT connector locations and J5 ToF pinout, pins 4 to 1 from top to bottom" /></a>', '',
+            '| J5 pin | HAT signal | ToF module pad |', '| --- | --- | --- |',
+        ]
     else:
-        lines += ['## ToF 与喇叭针序', '', '**ToF 接 HAT J5（SH1.0 / 4P）**。模块焊孔顺序与 HAT 针序不同，按信号对应接线。', '', '| HAT J5 针号 | 本组照片线色 | HAT 信号 | ToF 模块焊孔 |', '| --- | --- | --- | --- |', '| 1 | 绿色 | GND | GND |', '| 2 | 黄色 | 3V3（3.3 V） | VIN |', '| 3 | 黑色 | SDA | SDA |', '| 4 | 红色 | SCL | SCL |', '', '**喇叭接 HAT J1（HP1.25 / 2P）。**', '', '| HAT J1 针号 | 本组照片线色 | 喇叭信号 |', '| --- | --- | --- |', '| 1 | 红色 | SPK_R_P（＋） |', '| 2 | 黑色 | SPK_R_N（−） |', '', '**喇叭黑线是 SPK_R_N 差分输出，不是 GND。** J2、J9 为麦克风接口。线色对应本组实拍，换线束时按针号和信号核对。', '', '[HAT 接口完整说明](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)']
+        lines += [
+            '## ToF 与喇叭针序', '',
+            'HAT Rev.A · AMP2.0。元件面朝上，40 针双排孔在上。下表按 J5 从上往下排列，按针号与两端的信号名接线。', '',
+            f'<a href="{image}"><img src="{image}" width="480" alt="HAT 接口位置与 ToF 线序，J5 从上往下为 ④ 到 ①" /></a>', '',
+            '| J5 针号 | HAT 信号 | ToF 模块焊孔 |', '| --- | --- | --- |',
+        ]
+    lines.extend(f'| {pin} | {signal} | {pad} |' for pin, signal, pad in J5_PINS)
+    if english:
+        lines += [
+            '', 'J5 (SH1.0 / 4P) accepts a separate ToF module or the M4 face board. Leave INT and LPn open on the separate module shown here.', '',
+            'The speaker connects to J1 (HP1.25 / 2P). Pin 1 is SPK_R_P (+) and pin 2 is SPK_R_N (−). Keep the differential speaker output on pin 2 isolated from ground. J2 is the left microphone and J9 is the right microphone.', '',
+            '[HAT connector reference and wiring photo](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)',
+        ]
+    else:
+        lines += [
+            '', 'J5（SH1.0 / 4P）可接独立 ToF 模块或鸭脸集成板。图示独立模块的 INT、LPn 留空。', '',
+            '喇叭接 J1（HP1.25 / 2P）。① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。J2 接左麦克风，J9 接右麦克风。', '',
+            '[HAT 接口与接线实拍](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)',
+        ]
     return '\n'.join(lines) + '\n'
 
 

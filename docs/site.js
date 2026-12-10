@@ -36,9 +36,6 @@
  if (pageNumber === '0') {
   const bilibili = document.querySelector('main > .actions a.demo-video-link');
   if (bilibili) addLink(bilibili.parentElement, 'build/face.html', 'M4 补光鸭脸专题', 'M4 face board and fill light', bilibili);
-  const printing = document.getElementById('printing');
-  const footer = document.querySelector('main > .site-footer');
-  if (printing && footer) footer.before(printing);
  } else if (document.getElementById('control') && document.getElementById('camera')) {
   const controls = document.querySelector('#control .demo-video-link')?.parentElement;
   addExploreClip(controls);

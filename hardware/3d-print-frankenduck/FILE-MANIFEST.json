@@ -1,206 +1,358 @@
 {
-  "publication_date": "2026-11-20",
+  "publication_date": "2026-12-11",
   "archive": {
-    "file": "Microduck-Print-FrankenDuck-20261120.rar",
-    "bytes": 16089169,
-    "sha256": "5c236a3de2a40b04a6b1c4a75a5d6d54947d765c509356d7ffa4ef76c788d1ae",
+    "file": "全新优化缝合怪鸭鸭3D打印.rar",
+    "bytes": 19391369,
+    "sha256": "49570f4c0ec5749b1b649e86f71f0e9693776a1ad56d4571b36e4473d252a75f",
     "uploaded_content_unchanged": true
   },
   "contents": {
-    "stl_files": 37,
+    "stl_files": 46,
     "project_3mf_files": 1,
-    "plates": 5
+    "plates": 10,
+    "placed_instances": 44
   },
   "files": [
     {
-      "path": "3D打印缝合怪版/stl模型/TPU部分/右脚底.stl",
-      "bytes": 794484,
-      "sha256": "a4f5c114aae7137d559cacfb71d77c981588850335de5a09a14f95a4192a218f"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/TPU部分/左脚底.stl",
-      "bytes": 789484,
-      "sha256": "db35f3b231c075fe1f9cb5449e7a698fb8ea97362daf8432be3e9700c2067574"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/TPU部分/滑轮.stl",
-      "bytes": 1360884,
-      "sha256": "2b1cf8c8a2947d7434d432afc5ddc21c5de9fd527247fe0672dd73995433187c"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/右胯侧摆.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/原版右壳.stl.stl",
       "bytes": 1048584,
-      "sha256": "02bc777ce76a31b3d5c415188f8268b989f4eca57bc440a2900825ac459dec38"
+      "sha256": "ea9c3afa87909049466ced89dda76c04f7d1b8e8fa943397033c2fde25db2568"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/右膝支撑.stl",
-      "bytes": 817384,
-      "sha256": "4c97774a0a386695d05b8ea083dbd684fea589109cea8e5567bc00f13104554d"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/头部旋转.stl",
-      "bytes": 384884,
-      "sha256": "ba061ded5424fe7b801c51c2d91cd7b249c33424230858a080c568a5bdab1421"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/左胯侧摆.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/原版左壳.stl.stl",
       "bytes": 1048584,
-      "sha256": "02bc777ce76a31b3d5c415188f8268b989f4eca57bc440a2900825ac459dec38"
+      "sha256": "a6c5fd15ddac3775147600230da045a4583e6d6c9546179314e642ca0d36aa01"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/左膝支撑.stl",
-      "bytes": 817384,
-      "sha256": "4c97774a0a386695d05b8ea083dbd684fea589109cea8e5567bc00f13104554d"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右胯侧摆.stl.stl",
+      "bytes": 1048584,
+      "sha256": "8efea81428d25547c58f0f5107d3946db17ebe147571d30eb3f02f7c267c21a2"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/颈部固定右.stl",
-      "bytes": 73484,
-      "sha256": "4a3524f66260c9ead2c19a7dc3f37d2bb4708e0f505c74c9203ae7de90b26fad"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右胯固定片.stl.stl",
+      "bytes": 121084,
+      "sha256": "9bed609d990324e88017ee17759dd1bb7351f755d1f399d24c7a7869df1e50fc"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/支撑部分/颈部固定左.stl",
-      "bytes": 73484,
-      "sha256": "251f3082cc1d24ade8205959fc008293abab20bd3ab6b6bf12a7ec9d11c02040"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右胯外壳.stl.stl",
+      "bytes": 1324684,
+      "sha256": "c7fc2e9c1e2db1a2d3c84acd8192c3d05e2717ca3dce631b2407c608b4147331"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/右脚.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右胯旋转.stl.stl",
+      "bytes": 717684,
+      "sha256": "30daec97ed003165c6d103e4d4525539657ca31008fc5e7fba0772c9388fc711"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右脚.stl.stl",
       "bytes": 253084,
-      "sha256": "a1c89e0cf991fc57fef02575cfd6c76d9071c0f1a54814176dc18541c705387b"
+      "sha256": "f4ce09a9c28bac142cd521499794ee1e0c7d43c033775a414a3b4e1e98cd429a"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/右脚掌.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右脚底.stl.stl",
+      "bytes": 794484,
+      "sha256": "aac2a062f3ee5c42668e2d8d02e25ac2a6c129d0efc995aa2c3c24a8cb2788a5"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右脚掌.stl.stl",
       "bytes": 995784,
-      "sha256": "95a70872de9e45248af064c4b1968bfa98dc62de204f1462b6f7774c6efc8724"
+      "sha256": "39593529425ef1f6aa3df2cdde20f6161458d1508640b46cdfc565bb9b05fa3f"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/嘴巴.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右腿固定片.stl.stl",
+      "bytes": 180084,
+      "sha256": "e24ff77213ad9f35125cd4fc7ef13cc855c8d19d3f8ce6f28e1e9199ff8eadd0"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右膝支撑.stl.stl",
+      "bytes": 817384,
+      "sha256": "8316b4fa3141a5a9b6f2f9de75fa1155c336e0da1cc62ba4fd50ef52cdaae0a7"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/嘴巴.stl.stl",
       "bytes": 495984,
-      "sha256": "65c300349113d3c6cd4a2cc587f76f7228115565a854492e42358ba8df71796a"
+      "sha256": "4958c4ac7fdc727c869dda55d89d8496a978f5afcf1e5a00fcfebf14e54875b2"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/头部集成板.stl",
-      "bytes": 1269584,
-      "sha256": "405b69524aedd4ea6202d8f76647bfbe48a23a292dcdf3daf53a028b57fc8ca4"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/圆形开关按键帽.stl.stl",
+      "bytes": 52684,
+      "sha256": "64c360d38525d13d27d5a5d4998d327e93b66fe747134a6e7677585f3a5bf853"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/左脚.stl",
-      "bytes": 253184,
-      "sha256": "e10497f367caec0cb5e69897b597e941e3044a2e2dc256d38dee5747fb35b6bd"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/头盖上壳.stl.stl",
+      "bytes": 4446684,
+      "sha256": "1b218c842ebda52c7513e7706ef5dc6414ba83c42e37720a81d84a080a0588bb"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/左脚掌.stl",
-      "bytes": 996184,
-      "sha256": "8c097d59369d5b4e836acf77b7bf1eb99c6a6e519627e9512a7c8fde9dd0fa25"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/头盖下壳.stl.stl",
+      "bytes": 1527884,
+      "sha256": "eeff447652bca2aef37bf63aeb6b4774db82be4fd4b203cf2d7adc0d77ab8dc9"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/滑轮支架右.stl",
-      "bytes": 5977863,
-      "sha256": "e9f162738a0a013616815ff07bff7d6df1618a115f34de7410201a28def7093c"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/滑轮支架左.stl",
-      "bytes": 5977863,
-      "sha256": "e9f162738a0a013616815ff07bff7d6df1618a115f34de7410201a28def7093c"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/橙色部分/眼睛.stl",
-      "bytes": 109284,
-      "sha256": "e390422b25ee0a7f504d48e0c6d79d0cf5ce45e2b92f8da51e0acacaa1a12675"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/右壳.stl",
-      "bytes": 1048584,
-      "sha256": "af2655c07de663925e950207dd17c43b2c933521d6ec831e6cec13c013b88a32"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/右胯外壳.stl",
-      "bytes": 6703545,
-      "sha256": "a33db72acb437a6e9a18ad6610bbf471f3e017efce9daea816b7af160a397d43"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/头盖.stl",
-      "bytes": 1270184,
-      "sha256": "9911301b9effb00a320a10afc6d13aaa557c6fe1dd2e1cd6036532a27b0ef390"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/左壳.stl",
-      "bytes": 1048584,
-      "sha256": "037504bdc1ec6708f75a215003c8a61c0425e49d1c66ff70a9d17425fd52fca2"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/左胯外盖.stl",
-      "bytes": 6803871,
-      "sha256": "3db31237e92fcfb0bd2ea561d5d35c24d374198de9766d1464d58cf0cbe9b3f7"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/电池仓_加厚卡扣_HUB优化_IMU定位_香蕉板优化.stl",
-      "bytes": 4653521,
-      "sha256": "22f283612cef5429e6eabc6d5de6468cbaaa59038ecb8b5bbd988a6742c09e80"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/电池仓_卡扣加厚.stl",
-      "bytes": 2621762,
-      "sha256": "66a40d4622763dc770de49834f70ad632034d927cb5f1fb03f815c78ad9d294e"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/鸭脸_仓库IMX219.stl",
-      "bytes": 570684,
-      "sha256": "64598c10c0db8cd6d41748060593e9231df46ad47cd220c7538182750c05352f"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/躯体部分/鸭脸_瑞莎IMX219.stl",
-      "bytes": 562984,
-      "sha256": "3bc5290384035f8b06336a8f7b87a85f248b4ed856c1e5e0ddd777250b8e424b"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/右胯固定片.stl",
-      "bytes": 121084,
-      "sha256": "2b30cbdb110c5cca7092a9b2658c9e899e294bf2df71635828858e1d1a20abfe"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/右胯旋转.stl",
-      "bytes": 717684,
-      "sha256": "fdd013d1660d8a0b47bc553e85c8f925ac0e642821e51d76f7bea038bc354bbd"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/右腿固定片.stl",
-      "bytes": 180084,
-      "sha256": "41a4f826b5badfb75a1c0a6d26527c49761de88597d67c25ad731df2cdab7995"
-    },
-    {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/头部侧倾.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/头部侧倾.stl.stl",
       "bytes": 922084,
-      "sha256": "18574ebd43dfe30940af2989f84b8d6791612ba0fc25d700bdedee2df827ed1b"
+      "sha256": "baaeeaa0f6e1e4660b6c8b9a72d4036feec4bae7f474fba5f125e42ac56bb2c8"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/头部集成盖.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/头部旋转.stl.stl",
+      "bytes": 384884,
+      "sha256": "2a8b00521715b33f5dd1dbc214c4677125d365d0d1c7458f3ef0df8c09e4e10a"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/头部集成盖.stl.stl",
       "bytes": 180884,
-      "sha256": "5a741ee0dc71b349b8d6def4bffb826c4b9304c47cf0f00ffd1a3140b9205220"
+      "sha256": "385dae79c7d449f81f35c993c0fa8bdf5bd3abb76f2ce02c2b1d68fbb3b1abe4"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/左胯固定片.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左胯侧摆.stl.stl",
+      "bytes": 1048584,
+      "sha256": "07221de5789b8cd5ad723f00802924010d72c9657d51e54dabc7643a6c22276d"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左胯固定片.stl.stl",
       "bytes": 121084,
-      "sha256": "2b30cbdb110c5cca7092a9b2658c9e899e294bf2df71635828858e1d1a20abfe"
+      "sha256": "a083b5e81cc04d4fdebe84a85dda84f2f85bfe96feaaa9c66deb66843118b837"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/左胯旋转.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左胯外盖.stl.stl",
+      "bytes": 1349084,
+      "sha256": "bda5ef536c2acbc0ca797bac4efa8b5a4243842628e8f625713bd2093128b53d"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左胯旋转.stl.stl",
       "bytes": 717684,
-      "sha256": "fdd013d1660d8a0b47bc553e85c8f925ac0e642821e51d76f7bea038bc354bbd"
+      "sha256": "e83dcd1ba895a7e32372d59dfeff80a6cab3776be2aaf2b381048d93748117b0"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/左腿固定片.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左脚.stl.stl",
+      "bytes": 253184,
+      "sha256": "551b5d4aeb30b615d93358f7a8c039311f8a134204f32360b68c2aacc7496f91"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左脚底.stl.stl",
+      "bytes": 789484,
+      "sha256": "898bd402fb63ee36b4c3cb74b846cb0a9cce5ebbce5dae0a5d73bc98b06b738c"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左脚掌.stl.stl",
+      "bytes": 996184,
+      "sha256": "66aa0858c0b72897e75e8e84d00363dd38af09fad81c8e637cc7d00e5157e0ea"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左腿固定片.stl.stl",
       "bytes": 180084,
-      "sha256": "41a4f826b5badfb75a1c0a6d26527c49761de88597d67c25ad731df2cdab7995"
+      "sha256": "eb7f53d26865adb52506923bf3a1b06199c5b9cfc749d6e4e0b56b4d6e6c1711"
     },
     {
-      "path": "3D打印缝合怪版/stl模型/黑色部分/躯干台.stl",
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左膝支撑.stl.stl",
+      "bytes": 817384,
+      "sha256": "d00efa3d35f62c3c40279630a85f5611c989e5dccb05db5ac4736a18072937e1"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左躯干壳_方形开关.stl.stl",
+      "bytes": 1068284,
+      "sha256": "ab8bb6ebe3e442e6577258a562565e2cf4cf52a8426f879eefc132ea7db9418c"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左躯干壳圆形开关.stl.stl",
+      "bytes": 1118684,
+      "sha256": "de16c73a475072baf16e9b693e717627ae322e55971e59f32e3b8c66506f85f1"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/带灯鸭脸.stl.stl",
+      "bytes": 877184,
+      "sha256": "0012d7be0982f05d1a58996766ce7eea659a009b457a4be3f0f8ae476d5f6bfc"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/新眼睛.stl.stl",
+      "bytes": 127284,
+      "sha256": "a8dd442d3df038ad815691bca07a4ee2c15d2184b20c457c1612379642b369b3"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/方形开关按键帽.stl.stl",
+      "bytes": 2284,
+      "sha256": "95bbc1d0f46f5e176462ca936682e83ba041d99303c01c964b238c2338c64497"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮.stl(1).stl",
+      "bytes": 1360884,
+      "sha256": "baaf357acfc26733fd4d2e07a2a67629a4e53f01a37d54e70211ce036c0ea65d"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮.stl(2).stl",
+      "bytes": 1360884,
+      "sha256": "9d0841c935e47ad3435216e36606352bc60f2bb5cfa9ffc7826d51cf73b6bd0e"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮.stl(3).stl",
+      "bytes": 1360884,
+      "sha256": "d53bfaa55083f7b636946c5730fa17ffa768e8f4015a52e87b1ce5ba494bbaf7"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮.stl.stl",
+      "bytes": 1360884,
+      "sha256": "51308ff2f886d7b27f30ca4db333a9297f22d8fb4fd159c0c8b486209a97ef5d"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮支架右.stl.stl",
+      "bytes": 1063084,
+      "sha256": "627b658367846e4cf14c7a149b6cd2f5952347514e009721ffc33f35b823fff3"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮支架左.stl.stl",
+      "bytes": 1063084,
+      "sha256": "1c04838f9488bb536299bdaa18a163f45ec6d57c5abb18d1a5308a3b90b09b4b"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/灯镜座.stl.stl",
+      "bytes": 609084,
+      "sha256": "f2d0a36aa477d1061200b8c44b832457b1c3c0da59ee4d0fb29c1787547869db"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/电池仓.stl.stl",
+      "bytes": 959484,
+      "sha256": "9c3e81644c9b2d11631b60dcf39dcaf4259e9ea95cf4c727f5ed25a66aa2b0b8"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/躯干台.stl.stl",
       "bytes": 184984,
-      "sha256": "fabfecefb73fbdc027e0fc8fc482a3857b86682a8dac0ca2ed88ae3011c01659"
+      "sha256": "2c63e80c7decee8e49ed1025e6c765c3fb17f11e7f48a2d979bb636eac5d5d9a"
     },
     {
-      "path": "3D打印缝合怪版/缝合怪摆盘.3mf",
-      "bytes": 6857025,
-      "sha256": "bda26dc82363796e9ffd08f1b058b68811ebaef0c6acf30919270779cead0459"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/铝合金嵌入式鸭腿.stl.stl",
+      "bytes": 894884,
+      "sha256": "d45cb5aa4690bb4e65b1827eec52c79de7a841858b1001c0375d3a40d4139ed9"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/铝合金嵌入式鸭腿1.stl.stl",
+      "bytes": 894884,
+      "sha256": "9a3bdab73bdbe7190543338303f3cfc6fa3e4d91cc95b70c9af4327c6df98640"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/颈部固定右.stl.stl",
+      "bytes": 73484,
+      "sha256": "38859481abd13ad2aabb31be1c8361696c64f46b8b331922c1f56ecedee2545f"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/颈部固定左.stl.stl",
+      "bytes": 73484,
+      "sha256": "34daf07a89544dc32ed3c3c4d81c8aa476456e2276dde15b93440de6a60c1937"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/鸭脸_仓库IMX219.stl",
+      "bytes": 635784,
+      "sha256": "eae77da5453eb9ac7dc8a972263fcea2a19b08cc2218bcfef4c07930f735b2ff"
+    },
+    {
+      "path": "全新优化缝合怪鸭鸭3D打印/全新优化版缝合怪摆盘.3mf",
+      "bytes": 8298307,
+      "sha256": "eea24a0613fc4d2cc418f9762b52807efe8e12c150368dad344f03908ad0778a"
+    }
+  ],
+  "plate_layout": [
+    {
+      "plate": 1,
+      "project_label": "这一盘通用，不要修改打印方向",
+      "objects": [
+        "头盖下壳.stl",
+        "嘴巴.stl",
+        "左脚掌.stl",
+        "右脚掌.stl",
+        "左脚.stl",
+        "右脚.stl",
+        "新眼睛.stl"
+      ]
+    },
+    {
+      "plate": 2,
+      "project_label": "这一盘是有LED鸭脸",
+      "objects": [
+        "带灯鸭脸.stl",
+        "灯镜座.stl"
+      ]
+    },
+    {
+      "plate": 3,
+      "project_label": "这一盘是无LED鸭脸",
+      "objects": [
+        "鸭脸_仓库IMX219.stl"
+      ]
+    },
+    {
+      "plate": 4,
+      "project_label": "这一盘是不用拆舵机就可以替换的轮滑鞋",
+      "objects": [
+        "滑轮支架右.stl",
+        "滑轮支架左.stl"
+      ]
+    },
+    {
+      "plate": 5,
+      "project_label": "这一盘用黑色不要改打印方向和厚度",
+      "objects": [
+        "左胯旋转.stl",
+        "右胯旋转.stl",
+        "右胯固定片.stl",
+        "左胯固定片.stl"
+      ]
+    },
+    {
+      "plate": 6,
+      "project_label": "这一盘建议购买1mm厚铝合金金属件",
+      "objects": [
+        "躯干台.stl",
+        "右腿固定片.stl",
+        "左腿固定片.stl"
+      ]
+    },
+    {
+      "plate": 7,
+      "project_label": "这一盘是方形有自锁开关左躯壳",
+      "objects": [
+        "左躯干壳_方形开关.stl",
+        "方形开关按键帽.stl"
+      ]
+    },
+    {
+      "plate": 8,
+      "project_label": "这一盘通用，不要修改打印方向",
+      "objects": [
+        "头盖上壳.stl",
+        "头部集成盖.stl",
+        "电池仓.stl",
+        "原版左壳.stl",
+        "原版右壳.stl",
+        "左胯外盖.stl",
+        "右胯外壳.stl",
+        "头部侧倾.stl",
+        "右膝支撑.stl",
+        "左膝支撑.stl",
+        "颈部固定右.stl",
+        "颈部固定左.stl",
+        "右胯侧摆.stl",
+        "左胯侧摆.stl",
+        "头部旋转.stl"
+      ]
+    },
+    {
+      "plate": 9,
+      "project_label": "这一盘是必须要使用90A—TPU打印防滑",
+      "objects": [
+        "右脚底.stl",
+        "左脚底.stl",
+        "滑轮.stl",
+        "滑轮.stl",
+        "滑轮.stl",
+        "滑轮.stl"
+      ]
+    },
+    {
+      "plate": 10,
+      "project_label": "这一盘是圆形有自锁开关左去壳",
+      "objects": [
+        "左躯干壳圆形开关.stl",
+        "圆形开关按键帽.stl"
+      ]
     }
   ]
 }

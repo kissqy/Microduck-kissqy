@@ -15,7 +15,7 @@ The [shopping guide and cost breakdown](../DUCK-SHOPPING-LIST.en.md) separate bo
 
 ## Where are the replica STL files and 3MF plates?
 
-The [FrankenDuck printing page](../hardware/3d-print-frankenduck/README.en.md) provides STLs, a five-plate 3MF project, previews and checksums. Adapt slicing to your printer and materials, and check the battery-holder and IMU mounting scope.
+The [FrankenDuck printing guide](../hardware/3d-print-frankenduck/README.en.md) provides the single archive with 46 STLs, a ten-plate 3MF, previews and checksums. It includes both the M4 LED and standard IMX219 faces.
 
 ## What do I download for the HD1910 build?
 
@@ -83,7 +83,7 @@ The repository provides only the AMP2.0-bus HAT / IMU and all-AMP2.0 HUB V3 proj
 
 ## Must I remove servos to swap feet and rollers?
 
-The current [FrankenDuck kit](../hardware/3d-print-frankenduck/README.en.md) includes a foot structure that accepts rollers without servo removal. Bearings are 623ZZ, 3 × 10 × 4 mm. Use the matching parts and material profiles. Both battery-holder IMU mounts fit this repository's IMU.
+The current [FrankenDuck kit](../hardware/3d-print-frankenduck/README.en.md) includes a foot structure that accepts rollers without servo removal. Bearings are 623ZZ, 3 × 10 × 4 mm. Use the matching parts and material profiles. Plate 4 holds the brackets. Plate 9 contains the 90A TPU wheels and soles.
 
 ## Does training need ZERO? Does simulation prove real-robot performance?
 

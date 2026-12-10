@@ -478,33 +478,29 @@
   ],
   "printingEdition": {
     "id": "printing",
-    "name": "缝合怪版整套打印件",
+    "name": "全新缝合怪整套打印件",
     "url": "https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg",
     "features": [
       {
-        "title": "打印方向优化",
-        "description": "优化打印方向，兼顾装配间隙、轴承承重与结构强度。"
+        "title": "鸭脸与头盖",
+        "description": "带灯 M4 和普通 IMX219 分盘，灯镜座独立打印，上下头壳改进通风与尾部加强。",
+        "titleEn": "Face and head",
+        "descriptionEn": "Separate M4 and IMX219 plates, a removable lens holder, revised vents and rear reinforcement."
       },
       {
-        "title": "电池仓优化",
-        "description": "电池仓扣板加厚。作者实测上百次电池拆装，卡扣未断；鸭子频繁摔倒仍保持供电。"
+        "title": "躯干与开关",
+        "description": "通用电池仓搭配原版、方形或圆形开关左壳。开关款的左壳和键帽在同一盘。",
+        "titleEn": "Body and switch",
+        "descriptionEn": "The battery holder fits the standard body layout. Square and round switch shells each share a plate with their cap."
       },
       {
-        "title": "IMU 安装优化",
-        "description": "配套作者的 IMU 安装方案，标定可参考作者数据，再完成本机标定。"
-      },
-      {
-        "title": "滑轮快换",
-        "description": "无需拆装舵机即可替换滑轮套件，换装更方便。"
-      },
-      {
-        "title": "头部散热优化",
-        "description": "头部增加散热孔，改善内部散热。"
-      },
-      {
-        "title": "装配细节优化",
-        "description": "优化胯部旋转组件与腿部安装结构，配套飞特全套适配；改进易断螺丝孔和大小摄像头安装螺丝柱。"
+        "title": "腿部与脚掌",
+        "description": "普通膝支撑和合金嵌腿均在包内。免拆舵机换滑轮鞋，防滑脚底和滑轮用 90A TPU。",
+        "titleEn": "Legs and feet",
+        "descriptionEn": "Choose standard or aluminium-inlay knees. Swap roller shoes with the servos in place. Use 90A TPU for soles and wheels."
       }
-    ]
+    ],
+    "archiveUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar",
+    "guideUrl": "https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck"
   }
 }

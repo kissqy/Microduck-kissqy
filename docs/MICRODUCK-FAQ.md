@@ -15,7 +15,7 @@
 
 ## Microduck 复刻的 3D 打印 STL 和摆盘在哪里？
 
-[缝合怪打印件页](../hardware/3d-print-frankenduck/README.md)提供全套 STL、5 盘 3MF、预览和校验值。按自己的打印机与材料调整切片设置，电池仓和 IMU 安装位的适配范围见该页。
+[缝合怪打印指南](../hardware/3d-print-frankenduck/README.md)提供统一下载、优化说明、切片图和校验值。整包有 46 个 STL 和十盘 3MF，含 M4 带灯和普通 IMX219 两种鸭脸。
 
 ## Microduck 飞特 HD1910 版需要下载什么？
 
@@ -83,7 +83,7 @@ SSH 超时本身不能证明一定是无线干扰；仍需结合 ZERO 是否重�
 
 ## 换脚掌和滑轮一定要拆舵机吗？
 
-当前[缝合怪打印件](../hardware/3d-print-frankenduck/README.md)包含方便换装的脚部结构，支持装滑轮时不拆舵机；滚轮轴承为 623ZZ，尺寸 3 × 10 × 4 mm。使用配套零件并核对摆盘材料，两种电池仓的 IMU 位适配本仓库 IMU。
+当前[缝合怪打印件](../hardware/3d-print-frankenduck/README.md)包含方便换装的脚部结构，支持装滑轮时不拆舵机；滚轮轴承为 623ZZ，尺寸 3 × 10 × 4 mm。第 4 盘是硬质支架，第 9 盘脚底和滑轮使用 90A TPU。
 
 ## 训练需要连着 ZERO 吗？仿真成功就能上实机吗？
 

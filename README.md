@@ -75,13 +75,11 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 </tr>
 </table>
 
-### 🖨️ 鸭子全套打印件 · 缝合怪版
+### 🖨️ 鸭子全套打印件 · 全新优化缝合怪版
 
-整合社区优化与作者实机改进，提供**飞特 HD1910 适配的全套结构模型和参考摆盘**。支持普通脚掌与滑轮玩法，方便从打印、装配一路做到实机运行。
+飞特 HD1910 全套结构件现在合在一份打印包内。带灯 M4 鸭脸、适配 M2 螺丝和新鸭眼的 IMX219 鸭脸、圆形或方形开关左壳、合金嵌腿和滑轮鞋都在里面。内含 46 个 STL 和十盘 Bambu Studio 工程。
 
-[MakerWorld 模型与打印配置 →](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553) · [查看打印文件、摆盘预览与装配说明 →](hardware/3d-print-frankenduck/)
-
-[打印件文字说明](hardware/3d-print-frankenduck/README.md)
+[下载全新缝合怪打印包](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [看优化说明、十盘选件与切片图](hardware/3d-print-frankenduck/README.md)
 
 ## 实机视频与照片
 
@@ -279,5 +277,3 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
     </td>
   </tr>
 </table>
-
-**M4 补光鸭脸打印包** · [MakerWorld 鸭脸打印配置](https://makerworld.com.cn/zh/models/3415902-ledya-lian-ji-cheng-tou-gai-da-yin-mo-xing#profileId-4046694) · [下载 4 个 STL＋双盘 3MF](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)

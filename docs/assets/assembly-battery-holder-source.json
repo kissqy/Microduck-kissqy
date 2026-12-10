@@ -19,7 +19,7 @@
     ]
   ],
   "licenseAndCredits": "https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck#来源与整理",
-  "historicalSourceArchive": "https://github.com/kissqy/Microduck-kissqy/raw/5353b018257dbe0a6caa37991d65592bffdcb5f0/hardware/3d-print-frankenduck/Microduck-Print-FrankenDuck-20261015.rar",
-  "currentPrintPackage": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/Microduck-Print-FrankenDuck-20261120.rar",
-  "note": "3D viewer asset retains its original source geometry; download the current package for printing."
+  "currentPrintPackage": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar",
+  "note": "3D viewer asset retains its original source geometry; download the current package for printing.",
+  "historicalSourceCommit": "5353b018257dbe0a6caa37991d65592bffdcb5f0"
 }

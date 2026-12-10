@@ -18,12 +18,6 @@
    nav.setAttribute('aria-label', '主导航');
    buildLink.after(makeFaceLink('', '05 鸭脸集成板', '05 Face board'));
   }
-  const fullPack = document.querySelector('.actions a[href$="Microduck-Print-FrankenDuck-20261120.rar"]');
-  if (fullPack && !fullPack.parentElement.querySelector('a[href$="face.html#print"]')) {
-   const printLink = makeFaceLink('#print', 'M4 补光鸭脸打印包与摆盘', 'M4 face print files and plate layout');
-   printLink.className = 'btn';
-   fullPack.after(printLink);
-  }
  }
  const pageNumber = document.body.dataset.sitePage;
  const homeLink = pageNumber === '0' ? './' : '../';
@@ -43,8 +37,6 @@
   const bilibili = document.querySelector('main > .actions a.demo-video-link');
   if (bilibili) addLink(bilibili.parentElement, 'build/face.html', 'M4 补光鸭脸专题', 'M4 face board and fill light', bilibili);
   const printing = document.getElementById('printing');
-  const facePrint = printing?.querySelector('a[href$="face.html#print"]');
-  if (facePrint) addLink(facePrint.parentElement, 'https://makerworld.com.cn/zh/models/3415902-ledya-lian-ji-cheng-tou-gai-da-yin-mo-xing#profileId-4046694', 'MakerWorld 鸭脸打印配置 ↗', 'M4 face print profile on MakerWorld ↗', facePrint);
   const footer = document.querySelector('main > .site-footer');
   if (printing && footer) footer.before(printing);
  } else if (document.getElementById('control') && document.getElementById('camera')) {
@@ -69,7 +61,7 @@
   'Use the 3D viewer first. Number unknown servos one at a time, centre them before attaching the frame, then assemble the legs, body and head. Both external-supply and battery wiring photos are included for numbering and hardware tests. Left and right refer to the robot itself.',
   'Download the latest released console, flash the R3 image if needed, join the setup hotspot, set Wi-Fi and your radxa system password, then connect over SSH. Check each servo and the IMU before HOME and walking. Gamepad pairing, phone access, AI, camera, updates and troubleshooting follow on this page.',
   'Real training uses the local training studio with a compatible NVIDIA GPU and Linux or WSL2. Prepare the environment, select a course, inspect metrics and logs, evaluate in simulation, then export and validate on the robot. The embedded preview uses simulated data only.',
-  'Download the M4 face print files and plate layout, check the fill light, ToF window and head shell parts, and follow the installation guide.'
+  'Choose the four M4 head parts from plates 1, 2 and 8 in the complete print set, then follow the board installation and wiring guide.'
  ];
  const labels={'成品板':'Assembled boards','电子与供电':'Electronics and power','轴承':'Bearings','螺丝与紧固件':'Screws and fasteners','线材与连接件':'Wires and connectors','整机零件一览':'Parts overview','手工焊':'Hand soldering','完成标准':'Completion check','实体手柄配对':'Physical gamepad pairing','关节标定：一颗一颗核对':'Calibrate each joint','IMU 与 3D 姿态核对':'Verify the IMU and 3D pose','HOME、保持与行走':'HOME, standing and walking','常用手柄按键':'Gamepad controls','升级固件与结束使用':'Firmware updates and shutdown','遇到问题，从现象找入口':'Troubleshooting','打开鸭子的头部视野':'Open the camera view','先读懂这几个区域':'Understand the console','把查到的 IP 填进中控':'Connect over SSH','下载并刷入配套系统镜像':'Flash the R3 system image','鸭子全套打印件 · 缝合怪版':'Complete FrankenDuck printing pack'};
  document.querySelectorAll('h2,h3,a.self-solder-link').forEach(el=>{const en=labels[el.textContent.trim()];if(en&&!el.children.length&&!el.dataset.en)el.dataset.en=en;});

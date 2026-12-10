@@ -35,11 +35,7 @@
 
 **自己焊制、换芯片或维护升级时再看 [IMU FT6 下载与烧录指南](IMU-FIRMWARE.md)。作者提供的成品 IMU 已烧录 FT6，无需为首次装机重复烧录。** STM32 IMU 固件与 ZERO 的 control.43 服务分别安装。
 
-🖨️ 鸭子本体的 [全套打印件与摆盘 · 缝合怪版](3d-print-frankenduck/) 已单独发布，含两种电池仓和不用拆舵机即可装滑轮的脚部套件。
-
-[M4 补光鸭脸打印包与摆盘](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)
-
-**[MakerWorld 模型与打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
+带灯和普通鸭脸、自锁开关左壳、电池仓、腿部和快换滑轮鞋共用一份打印包。[全新缝合怪打印包与十盘选件](3d-print-frankenduck/)。
 
 **仓库只保留最新 AMP2.0 工程。** [当前接口、针序与用料说明](AMP2.0-VERSION.md)。
 

@@ -74,13 +74,11 @@ R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 i
 </tr>
 </table>
 
-### 🖨️ Complete printing set · FrankenDuck
+### 🖨️ Complete optimized FrankenDuck print set
 
-Community improvements and the author's real-robot modifications are collected into a **complete set of structural models and reference plate layouts**. Explore standard feet and roller setups, from printing and assembly to a working robot.
+One download for the HD1910 build, including the M4 LED face, the IMX219 face with M2 mounting and updated eyes, switch shells, aluminium-inlay knees and roller shoes. The Bambu Studio project contains 10 plates and the archive includes 46 STLs.
 
-[MakerWorld model and print profile →](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553) · [Printing files, plate previews and assembly notes →](hardware/3d-print-frankenduck/README.en.md)
-
-[STL / 3MF file directory](hardware/3d-print-frankenduck/)
+[Download the complete RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [Improvements, plate selection and slicing previews](hardware/3d-print-frankenduck/README.en.md)
 
 ## Real-robot videos and photos
 
@@ -276,5 +274,3 @@ This is the author's personal replica and development project based on official 
     </td>
   </tr>
 </table>
-
-**M4 face upgrade:** [M4 face print profile on MakerWorld](https://makerworld.com.cn/zh/models/3415902-ledya-lian-ji-cheng-tou-gai-da-yin-mo-xing#profileId-4046694) · [Download the M4 face print pack (RAR)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v360/LED_DUCK_FACE._3D_Print.rar) · [Plate layout and printing notes](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)

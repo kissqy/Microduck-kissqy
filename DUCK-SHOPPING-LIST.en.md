@@ -35,11 +35,7 @@ Check the servos, boards, printed parts, cables and accessories before assembly.
 | 3D printer allowance | +¥3500 | +¥3500 |
 | **Total including a printer** | **¥6531.53** | **¥7207.75–7447.75** |
 
-Printing-service costs are additional, based on an actual quote. No printer purchase is needed. [Edition features and printing instructions](hardware/3d-print-frankenduck/README.en.md).
-
-[M4 face print files and plate layout](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)
-
-**[MakerWorld model and print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-feng-he-guai-ban#profileId-3849553)**
+Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and ten plate previews](hardware/3d-print-frankenduck/README.en.md).
 
 - **The base table excludes printed parts or filament; printing costs are additional, based on an actual quote or filament budget. Robot-assembly labor, a computer, additional cables, new-order shipping and losses are extra.** The body includes 15 HD1910 servos at ¥123 each; the microSD card and card reader are priced and included.
 - HAT, IMU and HUB are listed separately in the board purchasing table below. The HUB includes the main-power buffer capacitor; no separate capacitor purchase is needed.

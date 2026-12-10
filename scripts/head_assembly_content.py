@@ -144,7 +144,7 @@ def render_face_m4_gallery():
         '<p class="head-photos__intro" '
         'data-en="For the M4 face board and matching face panel. Disconnect power before assembly. Tap any photo to enlarge it.">'
         '适用于 M4 鸭脸集成板和配套鸭脸面板。先断电再装配，点开实拍可放大看接口与走线。</p>'
-        '<p class="head-photos__more"><a href="face.html#print" data-en="Print the matching M4 face and head shells →">打印配套 M4 鸭脸与上下头壳 →</a></p>'
+        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck" data-en="Choose M4 head parts on plates 1, 2 and 8 →">在整包第 1、2、8 盘选 M4 头部件 →</a></p>'
         '<div class="head-photo-grid">' + ''.join(cards) + '</div></section>'
     )
 
@@ -161,7 +161,7 @@ def render_markdown(language):
         ('[Open the web photo guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)' if english else '[在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)'),
         '',
     ]
-    lines += ['[M4 face print files and plate layout](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#print)' if english else '[M4 补光鸭脸打印包与摆盘](https://kissqy.github.io/Microduck-kissqy/build/face.html#print)', '']
+    lines += ['[M4 head parts in the complete print set · plates 1, 2 and 8](../hardware/3d-print-frankenduck/README.en.md)' if english else '[全套打印包内选 M4 头部件 · 第 1、2、8 盘](../hardware/3d-print-frankenduck/README.md)', '']
     lines += ['[Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)' if english else '[含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)', '']
     for number, step in enumerate(STEPS, 1):
         title, body, detail = step[language]

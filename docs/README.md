@@ -9,7 +9,7 @@
 | 02 · 我要怎么装 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) |
 | 03 · 我要让鸭子走起来 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/start.html) |
 | 04 · 我要训练新动作 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
-| 05 · M4 补光鸭脸 | [M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html) · [查看摆盘与打印说明](https://kissqy.github.io/Microduck-kissqy/build/face.html#print) |
+| 05 · M4 补光鸭脸 | [M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html) · [整包选取 M4 打印件](../hardware/3d-print-frankenduck/README.md) |
 
 [最新版中控 / Latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
 

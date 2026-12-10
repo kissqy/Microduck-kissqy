@@ -2,7 +2,7 @@
 
 # FrankenDuck · Complete optimized print set
 
-**[Download the complete RAR (18.49 MiB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar)** · [File list](FILES.md) · [SHA-256](SHA256SUMS)
+**[Download the complete RAR (18.49 MiB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar)** · [MakerWorld print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [File list](FILES.md) · [SHA-256](SHA256SUMS)
 
 The archive contains **46 STL files and one ten-plate 3MF project**. Open `全新优化版缝合怪摆盘.3mf` in Bambu Studio to keep the supplied orientations. Individual parts are in `STL文件/`. Select the variants that fit your hardware.
 

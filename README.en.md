@@ -78,7 +78,7 @@ R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 i
 
 One download for the HD1910 build, including the M4 LED face, the IMX219 face with M2 mounting and updated eyes, switch shells, aluminium-inlay knees and roller shoes. The Bambu Studio project contains 10 plates and the archive includes 46 STLs.
 
-[Download the complete RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [Improvements, plate selection and slicing previews](hardware/3d-print-frankenduck/README.en.md)
+[Download the complete RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [MakerWorld print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Improvements, plate selection and slicing previews](hardware/3d-print-frankenduck/README.en.md)
 
 ## Real-robot videos and photos
 

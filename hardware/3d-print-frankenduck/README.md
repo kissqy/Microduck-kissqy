@@ -2,7 +2,7 @@
 
 # 鸭子全套打印件 · 全新优化缝合怪版
 
-**[下载完整打印包（RAR，18.49 MiB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar)** · [文件清单](FILES.md) · [SHA-256 校验](SHA256SUMS)
+**[下载完整打印包（RAR，18.49 MiB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar)** · [MakerWorld 打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [文件清单](FILES.md) · [SHA-256 校验](SHA256SUMS)
 
 压缩包内含 **46 个 STL 和 1 个十盘 3MF 工程**。在 Bambu Studio 中打开 `全新优化版缝合怪摆盘.3mf` 可保留各零件的原摆放方向。单件模型在 `STL文件/` 里，按下面的配置选择需要打印的零件。
 

@@ -20,8 +20,9 @@ STEPS = [
     },
     {
         "slug": "banana-battery-front-white", "anchor": "banana-installation", "group": "body", "image": "../assets/boards/banana-battery-front-white.jpg",
-        "zh": ("插入香蕉取电板，核对电池触点", "将双香蕉插针插入 NP-F550 电池触点，取电板位于电池仓顶部。新版香蕉取电板 ¥39，白色 AMP2.0 卧式插口留出插线空间。", "图为实拍白底处理，保留实际插针、电池、支架与线束。"),
-        "en": ("Fit the banana board to the battery contacts", "Insert the dual banana contacts into the NP-F550 battery at the top of the holder. The board is ¥39; leave space at its right-angle AMP2.0 socket.", "The original photographed hardware is shown on a cleaned white background."),
+        "project_url": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2",
+        "zh": ("插入香蕉取电板，核对电池触点", "将双香蕉插针插入 NP-F550 电池触点，取电板位于电池仓顶部。新版香蕉取电板 ¥39，白色 AMP2.0 卧式插口留出插线空间。", "该板由群友 小鹏造旗舰 原创 感谢群友无私奉献"),
+        "en": ("Fit the banana board to the battery contacts", "Insert the dual banana contacts into the NP-F550 battery at the top of the holder. The board is ¥39; leave space at its right-angle AMP2.0 socket.", "Original design by community member 小鹏造旗舰. Thank you for generously sharing it."),
     },
     {
         "slug": "banana-battery-rear-white", "group": "body", "landscape": True, "image": "../assets/boards/banana-battery-rear-white.jpg",

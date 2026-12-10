@@ -1,6 +1,10 @@
 # 香蕉取电板 · AMP2.0
 
-新版香蕉取电板 **¥39／块**，AMP2.0 卧式接口，配套成品线直插 HUB V3，免焊装配。
+无开关款香蕉取电板 **¥39／块**，AMP2.0 卧式接口，配套成品线直插 HUB V3，免焊装配。
+
+该板由群友 小鹏造旗舰 原创 感谢群友无私奉献
+
+[下载嘉立创 EDA 专业版工程（原理图与 PCB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)
 
 ![AMP2.0 banana power board](../docs/assets/boards/banana-white.png)
 

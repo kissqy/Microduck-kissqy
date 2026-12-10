@@ -1,8 +1,8 @@
 [简体中文](AMP2.0-VERSION.md) | **English**
 
-# HAT / IMU / HUB V3 / R6 neck board · AMP2.0 connector versions
+# HAT / IMU / HUB V3 / R6 neck board / banana power board · AMP2.0 connector versions
 
-**Only the latest AMP2.0 projects are provided:** HAT October 15, 2026, IMU November 13, 2026, HUB V3 November 14, 2026, and the R6 neck integration board. Use the matching AMP2.0 bus cables; HAT audio connectors use HP1.25.
+**Only the latest AMP2.0 projects are provided:** HAT October 15, 2026, IMU November 13, 2026, HUB V3 November 14, 2026, the R6 neck integration board, and the unswitched banana power board. Use the matching AMP2.0 bus cables; HAT audio connectors use HP1.25.
 
 ## Download projects
 
@@ -11,9 +11,10 @@
 | **HAT · AMP2.0** | [Download October 15 project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2) | AMP2.0 bus connectors, HP1.25 speaker / microphone connectors, added D5 LED and R34 1kΩ resistor. |
 | **IMU · AMP2.0** | [Download November 13 project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | J1 bus connector uses AMP2.0; J2 remains the SWD 1×5 header. |
 | **HUB V3 · AMP2.0** | [Download November 14 project](ProPrj_DXL_HUB_V3_2026-11-14.epro2) | Every connector uses AMP2.0, including the power input. |
+| **Banana power board (unswitched)** | [Download the schematic and PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) | Original design by community member 小鹏造旗舰. Thank you for generously sharing it. |
 | **R6 neck integration board** | [Download the R6 project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) · [Personal non-commercial use](LICENSE) | Mounts behind the two neck servos and routes the cables to the side. |
 
-The author's project files are published unchanged and contain both schematic and PCB data. The HAT has **86 schematic / 86 PCB components** the IMU **25 / 25**, and HUB V3 **6 / 6**. Exact HAT / IMU / HUB parts, quantities, and file SHA256 hashes are listed in [AMP2.0-BOM.json](AMP2.0-BOM.json).
+Each project includes the original schematic and PCB layout. The HAT has **86 schematic / 86 PCB components** the IMU **25 / 25**, and HUB V3 **6 / 6**. Exact HAT / IMU / HUB parts, quantities, and file SHA256 hashes are listed in [AMP2.0-BOM.json](AMP2.0-BOM.json).
 
 ## HUB V3 and plug-in power
 

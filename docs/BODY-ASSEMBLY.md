@@ -36,7 +36,7 @@
 
 <a href="assets/boards/banana-battery-front-white.jpg"><img src="assets/boards/banana-battery-front-white.jpg" width="480" alt="插入香蕉取电板，核对电池触点" /></a>
 
-图为实拍白底处理，保留实际插针、电池、支架与线束。
+该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 [嘉立创 EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)
 
 ## 05 · 接好电源线，沿背板收纳余线
 

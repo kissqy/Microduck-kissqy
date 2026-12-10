@@ -1,8 +1,8 @@
 **简体中文** | [English](AMP2.0-VERSION.en.md)
 
-# HAT / IMU / HUB V3 / 鸭脖 R6 · AMP2.0 接口版
+# HAT / IMU / HUB V3 / 鸭脖 R6 / 香蕉取电板 · AMP2.0 接口版
 
-**仓库只保留最新 AMP2.0 工程：HAT 2026-10-15 版、IMU 2026-11-13 版、HUB V3 2026-11-14 版、鸭脖集成板 R6。** 总线使用配套 AMP2.0 线束；HAT 音频接口为 HP1.25。
+**仓库只保留最新 AMP2.0 工程：HAT 2026-10-15 版、IMU 2026-11-13 版、HUB V3 2026-11-14 版、鸭脖集成板 R6、无开关香蕉取电板。** 总线使用配套 AMP2.0 线束；HAT 音频接口为 HP1.25。
 
 ## 下载工程
 
@@ -11,9 +11,10 @@
 | **HAT · AMP2.0** | [下载 2026-10-15 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2) | 总线 AMP2.0，喇叭 / 麦克风 HP1.25，新增 D5 LED 与 R34 1kΩ 电阻。 |
 | **IMU · AMP2.0** | [下载 2026-11-13 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | J1 总线接口改为 AMP2.0；J2 仍为 SWD 1×5。 |
 | **HUB V3 · AMP2.0** | [下载 2026-11-14 工程](ProPrj_DXL_HUB_V3_2026-11-14.epro2) | 所有接口（含电源输入）均为 AMP2.0。 |
+| **香蕉取电板（无开关）** | [下载原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) | 该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 |
 | **鸭脖集成板 R6** | [下载 R6 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) · [个人非商业复刻许可](LICENSE) | 固定在两只颈部舵机背面，将线束从侧面引出。 |
 
-工程按作者提供的文件原样发布，均包含原理图和 PCB。源文件中 HAT 为 **86 个原理图器件 / 86 个 PCB 器件**，IMU 为 **25 / 25**，HUB V3 为 **6 / 6**；HAT／IMU／HUB 的型号、用量及文件 SHA256 见 [AMP2.0-BOM.json](AMP2.0-BOM.json)。
+以上均为包含原理图和 PCB 的工程原文件。源文件中 HAT 为 **86 个原理图器件 / 86 个 PCB 器件**，IMU 为 **25 / 25**，HUB V3 为 **6 / 6**；HAT／IMU／HUB 的型号、用量及文件 SHA256 见 [AMP2.0-BOM.json](AMP2.0-BOM.json)。
 
 ## HUB V3 与免焊取电
 

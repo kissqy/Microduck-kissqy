@@ -346,13 +346,14 @@
       "subtotalCents": 3900,
       "group": "boards",
       "url": "https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/BANANA-POWER.md",
-      "note": "连接 NP-F550 电池与 HUB V3 CN1；按实板丝印核对 VIN / GND，NC 留空。",
+      "note": "连接 NP-F550 电池与 HUB V3 CN1；按实板丝印核对 VIN / GND，NC 留空。 该板由群友 小鹏造旗舰 原创 感谢群友无私奉献",
       "diyRequired": true,
       "highlights": [
         "AMP2.0 卧式接口",
         "成品线直插免焊"
       ],
-      "detailsUrl": "assembly.html#banana-installation"
+      "detailsUrl": "assembly.html#banana-installation",
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2"
     },
     {
       "id": "neck-integrated",

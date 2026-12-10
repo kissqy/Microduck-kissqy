@@ -178,7 +178,7 @@ The current release is V340. Its upgrade installs control.128 and the mobile app
 
 ### 🔧 Robot boards
 
-The author designed and tested the HAT, IMU, HUB and banana power board on the robot. **JLCPCB** handles SMT assembly. The hardware guide includes circuit designs, parts lists and build notes for the HAT, IMU and HUB.
+The author designed the HAT, IMU and HUB and tested them on the robot. **JLCPCB** handles SMT assembly. The hardware guide includes circuit designs, parts lists and build notes for the HAT, IMU and HUB.
 
 <table width="100%">
   <tr>
@@ -200,7 +200,7 @@ The author designed and tested the HAT, IMU, HUB and banana power board on the r
 | **HAT** | Connects the ZERO 3W to the servo bus and provides power, communication and audio connections. |
 | **HUB V3 distribution board** | Distributes battery power and the servo bus through AMP2.0 connectors, with a 1000 µF buffer capacitor. |
 | **Torso IMU** | Measures body orientation. The assembled board comes with FT6 and can use the author’s calibration when fitted to the project’s printed battery bay. |
-| **Banana power board** | Two banana pins draw power from the NP-F550 battery. The matching AMP2.0 cable plugs directly into HUB V3 without soldering. [Photos and wiring](hardware/BANANA-POWER.en.md) |
+| **Banana power board** | Two banana pins draw power from the NP-F550 battery. The matching AMP2.0 cable plugs directly into HUB V3 without soldering. [Photos and wiring](hardware/BANANA-POWER.en.md) · [Schematic and PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)<br>Original design by community member 小鹏造旗舰. Thank you for generously sharing it. |
 | **Neck integration board** | Mounts behind the two neck servos and routes the cables out to the side to keep them clear when the head turns or tilts. The design draws on [lxm’s neck servo interconnect](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect). [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 EDA project](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
 | **Latching-switch power board** | Switches robot power with the battery in place. Two banana pins draw power from the NP-F550. Press the latching button once for power and again to disconnect it. |
 | **M4 LED face board** | The seven-color fill light has adjustable brightness. Status LEDs show battery level, connectivity, controller status and video transmission. The front ToF sensor measures distance ahead and the rear IMU senses head motion. One four-pin cable connects the board to the existing HAT. [Face board guide and installation photos](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#board) |

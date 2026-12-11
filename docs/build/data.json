@@ -474,6 +474,32 @@
       "url": "https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903",
       "group": "metal-horn",
       "note": "金属舵盘专用；商品页选择 M2×6 规格；不计入基础采购合计。"
+    },
+    {
+      "id": "tpu-foot-covers",
+      "name": "鸭鸭 TPU 防滑脚套",
+      "nameEn": "Microduck TPU anti-slip foot covers",
+      "spec": "柔性 TPU 增加脚底抓地力，减少在瓷砖、木地板等光滑地面起步和转向时打滑，同时保护脚掌和地板。",
+      "specEn": "Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor.",
+      "unit": "套",
+      "quantity": 1,
+      "unitQuote": "39.00",
+      "subtotalCents": 3900,
+      "url": "https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF",
+      "group": "body-accessories"
+    },
+    {
+      "id": "metal-body-bracket-kit",
+      "name": "金属套件（机身支架）",
+      "nameEn": "Metal kit (body brackets)",
+      "spec": "为机身与腿部的连接提供刚性支撑，减小受力时的变形。",
+      "specEn": "Rigid brackets reinforce the body-to-leg connections and reduce flex under load.",
+      "unit": "套",
+      "quantity": 1,
+      "unitQuote": "12.90",
+      "subtotalCents": 1290,
+      "url": "https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8",
+      "group": "body-accessories"
     }
   ],
   "printingEdition": {

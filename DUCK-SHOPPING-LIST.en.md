@@ -100,6 +100,15 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **M2×12 十字盘头平尾自攻螺丝**<br>M2\*12[200只]镀镍；铁镀镍 / 十字圆头 / 平尾自攻 / M2×12 | 包（200个） | 1 | ¥3.88 | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 | **M2.6×8 十字盘头平尾自攻螺丝**<br>M2.6\*8[200只]镀镍；铁镀镍 / 十字圆头 / 平尾自攻 / M2.6×8 | 包（200个） | 1 | ¥3.59 | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 
+### Foot covers and body brackets
+
+Optional accessories are priced separately.
+
+| Accessory | Reference price | Benefits | Shop |
+| --- | ---: | --- | --- |
+| **Microduck TPU anti-slip foot covers** | CNY 39.00 per set | Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor. | [Buy on Taobao](https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF) |
+| **Metal kit (body brackets)** | CNY 12.90 per set | Rigid brackets reinforce the body-to-leg connections and reduce flex under load. | [Buy on Taobao](https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8) |
+
 ### 🔌 Wiring and connectors
 
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |

@@ -122,17 +122,19 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 [🎬 查看全部实机视频 · 抖音 →](https://www.douyin.com/user/MS4wLjABAAAAreAIt9HOU709zTxGNJO0eClwbaTKpDbItTruNTEnfiGiXNJjB2y7YdNndIN6mlk-)
 
-<p><b>📷 小鸭出游</b> · <a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-gallery">7 张照片 · 点击进入滑动相册 →</a></p>
+<p><b>📷 小鸭实拍图集</b> · <a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-gallery">9 张照片 · 查看图集 →</a></p>
 
 <table>
 <tr>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-04"><img width="90" alt="侧前方站立的白橙色 Microduck，背景是橙黄色大鸭子" src="docs/assets/showcase/outdoor-04-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-07"><img width="90" alt="白橙色 Microduck 在蓝天下的乐园广场正面站立" src="docs/assets/showcase/outdoor-07-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-03"><img width="90" alt="阳光下的白橙色 Microduck，完整展示头部、身体与双腿" src="docs/assets/showcase/outdoor-03-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-05"><img width="90" alt="白橙色 Microduck 的侧面，展示躯干和腿部结构" src="docs/assets/showcase/outdoor-05-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-02"><img width="90" alt="绿植和彩色建筑前站立的白橙色 Microduck" src="docs/assets/showcase/outdoor-02-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-06"><img width="90" alt="白橙色 Microduck 坐在木质长椅上，双脚朝向镜头" src="docs/assets/showcase/outdoor-06-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#photo-01"><img width="90" alt="绿植和彩色建筑前坐着的白橙色 Microduck 正面合影" src="docs/assets/showcase/outdoor-01-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-08"><img width="90" alt="蓝色补光下，白色 Microduck 坐在桌面上，头侧的指示灯亮起" src="docs/assets/showcase/night-seated-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-09"><img width="90" alt="白色 Microduck 站在桌面上，头部的蓝色补光向前照亮桌面" src="docs/assets/showcase/night-standing-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-04"><img width="90" alt="侧前方站立的白橙色 Microduck，背景是橙黄色大鸭子" src="docs/assets/showcase/outdoor-04-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-07"><img width="90" alt="白橙色 Microduck 在蓝天下的乐园广场正面站立" src="docs/assets/showcase/outdoor-07-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-03"><img width="90" alt="阳光下的白橙色 Microduck，完整展示头部、身体与双腿" src="docs/assets/showcase/outdoor-03-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-05"><img width="90" alt="白橙色 Microduck 的侧面，展示躯干和腿部结构" src="docs/assets/showcase/outdoor-05-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-02"><img width="90" alt="绿植和彩色建筑前站立的白橙色 Microduck" src="docs/assets/showcase/outdoor-02-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-06"><img width="90" alt="白橙色 Microduck 坐在木质长椅上，双脚朝向镜头" src="docs/assets/showcase/outdoor-06-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-01"><img width="90" alt="绿植和彩色建筑前坐着的白橙色 Microduck 正面合影" src="docs/assets/showcase/outdoor-01-thumb.webp" /></a></td>
 </tr>
 </table>
 

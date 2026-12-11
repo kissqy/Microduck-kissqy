@@ -81,6 +81,16 @@ for(const [id,index]of [[20,0],[10,10]]){
   assert(mouth.z>servo.getWorldPosition(new T.Vector3()).z+.0089,`servo ${id}: socket not on top`);
   assert(port.outward.getWorldPosition(new T.Vector3()).sub(mouth).normalize().z>.999999,`servo ${id}: socket exit must face up`);
  }
+ // Compare actual mouths in the assembled zero pose. Both legs use the
+ // same physical routing even though their CAD port names are mirrored.
+ const mouth = port => port.mouth.getWorldPosition(new T.Vector3());
+ const hubLead = api.routes.find(r => r.id === `hub-${id}`);
+ const hipLead = api.routes.find(r => r.id === `servo-${id}-${id+1}`);
+ const upperLead = api.routes.find(r => r.id === `servo-${id+1}-${id+2}`);
+ const lowerLead = api.routes.find(r => r.id === `servo-${id+2}-${id+3}`);
+ const outwardSide = id === 20 ? 1 : -1;
+ assert((mouth(hubLead.toPort).y - mouth(hipLead.fromPort).y) * outwardSide > .01, `servo ${id}: HUB lead must use the outer socket`);
+ assert(mouth(upperLead.toPort).z - mouth(lowerLead.fromPort).z > .01, `servo ${id+2}: lead from ${id+1} must use the upper socket`);
  const a=servo.localToWorld(new T.Vector3(.013,.006,-.01)),b=servo.localToWorld(new T.Vector3(.013,.006,.01));
  assert(!independentRayMesh(a,b,servo),`servo ${id}: upper passive horn still present`);
  const lowerA=servo.localToWorld(new T.Vector3(-.013,.006,-.01)),lowerB=servo.localToWorld(new T.Vector3(-.013,.006,.01));
@@ -139,9 +149,25 @@ function checkSegment(a,b,meshes,context){
   assert(!hit,`${context}: crosses ${obstacle.name} at ${hit?.toArray()}`);
  }
 }
+function assertLegCablesClear(pose) {
+ for (const id of [10, 12, 20, 22]) {
+  const incoming = api.routes.find(route => route.to === `servo${id}`);
+  const outgoing = api.routes.find(route => route.from === `servo${id}`);
+  for (const wire of incoming.conductors) {
+   const {path, radius, tubularSegments} = wire.mesh.geometry.parameters;
+   const points = path.getSpacedPoints(tubularSegments);
+   for (const neighbor of outgoing.conductors) {
+    const surface = meshCollider(neighbor.mesh.geometry);
+    const touching = points.some((point, i) => i > 0 && surface.hit(points[i-1], point, radius));
+    assert(!touching, `${pose}: ${wire.mesh.name} touches ${neighbor.mesh.name}`);
+   }
+  }
+ }
+}
 for(const pose of poses){
  const began=performance.now();api.setExploded(false);api.setCoverOpen(false);view.referenceMode='measured';view.pose(view.actual,pose.joints,[0,0,-1],0);
  if(pose.open)api.setCoverOpen(true);if(pose.exploded)api.setExploded(true);api.update();view.actual.root.updateMatrixWorld(true);assertAttached();
+ if(pose.name==='zero'||pose.name==='home')assertLegCablesClear(pose.name);
  const speaker=api.headClearance.speaker,head=speaker.parent;
  const axis=headUp.clone().applyQuaternion(head.getWorldQuaternion(new T.Quaternion()));
  assert(axisExtent(speaker,axis).min-axisExtent(view.actual.servos[8],axis).max>.0028,pose.name+': speaker clips the ID 33 case');

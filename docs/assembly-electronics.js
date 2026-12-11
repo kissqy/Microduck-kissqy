@@ -246,12 +246,28 @@ export async function attachElectronics(view,onSelect=()=>{},{useWireCache=true}
   chooseChain([34,33,32,31,30],components.get('hat').ports.J13,components.get('hub').ports.CN2);
   chooseChain([20,21,22,23,24],components.get('hub').ports.CN5,null);
   chooseChain([10,11,12,13,14],components.get('hub').ports.CN4,null);
-  // Installation reference: swap the upper/lower cable sockets on 12 and 22.
-  // Keep each socket's GND/VIN/DATA contacts and the servo mounting unchanged.
-  for(const id of [12,22]){
-    const input=incoming.get(id),output=outgoing.get(id);
-    incoming.set(id,output);outgoing.set(id,input);
+  // Local socket names are mirrored between the legs. Route each HUB lead
+  // into the outer hip socket and each lead from 11/21 into the upper socket on 12/22.
+  const legSocketRoles = [
+    [10, 'in', 'out'], [20, 'out', 'in'],
+    [12, 'in', 'out'], [22, 'out', 'in'],
+  ];
+  for (const [id, fromPrevious, toNext] of legSocketRoles) {
+    const {ports} = servoDetails.get(id);
+    incoming.set(id, ports[fromPrevious]);
+    outgoing.set(id, ports[toNext]);
   }
+  // Leave room for the three wires emerging from each lower plug. The
+  // clearance moves with the socket and only guides the cable to the upper one.
+  const lowerPlugClearances = [12, 22].map(id => {
+    const servo = servoDetails.get(id).group.parent;
+    const plug = new T.Mesh(new T.BoxGeometry(.005, .004, .007), servo.material);
+    plug.visible = false;
+    plug.position.x = -.0025; // 5 mm out from the mouth along the socket's −X axis.
+    outgoing.get(id).root.add(plug);
+    return plug;
+  });
+  const upperLegBundleRouter = createWireRouter(root, servoMeshes, [...collisionMeshes, ...lowerPlugClearances], {clearance: .001});
   const portPairs=spec=>{
     if(spec.id==='hat-speaker')return[components.get('hat').ports.J1,headClearance.port];
     if(spec.id==='hat-zero')return[components.get('hat').ports.J4,components.get('zero').ports.gpio40];
@@ -306,14 +322,16 @@ export async function attachElectronics(view,onSelect=()=>{},{useWireCache=true}
     const cacheState=wireCache.get(wireRouter.signature);
     batteryPort.root.visible=batteryVisible;
     for(const item of wires){
-      const routeRouter=item.id==='battery-hub'?powerRouter:wireRouter,routeBundleRouter=item.id==='battery-hub'?powerBundleRouter:bundleRouter;
+      const upperLegLead = item.to === 'servo12' || item.to === 'servo22';
+      const routeRouter=item.id==='battery-hub'?powerRouter:wireRouter;
+      const routeBundleRouter=upperLegLead?upperLegBundleRouter:item.id==='battery-hub'?powerBundleRouter:bundleRouter;
       item.group.visible=(wiringVisible||item.id==='hat-speaker')&&endpointVisible(item.from)&&endpointVisible(item.to);
       if(!item.group.visible)continue;
       const positions=item.conductors.flatMap(c=>[...c.start.getWorldPosition(new T.Vector3()).toArray(),...c.end.getWorldPosition(new T.Vector3()).toArray()]);
       // Include connector direction so rotating a socket about a fixed contact
       // centre still updates the exit bend.
       positions.push(...item.fromPort.outward.getWorldPosition(new T.Vector3()).toArray(),...item.toPort.outward.getWorldPosition(new T.Vector3()).toArray());
-      const endpointKey=positions.map(x=>x.toFixed(7)).join(',');
+      const endpointKey=positions.map(x=>x.toFixed(7)).join(',')+(upperLegLead?'|lower-plug-v1':'');
       const saved=cacheState.routes[item.id],cacheHit=!item.header&&saved?.endpoints===endpointKey;
       const signature=(explosion.expanded?'expanded|':'assembled|')+routeRouter.signature+'|'+endpointKey;if(signature===item.last)continue;
       if(item.id==='battery-hub'){item.bundlePoints=null;item.conductors.forEach(c=>{c.routePoints=null;});}
@@ -326,6 +344,7 @@ export async function attachElectronics(view,onSelect=()=>{},{useWireCache=true}
       const coreSpec=index=>({start:starts[index],leadA:leadsA[index],leadB:leadsB[index],end:ends[index],fromServo:owner(item.from),toServo:owner(item.to),fromContacts:item.fromContacts,toContacts:item.toContacts,lane:index-(item.conductors.length-1)/2});
       let bundles=null;
       if(item.id!=='hat-speaker'&&!item.header&&!cacheHit){
+        if(upperLegLead)upperLegBundleRouter.update();
         const outsideLead=(port,points)=>{
           const center=mean(points),dir=port.outward.getWorldPosition(new T.Vector3()).sub(port.mouth.getWorldPosition(new T.Vector3())).transformDirection(root.matrixWorld.clone().invert());
           if(routeBundleRouter.clearSegment(center,center))return center;

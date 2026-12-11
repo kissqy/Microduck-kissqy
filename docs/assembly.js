@@ -3,13 +3,13 @@ import {prepareAssemblyAppearance,applyAssemblyAppearance} from './assembly-appe
 import {DuckView} from './duck.js?v=20261126-relative-assets';
 import {REFERENCE_IDS,REFERENCE_LABELS} from './calibration-reference.js?demo=20261013';
 import {officialStandingDegrees,referenceAngle} from './joint-reference.js?demo=20261013';
-import {attachElectronics} from './assembly-electronics.js?v=20261206-passive-horns-v3';
+import {attachElectronics} from './assembly-electronics.js?v=20261211-leg-sockets';
 import {COMPONENTS,CONNECTIONS,WIRING_NOTE} from './assembly-components.js?v=20261130-zero1g';
 
 const groups={
   all:{title:'整只小鸭',description:'先看整体连接关系，再选择腿部或头颈放大查看。',indexes:REFERENCE_IDS.map((_,i)=>i)},
-  left:{title:'左腿 · 20–24',description:'从髋部到脚踝依次为 20、21、22、23、24。这里的左侧以鸭子自身为准。',indexes:[0,1,2,3,4]},
-  right:{title:'右腿 · 10–14',description:'从髋部到脚踝依次为 10、11、12、13、14。可切到背面或外侧核对连接朝向。',indexes:[10,11,12,13,14]},
+  left:{title:'左腿 · 20–24',description:'以鸭子自身为准，20 号外侧口接 HUB，内侧口接 21。21 接 22 的上口，22 的下口接 23，再接到脚踝 24。',indexes:[0,1,2,3,4]},
+  right:{title:'右腿 · 10–14',description:'以鸭子自身为准，10 号外侧口接 HUB，内侧口接 11。11 接 12 的上口，12 的下口接 13，再接到脚踝 14。',indexes:[10,11,12,13,14]},
   head:{title:'头颈 · 30–34',description:'颈部俯仰、头部俯仰、转向、侧摆与嘴部。转到侧面查看各层关节的连接关系。',indexes:[5,6,7,8,9]},
 };
 const $=id=>document.getElementById(id);

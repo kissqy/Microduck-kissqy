@@ -1,7 +1,7 @@
 {
   "currency": "CNY",
   "reviewed": "2026-11-20",
-  "priceBasis": "作者历史采购记录、成品板定价，以及补充的京东 TF 卡与读卡器报价、作者更新的双头反向舵机线单价；商品价格以下单时为准。",
+  "priceBasis": "价格参考作者历史采购记录、成品板定价及补充的京东 TF 卡与读卡器报价。舵机线沿用原清单 ¥1.50/根估算，特软硅胶款以实际下单价为准。",
   "items": [
     {
       "id": "part-01",
@@ -241,28 +241,28 @@
       "note": "TOF 模块接 HAT J5；3.38 元为每包 5 条的价格，插接前核对两端针序。"
     },
     {
-      "id": "part-20",
-      "name": "AMP2.0 3P 舵机线 20cm（双头反向）",
-      "spec": "200mm;1007/24#;3P;AMP2.0；200mm / 1007 / 24AWG / 3P / AMP2.0 / 双头反向",
-      "unit": "条",
+      "id": "part-21",
+      "name": "AMP2.0 3P 特软硅胶舵机线 100 mm（双头反向）",
+      "spec": "10 cm / 24 AWG",
+      "unit": "根",
       "quantity": 30,
       "unitQuote": "1.50",
       "subtotalCents": 4500,
       "group": "wiring",
       "url": "https://item.taobao.com/item.htm?id=825340808235",
-      "note": "历史采购数量含备料，10 cm／20 cm 按走线长度使用。"
+      "note": "预算沿用原清单 ¥1.50/根，下单时确认所选款式为特软硅胶。"
     },
     {
-      "id": "part-21",
-      "name": "AMP2.0 3P 舵机线 10cm（双头反向）",
-      "spec": "100mm;1007/24#;3P;AMP2.0；100mm / 1007 / 24AWG / 3P / AMP2.0 / 双头反向",
-      "unit": "条",
-      "quantity": 30,
+      "id": "part-20",
+      "name": "AMP2.0 3P 特软硅胶舵机线 200 mm（双头反向）",
+      "spec": "20 cm / 24 AWG",
+      "unit": "根",
+      "quantity": 10,
       "unitQuote": "1.50",
-      "subtotalCents": 4500,
+      "subtotalCents": 1500,
       "group": "wiring",
       "url": "https://item.taobao.com/item.htm?id=825340808235",
-      "note": "历史采购数量含备料，并非装机必须各用 30 条。"
+      "note": "预算沿用原清单 ¥1.50/根，下单时确认所选款式为特软硅胶。"
     },
     {
       "id": "part-24",

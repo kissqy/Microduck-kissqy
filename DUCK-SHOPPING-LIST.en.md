@@ -9,7 +9,7 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 3031.53**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3001.53**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -25,15 +25,15 @@ Check the servos, boards, printed parts, cables and accessories before assembly.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad and reference spare stock | ¥2666.53 | ¥2666.53 |
+| Duck body, including gamepad and reference spare stock | ¥2636.53 | ¥2636.53 |
 | HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | Assembled HUB (buffer capacitor included) | ¥69 | ¥69 |
 | Banana power board (AMP2.0) | ¥39 | ¥39 |
 | Neck integration board | ¥39 | ¥39 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥3031.53** | **¥3707.75–3947.75** |
+| **Total without a printer** | **¥3001.53** | **¥3677.75–3917.75** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6531.53** | **¥7207.75–7447.75** |
+| **Total including a printer** | **¥6501.53** | **¥7177.75–7417.75** |
 
 Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and ten plate previews](hardware/3d-print-frankenduck/README.en.md).
 
@@ -62,7 +62,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 
 ## Duck body
 
-**Choose ready-made cables matching the assembled HAT / IMU connectors. Feetech HD1910 servos use AMP2.0 3P double-ended cables with reversed connector orientation (双头反向), at CNY 1.50 each; select matching ready-made adapter cables for peripheral modules.** See the [board connector guide](hardware/AMP2.0-VERSION.en.md) for details.
+**For Feetech HD1910 servos, we recommend extra-flexible silicone-insulated cables with AMP2.0 3-pin connectors and reversed connector orientation. Buy 30 of the 100 mm cables and 10 of the 200 mm cables.** Choose ready-made adapter cables to match the connectors on your HAT or IMU for peripheral modules. [Board connector guide](hardware/AMP2.0-VERSION.en.md)
 
 ### 🦆 Controller, servos and external modules
 
@@ -105,8 +105,8 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |
 | --- | --- | ---: | ---: | --- |
 | **SH1.0 4P ToF-to-HAT cable**<br>SH1.0 / 4P / single-ended / 100mm / 5 cables/pack | pack (5 cables) | 1 | ¥3.38 | [Product](https://detail.tmall.com/item.htm?id=624787779569&skuId=5070155728412) |
-| **AMP2.0 3P 舵机线 20cm（双头反向）**<br>200mm;1007/24#;3P;AMP2.0；200mm / 1007 / 24AWG / 3P / AMP2.0 | 条 | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
-| **AMP2.0 3P 舵机线 10cm（双头反向）**<br>100mm;1007/24#;3P;AMP2.0；100mm / 1007 / 24AWG / 3P / AMP2.0 | 条 | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
+| **100 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>10 cm / 24 AWG / reversed connector orientation | cable | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
+| **200 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>20 cm / 24 AWG / reversed connector orientation | cable | 10 | ¥15.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
 | **彩色热缩管套装**<br>袋装 164片 彩色 【2倍收缩】；164片 / 彩色 / 2倍收缩 | 个 | 1 | ¥0.99 | 圣佰路旗舰店<br>[Product](https://item.taobao.com/item.htm?id=945215173380) |
 
 NP-F550 is the original 2200mAh kit with two batteries and a standard dual charger. The M2×5 screws had a historical ¥0 promotional amount; this is not a regular selling price.
@@ -130,8 +130,7 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **M2×12 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **M2.6×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **SH1.0 4P ToF-to-HAT cable**: 100 mm, single-ended, 5 cables per pack at CNY 3.38 per pack, connecting the ToF module to HAT J5. Check the pin order at both ends before connecting.
-- **AMP2.0 3P 舵机线 20cm（双头反向）**：按订单参考采购数量计入，包含备料；用于飞特舵机线束；10cm和20cm按实际走线位置选择。
-- **AMP2.0 3P 舵机线 10cm（双头反向）**：按订单参考采购数量计入，包含备料；与20cm线是不同长度选项，数量按实际线束方案准备。
+- The cable budget uses the previous reference price of ¥1.50 per cable. Check the price for the extra-flexible silicone option when ordering.
 - **彩色热缩管套装**：用于接线处绝缘及整理。
 
 </details>

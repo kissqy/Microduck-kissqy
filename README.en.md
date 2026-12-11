@@ -226,7 +226,7 @@ The Robot Console connects and calibrates the physical duck, displays feedback, 
 | **Chinese AI** | Doubao voice conversation, voices/personas and calls to existing movements. |
 | **Maintenance** | Matching firmware upgrades, Wi-Fi management and device status. |
 
-**Use the desktop console for calibration and upgrades.** After upgrading, open `http://<duck-IP>:8091` in a phone browser on the same network for controls, live video and AI. [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [Physical gamepad pairing illustration (中文)](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
+**Use the desktop console for calibration and upgrades.** After upgrading, open `http://<duck-IP>:8091` in a phone browser on the same network for controls, live video and AI. [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [Gamepad pairing and controls (V365, Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
 
 [Robot operation guide](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 release notes and illustrated phone guide](https://github.com/kissqy/Microduck-kissqy/releases/latest)
 

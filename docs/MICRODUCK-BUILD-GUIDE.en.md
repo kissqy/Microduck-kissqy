@@ -80,9 +80,9 @@ Check **zero position, direction and limits for all 15 joints, plus IMU mounting
 
 ### Pair the physical gamepad
 
-For GameSir Nova 2 Lite, complete pairing before HOME and walking. [Open the illustrated PC console pairing guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing).
+For GameSir Nova 2 Lite, complete pairing before HOME and walking. [View the V365 gamepad pairing and controls guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing).
 
-<a href="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp"><img src="assets/tutorials/gamepad-pairing-gamesir-nova2-lite-v315.webp" alt="GameSir Nova 2 Lite physical gamepad pairing steps (Chinese illustration)" width="780" /></a>
+<a href="assets/gamepad-buttons-guide.webp"><img src="assets/gamepad-buttons-guide.webp" alt="GameSir Nova 2 Lite pairing and controls for the Feetech version of Microduck Console V365 (Chinese)" width="780" /></a>
 
 Inspect joint and pose feedback before HOME, hold and walking. Follow V340's bundled instructions and runtime prompts for gamepad modes, roller movements and their conditions. The [V167 control guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference for that version. The [FAQ](MICRODUCK-FAQ.en.md) helps distinguish connection, service, communication and movement problems.
 

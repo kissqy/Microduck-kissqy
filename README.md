@@ -233,7 +233,7 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 | **中文 AI 交互** | 通过豆包服务进行中文语音对话、音色与角色配置，并调用已有动作。 |
 | **系统维护** | 配套固件升级、Wi-Fi 管理及设备状态查看。 |
 
-**实机标定与升级用电脑中控。** 升级后，手机浏览器在同一网络打开 `http://鸭鸭的IP:8091`，即可独立操控、查看视频和使用 AI。 [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [实体手柄配对图](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
+**实机标定与升级用电脑中控。** 升级后，手机浏览器在同一网络打开 `http://鸭鸭的IP:8091`，即可独立操控、查看视频和使用 AI。 [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [遥控器配对与操作图（V365）](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
 
 [中控操作教程](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 更新说明与手机连接图解](https://github.com/kissqy/Microduck-kissqy/releases/latest)
 

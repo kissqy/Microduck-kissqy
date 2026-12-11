@@ -158,8 +158,6 @@ def purchase_row(item,optional=False):
   purchase+=' · '+link(item['guideUrl'],'板卡专题')
  if item.get('projectUrl'):
   purchase+=' · '+link(item['projectUrl'],'<span data-en="EDA project">EDA 工程</span>')
- if item.get('personalUseLicenseUrl'):
-  purchase+=' · '+link(item['personalUseLicenseUrl'],'<span data-en="Personal non-commercial use">个人非商业复刻许可</span>')
  return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
 
 def purchase_table(rows):
@@ -171,8 +169,7 @@ shop=head('01 / SHOPPING DETAILS','我要买什么？','下面就是成品板路
 shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'+link('#boards','查看采购明细 ↓','btn')+'</div>'
 shop+=f'<div class="check-status"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
 shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。舵机线按建议购买的根数列出。其他物料的参考采购量含整包备料，实际装机用量可按打印件与走线核对。</p>'
-accessories_label='<span data-en="Foot covers and body brackets">脚套与机身支架</span>'
-shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],g['name']) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#body-accessories',accessories_label)+link('#parts-overview','零件实拍')+'</nav>'
+shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],purchase_translation(g,'name',E(g['name']))) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件实拍')+'</nav>'
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]
  subtotal=group_price(group['id'])
@@ -180,7 +177,8 @@ for group in D['groups']:
   subtotal=f'<span data-group-total="{group["id"]}">{subtotal}</span>'
  subtotal_note='（必选小计，选配另计）' if any(not item.get('includeWhenChecked') for item in optional_items) else ''
  shop+=f'<section class="purchase-group" id="{group["id"]}">'
- heading=f'<h2>{group["name"]} <span class="small">{subtotal}{subtotal_note}</span>'
+ title=purchase_translation(group,'name',E(group['name']))
+ heading=f'<h2>{title} <span class="small">{subtotal}{subtotal_note}</span>'
  if group['id']=='boards':
   heading+=link('#self-solder','手工焊','self-solder-link')+'</h2>'
   shop+='<div class="board-purchase-heading">'+heading+link(PARTS_PURCHASE,'整机零件购买 ↗','btn primary')+'</div>'
@@ -189,10 +187,6 @@ for group in D['groups']:
  rows.extend(purchase_row(item,True) for item in optional_items)
  shop+=purchase_table(rows)+'</section>'
 shop+=printing_panel('printing-kit',True)
-
-accessory_rows=[purchase_row(item,True) for item in D['optional'] if item['group']=='body-accessories']
-shop+='<section class="purchase-group" id="body-accessories"><h2>'+accessories_label+'</h2><p class="small" data-en="Optional accessories are priced separately.">按需选购，费用另计。</p>'
-shop+=purchase_table(accessory_rows)+'</section>'
 
 shop+='<div class="two-col parts-overview-row">'+PARTS_OVERVIEW_HTML+'<section class="panel parts-ready"><h2>准备好了再开始装</h2><p>确认打印件、舵机、主控、HAT／IMU、电池接入、轴承螺丝和匹配线材都已到手。按电池仓方案补齐 HUB。</p><p class="small">未勾选的已列价项目参考合计：<strong id="remaining-total">'+money(BASE)+'</strong>；待报价项目另计。</p>'+actions('<button class="btn" id="print-list" type="button">打印这份清单</button>')+'</section></div>'+next_page(0)
 (OUT/'shopping.html').write_text(shell('shopping.html','我要买什么','Microduck 成品板路线的完整参考采购清单：型号、数量、价格、购买链接和待补项目。',shop,0))

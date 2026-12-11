@@ -91,11 +91,6 @@ def shell(filename,title,description,content,index=-1):
    else:
     heading=re.search(r'<section class="page-head">.*?</section>',old_content,re.S)
     if heading:content=re.sub(r'<section class="page-head">.*?</section>',lambda _:heading.group(),content,count=1,flags=re.S)
-    if filename=='shopping.html':
-     horns=re.search(r'<section[^>]*id="metal-horn"[^>]*>.*?</section>',old_content,re.S)
-     if horns and 'id="metal-horn"' not in content:
-      content=content.replace('<div class="two-col parts-overview-row">',horns.group()+'<div class="two-col parts-overview-row">')
-      content=content.replace('<a href="#parts-overview">','<a href="#metal-horn">金属舵盘与平纹螺丝</a><a href="#parts-overview">')
    solder=re.search(r'<!-- site-self-solder:start -->.*?<!-- site-self-solder:end -->',old_content,re.S)
    if filename=='shopping.html' and solder:
     content=content.replace('<section class="page-next">',solder.group()+'<section class="page-next">',1)

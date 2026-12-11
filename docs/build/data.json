@@ -265,18 +265,6 @@
       "note": "预算沿用原清单 ¥1.50/根，下单时确认所选款式为特软硅胶。"
     },
     {
-      "id": "part-24",
-      "name": "彩色热缩管套装",
-      "spec": "袋装 164片 彩色 【2倍收缩】；164片 / 彩色 / 2倍收缩",
-      "unit": "个",
-      "quantity": 1,
-      "unitQuote": "0.99",
-      "subtotalCents": 99,
-      "group": "wiring",
-      "url": "https://item.taobao.com/item.htm?id=945215173380",
-      "note": "接口规格与板卡版本匹配后购买。"
-    },
-    {
       "id": "tpu-foot-covers",
       "name": "鸭鸭 TPU 防滑脚套",
       "nameEn": "Microduck TPU anti-slip foot covers",
@@ -301,6 +289,20 @@
       "subtotalCents": 1290,
       "url": "https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8",
       "group": "body-accessories"
+    },
+    {
+      "id": "metal-horn",
+      "name": "金属舵盘",
+      "spec": "用于舵机输出轴与关节连接，参考单价 ¥3.50／个。",
+      "unit": "个",
+      "quantity": 15,
+      "unitQuote": "3.50",
+      "subtotalCents": 5250,
+      "url": "https://item.taobao.com/item.htm?id=1099891150825&skuId=6323184222733",
+      "group": "body-accessories",
+      "anchorId": "metal-horn",
+      "nameEn": "Metal servo horn",
+      "specEn": "Connects the servo output shaft to the joint. Reference price is CNY 3.50 each."
     }
   ],
   "boards": [
@@ -410,8 +412,8 @@
     },
     {
       "id": "body-accessories",
-      "name": "脚套与机身支架",
-      "nameEn": "Foot covers and body brackets"
+      "name": "脚套与金属件",
+      "nameEn": "Foot covers and metal parts"
     },
     {
       "id": "electronics",
@@ -472,40 +474,34 @@
       "note": "滑轮选配；普通脚掌首次行走不需要，不计入基础采购合计。"
     },
     {
-      "id": "metal-horn",
-      "name": "金属舵盘",
-      "spec": "金属舵盘；按需购买，¥3.50／个。",
-      "unit": "个",
-      "quantity": 1,
-      "unitQuote": "3.50",
-      "subtotalCents": 350,
-      "url": "https://item.taobao.com/item.htm?id=1099891150825&skuId=6323184222733",
-      "group": "metal-horn",
-      "note": "金属舵盘升级配件，数量按实际安装需求选择；不计入基础采购合计。"
-    },
-    {
       "id": "metal-horn-m2x5",
       "name": "M2×5 金属舵盘平纹螺丝",
-      "spec": "M2×5；平纹螺丝（非自攻）；200 个包邮。",
+      "spec": "M2×5 平纹螺丝，200 个包邮。",
       "unit": "包（200个）",
       "quantity": 1,
       "unitQuote": "1.16",
       "subtotalCents": 116,
       "url": "https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903",
-      "group": "metal-horn",
-      "note": "金属舵盘专用；商品页选择 M2×5 规格；不计入基础采购合计。"
+      "group": "screws",
+      "note": "按安装位置选择长度，下单选择 M2×5。",
+      "nameEn": "M2×5 machine screws for metal servo horns",
+      "specEn": "M2×5 machine screws. Pack of 200 with shipping included.",
+      "noteEn": "Match the length to the mounting position and select M2×5 in the listing."
     },
     {
       "id": "metal-horn-m2x6",
       "name": "M2×6 金属舵盘平纹螺丝",
-      "spec": "M2×6；平纹螺丝（非自攻）；200 个包邮。",
+      "spec": "M2×6 平纹螺丝，200 个包邮。",
       "unit": "包（200个）",
       "quantity": 1,
       "unitQuote": "1.49",
       "subtotalCents": 149,
       "url": "https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903",
-      "group": "metal-horn",
-      "note": "金属舵盘专用；商品页选择 M2×6 规格；不计入基础采购合计。"
+      "group": "screws",
+      "note": "按安装位置选择长度，下单选择 M2×6。",
+      "nameEn": "M2×6 machine screws for metal servo horns",
+      "specEn": "M2×6 machine screws. Pack of 200 with shipping included.",
+      "noteEn": "Match the length to the mounting position and select M2×6 in the listing."
     }
   ],
   "printingEdition": {

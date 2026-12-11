@@ -9,7 +9,7 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 3053.43**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3104.94**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -25,15 +25,15 @@ Check the servos, boards, printed parts, cables and accessories before assembly.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad, foot covers, body brackets and spare stock | ¥2688.43 | ¥2688.43 |
+| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2739.94 | ¥2739.94 |
 | HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | Assembled HUB (buffer capacitor included) | ¥69 | ¥69 |
 | Banana power board (AMP2.0) | ¥39 | ¥39 |
 | Neck integration board | ¥39 | ¥39 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥3053.43** | **¥3729.65–3969.65** |
+| **Total without a printer** | **¥3104.94** | **¥3781.16–4021.16** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6553.43** | **¥7229.65–7469.65** |
+| **Total including a printer** | **¥6604.94** | **¥7281.16–7521.16** |
 
 Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and ten plate previews](hardware/3d-print-frankenduck/README.en.md).
 
@@ -54,14 +54,15 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 | Neck integration board<br><sub>The board mounts behind the two neck servos and routes the cables out to the side, reducing the chance of pinching a wire as the head turns or tilts.</sub> | 1 board | ¥39 | [Select neck integration board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 EDA project](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
 | M4 integrated LED face board<br><sub>The <strong>seven-color fill light</strong> has adjustable brightness. Status LEDs show battery level, connectivity, controller status and video transmission.<br>A <strong>forward-facing ToF sensor</strong> and <strong>head IMU</strong> share one board. The included four-pin cable plugs into the existing HAT.</sub> | 1 board | ¥198 | [Select the M4 LED face board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?lang=en#face-m4-install) · [Board guide](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#board) |
 
-### Foot covers and body brackets
+### Foot covers and metal parts
 
-Both items are included in the base budget at CNY 51.90 combined.
+All three items are included in the base budget at CNY 104.40 combined.
 
-| Accessory | Reference price | Benefits | Shop |
-| --- | ---: | --- | --- |
-| **Microduck TPU anti-slip foot covers** | CNY 39.00 per set | Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor. | [Buy on Taobao](https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF) |
-| **Metal kit (body brackets)** | CNY 12.90 per set | Rigid brackets reinforce the body-to-leg connections and reduce flex under load. | [Buy on Taobao](https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8) |
+| Accessory | Quantity | Reference price | Benefits | Shop |
+| --- | ---: | ---: | --- | --- |
+| **Microduck TPU anti-slip foot covers** | 1 set | CNY 39.00 per set | Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor. | [Buy on Taobao](https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF) |
+| **Metal kit (body brackets)** | 1 set | CNY 12.90 per set | Rigid brackets reinforce the body-to-leg connections and reduce flex under load. | [Buy on Taobao](https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8) |
+| **Metal servo horn** | 15 | CNY 3.50 each, CNY 52.50 total | Transfers torque from the servo shaft to the joint. | [Buy on Taobao](https://item.taobao.com/item.htm?id=1099891150825&skuId=6323184222733) |
 
 ### Battery power connection
 
@@ -108,6 +109,8 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **M2×8 超薄平尾自攻螺丝**<br>HUB 板专用；超薄头防卡鸭脖；200 个包邮 | 包（200个） | 1 | ¥1.91 | 天猫<br>[Product](https://detail.tmall.com/item.htm?id=619742150926&skuId=5593142362558) |
 | **M2×20 十字盘头平尾自攻螺丝**<br>铁镀镍 / 十字圆头 / 平尾自攻 / M2×20 | 包（200个） | 1 | ¥3.88 (budget) | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 | **M2.6×8 十字盘头平尾自攻螺丝**<br>M2.6\*8[200只]镀镍；铁镀镍 / 十字圆头 / 平尾自攻 / M2.6×8 | 包（200个） | 1 | ¥3.59 | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
+| **M2×5 machine screws for metal servo horns**<br>Choose the length for the mounting position. Priced separately. | pack (200 screws) | 1 | ¥1.16 | [Buy, select M2×5](https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903) |
+| **M2×6 machine screws for metal servo horns**<br>Choose the length for the mounting position. Priced separately. | pack (200 screws) | 1 | ¥1.49 | [Buy, select M2×6](https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903) |
 
 ### 🔌 Wiring and connectors
 
@@ -116,7 +119,6 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **SH1.0 4P ToF-to-HAT cable**<br>SH1.0 / 4P / single-ended / 100mm / 5 cables/pack | pack (5 cables) | 1 | ¥3.38 | [Product](https://detail.tmall.com/item.htm?id=624787779569&skuId=5070155728412) |
 | **100 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>10 cm / 24 AWG / reversed connector orientation | cable | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
 | **200 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>20 cm / 24 AWG / reversed connector orientation | cable | 10 | ¥15.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
-| **彩色热缩管套装**<br>袋装 164片 彩色 【2倍收缩】；164片 / 彩色 / 2倍收缩 | 个 | 1 | ¥0.99 | 圣佰路旗舰店<br>[Product](https://item.taobao.com/item.htm?id=945215173380) |
 
 NP-F550 is the original 2200mAh kit with two batteries and a standard dual charger. The M2×5 screws had a historical ¥0 promotional amount; this is not a regular selling price.
 
@@ -140,7 +142,6 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **M2.6×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **SH1.0 4P ToF-to-HAT cable**: 100 mm, single-ended, 5 cables per pack at CNY 3.38 per pack, connecting the ToF module to HAT J5. Check the pin order at both ends before connecting.
 - The cable budget uses the previous reference price of ¥1.50 per cable. Check the price for the extra-flexible silicone option when ordering.
-- **彩色热缩管套装**：用于接线处绝缘及整理。
 
 </details>
 

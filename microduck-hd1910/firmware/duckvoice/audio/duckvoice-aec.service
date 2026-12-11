@@ -1,0 +1,16 @@
+[Unit]
+Description=duckvoice AEC virtual devices
+After=duckvoice-pulse.service
+Requires=duckvoice-pulse.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=duck
+Group=duck
+Environment=XDG_RUNTIME_DIR=/run/duckvoice-pipewire
+Environment=PULSE_RUNTIME_PATH=/run/duckvoice-pipewire/pulse
+ExecStart=/usr/local/bin/duckvoice-aec-setup
+
+[Install]
+WantedBy=multi-user.target

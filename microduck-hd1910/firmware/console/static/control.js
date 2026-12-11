@@ -20,6 +20,11 @@ export class ControlPanel {
     mouth.addEventListener('input',()=>{this.mouthDirty=true;root.querySelector('#control-mouth-value').textContent=Number(mouth.value).toFixed(0)+'%';});
     mouth.addEventListener('change',()=>this.applyPadSettings());
     for(const button of root.querySelectorAll('[data-head-amplitude]'))button.onclick=()=>{this.headRad=Number(button.dataset.headAmplitude);this.mouthDirty=true;this.applyPadSettings();};
+    // LB 在官方映射里是空的：这里给它一个与手机 App 共用的动态声音开关。
+    // 状态存在 duckphone 桥（8001），控制台只负责读写，不改机器人固件。
+    this.dynSound=null;this.dynBusy=false;this.dynButton=root.querySelector('[data-dynamic-sound]');
+    if(this.dynButton)this.dynButton.onclick=()=>this.toggleDynamicSound();
+    this.dynTimer=setInterval(()=>this.refreshDynamicSound(),5000);this.refreshDynamicSound();
     this.timer=setInterval(()=>this.tick(),100);
     for(const event of ['blur','pagehide'])window.addEventListener(event,()=>this.suspend());
     window.addEventListener('pagehide',()=>this.socket.close());
@@ -58,6 +63,38 @@ export class ControlPanel {
     try{const result=await this.post({action:'set_volume',volume:value});this.audio=result.audio;resend=Number(this.root.querySelector('#control-volume').value)!==value;this.volumeDirty=resend;showFeedback(this.feedback,`音量 ${result.volume}% 已回读确认并保存，重启后恢复`,'completed');}
     catch(e){showFeedback(this.feedback,e.message,'error');}
     finally{this.volumeBusy=false;this.paint();if(resend)this.applyVolume();}
+  }
+  dynamicSoundURL(){return `http://${location.hostname}:8001/api/dynamic-sound`;}
+  async refreshDynamicSound(){
+    if(!this.dynButton)return;
+    try{
+      const response=await fetch(this.dynamicSoundURL(),{cache:'no-store',signal:AbortSignal.timeout(2500)});
+      if(!response.ok)throw Error();
+      const result=await response.json();
+      this.dynSound=result.enabled===true;
+    }catch(_){this.dynSound=null;}
+    this.paintDynamicSound();
+  }
+  async toggleDynamicSound(){
+    if(!this.dynButton||this.dynBusy||this.dynSound===null)return;
+    this.dynBusy=true;this.paintDynamicSound();
+    try{
+      const response=await fetch(this.dynamicSoundURL(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!this.dynSound}),signal:AbortSignal.timeout(4000)});
+      const result=await response.json();
+      if(!response.ok||result.accepted!==true)throw Error(result.reason||'动态声音切换失败');
+      this.dynSound=result.enabled===true;
+      showFeedback(this.feedback,`动态声音已${this.dynSound?'开启':'关闭'}：与手机 App 共用同一开关，手机接管时会自动开启`,'completed');
+    }catch(e){showFeedback(this.feedback,'动态声音不可用：'+(e.name==='TimeoutError'?'手机桥 8001 无响应':e.message),'error');}
+    finally{this.dynBusy=false;this.paintDynamicSound();}
+  }
+  paintDynamicSound(){
+    const button=this.dynButton;if(!button)return;
+    const known=this.dynSound!==null;
+    button.disabled=!known||this.dynBusy;
+    button.classList.toggle('held',this.dynSound===true);
+    button.setAttribute('aria-pressed',String(this.dynSound===true));
+    button.textContent=known?`LB · 动态 ${this.dynSound?'开':'关'}`:'LB · 动态 —';
+    button.title=known?`LB：动态声音已${this.dynSound?'开启，点击关闭':'关闭，点击开启'}；与手机 App 共用开关，接管后默认开`:'LB：未连上手机桥（duckphone 8001）；启动手机服务后可切换动态声音';
   }
   async connect(){
     if(this.connecting||Date.now()<this.retry||this.servicePaused())return;this.connecting=true;const linkEpoch=this.linkEpoch;
@@ -133,7 +170,7 @@ export class ControlPanel {
     for(const button of this.root.querySelectorAll('[data-head-amplitude]')){button.disabled=settingsDisabled;const selected=Number(button.dataset.headAmplitude)===(this.headRad??settings?.head_rad);button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));}
     this.root.querySelector('#control-audio-status').textContent=Number.isInteger(audio?.volume)?'嘴巴限制与头部幅度对网页、真实手柄共同生效；运行中更新，不卸力。':'音量等待配置 · 幅度保存到 Zero，重启后保留。';
     this.root.querySelector('[data-button="start"] small').textContent=bus.policy_enabled?'关闭策略 / 回 HOME':!bus.homed||bus.home_start_guard?.ready!==true?'回 HOME':'启用策略 / 保持';
-    for(const button of this.root.querySelectorAll('[data-requires-slot]')){const slot=button.dataset.requiresSlot,available=skillReady(this.s,slot);button.dataset.unavailable=String(!available);button.title=slot==='kick_right'?(available?'RB：右脚踢球；HOME 后启用策略，按一次执行':'先回 HOME 并启用保持，等待右脚踢球就绪'):slot==='roulade'?(available?'X：前滚翻 / Roulade；基准 1.00，按住连续翻滚':'先回 HOME 并启用保持，等待前滚翻就绪'):(available?'A：地面捡取 / Ground pick；策略启用后按一次':'先回 HOME 并启用保持，等待捡物动作就绪');}
+    for(const button of this.root.querySelectorAll('[data-requires-slot]')){const slot=button.dataset.requiresSlot,available=skillReady(this.s,slot);button.dataset.unavailable=String(!available);button.title=slot==='kick_right'?(available?'RB：右脚踢球；HOME 后启用策略，按一次执行':'先回 HOME 并启用保持，等待右脚踢球就绪'):slot==='roulade'?(available?'X：前滚翻 / Roulade；基准 1.00，按住连续翻滚':'先回 HOME 并启用保持，等待前滚翻就绪'):slot==='crouch'?(available?'十字左：深蹲 / Crouch；蹲 3 秒后自动回站':'先回 HOME 并启用保持，等待深蹲策略就绪'):(available?'A：地面捡取 / Ground pick；策略启用后按一次':'先回 HOME 并启用保持，等待捡物动作就绪');}
     const sit=this.root.querySelector('[data-dpad="dy:1"]');if(sit){sit.dataset.unavailable=String(!skillReady(this.s,'sitstand'));sit.title=sit.dataset.unavailable==='true'?'先回 HOME 并启用保持，等待起坐模型就绪':'方向键下：起坐';}
     this.pad.paint();this.root.querySelector('#control-status').textContent=this.servicePaused()?'服务操作中':this.real?'真实手柄已接管':this.disabled?'等待运动服务':this.armed?'网页手柄输入中':'网页手柄就绪';
     const guard=bus.home_start_guard;

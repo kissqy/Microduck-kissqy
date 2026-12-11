@@ -5,13 +5,16 @@ import {jointExecutionProfile,jointProfileSummary} from './execution-profile.js'
 
 const ACTIONS=actionSlots.map(row=>[row.slot,row.label]);
 const ROLLER_NAMES={swizzle:'滑轮对称滑 / Swizzle',crouch:'滑轮蹲下 / Crouch',spin:'滑轮原地转 / Spin',standup:'滑轮倒地起身 / Stand up'};
+// 没有自己槽位的技能（robotd 只把 walk/stand/sitstand/ground_pick/kick_*/roulade
+// 报成 slots，policy.skill 装的只出现在 skills 里）。这里按名称补中文，未登记的原名显示。
+const SKILL_NAMES={crouch:'深蹲 / Crouch'};
 // Fixed HAT service recovery and policy management share the existing job channel.
 export class ServiceManagement {
   constructor(panel){
     this.panel=panel;this.cfg=panel.cfg;this.catalog=null;this.catalogError='';this.catalogRequest=null;this.loading=false;this.retryAfter=0;this.lastJob='';this.connection=null;this.connectionLoading=false;this.connectionAfter=0;this.connectionRequest=null;
     this.root=document.createElement('section');this.root.className='service-management';this.root.id='service-models';
     this.root.innerHTML=`
-      <div class="management-model-actions"><div id="management-model" class="model-status-list" role="list" aria-label="内置动作模型状态"></div></div>
+      <div class="management-model-actions"><div id="management-model" class="model-status-list" role="list" aria-label="内置动作模型状态"></div><div id="management-skills" class="model-status-list" role="list" aria-label="已安装技能状态" hidden></div></div>
       <div id="management-status" class="panel-note service-job" role="status"></div>`;
     document.querySelector('#control-panel .model-management-anchor').append(this.root);
     this.advanced=new AdvancedParameters(this);
@@ -137,6 +140,22 @@ export class ServiceManagement {
     this.$('health').classList.toggle('connection-error',!!(mismatch||problem));
     for(const el of this.root.querySelectorAll('button,input'))el.disabled=!!this.blocked;
     this.advanced.paint(s,options);
+    // 技能卡完全跟着 robot.policies.skills 走：装上就出现，卸掉就消失，不用改代码。
+    const covered=new Set(ACTIONS.map(([slot])=>slot));
+    const extra=(s.capabilities?.skills||[]).filter(n=>typeof n==='string'&&!covered.has(n));
+    const key=extra.join('|');
+    if(key!==this.skillKey){
+      this.skillKey=key;
+      this.$('skills').replaceChildren(...extra.map(n=>{
+        const item=document.createElement('span');item.className='model-slot configured';item.setAttribute('role','listitem');
+        const name=document.createElement('strong');name.textContent=SKILL_NAMES[n]||n;
+        const status=document.createElement('span');status.className='model-slot-name';
+        status.textContent=n==='crouch'?'已安装 · 网页手柄十字左':'已安装 · 网页手柄';
+        item.title=`${n} · 来自 robot.policies.skills（动态列出）`;
+        item.append(name,status);return item;
+      }));
+      this.$('skills').hidden=extra.length===0;
+    }
     this.$('reconnect').disabled=!!this.recoveryBlocked;
     this.$('diagnostic').disabled=!!this.recoveryBlocked||!!this.diagnosticBusy;
   }

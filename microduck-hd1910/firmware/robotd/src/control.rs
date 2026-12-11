@@ -113,6 +113,54 @@ impl Default for SkillTuning {
     }
 }
 
+/// The twist a marching skill is fed at `elapsed` seconds into its window.
+///
+/// The trained policy reads `[support sign, sole clearance, phase / 3]` and expects the
+/// support side to flip every cycle — a constant `command` cannot express that, so the
+/// daemon generates it from its own clock (the same way the ground pick writes a phase).
+/// The schedule mirrors the training-time `MarchCycleCommand`: clearance ramps up over
+/// `lift_s`, holds, ramps down over `return_s`, and the phase slot reports 0 (weight shift),
+/// 1 (lift), 2 (hold), 3 (return and settle). `+1` is left support, matching training.
+pub(crate) fn march_twist(spec: &robotd_params::MarchPhase, elapsed: f64) -> [f64; 3] {
+    let cycle = spec.cycle_seconds();
+    let elapsed = elapsed.max(0.0);
+    let cycles = (elapsed / cycle).floor();
+    let t = elapsed - cycles * cycle;
+    // The first cycle walks on the left foot, and the side flips at every boundary.
+    let support = if (cycles as i64) % 2 == 0 { 1.0 } else { -1.0 };
+    let lift_end = spec.init_s + spec.lift_s;
+    let hold_end = lift_end + spec.hold_s;
+    let return_end = hold_end + spec.return_s;
+    let phase = if t < spec.init_s {
+        0.0
+    } else if t < lift_end {
+        1.0
+    } else if t < hold_end {
+        2.0
+    } else {
+        3.0
+    };
+    let alpha = ((t - spec.init_s).clamp(0.0, spec.lift_s) / spec.lift_s.max(1e-6))
+        .min(((return_end - t).clamp(0.0, spec.return_s)) / spec.return_s.max(1e-6));
+    [support, alpha * spec.lift_height_m, phase / 3.0]
+}
+
+/// What twist an active skill feeds this tick: its constant command, its unwind command, or
+/// the march schedule generated from how long it has been running.
+fn skill_twist(
+    def: Option<&robotd_params::SkillDef>,
+    phase: SkillPhase,
+    remaining: f64,
+) -> [f64; 3] {
+    def.map_or([0.0; 3], |d| match phase {
+        SkillPhase::Holding => match &d.phase {
+            Some(spec) => march_twist(spec, d.duration - remaining),
+            None => d.command,
+        },
+        SkillPhase::Unwinding => d.unwind,
+    })
+}
+
 /// One tick's worth of decisions, for the caller to act on and report.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Step {
@@ -558,10 +606,7 @@ impl Controller {
             // exactly that. Only the twist differs, and for most skills it is zero too, which is
             // what made the kick and roulade arms the same arm.
             let def = self.skills.skills.get(active.index);
-            let twist = def.map_or([0.0; 3], |d| match active.phase {
-                SkillPhase::Holding => d.command,
-                SkillPhase::Unwinding => d.unwind,
-            });
+            let twist = skill_twist(def, active.phase, active.remaining);
             let label = def.map_or(std::borrow::Cow::Borrowed("skill"), |d| {
                 std::borrow::Cow::Owned(match active.phase {
                     SkillPhase::Holding => d.name.clone(),
@@ -956,6 +1001,77 @@ mod tests {
     fn the_ground_pick_cutoff_is_the_prototypes() {
         assert_eq!(robotd_params::DEFAULT_GROUND_PICK_END_PHASE, 0.7);
         assert_eq!(robotd_params::DEFAULT_SITSTAND_RISE_S, 1.0);
+    }
+
+    /// The march schedule is the training command: support flips every cycle, clearance
+    /// follows the lift/hold/return ramps, and the phase slot reports quarter-cycle steps.
+    #[test]
+    fn march_twist_follows_the_training_cycle() {
+        let spec = robotd_params::MarchPhase::default();
+        let cycle = spec.cycle_seconds();
+        assert!((cycle - 1.3).abs() < 1e-9, "cycle {cycle}");
+
+        // Start: left support, no clearance, weight-shift phase.
+        assert_eq!(march_twist(&spec, 0.0), [1.0, 0.0, 0.0]);
+        // Halfway up the lift ramp.
+        let half_lift = march_twist(&spec, spec.init_s + spec.lift_s / 2.0);
+        assert_eq!(half_lift[0], 1.0);
+        assert!((half_lift[1] - spec.lift_height_m / 2.0).abs() < 1e-9);
+        assert!((half_lift[2] - 1.0 / 3.0).abs() < 1e-9);
+        // Top of the hold.
+        let top = march_twist(&spec, spec.init_s + spec.lift_s + spec.hold_s / 2.0);
+        assert_eq!(top[0], 1.0);
+        assert!((top[1] - spec.lift_height_m).abs() < 1e-9);
+        assert!((top[2] - 2.0 / 3.0).abs() < 1e-9);
+        // Midway down the return ramp.
+        let down = march_twist(
+            &spec,
+            spec.init_s + spec.lift_s + spec.hold_s + spec.return_s / 2.0,
+        );
+        assert!((down[1] - spec.lift_height_m / 2.0).abs() < 1e-9);
+        assert!((down[2] - 1.0).abs() < 1e-9);
+        // Settle: both feet down, still on the same support side.
+        assert_eq!(
+            march_twist(&spec, cycle - spec.settle_s / 2.0),
+            [1.0, 0.0, 1.0]
+        );
+        // The next cycle starts on the other foot, and the one after on the first again.
+        assert_eq!(march_twist(&spec, cycle), [-1.0, 0.0, 0.0]);
+        assert_eq!(march_twist(&spec, 2.0 * cycle), [1.0, 0.0, 0.0]);
+    }
+
+    /// The schedule rides the holding phase, `duration - remaining` is the elapsed clock, and
+    /// unwinding falls back to the skill's own idle command.
+    #[test]
+    fn active_skill_twist_uses_the_schedule_and_unwinds_to_its_idle() {
+        let march = robotd_params::SkillDef {
+            name: "march".into(),
+            duration: 10.0,
+            phase: Some(robotd_params::MarchPhase::default()),
+            unwind: [0.0, 0.0, 0.0],
+            ..Default::default()
+        };
+        // At the start of the window the clock is zero, so the first cycle's left foot it is.
+        assert_eq!(
+            skill_twist(Some(&march), SkillPhase::Holding, march.duration),
+            [1.0, 0.0, 0.0]
+        );
+        assert_eq!(
+            skill_twist(Some(&march), SkillPhase::Unwinding, 0.5),
+            [0.0; 3]
+        );
+        // A skill without a schedule still feeds its constant command.
+        let kick = robotd_params::SkillDef {
+            name: "kick_left".into(),
+            duration: 0.5,
+            command: [0.2, 0.0, 0.0],
+            ..Default::default()
+        };
+        assert_eq!(
+            skill_twist(Some(&kick), SkillPhase::Holding, 0.5),
+            [0.2, 0.0, 0.0]
+        );
+        assert_eq!(skill_twist(None, SkillPhase::Holding, 0.5), [0.0; 3]);
     }
 }
 

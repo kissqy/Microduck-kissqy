@@ -35,16 +35,24 @@
 
 .shopping-table .board-feature{color:var(--green);font-weight:700}
 
-/* Compact parts photo beside the existing assembly preparation summary. */
-.parts-overview-row{margin:20px 0;align-items:stretch}
-.parts-overview-row>.panel{margin:0;min-width:0}
-.parts-photo-figure{margin:0}
-.parts-photo-link{display:block;max-width:400px;margin:14px auto 0;border-radius:10px;overflow:hidden;background:#f2f3f1}
+/* Shopping checklist and full-resolution parts photos. */
+.shopping-actions,.shopping-progress,.parts-overview-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.shopping-progress{gap:2px 16px}
+.shopping-progress strong{white-space:nowrap}
+#reset-prepared{flex:none}
+.parts-overview-heading{justify-content:space-between;margin-bottom:16px}
+.parts-overview-heading h2{margin:0}
+.parts-overview-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.parts-photo-figure{margin:0;text-align:center}
+.parts-photo-link{display:block;border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
+.parts-photo-link:is(:hover,:focus-visible){outline:2px solid var(--green);outline-offset:3px}
 .parts-photo-link img{display:block;width:100%;height:auto}
-.parts-photo-figure figcaption{margin-top:10px}
-.parts-ready{display:flex;flex-direction:column;justify-content:center}
-.parts-ready .actions{margin-top:12px}
-
+.parts-photo-figure figcaption{margin:10px 0 0;font-size:15px;font-weight:600;color:inherit}
+@media screen and (max-width:760px){
+ .parts-overview-row{grid-template-columns:1fr}
+ .shopping-actions .btn{padding-inline:11px}
+}
+@media print{.shopping-actions,.parts-overview-heading .small{display:none}}
 
 .self-solder-page .purchase-group .table-wrap{margin-top:18px}
 .self-solder-page #materials .shopping-table{min-width:1100px}

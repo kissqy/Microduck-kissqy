@@ -17,9 +17,11 @@ The online pages show totals first, then specifications, quantities and purchase
 
 ## Complete parts at a glance
 
-<a href="docs/assets/build-parts-kit.jpg?v=20261112-speaker"><img src="docs/assets/build-parts-kit.jpg?v=20261112-speaker" width="520" alt="Microduck parts flat lay with servos, boards, printed parts, cables, bearings, power accessories, a gamepad and a speaker" /></a>
+| 3D-printed parts | Hardware kit |
+| :---: | :---: |
+| [![Microduck 3D-printed head shells, faceplate, body and leg parts](docs/assets/microduck-3d-printed-parts.webp)](docs/assets/microduck-3d-printed-parts.webp) | [![Microduck gamepad, 15 servos, controller, boards, batteries, bearings, cables and fasteners](docs/assets/microduck-hardware-kit.webp)](docs/assets/microduck-hardware-kit.webp) |
 
-Check the servos, boards, printed parts, cables and accessories before assembly. Click the photo for a larger view.
+Open either image for a full-size view.
 
 ## Total cost comparison
 

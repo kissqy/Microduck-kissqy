@@ -17,9 +17,11 @@
 
 ## 整机零件一览
 
-<a href="docs/assets/build-parts-kit.jpg?v=20261112-speaker"><img src="docs/assets/build-parts-kit.jpg?v=20261112-speaker" width="520" alt="Microduck 整机零件实拍，包含舵机、板卡、打印件、线束、轴承、供电配件、手柄与扬声器" /></a>
+| 3D 打印件 | 整机零件包 |
+| :---: | :---: |
+| [![Microduck 头壳、脸板、机身和腿部等 3D 打印件平铺图](docs/assets/microduck-3d-printed-parts.webp)](docs/assets/microduck-3d-printed-parts.webp) | [![Microduck 手柄、15 个舵机、主控与板卡、电池、轴承、线束和紧固件平铺图](docs/assets/microduck-hardware-kit.webp)](docs/assets/microduck-hardware-kit.webp) |
 
-装配前，对照实物核对舵机、板卡、打印件、线束和配件。点击图片可放大查看。
+点击图片查看原图。
 
 ## 总价对比
 

@@ -174,7 +174,10 @@
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/shopping.html</loc>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/build-parts-kit.jpg?v=20261112-speaker</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/microduck-3d-printed-parts.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/microduck-hardware-kit.webp</image:loc>
     </image:image>
   </url>
   <url>

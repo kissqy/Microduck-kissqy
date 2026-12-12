@@ -27,7 +27,27 @@ PRINTS=D['printingEdition']['archiveUrl']
 PRINT_GUIDE=D['printingEdition']['guideUrl']
 MAKERWORLD=D['printingEdition']['makerWorldUrl']
 PARTS_PURCHASE='https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS'
-PARTS_OVERVIEW_HTML='<section class="panel" id="parts-overview" aria-labelledby="parts-overview-title"><h2 id="parts-overview-title">整机零件一览</h2><p class="small">装配前，对照实物核对舵机、板卡、打印件、线束和配件。</p><figure class="parts-photo-figure"><a class="parts-photo-link" href="../assets/build-parts-kit.jpg?v=20261112-speaker" target="_blank" rel="noopener" aria-label="放大查看整机零件实拍"><img src="../assets/build-parts-kit.jpg?v=20261112-speaker" alt="Microduck 整机零件实拍：舵机、主控板卡、打印件、线束、轴承、供电配件、手柄与扬声器" width="1448" height="1086" loading="lazy" decoding="async"></a><figcaption class="small">点击图片可放大查看。</figcaption></figure></section>'
+PARTS_PHOTOS = (
+    ('microduck-3d-printed-parts.webp', '3D 打印件', '3D-printed parts', 'Microduck 头壳、脸板、机身和腿部等 3D 打印件平铺图'),
+    ('microduck-hardware-kit.webp', '整机零件包', 'Hardware kit', 'Microduck 手柄、15 个舵机、主控与板卡、电池、轴承、线束和紧固件平铺图'),
+)
+
+def parts_overview():
+    figures = []
+    for filename, zh, en, alt in PARTS_PHOTOS:
+        url = '../assets/' + filename
+        figures.append(
+            f'<figure class="parts-photo-figure"><a class="parts-photo-link" href="{url}" target="_blank" rel="noopener">'
+            f'<img src="{url}" alt="{E(alt)}" width="2048" height="1792" loading="lazy" decoding="async"></a>'
+            f'<figcaption data-en="{E(en)}">{E(zh)}</figcaption></figure>'
+        )
+    return (
+        '<section class="panel" id="parts-overview" aria-labelledby="parts-overview-title">'
+        '<div class="parts-overview-heading"><h2 id="parts-overview-title">整机零件一览</h2>'
+        '<span class="small" data-en="Open either image for a full-size view">点击图片查看原图</span></div>'
+        '<div class="parts-overview-row">' + ''.join(figures) + '</div></section>'
+    )
+
 ROUTES=[('shopping.html','采购清单','我要花多少钱、买什么？','直接查看明细、参考总价和购买链接，按清单备齐零件。'),('assembly.html','装配接线','我要怎么装？','跟着部位和步骤，装好结构与接线。'),('start.html','走起来','我要让鸭子走起来','使用现成模型，完成刷机、标定与行走。'),('advanced.html','进阶玩法','进阶玩法 · 可选','正常复刻无需训练；想自训新动作或学习训练流程时再进入。')]
 money=lambda cents:'以商品页为准' if cents is None else '¥'+f'{cents/100:,.2f}'
 BODY=sum(x['subtotalCents'] for x in D['items'])
@@ -161,8 +181,9 @@ def purchase_table(rows):
          '</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>')
 
 shop=head('01 / SHOPPING DETAILS','我要买什么？','下面就是成品板路线的采购清单：按型号、数量和购买入口准备。','完整参考配置 · 含备料')
-shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'+link('#boards','查看采购明细 ↓','btn')+'</div>'
-shop+=f'<div class="check-status"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
+shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'
+shop+='<div class="shopping-actions">'+link('#boards','查看采购明细 ↓','btn')+'<button class="btn" id="print-list" type="button" data-en="Print checklist">打印这份清单</button></div></div>'
+shop+=f'<div class="check-status"><div class="shopping-progress"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><span><span data-en="Remaining priced items">未勾选的已列价项目合计</span> <strong id="remaining-total">{money(BASE)}</strong></span></div><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
 shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。舵机线按建议购买的根数列出。其他物料的参考采购量含整包备料，实际装机用量可按打印件与走线核对。</p>'
 shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],purchase_translation(g,'name',E(g['name']))) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件实拍')+'</nav>'
 for group in D['groups']:
@@ -183,7 +204,7 @@ for group in D['groups']:
  shop+=purchase_table(rows)+'</section>'
 shop+=printing_panel('printing-kit',True)
 
-shop+='<div class="two-col parts-overview-row">'+PARTS_OVERVIEW_HTML+'<section class="panel parts-ready"><h2>准备好了再开始装</h2><p>确认打印件、舵机、主控、HAT／IMU、电池接入、轴承螺丝和匹配线材都已到手。按电池仓方案补齐 HUB。</p><p class="small">未勾选的已列价项目参考合计：<strong id="remaining-total">'+money(BASE)+'</strong>；待报价项目另计。</p>'+actions('<button class="btn" id="print-list" type="button">打印这份清单</button>')+'</section></div>'+next_page(0)
+shop+=parts_overview()+next_page(0)
 (OUT/'shopping.html').write_text(shell('shopping.html','我要买什么','Microduck 成品板路线的完整参考采购清单：型号、数量、价格、购买链接和待补项目。',shop,0))
 shopping_path=OUT/'shopping.html'
 shopping_page=shopping_path.read_text()

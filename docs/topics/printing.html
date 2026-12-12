@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 3D 打印件下载与十盘选件指南 | kissqy</title>
+<meta name="description" content="对照十盘 3MF 和 STL，按 IMX219 或 M4 鸭脸、电源开关、膝支撑、脚掌与滑轮选择打印件和材料。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/printing.html">
+<meta property="og:title" content="Microduck 3D 打印件下载与十盘选件指南 | kissqy">
+<meta property="og:description" content="对照十盘 3MF 和 STL，按 IMX219 或 M4 鸭脸、电源开关、膝支撑、脚掌与滑轮选择打印件和材料。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/printing.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/frankenduck-print/plates-overview.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/topics/printing.html#page",
+      "name": "Microduck 3D 打印件下载与十盘选件指南 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/topics/printing.html",
+      "description": "对照十盘 3MF 和 STL，按 IMX219 或 M4 鸭脸、电源开关、膝支撑、脚掌与滑轮选择打印件和材料。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/frankenduck-print/plates-overview.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · REFERENCE</p>
+<h1>Microduck 3D 打印件下载与十盘选件指南</h1>
+<p class="lead">打印一只飞特 HD1910 版 Microduck，先选鸭脸、左壳和脚型。十盘 3MF 里放了多种可替换的零件，按自己的硬件选件切片，可以少打重复的外壳和支架。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#download">下载 STL 和 Bambu Studio 工程</a><a href="#choices">哪些零件只需要选一套？</a><a href="#plates">十盘零件索引</a><a href="#slicing">切片前核对机型、材料和比例</a></nav>
+<article>
+<section id="download">
+<h2>下载 STL 和 Bambu Studio 工程</h2>
+<p><a href="https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar"><strong>下载全新优化缝合怪打印包</strong></a>（RAR，18.49 MiB） · <a href="https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396">MakerWorld 打印配置</a></p>
+<p>解压后，在 Bambu Studio 中打开 <code>全新优化版缝合怪摆盘.3mf</code>，可以保留各盘的摆放方向。补打单件时，到 <code>STL文件/</code> 目录里按名称查找。整包含 46 个 STL 和一个十盘工程，可核对<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/3d-print-frankenduck/FILES.md">逐件清单</a>和<a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/3d-print-frankenduck/SHA256SUMS">压缩包校验值</a>。</p>
+</section>
+<section id="choices">
+<h2>哪些零件只需要选一套？</h2>
+<ul>
+<li><strong>鸭脸</strong>　有 M4 补光板，选第 2 盘的带灯鸭脸和灯镜座。普通 IMX219 头部选第 3 盘的面板，配第 1 盘的新眼睛。</li>
+<li><strong>躯干左壳</strong>　不用自锁开关，选第 8 盘原版左壳。方形开关选第 7 盘，圆形选第 10 盘，各自带同盘键帽。三种组合都保留第 8 盘的右壳和电池仓。</li>
+<li><strong>膝支撑</strong>　常规装配用第 8 盘的左右膝支撑。已有配套铝合金嵌片时，单独导入下文列出的两份嵌腿 STL，取消普通膝支撑。</li>
+<li><strong>脚掌和滑轮</strong>　普通脚选第 9 盘的左右脚底。想加一套可更换的滑轮鞋，再选第 4 盘的左右轮架、第 9 盘的四个滑轮和 <a href="../build/shopping.html#bearings">623ZZ 轴承</a>。</li>
+</ul>
+<p>如果只给已有的鸭子升级 M4 头部，打印四件即可。第 1 盘取头盖下壳，第 2 盘取带灯鸭脸和灯镜座，第 8 盘取头盖上壳。<a href="../build/face.html#print">对照四件外形</a>后，再按<a href="../build/assembly.html#face-m4-install">安装实拍</a>装入面板。</p>
+</section>
+<section id="plates">
+<h2>十盘零件索引</h2>
+<figure><a href="../assets/frankenduck-print/plates-overview.webp"><img src="../assets/frankenduck-print/plates-overview.webp" alt="Microduck 飞特版十盘 3MF 工程的零件位置总览" loading="lazy" decoding="async"></a><figcaption>点开总览查看整套布局，或点下表盘号对照单盘摆放方向和切片走线。</figcaption></figure>
+<table>
+<thead><tr><th scope="col">盘号</th><th scope="col">零件</th><th scope="col">选件提示</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-01.webp">01<img loading="lazy" width="124" alt="第 01 盘摆盘图，头盖下壳、嘴巴、新眼睛、左右脚和脚掌" src="../assets/frankenduck-print/plate-01.webp"></a></th><td>头盖下壳、嘴巴、新眼睛、左右脚和脚掌</td><td>保留工程方向，升级 M4 只取下壳。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-02.webp">02<img loading="lazy" width="124" alt="第 02 盘摆盘图，带灯鸭脸、灯镜座" src="../assets/frankenduck-print/plate-02.webp"></a></th><td>带灯鸭脸、灯镜座</td><td>灯镜座独立平放打印，从面板内侧装入。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-03.webp">03<img loading="lazy" width="124" alt="第 03 盘摆盘图，普通 IMX219 鸭脸" src="../assets/frankenduck-print/plate-03.webp"></a></th><td>普通 IMX219 鸭脸</td><td>面板已适配 M2 螺丝孔。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-04.webp">04<img loading="lazy" width="124" alt="第 04 盘摆盘图，左右滑轮支架" src="../assets/frankenduck-print/plate-04.webp"></a></th><td>左右滑轮支架</td><td>两件硬质轮架，搭配第 9 盘滑轮。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-05.webp">05<img loading="lazy" width="124" alt="第 05 盘摆盘图，左右胯旋转件和固定片" src="../assets/frankenduck-print/plate-05.webp"></a></th><td>左右胯旋转件和固定片</td><td>保持工程方向与厚度。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-06.webp">06<img loading="lazy" width="124" alt="第 06 盘摆盘图，躯干台、左右腿固定片" src="../assets/frankenduck-print/plate-06.webp"></a></th><td>躯干台、左右腿固定片</td><td>项目建议这三件使用 1 mm 铝合金件。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-07.webp">07<img loading="lazy" width="124" alt="第 07 盘摆盘图，方形开关左壳和键帽" src="../assets/frankenduck-print/plate-07.webp"></a></th><td>方形开关左壳和键帽</td><td>配第 8 盘右壳。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-08.webp">08<img loading="lazy" width="124" alt="第 08 盘摆盘图，头盖上壳、电池仓、原版左右壳、膝支撑及头颈和胯部结构件" src="../assets/frankenduck-print/plate-08.webp"></a></th><td>头盖上壳、电池仓、原版左右壳、膝支撑及头颈和胯部结构件</td><td>只取消已替换的零件，保留本盘其他所需结构件。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-09.webp">09<img loading="lazy" width="124" alt="第 09 盘摆盘图，左右脚底、四个滑轮" src="../assets/frankenduck-print/plate-09.webp"></a></th><td>左右脚底、四个滑轮</td><td>使用 90A TPU，按脚型选择。</td></tr>
+<tr><th scope="row"><a href="../assets/frankenduck-print/plate-10.webp">10<img loading="lazy" width="124" alt="第 10 盘摆盘图，圆形开关左壳和键帽" src="../assets/frankenduck-print/plate-10.webp"></a></th><td>圆形开关左壳和键帽</td><td>配第 8 盘右壳。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="slicing">
+<h2>切片前核对机型、材料和比例</h2>
+<p>随包工程按 Bambu Lab P2S、0.4 mm 喷嘴、0.20 mm 层高、2 道墙、15% 填充和自动树状支撑保存。更换机型后先核对喷嘴与耗材配置，尤其要确认第 9 盘已选 90A TPU。第 1、5、8 盘保留工程摆放方向。</p>
+<p>选嵌腿时，找出 <code>铝合金嵌入式鸭腿.stl.stl</code> 和 <code>铝合金嵌入式鸭腿1.stl.stl</code>，按 100% 原尺寸导入。装配时将嵌片方孔对齐定位凸台，确认嵌片与承托面贴合。<a href="https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck">查看嵌片装配照片与打印说明</a>。</p>
+<p>拆掉支撑后，按<a href="../build/assembly.html#assembly-3d">装配模型</a>分清左右件，再做<a href="../build/assembly.html#numbering">舵机编号与中位检查</a>。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

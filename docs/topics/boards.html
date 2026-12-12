@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 板卡与接线图解 | kissqy</title>
+<meta name="description" content="查找 HAT、HUB、躯干 IMU、取电板、鸭脖和 M4 鸭脸的安装位置，核对三线总线与四芯接口。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/boards.html">
+<meta property="og:title" content="Microduck 板卡与接线图解 | kissqy">
+<meta property="og:description" content="查找 HAT、HUB、躯干 IMU、取电板、鸭脖和 M4 鸭脸的安装位置，核对三线总线与四芯接口。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/boards.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/01-hub-harness.jpg">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/topics/boards.html#page",
+      "name": "Microduck 板卡与接线图解 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/topics/boards.html",
+      "description": "查找 HAT、HUB、躯干 IMU、取电板、鸭脖和 M4 鸭脸的安装位置，核对三线总线与四芯接口。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/01-hub-harness.jpg",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · REFERENCE</p>
+<h1>Microduck 板卡与接线图解</h1>
+<p class="lead">给 Microduck 飞特版装板时，可以沿着两条线索找接口。先从 NP-F550 电池追到躯干的 HUB，再从鸭头里的 Radxa ZERO 3W 和 HAT 追到舵机、音频和鸭脸。下面的安装位置和接口对应 kissqy 配套板卡。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#board-map">每块板装在哪里</a><a href="#hub">HUB 上的五个接口可以互换吗？</a><a href="#head">鸭头里的 J1 和 J5 怎么区分？</a><a href="#board-test">装了 M4，还需要躯干 IMU 吗？</a></nav>
+<article>
+<section id="board-map">
+  <h2>每块板装在哪里</h2>
+  <table>
+    <thead><tr><th scope="col">板卡与实拍</th><th scope="col">作用</th><th scope="col">装配时看哪里</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="../build/assembly.html#banana-installation">香蕉取电板</a></th><td>从 NP-F550 取电</td><td>双插针接电池，电源线接 HUB V3 的 CN1。</td></tr>
+      <tr><th scope="row"><a href="../build/assembly.html#hub-installation">HUB V3</a></th><td>分配供电和舵机总线</td><td>平放在 10、20 号舵机上方，长边沿机身前后方向。</td></tr>
+      <tr><th scope="row"><a href="../build/assembly.html#imu-installation">躯干 IMU</a></th><td>反馈机身姿态</td><td>贴合电池仓背板，J1 总线端子朝上。</td></tr>
+      <tr><th scope="row"><a href="../build/assembly.html#neck-board">鸭脖集成板</a></th><td>整理颈部线束</td><td>固定在两只颈部舵机的背面，线束从侧面引出。</td></tr>
+      <tr><th scope="row"><a href="../build/assembly.html#hat-installation">HAT</a></th><td>连接主控、总线与音频</td><td>底部 J4 与 ZERO 的 40 针排针对齐，先找准两侧的 1 脚。</td></tr>
+      <tr><th scope="row"><a href="../build/assembly.html#face-m4-install">M4 鸭脸板</a></th><td>补光、状态显示、前向测距与头部姿态检测</td><td>灯珠对准灯座，ToF 对准窗口，脸板 J1 用随板四芯线接 HAT J5。</td></tr>
+    </tbody>
+  </table>
+  <p><a href="../build/shopping.html#boards">查看成品板规格和各板 EDA 工程入口</a> · <a href="../build/shopping.html#self-solder">查看手工焊接材料与工具</a></p>
+</section>
+<section id="hub">
+  <h2>HUB 上的五个接口可以互换吗？</h2>
+  <p>HUB V3 的四个三线总线口电气相通，头颈、左腿、右腿和躯干 IMU 可以按走线长度选择端口。<strong>CN1 单独用于电池供电。</strong>即便外形相似，接线前也要断电核对实板丝印，分清 VIN、GND、DATA 和空脚 NC。</p>
+  <figure>
+    <a href="../assets/body-assembly/01-hub-harness.jpg"><img src="../assets/body-assembly/01-hub-harness.jpg" width="1086" height="1448" loading="lazy" decoding="async" alt="Microduck 躯干 HUB 分线板预接四组三芯线束的实拍"></a>
+    <figcaption>装电池仓之前先分好四条支路，给两侧穿线留出空间。点图可查看插头朝向。</figcaption>
+  </figure>
+  <p>线束经过舵机和轴承的位置要留活动余量。用<a href="../build/assembly.html#wiring-guide">总线连接图</a>核对两端，再看<a href="../build/assembly.html#body-photos">躯干合装实拍</a>确认余线没有挡住电池卡扣。</p>
+</section>
+<section id="head">
+  <h2>鸭头里的 J1 和 J5 怎么区分？</h2>
+  <p>先看接插件属于哪块板。<strong>鸭脸板 J1</strong> 是连到 HAT J5 的四芯接口，<strong>HAT J1</strong> 接喇叭。独立 ToF 模块和 M4 鸭脸板都用 HAT J5，按自己选用的鸭脸版本查看对应接法。</p>
+  <ul>
+    <li><a href="../build/assembly.html#hat-wiring">普通鸭脸与独立 ToF 的针脚对照图</a>，可逐根核对 SCL、SDA、3.3 V 和 GND。</li>
+    <li><a href="../build/face.html#wiring">M4 脸板与 HAT 连接实拍</a>，可核对四芯线和随板配件。</li>
+    <li><a href="../build/face.html#status">M4 状态灯说明</a>，可分别查看电量、视频、主控和网络状态。</li>
+  </ul>
+</section>
+<section id="board-test">
+  <h2>装了 M4，还需要躯干 IMU 吗？</h2>
+  <p>需要。头部 IMU 会随转头和低头一起变化，躯干 IMU 才是本套装配方案中机身姿态的反馈来源。把躯干 IMU 固定好，再进入<a href="../build/assembly.html#hardware-tests">中控硬件测试</a>，依次观察姿态、麦克风电平和扬声器发声。装好整机后，再做<a href="../build/start.html#imu">倾斜方向核对</a>。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 手机中控配网与中文 AI | kissqy</title>
+<meta name="description" content="区分配网、电脑和手机中控的端口，使用蓝牙名称查找 IP 地址，排查语音对话和视觉识别连接问题。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/console.html">
+<meta property="og:title" content="Microduck 手机中控配网与中文 AI | kissqy">
+<meta property="og:description" content="区分配网、电脑和手机中控的端口，使用蓝牙名称查找 IP 地址，排查语音对话和视觉识别连接问题。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/console.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/tutorials/mobile-bluetooth-ip-v340.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/topics/console.html#page",
+      "name": "Microduck 手机中控配网与中文 AI | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/topics/console.html",
+      "description": "区分配网、电脑和手机中控的端口，使用蓝牙名称查找 IP 地址，排查语音对话和视觉识别连接问题。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/tutorials/mobile-bluetooth-ip-v340.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · REFERENCE</p>
+<h1>Microduck 手机中控配网与中文 AI</h1>
+<p class="lead">手机能看到鸭子的蓝牙名称，却打不开中控，先确认正在访问哪个地址。首次配网、电脑中控和手机中控各有自己的入口。只要手机中控已安装在 Radxa ZERO 3W 上，日常遥控和中文 AI 对话就可以离开电脑使用。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#addresses">8088、8090、8091 分别在哪用？</a><a href="#first-connection">刚刷完 R3，怎样第一次打开手机中控？</a><a href="#ai-check">能遥控，为什么 AI 还连不上？</a></nav>
+<article>
+<section id="addresses">
+  <h2>8088、8090、8091 分别在哪用？</h2>
+  <p>下面假设路由器给鸭子分配了 <code>192.168.1.123</code>。请把示例中的这个 IP 换成你实际查到的地址。</p>
+  <table>
+    <thead><tr><th scope="col">要做的事</th><th scope="col">在哪里输入</th><th scope="col">示例</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="../build/start.html#wifi-setup">首次配网</a></th><td>手机连上鸭子的配网热点后，在浏览器打开</td><td><code>http://10.42.0.1:8088</code></td></tr>
+      <tr><th scope="row"><a href="../build/start.html#connect">打开电脑中控</a></th><td>启动本地中控的电脑浏览器，通常由启动器打开</td><td><code>http://127.0.0.1:8090</code></td></tr>
+      <tr><th scope="row">连接 ZERO</th><td>电脑中控的「SSH 地址」栏</td><td><code>radxa@192.168.1.123</code></td></tr>
+      <tr><th scope="row"><a href="../build/start.html#mobile">手机操控</a></th><td>手机和 ZERO 在同一网络时，在手机浏览器打开</td><td><code>http://192.168.1.123:8091</code></td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="first-connection">
+  <h2>刚刷完 R3，怎样第一次打开手机中控？</h2>
+  <ol>
+    <li>等待 ZERO 完成首次启动。没有可用的已保存网络时，在手机上连接 <strong>Microduck-kissqy</strong> 热点，按<a href="../build/start.html#hotspot">首次配网说明</a>填写家庭 5 GHz Wi-Fi，并单独设置 radxa 系统登录密码。</li>
+    <li>让电脑与鸭子接入同一路由器。从<a href="../build/start.html#router-ip">路由器在线设备列表</a>找到鸭子的 IPv4 地址，填到电脑中控。SSH 登录要用刚设置的系统密码。</li>
+    <li>在电脑中控的「系统维护」按<a href="../build/start.html#firmware">随包升级说明</a>安装手机端。等服务重启，再用手机打开鸭子当前 IP 的 8091 端口。</li>
+  </ol>
+  <p>换了路由器或出门用热点时，地址可能变化。安装配套服务后，打开系统蓝牙设备列表，读出 <strong>kissqy</strong> 后面的 IP 即可，无需配对。蓝牙负责显示地址，手机访问中控仍需接入同一网络。</p>
+  <figure>
+    <a href="../assets/tutorials/mobile-bluetooth-ip-v340.webp"><img src="../assets/tutorials/mobile-bluetooth-ip-v340.webp" width="931" height="2048" loading="lazy" decoding="async" alt="手机蓝牙设备列表中，kissqy 名称后显示 Microduck 当前的局域网 IP 地址"></a>
+    <figcaption>把蓝牙名称里的数字填到手机浏览器，末尾加上 <code>:8091</code>。图中地址仅作演示。</figcaption>
+  </figure>
+</section>
+<section id="ai-check">
+  <h2>能遥控，为什么 AI 还连不上？</h2>
+  <p>遥控可以在局域网内完成。仓库示例中的豆包语音和火山方舟视觉识别还需要 ZERO 能访问对应的在线服务。出门前先让鸭子成功连一次手机热点，户外使用时打开移动数据，再<a href="../build/start.html#mobile-outdoors">重新查询热点分配的 IP</a>。</p>
+  <ul>
+    <li><strong>说话没有回复。</strong>先做<a href="../build/assembly.html#hardware-tests">麦克风和扬声器测试</a>。音频正常后，检查<a href="../build/start.html#ai-voice-activation">实时语音服务</a>是否已开通、语音 Key 是否填对。</li>
+    <li><strong>能对话，拍照识别失败。</strong>先查看<a href="../build/start.html#camera">摄像头画面</a>。能看到画面时，再单独核对视觉 Key、模型是否支持图片输入，以及模型和 Key 是否属于同一资源项目。</li>
+    <li><strong>提示模型不存在。</strong>从模型详情复制<a href="../build/start.html#ai-model-id">完整 Model ID</a>，保留版本后缀，填到「视觉模型」栏。展示名称和 API Key 都不能代替模型 ID。</li>
+  </ul>
+  <p>修改前先停止 AI，按<a href="../build/start.html#ai-console-setup">中控填写示例</a>保存并重新启动，先问一句话，再试一次拍照。手机和电脑共用 ZERO 上的配置，反馈问题时请遮住截图里的 Key。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

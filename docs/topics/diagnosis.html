@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 故障排查，从配网到首次行走 | kissqy</title>
+<meta name="description" content="按症状排查 R3 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html">
+<meta property="og:title" content="Microduck 故障排查，从配网到首次行走 | kissqy">
+<meta property="og:description" content="按症状排查 R3 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/showcase/outdoor-03.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html#page",
+      "name": "Microduck 故障排查，从配网到首次行走 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html",
+      "description": "按症状排查 R3 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/showcase/outdoor-03.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · REFERENCE</p>
+<h1>Microduck 故障排查，从配网到首次行走</h1>
+<p class="lead">遇到 Microduck 连不上、动作异常或突然断开，先记下最后一个正常的步骤。按下面最接近的现象开始，每次只改一项，回到相同步骤复测。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#quick-check">先看哪一步出了问题？</a><a href="#network">新刷的卡找不到热点，或配网后找不到鸭子</a><a href="#ssh">电脑中控打不开实机，SSH 验证失败</a><a href="#mobile">电脑能连接，手机却打不开 8091</a><a href="#disconnect">接手柄或大动作时断线，先分清断网和重启</a><a href="#feedback">关节或 IMU 反馈和实物不一致</a><a href="#walk">已经站起来，为什么推网页摇杆不走？</a><a href="#report">仍有问题，如何让别人复现？</a></nav>
+<article>
+<section id="quick-check">
+<h2>先看哪一步出了问题？</h2>
+<table>
+<thead><tr><th scope="col">看到的现象</th><th scope="col">先确认一件事</th></tr></thead>
+<tbody>
+<tr><td>刚刷 R3，手机找不到热点</td><td><a href="#network">ZERO 是否已经自动连上保存的网络？</a></td></tr>
+<tr><td>能打开电脑中控，SSH 一直失败</td><td><a href="#ssh">连接栏用的是鸭子当前的 IP 吗？</a></td></tr>
+<tr><td>电脑能连，手机中控打不开</td><td><a href="#mobile">手机服务是否已经装到 ZERO？</a></td></tr>
+<tr><td>接入手柄或开始行走就断线</td><td><a href="#disconnect">ZERO 是否重新启动了？</a></td></tr>
+<tr><td>屏幕姿态与实物不一致</td><td><a href="#feedback">正在看实测数据还是参考姿态？</a></td></tr>
+<tr><td>鸭子能站，网页摇杆没有响应</td><td><a href="#walk">实体手柄是否已接管输入？</a></td></tr>
+</tbody>
+</table>
+</section>
+<section id="network">
+<h2>新刷的卡找不到热点，或配网后找不到鸭子</h2>
+<ol>
+<li>首次开机等网络服务启动。R3 会先尝试已保存的 Wi-Fi。若路由器的在线设备里已有这台 ZERO，记下它的 IPv4 地址，直接进入<a href="#ssh">中控连接检查</a>。</li>
+<li>没有连上已保存网络时，手机寻找 <code>Microduck-kissqy</code>。出现「此网络无法上网」提示时保持连接，浏览器打开 <code>http://10.42.0.1:8088</code>，按<a href="../build/start.html#wifi-setup">配网说明</a>填写家庭网络和系统登录密码。</li>
+<li>提交后，把手机接回家庭 Wi-Fi，在路由器里刷新设备列表。多台鸭子一起配网时，先只给其中一台上电，结合上线时间或设备 MAC 确认地址。热点消失后仍要核实这一步。</li>
+</ol>
+<p>如果路由器里没有新设备，热点也从未出现，先回到<a href="../build/start.html#flash">刷机和首次启动</a>核对 TF 卡、供电和初始化状态。已经运行的 ZERO 途中断网时，不会自动切回配网热点。</p>
+</section>
+<section id="ssh">
+<h2>电脑中控打不开实机，SSH 验证失败</h2>
+<p>先核对地址栏。电脑中控由下载包内的启动器打开，常见地址为 <code>127.0.0.1:8090</code>。GitHub Pages 上的在线演示只显示模拟数据。</p>
+<ul>
+<li><strong>连接超时</strong>　检查电脑与 ZERO 是否接入同一局域网。用<a href="../build/start.html#router-ip">路由器里的当前地址</a>填写 SSH 栏，例如 <code>radxa@192.168.1.123</code>。把示例 IP 换成自己的地址。</li>
+<li><strong>密码验证失败</strong>　填写配网时为 <code>radxa</code> 设置的系统登录密码。热点密码和家庭 Wi-Fi 密码只用于连接各自的无线网络。</li>
+<li><strong>Linux 日志出现 <code>ssh_askpass: exec(...): Permission denied</code></strong>　先检查运行中控的 Linux 电脑。在完整解压的中控目录中执行 <code>chmod u+x ./ssh-askpass</code>，然后重连。仍报同一错误时，检查目录权限和文件系统的 <code>noexec</code> 设置。<a href="../build/start.html#linux-ssh-askpass">对照完整报错</a>。</li>
+</ul>
+<p>连接后查看启动步骤、实际运行版本和关节反馈。能打开中控界面，只能说明页面加载成功。</p>
+</section>
+<section id="mobile">
+<h2>电脑能连接，手机却打不开 8091</h2>
+<p>先在电脑中控的「系统维护」里核对<a href="../build/start.html#firmware">随包升级</a>是否已完成，确认手机中控已安装。再让手机和 ZERO 接入同一个 Wi-Fi 或手机热点，重新读取蓝牙设备名中 <code>kissqy</code> 后面的地址，浏览器打开 <code>http://鸭子的当前IP:8091</code>。无需蓝牙配对。<a href="../build/start.html#mobile-connection-photos">查看查 IP 和访问中控的实拍</a>。</p>
+</section>
+<section id="disconnect">
+<h2>接手柄或大动作时断线，先分清断网和重启</h2>
+<p>SSH 超时只说明会话中断。先记录中断前的动作、路由器在线状态和 ZERO 是否重新经历了开机过程，再按观察结果排查。</p>
+<ul>
+<li><strong>ZERO 仍在运行，接手柄后开始掉线</strong>　到路由器里核对 ZERO 实际连接的频段。若是 2.4 GHz，按项目建议改连 5 GHz，再保持其他条件相同复测。仅凭网络名称无法确认频段。</li>
+<li><strong>ZERO 随负载增大而重启</strong>　停止动作，断电后按<a href="../build/assembly.html#wiring">供电与接线图</a>检查电池、线束、接头和极性。当前 HUB V3 已带 1000 µF 缓冲电容，仍需检查供电能力和负载压降。</li>
+<li><strong>还不能确认是否重启</strong>　保留中断时间和中控日志，重新连接后先导出诊断，暂缓重复大负载动作。</li>
+</ul>
+</section>
+<section id="feedback">
+<h2>关节或 IMU 反馈和实物不一致</h2>
+<p>先保持策略关闭。切到「实测」视图，单独核对出现异常的关节。屏幕上的零位、HOME 和正向参考只改变模型显示。</p>
+<ol>
+<li>以鸭子自身为准，右腿为 10–14，左腿为 20–24，颈头为 30–34。实物与选中的 ID 不一致时，先查<a href="../build/assembly.html#numbering">编号</a>。</li>
+<li>若只有一个关节方向相反，对照<a href="../build/start.html#calibration">正向参考和计数变化</a>，核对本机的方向、零位和机械限位。</li>
+<li>若机身整体倾斜方向不对，检查 IMU 固定方向，缓慢前后、左右倾斜并对照<a href="../build/start.html#imu">实测姿态</a>。自焊新 IMU 还需核对板上固件，刷写 ZERO 的 TF 卡不会给 IMU 烧录固件。</li>
+</ol>
+</section>
+<section id="walk">
+<h2>已经站起来，为什么推网页摇杆不走？</h2>
+<p>确认已进入运动模式、启动完成且模型就绪。实体手柄接入时，网页输入会暂停。使用实体手柄时，先扶稳鸭子并让摇杆回中，首次按 Start 回到 HOME，等站姿到位后再按 Start 启用策略。已启用时再按会关闭策略，操作前先看当前状态。<a href="../build/start.html#buttons">核对按键和模式</a>。</p>
+</section>
+<section id="report">
+<h2>仍有问题，如何让别人复现？</h2>
+<p>在「系统维护」里导出启动诊断，写明板卡与接口版本、中控版本、实际运行固件、最后正常的步骤、触发异常的操作和时间。先检查附件并移除密码、API Key 与个人信息，再到<a href="https://github.com/kissqy/Microduck-kissqy/issues">仓库 Issues</a>反馈。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

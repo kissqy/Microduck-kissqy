@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 装配核对单 | kissqy</title>
+<meta name="description" content="按工作台上的装配顺序检查零件分组、舵机编号与中位、合壳走线、IMU 和关节反馈，最后分步测试首次行走。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/build/">
+<meta property="og:title" content="Microduck 装配核对单 | kissqy">
+<meta property="og:description" content="按工作台上的装配顺序检查零件分组、舵机编号与中位、合壳走线、IMU 和关节反馈，最后分步测试首次行走。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/build/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/03-imu-holder.jpg">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/build/#page",
+      "name": "Microduck 装配核对单 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/build/",
+      "description": "按工作台上的装配顺序检查零件分组、舵机编号与中位、合壳走线、IMU 和关节反馈，最后分步测试首次行走。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/03-imu-holder.jpg",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/" aria-current="page">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · BUILD GUIDE</p>
+<h1>Microduck 装配核对单</h1>
+<p class="lead">把这张核对单放在装配台旁。每做完一段，对照实物和中控反馈检查一次。已经装好半只鸭子，可以直接从上一次确认通过的步骤继续。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#prepare">开工前，把零件分成三组</a><a href="#numbering">装舵盘前，查编号和中位</a><a href="#wiring">合壳前，检查三处容易夹线的位置</a><a href="#hardware-tests">接入中控，逐项看反馈</a><a href="#walk">第一次行走，分三次观察</a></nav>
+<article>
+<section id="prepare">
+<h2>开工前，把零件分成三组</h2>
+<ul>
+<li><strong>头部</strong>放 ZERO 3W、HAT、IMX219、排线、扬声器，以及选定的鸭脸和测距组件。使用 M4 时，把透镜、灯镜座和随板 4P 线放在一起。<a href="../build/face.html#print">按鸭脸版本选打印件</a>。</li>
+<li><strong>躯干</strong>放 HUB、独立 IMU、电池仓、取电板和电源线。若使用带开关的取电板，左壳和键帽要与开关形状配套。<a href="../build/shopping.html#boards">对照板卡及配件</a>。</li>
+<li><strong>关节</strong>分出右腿、左腿、头颈三组，每组 5 只 HD1910。把对应的舵盘、支撑件、轴承、螺丝和线束分袋。<a href="../build/shopping.html#parts-overview">查看整机零件实拍</a>。</li>
+</ul>
+<p>准备好 TF 卡和读卡器。需要用中控编号时，先按<a href="../build/start.html#first-connect">首次连接说明</a>完成刷卡、配网和 SSH 连接。</p>
+</section>
+<section id="numbering">
+<h2>装舵盘前，查编号和中位</h2>
+<p>未编号或可能重号的舵机，一次只接一只。按<a href="../build/assembly.html#numbering">编号接线图</a>连接，在中控写入目标 ID，核对反馈后给实物贴上编号。断电再换下一只。</p>
+<ul>
+<li>从鸭子自身看，右腿从髋到踝依次为 10、11、12、13、14，左腿为 20、21、22、23、24。</li>
+<li>颈头使用 30、31、32、33、34。对照<a href="../build/assembly.html#assembly-3d">三维模型</a>的「舵机编号」，确认每张标签对应的位置。</li>
+</ul>
+<p><strong>通过条件</strong>　15 个编号各出现一次，散装舵机已按装配要求居中。已经固定在骨架上的舵机，改用<a href="../build/start.html#calibration">逐关节标定</a>。</p>
+</section>
+<section id="wiring">
+<h2>合壳前，检查三处容易夹线的位置</h2>
+<ol>
+<li><a href="../build/assembly.html#leg-photos">两腿与髋部</a>。线束跨过关节处留出余量，接头避开轴承和活动支架。</li>
+<li><a href="../build/assembly.html#body-photos">电池仓背面</a>。HUB 平放在 10、20 号舵机上方，独立 IMU 贴合背板，J1 朝上。电池滑入和卡扣所在的区域留空。</li>
+<li><a href="../build/assembly.html#head-photos">摄像头与头盖</a>。IMX219 排线自然折回，避开立柱。装 M4 时按<a href="../build/assembly.html#face-m4-install">六步实拍</a>检查脸板到 HAT 的 4P 线。</li>
+</ol>
+<figure><img src="../assets/body-assembly/03-imu-holder.jpg" width="1086" height="1448" loading="lazy" decoding="async" alt="Microduck 躯干电池仓背板上的独立 IMU、总线端子与收好的线束"><figcaption>固定电池仓后，再从背面检查 IMU 的朝向和线束余量。</figcaption></figure>
+<p><strong>通过条件</strong>　保持断电，对照<a href="../build/assembly.html#wiring-guide">接线总图</a>逐条核对线束两端的信号名和供电极性。试合外壳时，线束和插头都能避开受压位置。</p>
+</section>
+<section id="hardware-tests">
+<h2>接入中控，逐项看反馈</h2>
+<ul>
+<li><strong>板卡</strong>　进入<a href="../build/assembly.html#hardware-tests">硬件测试</a>。轻轻倾斜机身看姿态变化，对着麦克风说话看电平，再播放鸭叫检查扬声器。</li>
+<li><strong>关节</strong>　在<a href="../build/start.html#overview">中控状态区</a>检查 15 个关节的反馈是否齐全。缺少某一组时记下具体 ID，先查对应支路。</li>
+<li><strong>姿态</strong>　逐轴核对零位、正方向和机械限位，再在<a href="../build/start.html#imu">实测视图</a>比较机身前后、左右倾斜时的方向。</li>
+</ul>
+<p><strong>通过条件</strong>　关节反馈持续更新，保存的标定对应本机，屏幕中的姿态与手中鸭子的动作一致。若有一项异常，先停在这一项排查。</p>
+</section>
+<section id="walk">
+<h2>第一次行走，分三次观察</h2>
+<ol>
+<li>扶稳机身，摇杆回中。按<a href="../build/start.html#home">HOME 操作说明</a>回到站姿，检查腿部姿势、脚掌和线束。</li>
+<li>等站姿到位再启用配套行走策略。先保持零输入，观察鸭子能否稳定站立。</li>
+<li>小幅前推摇杆后松开，观察能否回到零速度保持。需要卸力时，先托住机身。</li>
+</ol>
+<p>记录本次使用的中控版本、固件、模型和标定。想尝试新动作时，保留这套能走的配置，再按<a href="../build/advanced.html#training-export">模型部署说明</a>逐项验证。遇到异常可查<a href="../guides/#faq">复刻常见问题</a>。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

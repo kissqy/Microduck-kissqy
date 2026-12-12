@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 动作模型与训练中控 | kissqy</title>
+<meta name="description" content="从配套动作模型开始，记录实机表现，比较强化学习检查点，在仿真中测试动作并核对 ONNX 部署条件。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/training.html">
+<meta property="og:title" content="Microduck 动作模型与训练中控 | kissqy">
+<meta property="og:description" content="从配套动作模型开始，记录实机表现，比较强化学习检查点，在仿真中测试动作并核对 ONNX 部署条件。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/training.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/showcase/outdoor-03.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/topics/training.html#page",
+      "name": "Microduck 动作模型与训练中控 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/topics/training.html",
+      "description": "从配套动作模型开始，记录实机表现，比较强化学习检查点，在仿真中测试动作并核对 ONNX 部署条件。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/showcase/outdoor-03.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · REFERENCE</p>
+<h1>Microduck 动作模型与训练中控</h1>
+<p class="lead">第一次让 Microduck 走起来，可以直接用配套的 ONNX 动作模型。想让它学一个新动作，再使用独立训练中控做强化学习。先用现成模型记录本机表现，以后切换模型时，才有条件判断变化来自训练还是装配。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#which-console">先选对中控</a><a href="#baseline">怎样留下可复现的实机参考？</a><a href="#experiment">从一次训练任务到可比较的检查点</a><a href="#deployment">导出 ONNX 后还要核对什么？</a></nav>
+<article>
+<section id="which-console">
+  <h2>先选对中控</h2>
+  <table>
+    <thead><tr><th scope="col">目标</th><th scope="col">使用入口</th><th scope="col">需要连接 ZERO 吗？</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">试走、起坐、踢球</th><td><a href="../build/start.html#control">机器人中控与实机操控</a></td><td>需要，先检查标定和关节反馈。</td></tr>
+      <tr><th scope="row">熟悉课程和队列界面</th><td><a href="../build/advanced.html#training-console">训练中控网页预览</a></td><td>无需连接，预览使用模拟数据。</td></tr>
+      <tr><th scope="row">训练和评估新动作</th><td><a href="../build/advanced.html#training-setup">独立训练中控</a></td><td>训练本身可以独立运行。需要本机标定时，可连接读取或导入文件。</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="baseline">
+  <h2>怎样留下可复现的实机参考？</h2>
+  <p>先确认自己用的是普通脚掌还是滑轮，选与脚部结构匹配的配套模型。记录中控版本、实际运行固件、动作模型和本机标定。更换过舵机的机器人，先复查<a href="../build/start.html#calibration">关节方向与零位</a>和<a href="../build/start.html#imu">机身姿态反馈</a>。</p>
+  <p>以普通脚掌行走为例，扶稳鸭子回到 HOME，等站姿到位，再启用策略。先观察摇杆回中时能否保持，再给小幅前进指令，松开后观察能否恢复保持。把这三个阶段分别记下来，验证新模型时沿用相同的操作顺序。</p>
+  <figure>
+    <a href="../assets/showcase/outdoor-03.webp"><img src="../assets/showcase/outdoor-03.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="白橙色 Microduck 飞特版实机站姿，画面可见头部、躯干与两侧脚掌"></a>
+    <figcaption>实机外观参考。站姿以本机标定和关节反馈为准，照片无法给出绝对关节角度。</figcaption>
+  </figure>
+</section>
+<section id="experiment">
+  <h2>从一次训练任务到可比较的检查点</h2>
+  <ol>
+    <li><strong>准备环境。</strong>按配套指南准备兼容的 NVIDIA GPU 和 Linux 或 WSL2，也可以通过 SSH 使用训练服务器。Windows 用 <code>start-training.cmd</code>，Linux 用 <code>start-training.command</code>，按启动窗口提示进入训练中控。</li>
+    <li><strong>复现一份配方。</strong>先核对骨架、HD1910 舵机、质量配置与标定。按<a href="../build/advanced.html#training-course">任务配方和队列说明</a>选择起始模型或教师检查点，确认并行环境数与轮数，加入队列后开始训练。</li>
+    <li><strong>比较相同动作。</strong>从日志确认检查点已保存。在<a href="../build/advanced.html#training-review">仿真评估</a>中分别载入候选 PT 或 ONNX，给出相同的一组指令，观察保持、目标动作和重置后的表现。奖励曲线用于选出值得回看的轮次。</li>
+    <li><strong>只改变一个条件。</strong>例如先固定任务配方与机器人配置，比较两个不同轮次的检查点。记录轮次、输入和结果，再决定下一次是否调整训练参数。</li>
+  </ol>
+</section>
+<section id="deployment">
+  <h2>导出 ONNX 后还要核对什么？</h2>
+  <p>按<a href="../build/advanced.html#training-export">导出与实机部署说明</a>保存完整模型包，连同原始训练信息、部署参数和兼容性说明一起保留。逐项检查目标固件接收的观测量、输出动作和关节排列顺序，同时保留已经验证过的配套模型。</p>
+  <p>实机验证时保持机械结构、固件与标定不变，单独替换待测模型。先回 HOME，再测零输入保持，最后尝试小幅动作。若保持阶段已经异常，先停止测试，恢复原模型并按相同步骤复核。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

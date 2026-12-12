@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<title>Microduck 飞特 HD1910 舵机编号与标定 | kissqy</title>
+<meta name="description" content="按左右腿和头颈核对 15 个舵机 ID，区分编号、中位和标定，排查扫描缺失、关节方向相反和站姿异常。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/servo.html">
+<meta property="og:title" content="Microduck 飞特 HD1910 舵机编号与标定 | kissqy">
+<meta property="og:description" content="按左右腿和头颈核对 15 个舵机 ID，区分编号、中位和标定，排查扫描缺失、关节方向相反和站姿异常。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/servo.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-battery-wiring-white-20261206.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/topics/servo.html#page",
+      "name": "Microduck 飞特 HD1910 舵机编号与标定 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/topics/servo.html",
+      "description": "按左右腿和头颈核对 15 个舵机 ID，区分编号、中位和标定，排查扫描缺失、关节方向相反和站姿异常。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-battery-wiring-white-20261206.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · REFERENCE</p>
+<h1>Microduck 飞特 HD1910 舵机编号与标定</h1>
+<p class="lead">飞特 HD1910 装机有三个容易混淆的步骤。编号让中控知道正在和哪只舵机通信，中位方便安装连接件，标定则让中控知道这只舵机装在机身上时的角度和方向。换过一只舵机后，即便沿用原 ID，也要重新核对这个关节。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#ids">15 只舵机的 ID 怎么排？</a><a href="#single-servo">新舵机先逐颗编号，再安装连接件</a><a href="#direction">装好以后，怎样判断方向选 +1 还是 −1？</a><a href="#diagnosis">扫描或站姿异常，先查哪一步？</a></nav>
+<article>
+<section id="ids">
+  <h2>15 只舵机的 ID 怎么排？</h2>
+  <p>左右以鸭子自身为准。让鸭子背对你，先从两侧髋部往脚掌找，右边从 10 开始，左边从 20 开始。面对鸭子观察时，左右会互换。</p>
+  <table>
+    <thead><tr><th scope="col">部位</th><th scope="col">沿线束查找的顺序</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">右腿</th><td>HUB → 10 → 11 → 12 → 13 → 14</td></tr>
+      <tr><th scope="row">左腿</th><td>HUB → 20 → 21 → 22 → 23 → 24</td></tr>
+      <tr><th scope="row">头颈</th><td>HAT → 34 → 33 → 32 → 31 → 30 → HUB</td></tr>
+    </tbody>
+  </table>
+  <p>在<a href="../build/assembly.html#assembly-3d">装配模型</a>打开「舵机编号」，点选关节就能对照实物。总线上还会有 ID 200 的躯干 IMU，它单独反馈姿态，计数时只看上面三组关节。</p>
+</section>
+<section id="single-servo">
+  <h2>新舵机先逐颗编号，再安装连接件</h2>
+  <ol>
+    <li>断电后只接一只待编号舵机。按供电方式对照<a href="../build/assembly.html#servo-numbering-photo">电源或电池接线图</a>。</li>
+    <li>上电连接中控，在「舵机编号」中扫描。选中发现的舵机，确认反馈对应手上这一只，再写入目标 ID。</li>
+    <li>确认保存后显示新 ID。舵机还未装上骨架且周围无遮挡时，执行中位操作，再按参考位置安装连接件。</li>
+    <li>记录舵机位置和 ID，断电后再换下一只。确认各只 ID 不重复后，再串接同一支路。</li>
+  </ol>
+  <figure>
+    <a href="../assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../assets/tutorials/numbering-battery-wiring-white-20261206.webp" width="1269" height="1239" loading="lazy" decoding="async" alt="飞特 HD1910 单颗编号时，电池经取电板和 HUB 接入板卡与舵机的接线示意"></a>
+    <figcaption>电池供电的单颗编号示例。遇到重复 ID，先拆分支路并逐颗确认。</figcaption>
+  </figure>
+</section>
+<section id="direction">
+  <h2>装好以后，怎样判断方向选 +1 还是 −1？</h2>
+  <p>进入标定模式，在「关节工作台」选中目标 ID。点「0 → +10°」观察屏幕模型朝哪边转。这个按钮只改变模型，实物保持原状是正常现象。</p>
+  <p>按<a href="../build/start.html#calibration">逐关节标定步骤</a>核对实物。沿模型正向运动时，如果读数 counts 增加，方向选 <strong>+1</strong>，如果减少，方向选 <strong>−1</strong>。填入当前已知角度和实际机械限位，勾选确认并保存当前关节。每一轴都单独核对。</p>
+  <p><strong>整机已经装好时，请勿使用「全部顺序回到 2048」。</strong>这个功能只适用于装配前居中。左右两侧的零位和方向应按本机反馈确定。</p>
+</section>
+<section id="diagnosis">
+  <h2>扫描或站姿异常，先查哪一步？</h2>
+  <ul>
+    <li><strong>某个 ID 后面的一串关节都没有反馈。</strong>先按表找到最后一个有反馈和第一个无反馈的关节，断电检查两者之间的插头、线束和信号顺序，再单独确认缺失设备的 ID。</li>
+    <li><strong>关节能读到，但实物和模型动作相反。</strong>切回实测视图，依次核对实物位置、ID、方向和零位，暂时保持动作参数不变。</li>
+    <li><strong>关节方向正确，机身倾斜却显示反了。</strong>单独检查<a href="../build/start.html#imu">躯干 IMU 安装与坐标方向</a>。确认各关节反馈与机身姿态正常后，再扶稳机器人进行<a href="../build/start.html#control">HOME 和首次行走</a>。</li>
+  </ul>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<link rel="alternate" hreflang="zh-CN" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<link rel="alternate" hreflang="en" href="https://kissqy.github.io/Microduck-kissqy/guides/en.html">
+<link rel="alternate" hreflang="x-default" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<title>Build a Microduck with Feetech HD1910 servos | kissqy</title>
+<meta name="description" content="Choose parts for the kissqy Microduck, print the matching shells, set up the Radxa ZERO 3W, calibrate 15 servos and take the first steps with a gamepad.">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/guides/en.html">
+<meta property="og:title" content="Build a Microduck with Feetech HD1910 servos | kissqy">
+<meta property="og:description" content="Choose parts for the kissqy Microduck, print the matching shells, set up the Radxa ZERO 3W, calibrate 15 servos and take the first steps with a gamepad.">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/guides/en.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/04-legs-body.jpg">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/guides/en.html#page",
+      "name": "Build a Microduck with Feetech HD1910 servos | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/guides/en.html",
+      "description": "Choose parts for the kissqy Microduck, print the matching shells, set up the Radxa ZERO 3W, calibrate 15 servos and take the first steps with a gamepad.",
+      "inLanguage": "en",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/04-legs-body.jpg",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../?lang=en"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="Project navigation"><a href="../?lang=en">Home</a><a href="../guides/en.html" aria-current="page">Build guide</a><a href="../build/shopping.html?lang=en">Parts list</a><a href="../gallery/">Gallery</a><a href="../guides/">中文</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · BUILD GUIDE</p>
+<h1>Build a Microduck with Feetech HD1910 servos</h1>
+<p class="lead">Build a walking Microduck with a Radxa ZERO 3W, 15 Feetech HD1910 servos and the motion models supplied by kissqy. Start with the part numbers below, then work through the first boot, calibration and a short walking test.</p>
+<div class="reading">
+<nav aria-label="On this page"><strong>On this page</strong><a href="#project-overview">Check the hardware before you print</a><a href="#build">Choose a face and match the print plates</a><a href="#downloads">Install the system image and desktop console</a><a href="#assembly">Label the servos before installing the horns</a><a href="#gamepad-pairing">Calibrate, pair the controller and take the first steps</a><a href="#mobile">Open the phone controls</a><a href="#faq">First-build questions</a></nav>
+<article>
+<section id="project-overview">
+<h2>Check the hardware before you print</h2>
+<p>This build adapts Pollen Robotics Microduck 0.15.1 to the Feetech HD-1910-C001. The <a href="../build/shopping.html?lang=en#electronics">parts list</a> specifies a ZERO 3W with 1 GB of RAM, a fitted header and no eMMC, a 32 GB microSD card and an IMX219 camera. Allow a separate budget for printing.</p>
+<p id="project-notice-title">Use the matching <a href="../build/shopping.html?lang=en#boards">HAT, torso IMU and HUB V3</a>. Check the project licenses in the footer before distributing the designs or software. The illustrated chapters include English labels and summaries. Some instructions and screenshots are in Chinese.</p>
+</section>
+<section id="build">
+<h2>Choose a face and match the print plates</h2>
+<p>Open the <a href="../build/assembly.html?lang=en#prepare">ten-plate 3MF project</a> in Bambu Studio. For the standard IMX219 face, select the panel on plate 3. For the illuminated M4 version, print the face and lens holder on plate 2, the lower shell on plate 1 and the upper shell on plate 8. Compare the pieces with the <a href="../build/face.html?lang=en#print">M4 print reference</a> before assembly.</p>
+<p>Set aside the flexible soles on plate 9 for 90A TPU. If you have a latching power switch, match the left body shell and button cap to the switch shape. Plate 7 has the square version and plate 10 the round version. Both pair with the right shell on plate 8.</p>
+</section>
+<section id="downloads">
+<h2 id="download">Install the system image and desktop console</h2>
+<ol>
+<li>Download the <a href="../build/start.html?lang=en#flash">R3 image</a>. In Armbian Imager, check the target card before writing the compressed .img.xz file. Writing the image erases that card.</li>
+<li>Boot the ZERO with the card inserted. If the board cannot join a saved network, connect your phone to the <strong>Microduck-kissqy</strong> setup hotspot using the <a href="../build/start.html?lang=en#hotspot">setup instructions</a>. Open <strong>http://10.42.0.1:8088</strong> on that network. Choose your home 5 GHz Wi-Fi and set a separate system password for the radxa account.</li>
+<li>Extract the entire <a href="../build/start.html?lang=en#downloads">Robot Console package</a>. Launch start.cmd on Windows or start.command on macOS. The browser window that opens on your computer controls the desktop application.</li>
+</ol>
+<h3 id="console">Find the robot on your network</h3>
+<p>Connect the computer to the same router as the robot. Find the ZERO in the router’s client list. If its address is 192.168.1.123, enter <strong>radxa@192.168.1.123</strong> in the console’s SSH field and use the system password you set during setup. Substitute the address assigned by your router. Follow the <a href="../build/start.html?lang=en#firmware">maintenance instructions</a> for the matching software update.</p>
+</section>
+<section id="assembly">
+<h2>Label the servos before installing the horns</h2>
+<p>For servos with unknown or duplicate IDs, use the <a href="../build/assembly.html?lang=en#numbering">single-servo setup</a> and verify each new ID separately. Center each loose servo before mounting the horn. Once the frame is assembled, use the individual joint calibration procedure.</p>
+<ul>
+<li><strong>10–14</strong> run from the robot’s right hip to its right ankle.</li>
+<li><strong>20–24</strong> run from the robot’s left hip to its left ankle.</li>
+<li><strong>30–34</strong> belong to the neck and head. The torso IMU uses ID 200 on the same bus.</li>
+</ul>
+<figure><img src="../assets/body-assembly/04-legs-body.jpg" width="1448" height="1086" loading="lazy" decoding="async" alt="Microduck torso fitted to both Feetech leg assemblies with the feet and metal supports visible"><figcaption>Use the robot’s own left and right. When it faces you, its right leg appears on your left.</figcaption></figure>
+<p>Disconnect power before changing any wiring. Compare both ends of each cable against the board labels in the <a href="../build/assembly.html?lang=en#wiring-guide">wiring diagram</a>. Leave enough slack for moving joints. Check the <a href="../build/assembly.html?lang=en#hardware-tests">IMU, microphone and speaker</a> before closing the shell.</p>
+</section>
+<section id="gamepad-pairing">
+<h2>Calibrate, pair the controller and take the first steps</h2>
+<ol>
+<li>Check that all 15 joints report their positions. Use the <a href="../build/start.html?lang=en#calibration">calibration view</a> to verify each joint’s direction, zero and travel limits. The on-screen reference poses move only the model.</li>
+<li>With the IMU secured, tilt the torso slowly forward and sideways. The <a href="../build/start.html?lang=en#imu">live pose</a> should follow the actual tilt. Correct any mismatch before enabling motion.</li>
+<li>Follow the <a href="../build/start.html?lang=en#gamepad-pairing">gamepad pairing diagram</a>. Support the robot and center the sticks. In motion mode, press Start once for HOME. Wait for the stance to settle, then press Start again to enable the walking policy.</li>
+<li>Check that the robot holds its stance with the sticks centered. Try a small forward command and release the stick. The servos still hold position. Support the body before using the <a href="../build/start.html?lang=en#buttons">torque release control</a>.</li>
+</ol>
+</section>
+<section id="mobile">
+<h2>Open the phone controls</h2>
+<p>After the phone service has been installed, read the IP shown next to kissqy in your Bluetooth device list. Pairing is unnecessary. On the same Wi-Fi network, open the robot’s IP on port 8091. For the example above, that would be <strong>http://192.168.1.123:8091</strong>. The <a href="../build/start.html?lang=en#mobile-connection-photos">phone screenshots</a> show where to look.</p>
+</section>
+<section id="faq">
+<h2>First-build questions</h2>
+<h3>Does the R3 image program the IMU?</h3>
+<p>The torso IMU has its own microcontroller. The assembled board supplied by the author comes with FT6 installed. For a newly soldered board, follow the <a href="../build/shopping.html?lang=en#self-finish">separate firmware instructions</a>.</p>
+<h3 id="linux-ssh-askpass">Why does Linux report permission denied for ssh-askpass?</h3>
+<p>If the log identifies the local ssh-askpass helper, check its execute permission in the extracted console directory on the Linux computer. See the <a href="../build/start.html?lang=en#linux-ssh-askpass">Linux troubleshooting steps</a> before changing the robot’s login password.</p>
+<h3>Do I need the training console to walk?</h3>
+<p>The supplied models cover the first walk. For new movements, use the <a href="../build/advanced.html?lang=en#training-review">simulation and evaluation workflow</a>. Keep a copy of the working model and calibration before deploying a new policy.</p>
+<h3 id="contact">What should I include in a problem report?</h3>
+<p>Include the hardware revision, console and firmware versions, the last successful step and the first unexpected result. Remove credentials and private information from logs before sharing them with the <a href="../?lang=en#community">project community</a>.</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">Project licenses</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

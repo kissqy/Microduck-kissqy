@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<link rel="alternate" hreflang="zh-CN" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<link rel="alternate" hreflang="en" href="https://kissqy.github.io/Microduck-kissqy/guides/en.html">
+<link rel="alternate" hreflang="x-default" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<title>Microduck 飞特版复刻指南 | kissqy</title>
+<meta name="description" content="从选配 ZERO 3W、HD1910、鸭脸和打印件，到下载 R3 镜像、连接中控、标定和首次行走，按制作顺序查找图文教程。">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<meta property="og:title" content="Microduck 飞特版复刻指南 | kissqy">
+<meta property="og:description" content="从选配 ZERO 3W、HD1910、鸭脸和打印件，到下载 R3 镜像、连接中控、标定和首次行走，按制作顺序查找图文教程。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/guides/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/frankenduck-print/layout-02.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/guides/#page",
+      "name": "Microduck 飞特版复刻指南 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/guides/",
+      "description": "从选配 ZERO 3W、HD1910、鸭脸和打印件，到下载 R3 镜像、连接中控、标定和首次行走，按制作顺序查找图文教程。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/frankenduck-print/layout-02.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/" aria-current="page">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+</div></header>
+<main id="main-content">
+<p class="kicker">MICRODUCK · BUILD GUIDE</p>
+<h1>Microduck 飞特版复刻指南</h1>
+<p class="lead">第一次做 Microduck，先选对鸭脸和板卡，再给 15 只飞特 HD1910 编号。装好后，用配套动作模型就能完成第一次行走，无需先训练。</p>
+<div class="reading">
+<nav aria-label="本页目录"><strong>本页目录</strong><a href="#project-overview">这套教程适合哪种鸭子？</a><a href="#build">买料和打印前，先定下三个选择</a><a href="#downloads">R3 镜像、机器人中控和训练中控怎么选？</a><a href="#console">配网后，电脑和手机分别填什么地址？</a><a href="#gamepad-pairing">第一次按 Start 时，应该看到什么？</a><a href="#faq">装机时常见的几个问题</a></nav>
+<article>
+<section id="project-overview">
+<h2>这套教程适合哪种鸭子？</h2>
+<p>kissqy 的飞特版基于 Pollen Robotics Microduck 0.15.1，使用 Radxa ZERO 3W、IMX219 摄像头和独立躯干 IMU。手里已有零件的话，先对照<a href="../build/shopping.html#electronics">主控与舵机型号</a>，再选打印件。</p>
+<p id="project-notice-title">本教程按本仓库的 HAT、IMU 和 HUB 编写。不同批次的接口和安装位置请对照<a href="../#robot-boards">板卡实拍</a>。复刻和分发前，请阅读网站页脚列出的分项许可。</p>
+</section>
+<section id="build">
+<h2>买料和打印前，先定下三个选择</h2>
+<ol>
+<li><strong>成品板还是自焊？</strong>使用成品板时，对照<a href="../build/shopping.html#boards">成品板清单</a>核对线束。准备自焊时，再查<a href="../build/shopping.html#self-solder">PCB、物料和工具</a>。同一块板的两种方案分开估价，打印或代打费用另算。</li>
+<li><strong>普通鸭脸还是 M4 补光鸭脸？</strong>普通 IMX219 面板选第 3 盘。M4 使用第 2 盘的鸭脸和灯镜座，还要搭配第 1 盘下盖、第 8 盘上盖。先看<a href="../build/face.html#print">四件实物与盘号</a>，再安排切片。</li>
+<li><strong>电池仓用哪种开关？</strong>普通左右壳在第 8 盘。加自锁开关时，方形左壳与键帽选第 7 盘，圆形选第 10 盘，右壳沿用第 8 盘。<a href="../build/assembly.html#prepare">下载整包 STL 和 3MF</a>。</li>
+</ol>
+<figure><img src="../assets/frankenduck-print/layout-02.webp" width="720" height="510" loading="lazy" decoding="async" alt="Microduck 十盘打印工程第 2 盘的 M4 补光鸭脸与灯镜座"><figcaption>第 2 盘的鸭脸和灯镜座分开打印。装配时从面板内侧装入灯镜座。</figcaption></figure>
+<p>备齐零件后，打开<a href="../build/">分阶段核对单</a>，按进度检查编号、走线和关节反馈。</p>
+</section>
+<section id="downloads">
+<h2 id="download">R3 镜像、机器人中控和训练中控怎么选？</h2>
+<ul>
+<li><a href="../build/start.html#flash">R3 系统镜像</a>写入 ZERO 的 TF 卡。已经在用 R3 的鸭子，先看<a href="../build/start.html#firmware">系统维护与升级说明</a>。</li>
+<li><a href="../build/start.html#downloads">电脑机器人中控</a>用来连接实机、给舵机编号、检查硬件和标定。第一次装机就要用到。</li>
+<li><a href="../build/advanced.html#training-setup">训练中控</a>用来训练新动作。等现有模型能稳定行走，再从仿真评估和模型导出开始了解训练流程。</li>
+</ul>
+</section>
+<section id="console">
+<h2>配网后，电脑和手机分别填什么地址？</h2>
+<p>第一次刷卡后，ZERO 若未连上已保存的网络，会开启配网热点。手机连接 <strong>Microduck-kissqy</strong> 后，按<a href="../build/start.html#wifi-setup">配网步骤</a>填写家庭网络并设置系统登录密码。</p>
+<h3>电脑连接实机</h3>
+<p>在路由器中找到 ZERO 的当前 IP。假设它是 192.168.1.123，电脑中控的 SSH 地址就填 <strong>radxa@192.168.1.123</strong>，密码填刚才设置的系统登录密码。电脑浏览器里的 127.0.0.1 指向电脑自身。<a href="../build/start.html#ip-types">对照三个常见地址</a>。</p>
+<h3 id="mobile">手机直接操控</h3>
+<p>通过电脑中控完成随包升级、安装手机服务后，手机和鸭子接入同一网络。在蓝牙列表里读出 kissqy 后面的 IP，无需配对。沿用上面的例子，手机浏览器打开 <strong>http://192.168.1.123:8091</strong>。换网络后重新查一次地址。<a href="../build/start.html#mobile-connection-photos">查看手机实拍</a>。</p>
+</section>
+<section id="gamepad-pairing">
+<h2>第一次按 Start 时，应该看到什么？</h2>
+<p>先完成<a href="../build/start.html#calibration">逐关节标定</a>和<a href="../build/start.html#imu">躯干姿态核对</a>。使用盖世小鸡启明星 2 时，按<a href="../build/start.html#gamepad-pairing">配对图</a>连接手柄。进入运动模式后扶稳鸭子，摇杆回中。</p>
+<p>首次按 Start 让鸭子回到 HOME 站姿。等站姿到位，再按 Start 启用策略。先看零输入时能否保持，再小幅推杆。松开摇杆后舵机仍会保持姿态，卸力前要先托住机身。<a href="../build/start.html#buttons">查看手柄按键表</a>。</p>
+</section>
+<section id="faq">
+<h2>装机时常见的几个问题</h2>
+<h3>刷完 R3，为什么还要单独检查 IMU？</h3>
+<p>R3 刷在 ZERO 的存储卡上，躯干 IMU 有自己的固件。作者提供的成品 IMU 已预烧 FT6。自焊新板需按<a href="../build/shopping.html#self-finish">烧录指南</a>处理。两种情况都要在固定后核对实际倾斜方向。</p>
+<h3 id="linux-ssh-askpass">Linux 提示 ssh-askpass 权限不足怎么办？</h3>
+<p>若日志明确出现 <strong>ssh_askpass: exec(...): Permission denied</strong>，先检查运行中控的 Linux 电脑。按<a href="../build/start.html#linux-ssh-askpass">执行权限说明</a>检查完整解压目录里的辅助脚本，再重连。</p>
+<h3>手柄一连上，电脑中控就断开了？</h3>
+<p>先确认 ZERO 是否重启。若主机仍在运行，检查它的当前 IP 和 Wi-Fi 实际频段，按项目建议使用 5 GHz 网络复测。若主机也重启，断电后检查电池、接头和供电线束。<a href="../build/start.html#help">按故障现象排查</a>。</p>
+<h3 id="contact">怎样让别人复现我的问题？</h3>
+<p>记下中控、实际运行固件和板卡版本，说明在哪一步首次出现异常。在「系统维护」导出启动诊断，分享前删去密码、密钥和个人信息。可从<a href="../#community">项目交流入口</a>联系作者。</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

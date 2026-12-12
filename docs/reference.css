@@ -1,0 +1,86 @@
+/* Companion guides only. The homepage and build chapters keep their own styles. */
+:root {
+  color-scheme:dark;
+  --ink:#f4f7f4;
+  --text:#cbd4d5;
+  --muted:#a0b0b3;
+  --line:#303b3e;
+  --panel:#161d20;
+  --green:#c1f577;
+  font:16px/1.82 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  background:#0d1113;
+}
+* {box-sizing:border-box}
+body {margin:0;overflow-wrap:anywhere}
+a {color:var(--green);text-underline-offset:.23em;text-decoration-thickness:1px;text-decoration-color:#71934b}
+a:hover {color:#fff;text-decoration-color:currentColor}
+:focus-visible {outline:3px solid var(--green);outline-offset:4px}
+header,footer {border-color:var(--line);border-style:solid;border-width:0 0 1px}
+.bar,main {width:min(1100px,90%);margin:auto}
+.bar,.bar nav {display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap}
+.bar {justify-content:space-between;padding-block:19px}
+.bar a {text-decoration:none;color:var(--text);font-size:.94rem}
+.bar a:is(:hover,[aria-current]),.brand span,.kicker {color:var(--green)}
+.bar .brand {display:inline-flex;gap:10px;align-items:center;font-size:1.18rem;font-weight:750;color:var(--ink)}
+.brand svg {width:32px;height:32px}
+.brand span {font-size:.84rem;font-weight:600}
+main {padding-block:clamp(32px,5vw,72px)}
+.kicker {font-size:.8rem;letter-spacing:.12em;font-weight:700;margin:0 0 12px}
+h1,h2,h3,strong,th {color:var(--ink)}
+h1,h2,h3 {line-height:1.35;text-wrap:balance}
+h1 {font-size:clamp(1.75rem,4vw,2.9rem);letter-spacing:-.025em;margin:0 0 16px;max-width:25em}
+h2 {margin:0 0 18px;font-size:clamp(1.32rem,2.4vw,1.7rem)}
+h3 {font-size:1.1rem;margin:24px 0 0}
+.lead {max-width:50em;font-size:1.12rem;margin:0 0 32px}
+.reading {display:grid;grid-template-columns:minmax(0,1fr) min(27%,290px);gap:5%}
+.reading nav {align-self:start;grid-column:2;grid-row:1;position:sticky;top:1.5rem;border-left:2px solid var(--line);padding-left:20px;max-height:90vh;overflow:auto}
+.reading nav a {display:block;font-size:.9rem;color:var(--muted);line-height:1.5;text-decoration:none;padding:7px 0}
+.reading nav a:hover {color:var(--green)}
+section {border-top:1px solid var(--line);padding:30px 0;scroll-margin-top:20px}
+section>:last-child {margin-bottom:0}
+li+li {margin-top:.7em}
+ul,ol {padding-left:1.6em}
+li::marker {color:var(--green)}
+figure {margin:24px 0}
+img,video {display:block;max-width:100%;height:auto;border-radius:12px}
+img {margin:auto;max-height:570px;object-fit:contain}
+figcaption {font-size:.9rem;color:var(--muted);margin-top:10px;text-align:center}
+figcaption strong {display:block;font-size:1rem}
+code {font-size:.95em;color:#e3f7c7}
+table {width:100%;border-collapse:collapse;margin:22px 0;font-size:.96em}
+th,td {vertical-align:top;padding:12px 15px;border-bottom:1px solid var(--line);text-align:left}
+thead {background:var(--panel)}
+tr>*:first-child {min-width:6em}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:20px}
+.cards>a {border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:22px;color:var(--text);text-decoration:none;line-height:1.65}
+.cards>a:hover {border-color:var(--green)}
+.cards strong {font-size:1.1rem;display:block;margin-bottom:.5em}
+.cards>a:hover strong {color:var(--green)}
+.cards figure {margin:0}
+.cards img {width:100%;background:#080a0b;aspect-ratio:3/4;object-fit:contain}
+.cards a img {height:245px;object-fit:contain;margin-bottom:16px}
+.cards figure img {height:auto;aspect-ratio:auto;margin-bottom:0}
+.watch {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;align-items:center}
+.watch video {background:#050606;width:100%;height:min(72vh,700px);object-fit:contain}
+.watch h1 {font-size:clamp(1.6rem,3.5vw,2.25rem)}
+footer {border-width:1px 0 0}
+footer .bar {padding-block:25px}
+@media(max-width:850px) {
+  .reading,.watch {display:block}
+  .reading nav {position:static;border-left:0;padding:18px;background:var(--panel);border-radius:12px;max-height:none;margin:20px 0 32px}
+  .watch video {height:58vh;margin-bottom:24px}
+  .bar,.bar nav {gap:10px 17px}
+  .bar nav {width:100%}
+  .bar a {font-size:.87rem}
+  th,td {padding:9px 6px}
+  table {font-size:.9rem}
+  tr>*:first-child {min-width:4.7em}
+}
+@media print {
+  :root {color-scheme:light;--text:#222;--ink:#111;--line:#ccc;--green:#304b21;--panel:#eee;--muted:#555;background:#fff}
+  .reading {display:block}
+  .reading nav,header,footer {display:none}
+  main {width:100%;padding:0}
+  tr,figure {break-inside:avoid}
+}

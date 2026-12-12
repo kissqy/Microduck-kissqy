@@ -323,7 +323,8 @@
         "无需自行短接",
         "不丢包"
       ],
-      "detailsUrl": "assembly.html#hat-installation"
+      "detailsUrl": "assembly.html#hat-installation",
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2"
     },
     {
       "id": "imu",

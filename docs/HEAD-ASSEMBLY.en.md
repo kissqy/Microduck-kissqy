@@ -2,7 +2,7 @@
 
 # Head assembly and wiring · photo guide
 
-Use this guide for the non-LED IMX219 face panel on plate 3 and the separate ToF R2 board. Disconnect power before assembly. Check connector markings against the original photos and pinout below.
+Use this guide for the non-LED IMX219 face panel on plate 3 and the separate ToF R2 board. Disconnect power before assembly. Check the markings on your board against the pinout below.
 
 [Open the web photo guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
@@ -18,8 +18,6 @@ Lay the face panel inside up with the straight edge on the left. Point the senso
 
 Check from the front that the opening is clear.
 
-[Original photo](assets/head-assembly/01-tof-r2-original.webp)
-
 ## 02A · Fit the IMX219 camera
 
 Centre the lens in the round opening with the IMX219 marking facing up. Guide the gold ribbon between the two lower posts, then fasten all four corners.
@@ -27,8 +25,6 @@ Centre the lens in the round opening with the IMX219 marking facing up. Guide th
 <a href="assets/head-assembly/02a-imx219-white.webp"><img src="assets/head-assembly/02a-imx219-white.webp" width="480" alt="Fit the IMX219 camera" /></a>
 
 Check the lens from the front and make sure the board does not pinch the ribbon.
-
-[Original photo](assets/head-assembly/02a-imx219-original.webp)
 
 ## 02B · Connect the two cables
 
@@ -38,8 +34,6 @@ Seat the gold ribbon in the CSI connector on the ZERO 3W at lower right and clos
 
 Connect both cables before stacking the boards.
 
-[Original photo](assets/head-assembly/02b-csi-tof-original.webp)
-
 ## 03A · Fasten the ZERO to the panel
 
 Let the ribbon curve gently between the camera and the ZERO. With the 40-pin header at the top and the USB-C ports at the bottom, fasten the board to all four posts.
@@ -48,8 +42,6 @@ Let the ribbon curve gently between the camera and the ZERO. With the 40-pin hea
 
 The ToF lead comes from behind the panel, passes below the USB-C port and stays connected to the HAT.
 
-[Original photo](assets/head-assembly/03a-zero-mount-original.webp)
-
 ## 03B · Align and seat the HAT
 
 Turn the HAT 180° on the table so the solder rows are at the top and the white J13 socket is on the left. Check pin 1, align J4 underneath with both rows of pins on the ZERO and press evenly at both ends.
@@ -57,8 +49,6 @@ Turn the HAT 180° on the table so the solder rows are at the top and the white 
 <a href="assets/head-assembly/03b-hat-stack-white.webp"><img src="assets/head-assembly/03b-hat-stack-white.webp" width="480" alt="Align and seat the HAT" /></a>
 
 Check that the boards are parallel and the ToF lead loops freely around the edge.
-
-[Original photo](assets/head-assembly/03b-hat-stack-original.webp)
 
 ## 04 · Check J5 and connect the speaker
 

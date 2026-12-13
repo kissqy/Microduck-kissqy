@@ -347,7 +347,7 @@
       "subtotalCents": 3900,
       "group": "boards",
       "url": "https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/BANANA-POWER.md",
-      "note": "连接 NP-F550 电池与 HUB V3 CN1；按实板丝印核对 VIN / GND，NC 留空。 该板由群友 小鹏造旗舰 原创 感谢群友无私奉献",
+      "note": "连接 NP-F550 电池与 HUB V3 CN1；按实板丝印核对 VIN / GND，NC 留空。",
       "diyRequired": true,
       "highlights": [
         "AMP2.0 卧式接口",

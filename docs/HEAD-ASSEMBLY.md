@@ -2,7 +2,7 @@
 
 # 头部安装与接线 · 五步实拍
 
-适用于第 3 盘的无 LED 鸭脸、IMX219 摄像头和独立 ToF R2 小板。请先断电再装配。白底图展示安装方向，接口和线序请对照原始实拍与下方接线图。
+适用于第 3 盘的无 LED 鸭脸、IMX219 摄像头和独立 ToF R2 小板。请先断电再装配。接口和线序请对照实板丝印与下方接线图。
 
 [在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
@@ -18,8 +18,6 @@
 
 从正面确认测距窗口没有被面板挡住。
 
-[查看原始实拍](assets/head-assembly/01-tof-r2-original.webp)
-
 ## 02A · 安装 IMX219 摄像头
 
 把镜头对准中央圆孔，背面 IMX219 字样朝上。让金色排线从下方两根立柱之间引出，再固定摄像头四角。
@@ -27,8 +25,6 @@
 <a href="assets/head-assembly/02a-imx219-white.webp"><img src="assets/head-assembly/02a-imx219-white.webp" width="480" alt="安装 IMX219 摄像头" /></a>
 
 从正面检查镜头是否居中，再看排线有没有被板角压住。
-
-[查看原始实拍](assets/head-assembly/02a-imx219-original.webp)
 
 ## 02B · 接好排线和四芯线
 
@@ -38,8 +34,6 @@
 
 宽排线接 ZERO，四芯线接 HAT。先接好两条线，再叠板。
 
-[查看原始实拍](assets/head-assembly/02b-csi-tof-original.webp)
-
 ## 03A · 把 ZERO 固定到鸭脸
 
 让排线自然弯回摄像头与 ZERO 之间。按图将 40 针排针放在上沿，USB-C 接口朝下，对准四根立柱并固定主板。
@@ -48,8 +42,6 @@
 
 四芯线从鸭脸内侧绕出，经过 USB-C 口下方，另一端仍接在 HAT 上。
 
-[查看原始实拍](assets/head-assembly/03a-zero-mount-original.webp)
-
 ## 03B · 对齐排针，叠装 HAT
 
 将 HAT 在桌面上旋转 180°，让双排焊点朝上沿，白色 J13 插座在左。核对 1 脚，把背面的 J4 排母对准 ZERO 的两排针脚，两端均匀按下。
@@ -57,8 +49,6 @@
 <a href="assets/head-assembly/03b-hat-stack-white.webp"><img src="assets/head-assembly/03b-hat-stack-white.webp" width="480" alt="对齐排针，叠装 HAT" /></a>
 
 从侧面看两块板应平行，四芯线在板边自然弯回，不能夹在板间。
-
-[查看原始实拍](assets/head-assembly/03b-hat-stack-original.webp)
 
 ## 04 · 核对 ToF 接口，接上喇叭
 

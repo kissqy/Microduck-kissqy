@@ -27,11 +27,12 @@
 
 | 项目 | 购买成品板 | 自己手焊（含工具） |
 | --- | ---: | ---: |
-| 鸭子本体（含手柄、脚套、金属件与参考备料） | ¥2785.06 | ¥2785.06 |
-| HAT＋IMU | [HAT ¥119＋IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22～134.22 · 首批材料 |
-| HUB 成品分线板（含缓冲电容） | ¥69 | ¥69 |
+| 鸭子本体（含手柄、脚套、金属件与参考备料） | ¥2687.06 | ¥2687.06 |
+| kissqy自制 HAT＋IMU | [HAT ¥119＋IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22～134.22 · 首批材料 |
+| kissqy自制 HUB 成品分线板（含缓冲电容） | ¥69 | ¥69 |
 | 香蕉取电板（AMP2.0） | ¥39 | ¥39 |
-| 鸭脖集成板 | ¥39 | ¥39 |
+| kissqy自制 鸭脖集成板 | ¥39 | ¥39 |
+| kissqy自制 ToF R2 | ¥98 | ¥98 |
 | 焊接、烧录工具与耗材 | 无需焊板工具；成品 IMU 已烧录 FT6 | ¥800～1000 |
 | **不买打印机合计** | **¥3150.06** | **¥3826.28～4066.28** |
 | 3D 打印机预算 | ＋¥3500 | ＋¥3500 |
@@ -47,12 +48,13 @@
 
 | 板卡 | 数量 | 参考单价 | 购买入口 |
 | --- | ---: | --- | --- |
-| HAT 成品板<br><sub><strong>AMP2.0 舵机接口</strong>；<strong>喇叭直插即用</strong>，<strong>无需自行短接</strong>；通信稳定<strong>不丢包</strong>。<br>配套 ZERO 使用，提供供电、舵机通信与音频连接。</sub> | 1 块 | ¥119 | [选择 HAT 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2) |
-| IMU 成品板（已烧录 FT6）<br><sub><strong>AMP2.0 接口</strong>；姿态稳定<strong>不漂移</strong>；<strong>已预烧录 FT6</strong>，无需另行烧录。<br>配套仓库电池仓，贴合背部主安装板、J1 端子朝上固定，可<strong>直接使用作者 IMU 标定参数</strong>。</sub> | 1 块 | ¥99 | [选择 IMU 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#imu-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) |
-| HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) |
+| kissqy自制 HAT 成品板<br><sub><strong>AMP2.0 舵机接口</strong>；<strong>喇叭直插即用</strong>，<strong>无需自行短接</strong>；通信稳定<strong>不丢包</strong>。<br>配套 ZERO 使用，提供供电、舵机通信与音频连接。</sub> | 1 块 | ¥119 | [选择 HAT 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2) |
+| kissqy自制 IMU 成品板（已烧录 FT6）<br><sub><strong>AMP2.0 接口</strong>；姿态稳定<strong>不漂移</strong>；<strong>已预烧录 FT6</strong>，无需另行烧录。<br>配套仓库电池仓，贴合背部主安装板、J1 端子朝上固定，可<strong>直接使用作者 IMU 标定参数</strong>。</sub> | 1 块 | ¥99 | [选择 IMU 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#imu-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) |
+| kissqy自制 HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) |
 | AMP2.0 香蕉取电板 | 1 块 | ¥39 | [实拍与接线](hardware/BANANA-POWER.md) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#banana-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)<br>该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 |
-| 鸭脖集成板<br><sub>板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。</sub> | 1 块 | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 工程](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
-| LED 鸭脸集成板 M4<br><sub><strong>七色补光</strong>可调亮度，状态灯显示电量、联网、主控和视频传输。<br><strong>前向 ToF 测距</strong>与<strong>头部 IMU</strong>集成在同一块板上，随板 4P 线直连原有 HAT。</sub> | 1 块 | ¥198 | [选择 LED 鸭脸集成板 M4 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install) · [板卡专题](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
+| kissqy自制 鸭脖集成板<br><sub>板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。</sub> | 1 块 | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 工程](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
+| kissqy自制 ToF R2 · 8×8 激光测距模块<br><sub><strong>直插 HAT J5，免焊接，即插即用。</strong><br>采用 VL53L5CX，随附四芯连接线和光学镜头盖。M4 鸭脸集成板已含 ToF，无需另购 R2。</sub> | 1 套 | ¥98.00 | [购买 R2](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356) |
+| kissqy自制 LED 鸭脸集成板 M4<br><sub><strong>七色补光</strong>可调亮度，状态灯显示电量、联网、主控和视频传输。<br><strong>前向 ToF 测距</strong>与<strong>头部 IMU</strong>集成在同一块板上，随板 4P 线直连原有 HAT。</sub> | 1 块 | ¥198 | [选择 LED 鸭脸集成板 M4 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install) · [板卡专题](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
 
 ### 脚套与金属件
 
@@ -84,7 +86,6 @@
 | **山泽双头高速读卡器**<br>SD／TF 卡同读；作者补充参考价；已有可复用 | 个 | 1 | ¥22.90 | 京东<br>[购买商品](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |
 | **NP-F550 电池与双充套装**<br>【NP-F550补光灯专用▲2200mAh】2电+标准双充套裝；沣标 NP-F550 / 2200mAh / 2块电池＋标准双充 | 套 | 1 | ¥84.59 | fb数码旗舰店<br>[购买商品](https://item.taobao.com/item.htm?id=585415365001) |
 | **IMX219 160度摄像头**<br>SKU：**IMX219 160度摄像头** | 个 | 1 | ¥64.35 | 树莓派零售商<br>[购买商品](https://item.taobao.com/item.htm?id=1083291197130&skuId=6300750750661) |
-| **KISSQY ToF R2 · 8×8 激光测距模块**<br>**直插 HAT J5，免焊接，即插即用。**<br>采用 VL53L5CX，随附四芯连接线和光学镜头盖。<br>M4 鸭脸集成板已含 ToF，无需另购 R2。 | 套 | 1 | ¥98.00 | [购买 R2](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356)<br><a href="docs/assets/boards/tof-r2.webp"><img src="docs/assets/boards/tof-r2.webp" width="128" alt="KISSQY ToF R2" /></a> |
 | **扬声器**<br>3525腔体-4Ω3W/喇叭；3525 腔体 / 4Ω 3W | 个 | 1 | ¥3.08 | 深圳市优信电子科技有限公司<br>[购买商品](https://item.taobao.com/item.htm?id=683920556900) |
 | **盖世小鸡启明星2无线游戏手柄**<br>启明星2；蓝牙 / Xbox 模式 | 个 | 1 | ¥89.91 | 淘宝<br>[购买商品](https://e.tb.cn/h.j3ZcczhbdezbYBk?tk=1u6dTxTGFkS) |
 
@@ -130,7 +131,7 @@ NP-F550按原订单「2200mAh，2电＋标准双充」套装计费。M2×5螺丝
 - **Radxa ZERO 3W**：已完成订单的主板款式；属于配套主控，不计入 HAT 86 个器件。
 - **NP-F550 电池与双充套装**：按“NP-F550补光灯专用▲2200mAh，2电+标准双充套裝”原款式购买。
 - **IMX219 160度摄像头**：店铺为 **树莓派零售商**，下单请选择 SKU **IMX219 160度摄像头**（SKU ID：`6300750750661`）。参考单价为 **¥64.35**，已计入上方合计；实际价格以下单时为准。
-- **KISSQY ToF R2** 用随附的四芯线连接模块 J1 和 HAT J5，免焊接，无需另购线材。
+- **kissqy自制 ToF R2** 用随附的四芯线连接模块 J1 和 HAT J5，免焊接，无需另购线材。
 - **扬声器**：按 3525 腔体／4Ω 3W 款式购买；确认插头与所购 HAT 接口匹配，使用对应成品线或成品转接线。
 - **盖世小鸡启明星2无线游戏手柄**：按1只、参考价 **¥89.91** 计入鸭子本体及整机合计。选择上述型号，颜色及套装内容以商品页为准。
 - **6700 开式薄壁轴承**：按订单参考采购数量计入，包含备料；尺寸顺序为内径×外径×宽度；两次订单为3只和2只。
@@ -153,8 +154,8 @@ NP-F550按原订单「2200mAh，2电＋标准双充」套装计费。M2×5螺丝
 
 | PCB | 原详细清单 | 制作记录 |
 | --- | --- | --- |
-| **HAT** · HAT-V5 | [86 个器件](hardware/README.md#完整位号bom) | [HAT](hardware/HAT-TIMELINE.md) |
-| **IMU** · IMU-TO-DLX-V2 | [25 个器件](hardware/README.md#完整位号bom) | [IMU](hardware/IMU-TIMELINE.md) |
+| **kissqy自制 HAT** · HAT-V5 | [86 个器件](hardware/README.md#完整位号bom) | [HAT](hardware/HAT-TIMELINE.md) |
+| **kissqy自制 IMU** · IMU-TO-DLX-V2 | [25 个器件](hardware/README.md#完整位号bom) | [IMU](hardware/IMU-TIMELINE.md) |
 
 **[🔧 查看PCB详细采购表与板子成本](hardware/README.md#采购清单)**
 

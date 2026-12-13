@@ -1,4 +1,4 @@
-import {configureShopping} from './build-shopping-route.js?v=20261213-tof-r2';
+import {configureShopping} from './build-shopping-route.js?v=20261213-boards';
 
 const storageKey='microduck-build-v1';
 const money=cents=>'¥'+(cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});

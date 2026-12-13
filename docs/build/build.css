@@ -34,13 +34,9 @@
 @media screen and (max-width:600px){.header-main,.route-nav,.wrap{padding-inline:12px}.shopping-table .spec{font-size:12px}.route-card p{font-size:12px}}
 
 .shopping-table .board-feature{color:var(--green);font-weight:700}
-.purchase-with-photo{display:flex;align-items:center;gap:clamp(12px,2vw,32px)}
-.purchase-photo{display:block;flex:0 0 128px;overflow:hidden;border-radius:8px;cursor:zoom-in}
-.purchase-photo img{display:block;width:100%;height:auto}
 .shopping-table .included-price,.shopping-table .included-row .standalone-price{display:none}
 .shopping-table .included-row .included-price{display:inline;color:var(--green)}
 .shopping-table .included-row .prepared-label{cursor:default}
-@media(max-width:600px){.purchase-photo{flex-basis:clamp(80px,24vw,112px)}}
 
 /* Shopping checklist and full-resolution parts photos. */
 .shopping-actions,.shopping-progress,.parts-overview-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}

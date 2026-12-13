@@ -76,36 +76,6 @@
       "note": "用于头部视野，选择指定 160° 款式。"
     },
     {
-      "id": "part-05",
-      "name": "KISSQY ToF R2 · 8×8 激光测距模块",
-      "spec": "直插 HAT J5，免焊接，即插即用。",
-      "unit": "套",
-      "quantity": 1,
-      "unitQuote": "98.00",
-      "subtotalCents": 9800,
-      "group": "electronics",
-      "url": "https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356",
-      "note": "采用 VL53L5CX，随附四芯连接线和光学镜头盖。",
-      "anchorId": "tof-module",
-      "purchaseAlternative": {
-        "itemId": "face-m4",
-        "zh": "M4 鸭脸集成板已含 ToF，无需另购 R2。",
-        "en": "Skip the R2 if you use the M4 face board with built-in ToF.",
-        "buyZh": "选购 M4",
-        "buyEn": "Buy M4",
-        "standaloneZh": "购买 R2 ↗",
-        "standaloneEn": "Buy R2 ↗"
-      },
-      "nameEn": "KISSQY ToF R2 · 8×8 laser ranging module",
-      "specEn": "Plug straight into HAT J5. No soldering required.",
-      "noteEn": "Includes the VL53L5CX module, a four-wire cable and an optical lens cover.",
-      "highlights": [
-        "直插 HAT J5，免焊接，即插即用。"
-      ],
-      "photoUrl": "../assets/boards/tof-r2.webp",
-      "photoAlt": "KISSQY ToF R2 正反面、四芯线、光学镜头盖及 HAT 连接示意"
-    },
-    {
       "id": "part-06",
       "name": "扬声器",
       "spec": "3525腔体-4Ω3W/喇叭；3525 腔体 / 4Ω 3W",
@@ -305,7 +275,7 @@
   "boards": [
     {
       "id": "hat",
-      "name": "HAT 成品板",
+      "name": "kissqy自制 HAT 成品板",
       "spec": "AMP2.0 舵机接口；喇叭直插即用，无需自行短接；通信稳定不丢包。",
       "unit": "块",
       "quantity": 1,
@@ -321,11 +291,12 @@
         "不丢包"
       ],
       "detailsUrl": "assembly.html#hat-installation",
-      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2"
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2",
+      "nameEn": "kissqy-made HAT board"
     },
     {
       "id": "imu",
-      "name": "IMU 成品板",
+      "name": "kissqy自制 IMU 成品板",
       "spec": "AMP2.0 接口；姿态稳定不漂移；已预烧录 FT6，无需另行烧录。",
       "unit": "块",
       "quantity": 1,
@@ -341,11 +312,12 @@
         "直接使用作者 IMU 标定参数"
       ],
       "detailsUrl": "assembly.html#imu-installation",
-      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2"
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2",
+      "nameEn": "kissqy-made IMU board (FT6 preflashed)"
     },
     {
       "id": "hub",
-      "name": "HUB V3 成品分线板",
+      "name": "kissqy自制 HUB V3 成品分线板",
       "spec": "全部接口均为 AMP2.0；舵机总线与电池供电分线；板载 1000 µF 缓冲电容，防止瞬时压降导致 ZERO 重启。",
       "unit": "块",
       "quantity": 1,
@@ -362,7 +334,8 @@
         "成品线直插免焊"
       ],
       "detailsUrl": "assembly.html#hub-installation",
-      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2"
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2",
+      "nameEn": "kissqy-made HUB V3 distribution board"
     },
     {
       "id": "banana",
@@ -385,7 +358,7 @@
     },
     {
       "id": "neck-integrated",
-      "name": "鸭脖集成板",
+      "name": "kissqy自制 鸭脖集成板",
       "spec": "板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。",
       "quantity": 1,
       "unit": "块",
@@ -400,7 +373,35 @@
         "不易夹线"
       ],
       "detailsUrl": "assembly.html#neck-board",
-      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2"
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2",
+      "nameEn": "kissqy-made neck integration board"
+    },
+    {
+      "id": "part-05",
+      "name": "kissqy自制 ToF R2 · 8×8 激光测距模块",
+      "spec": "直插 HAT J5，免焊接，即插即用。",
+      "unit": "套",
+      "quantity": 1,
+      "unitQuote": "98.00",
+      "subtotalCents": 9800,
+      "group": "boards",
+      "url": "https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356",
+      "note": "采用 VL53L5CX，随附四芯连接线和光学镜头盖。",
+      "anchorId": "tof-module",
+      "purchaseAlternative": {
+        "itemId": "face-m4",
+        "zh": "M4 鸭脸集成板已含 ToF，无需另购 R2。",
+        "en": "Skip the R2 if you use the M4 face board with built-in ToF.",
+        "standaloneZh": "购买 R2 ↗",
+        "standaloneEn": "Buy R2 ↗"
+      },
+      "nameEn": "kissqy-made ToF R2 · 8×8 laser ranging module",
+      "specEn": "Plug straight into HAT J5. No soldering required.",
+      "noteEn": "Includes the VL53L5CX module, a four-wire cable and an optical lens cover.",
+      "highlights": [
+        "直插 HAT J5，免焊接，即插即用。"
+      ],
+      "diyRequired": true
     }
   ],
   "groups": [
@@ -441,7 +442,7 @@
     {
       "id": "face-m4",
       "includeWhenChecked": true,
-      "name": "LED 鸭脸集成板 M4",
+      "name": "kissqy自制 LED 鸭脸集成板 M4",
       "spec": "七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。",
       "note": "前向 ToF 测距与头部 IMU 集成在同一块板上，随板 4P 线直连原有 HAT。",
       "unit": "块",
@@ -457,7 +458,8 @@
         "七色补光",
         "前向 ToF 测距",
         "头部 IMU"
-      ]
+      ],
+      "nameEn": "kissqy-made M4 integrated LED face board"
     },
     {
       "id": "rollers",

@@ -116,7 +116,7 @@ def shell(filename,title,description,content,index=-1):
     content=content.replace('<section class="page-next">',solder.group()+'<section class="page-next">',1)
    page=prefix+content+footer
    if filename=='shopping.html':
-    page=re.sub(r'build\.(js|css)\?v=[\w-]+',r'build.\1?v=20261213-tof-r2',page)
+    page=re.sub(r'build\.(js|css)\?v=[\w-]+',r'build.\1?v=20261213-boards',page)
     return page
    return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-shopping-links',page)
  raise RuntimeError('Canonical build page missing: '+filename)
@@ -161,16 +161,9 @@ def purchase_row(item,optional=False):
  choice=item.get('purchaseAlternative')
  amount=money(item['subtotalCents'])
  if choice:
-  alternative=next(option for option in D['optional'] if option['id']==choice['itemId'])
-  price='¥'+E(alternative['unitQuote'])
   buy_label=f'<span data-en="{E(choice["standaloneEn"],quote=True)}">{E(choice["standaloneZh"])}</span>'
-  body+=(f'<div class="spec purchase-alternative"><span data-en="{E(choice["en"],quote=True)}">{E(choice["zh"])}</span> '
-         f'<a href="{E(alternative["url"],quote=True)}"><span data-en="{E(choice["buyEn"],quote=True)}">{E(choice["buyZh"])}</span> · {price} ↗</a></div>')
+  body+=f'<div class="spec purchase-alternative" data-en="{E(choice["en"],quote=True)}">{E(choice["zh"])}</div>'
   amount=f'<span class="standalone-price">{amount}</span><span class="included-price" data-en="Included">已包含</span>'
- if item.get('photoUrl'):
-  photo=E(item['photoUrl'],quote=True)
-  body=(f'<div class="purchase-with-photo"><div>{body}</div><a class="purchase-photo" href="{photo}" target="_blank" rel="noopener">'
-        f'<img src="{photo}" alt="{E(item["photoAlt"],quote=True)}" width="128" height="128" loading="lazy" decoding="async"></a></div>')
  row_id='optional' if optional and item['id']=='rollers' else item.get('anchorId')
  anchor=f' id="{E(row_id,quote=True)}"' if row_id else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
@@ -197,7 +190,7 @@ shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],pur
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]
  subtotal=group_price(group['id'])
- if any(item.get('includeWhenChecked') for item in optional_items) or any(item.get('purchaseAlternative') and item['group']==group['id'] for item in D['items']):
+ if any(item.get('includeWhenChecked') for item in optional_items) or any(item.get('purchaseAlternative') and item['group']==group['id'] for item in D['boards']+D['items']):
   subtotal=f'<span data-group-total="{group["id"]}">{subtotal}</span>'
  subtotal_note='（必选小计，选配另计）' if any(not item.get('includeWhenChecked') for item in optional_items) else ''
  shop+=f'<section class="purchase-group" id="{group["id"]}">'

@@ -27,11 +27,12 @@ Open either image for a full-size view.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2785.06 | ¥2785.06 |
-| HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
-| Assembled HUB (buffer capacitor included) | ¥69 | ¥69 |
+| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2687.06 | ¥2687.06 |
+| kissqy-made HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
+| kissqy-made HUB (buffer capacitor included) | ¥69 | ¥69 |
 | Banana power board (AMP2.0) | ¥39 | ¥39 |
-| Neck integration board | ¥39 | ¥39 |
+| kissqy-made neck integration board | ¥39 | ¥39 |
+| kissqy-made ToF R2 | ¥98 | ¥98 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
 | **Total without a printer** | **¥3150.06** | **¥3826.28–4066.28** |
 | 3D printer allowance | +¥3500 | +¥3500 |
@@ -49,12 +50,13 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 
 | Board | Quantity | Reference unit price | Purchase |
 | --- | ---: | --- | --- |
-| Assembled HAT<br><sub><strong>AMP2.0 servo connectors</strong>; <strong>plug-in speaker</strong>; <strong>no manual jumpers</strong>; stable communication <strong>without packet loss</strong>.<br>Power, servo communication and audio connections for ZERO.</sub> | 1 | CNY 119 | [Select HAT](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2) |
-| Assembled IMU (FT6 preflashed)<br><sub><strong>AMP2.0 interface</strong>; stable orientation <strong>without drift</strong>; <strong>FT6 preflashed</strong>.<br>Mount against the repository battery holder backplate with J1 pointing up to <strong>use the author&#x27;s IMU calibration</strong>.</sub> | 1 | CNY 99 | [Select IMU](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#imu-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) |
-| Assembled HUB V3 (buffer capacitor included)<br><sub>Servo and battery-power distribution; onboard <strong>1000 µF buffer capacitor</strong> <strong>helps prevent ZERO resets</strong> from transient supply dips.<br>Mount above servos 10 and 20; every V3 connector, including power, uses AMP2.0. Match wiring and polarity to the board markings.</sub> | 1 | CNY 69 | [Select HUB](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) |
+| kissqy-made HAT<br><sub><strong>AMP2.0 servo connectors</strong>; <strong>plug-in speaker</strong>; <strong>no manual jumpers</strong>; stable communication <strong>without packet loss</strong>.<br>Power, servo communication and audio connections for ZERO.</sub> | 1 | CNY 119 | [Select HAT](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2) |
+| kissqy-made IMU (FT6 preflashed)<br><sub><strong>AMP2.0 interface</strong>; stable orientation <strong>without drift</strong>; <strong>FT6 preflashed</strong>.<br>Mount against the repository battery holder backplate with J1 pointing up to <strong>use the author&#x27;s IMU calibration</strong>.</sub> | 1 | CNY 99 | [Select IMU](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#imu-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) |
+| kissqy-made HUB V3 (buffer capacitor included)<br><sub>Servo and battery-power distribution; onboard <strong>1000 µF buffer capacitor</strong> <strong>helps prevent ZERO resets</strong> from transient supply dips.<br>Mount above servos 10 and 20; every V3 connector, including power, uses AMP2.0. Match wiring and polarity to the board markings.</sub> | 1 | CNY 69 | [Select HUB](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) |
 | AMP2.0 banana power board | 1 board | ¥39 | [Photos and wiring](hardware/BANANA-POWER.en.md) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#banana-installation) · [EDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2)<br>Original design by community member 小鹏造旗舰. Thank you for generously sharing it. |
-| Neck integration board<br><sub>The board mounts behind the two neck servos and routes the cables out to the side, reducing the chance of pinching a wire as the head turns or tilts.</sub> | 1 board | ¥39 | [Select neck integration board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 EDA project](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
-| M4 integrated LED face board<br><sub>The <strong>seven-color fill light</strong> has adjustable brightness. Status LEDs show battery level, connectivity, controller status and video transmission.<br>A <strong>forward-facing ToF sensor</strong> and <strong>head IMU</strong> share one board. The included four-pin cable plugs into the existing HAT.</sub> | 1 board | ¥198 | [Select the M4 LED face board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?lang=en#face-m4-install) · [Board guide](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#board) |
+| kissqy-made neck integration board<br><sub>The board mounts behind the two neck servos and routes the cables out to the side, reducing the chance of pinching a wire as the head turns or tilts.</sub> | 1 board | ¥39 | [Select neck integration board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 EDA project](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
+| kissqy-made ToF R2 · 8×8 laser ranging module<br><sub><strong>Plug and play. No soldering required.</strong> Connect the included four-wire cable to HAT J5.<br>Includes a VL53L5CX module and an optical lens cover. The M4 face board already includes ToF.</sub> | 1 kit | ¥98.00 | [Buy R2](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356) |
+| kissqy-made M4 integrated LED face board<br><sub>The <strong>seven-color fill light</strong> has adjustable brightness. Status LEDs show battery level, connectivity, controller status and video transmission.<br>A <strong>forward-facing ToF sensor</strong> and <strong>head IMU</strong> share one board. The included four-pin cable plugs into the existing HAT.</sub> | 1 board | ¥198 | [Select the M4 LED face board](https://item.taobao.com/item.htm?id=1095121548583) · [Installation photos](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?lang=en#face-m4-install) · [Board guide](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en#board) |
 
 ### Foot covers and metal parts
 
@@ -86,7 +88,6 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **SAMZHE dual-head high-speed card reader**<br>Simultaneous SD / TF card reading; reference price supplied by the author; reuse one you already have | unit | 1 | ¥22.90 | JD.com<br>[Product](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |
 | **NP-F550 电池与双充套装**<br>【NP-F550补光灯专用▲2200mAh】2电+标准双充套裝；沣标 NP-F550 / 2200mAh / 2块电池＋标准双充 | 套 | 1 | ¥84.59 | fb数码旗舰店<br>[Product](https://item.taobao.com/item.htm?id=585415365001) |
 | **IMX219 160° camera**<br>SKU: **IMX219 160度摄像头** | 个 | 1 | ¥64.35 | 树莓派零售商<br>[Product](https://item.taobao.com/item.htm?id=1083291197130&skuId=6300750750661) |
-| **KISSQY ToF R2 · 8×8 laser ranging module**<br>**Plug and play. No soldering required.**<br>Includes the VL53L5CX module, a four-wire cable and an optical lens cover.<br>Skip the R2 if you use the M4 face board with built-in ToF. | kit | 1 | ¥98.00 | [Buy R2](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356)<br><a href="docs/assets/boards/tof-r2.webp"><img src="docs/assets/boards/tof-r2.webp" width="128" alt="KISSQY ToF R2" /></a> |
 | **扬声器**<br>3525腔体-4Ω3W/喇叭；3525 腔体 / 4Ω 3W | 个 | 1 | ¥3.08 | 深圳市优信电子科技有限公司<br>[Product](https://item.taobao.com/item.htm?id=683920556900) |
 | **GameSir 启明星2 wireless gamepad**<br>盖世小鸡启明星2；Bluetooth / Xbox mode | 个 | 1 | ¥89.91 | Taobao<br>[Product](https://e.tb.cn/h.j3ZcczhbdezbYBk?tk=1u6dTxTGFkS) |
 
@@ -130,7 +131,7 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **Radxa ZERO 3W**：已完成订单的主板款式；属于配套主控，不计入 HAT 86 个器件。
 - **NP-F550 电池与双充套装**：按“NP-F550补光灯专用▲2200mAh，2电+标准双充套裝”原款式购买。
 - **IMX219 160° camera**: buy from **树莓派零售商**, selecting the exact SKU **IMX219 160度摄像头** (SKU ID `6300750750661`). Reference unit price: **¥64.35**, included in the totals above; check the product page at checkout for the final price.
-- **KISSQY ToF R2** — Use the supplied four-wire cable to connect J1 on the R2 to J5 on the HAT. No separate cable or soldering is needed.
+- **kissqy-made ToF R2** — Use the supplied four-wire cable to connect J1 on the R2 to J5 on the HAT. No separate cable or soldering is needed.
 - **Speaker / 扬声器**: choose the 3525 enclosure / 4Ω 3W variant. Match its connector to the assembled HAT and use a matching ready-made cable or adapter cable.
 - **GameSir 启明星2 wireless gamepad**: one unit at the author's reference price of **¥89.91**, included in the duck body subtotal and whole-duck totals. Select the listed model; color and bundle are subject to the product page.
 - **6700 开式薄壁轴承**：按订单参考采购数量计入，包含备料；尺寸顺序为内径×外径×宽度；两次订单为3只和2只。
@@ -153,8 +154,8 @@ Component lists and reference designators:
 
 | Board | Original detailed list | Fabrication record |
 | --- | --- | --- |
-| **HAT** · HAT-V5 | [86 components](hardware/README.en.md#full-reference-designator-boms) | [HAT](hardware/HAT-TIMELINE.en.md) |
-| **IMU** · IMU-TO-DLX-V2 | [25 components](hardware/README.en.md#full-reference-designator-boms) | [IMU](hardware/IMU-TIMELINE.en.md) |
+| **kissqy-made HAT** · HAT-V5 | [86 components](hardware/README.en.md#full-reference-designator-boms) | [HAT](hardware/HAT-TIMELINE.en.md) |
+| **kissqy-made IMU** · IMU-TO-DLX-V2 | [25 components](hardware/README.en.md#full-reference-designator-boms) | [IMU](hardware/IMU-TIMELINE.en.md) |
 
 **[🔧 Open PCB procurement and board costs](hardware/README.en.md#shopping-list)**
 

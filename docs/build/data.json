@@ -339,7 +339,8 @@
     },
     {
       "id": "banana",
-      "name": "AMP2.0 香蕉取电板",
+      "name": "kissqy自制 AMP2.0 香蕉取电板",
+      "nameEn": "kissqy-made AMP2.0 banana power board",
       "spec": "双香蕉插针取电；AMP2.0 卧式接口；配套成品线直插免焊。",
       "unit": "块",
       "quantity": 1,
@@ -378,7 +379,7 @@
     },
     {
       "id": "part-05",
-      "name": "kissqy自制 ToF R2 · 8×8 激光测距模块",
+      "name": "kissqy自制 ToF · 8×8 激光测距模块",
       "spec": "直插 HAT J5，免焊接，即插即用。",
       "unit": "套",
       "quantity": 1,
@@ -388,14 +389,15 @@
       "url": "https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356",
       "note": "采用 VL53L5CX，随附四芯连接线和光学镜头盖。",
       "anchorId": "tof-module",
+      "detailsUrl": "assembly.html#head-photos",
       "purchaseAlternative": {
         "itemId": "face-m4",
-        "zh": "M4 鸭脸集成板已含 ToF，无需另购 R2。",
-        "en": "Skip the R2 if you use the M4 face board with built-in ToF.",
-        "standaloneZh": "购买 R2 ↗",
-        "standaloneEn": "Buy R2 ↗"
+        "zh": "M4 鸭脸集成板已含 ToF，无需另购。",
+        "en": "The M4 face board already includes ToF. No separate module is needed.",
+        "standaloneZh": "购买 ↗",
+        "standaloneEn": "Buy ↗"
       },
-      "nameEn": "kissqy-made ToF R2 · 8×8 laser ranging module",
+      "nameEn": "kissqy-made ToF · 8×8 laser ranging module",
       "specEn": "Plug straight into HAT J5. No soldering required.",
       "noteEn": "Includes the VL53L5CX module, a four-wire cable and an optical lens cover.",
       "highlights": [

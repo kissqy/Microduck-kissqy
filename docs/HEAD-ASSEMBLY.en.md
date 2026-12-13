@@ -2,45 +2,71 @@
 
 # Head assembly and wiring · photo guide
 
-Follow the real assembly photos: ToF → IMX219 → ZERO 3W → HAT → cable routing. Assemble with power disconnected. Select the face-panel print for your IMX219 camera variant.
+Use this guide for the non-LED IMX219 face panel on plate 3 and the separate ToF R2 board. Disconnect power before assembly. Check connector markings against the original photos and pinout below.
 
-[Open the web photo guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
+[Open the web photo guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
-[M4 head parts in the complete print set · plates 1, 2 and 8](../hardware/3d-print-frankenduck/README.en.md)
+[Print set · plate 3 for the non-LED panel, plates 1, 2 and 8 for M4 head parts](../hardware/3d-print-frankenduck/README.en.md)
 
 [Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
 
-## 01 · Mount the ToF module
+## 01 · Mount the ToF R2 board
 
-Fasten the ToF module to its mounting points inside the face panel. Route its four wires to the side, leaving room for the camera and the boards above it.
+Lay the face panel inside up with the straight edge on the left. Point the sensor through the small window and the white four-pin socket to the right. Secure the top and bottom screws.
 
-<a href="assets/head-assembly/01-tof-mount.jpg"><img src="assets/head-assembly/01-tof-mount.jpg" width="480" alt="Mount the ToF module" /></a>
+<a href="assets/head-assembly/01-tof-r2-white.webp"><img src="assets/head-assembly/01-tof-r2-white.webp" width="480" alt="Mount the ToF R2 board" /></a>
 
-In this module photo, the four pads used are VIN, GND, SCL and SDA from top to bottom.
+Check from the front that the opening is clear.
 
-## 02 · Install the IMX219 and its ribbon cable
+[Original photo](assets/head-assembly/01-tof-r2-original.webp)
 
-Align the camera with the face opening and secure its four mounting points. Connect the camera ribbon to the ZERO's CSI connector and close the latch after seating it fully.
+## 02A · Fit the IMX219 camera
 
-<a href="assets/head-assembly/02-camera-ribbon.jpg"><img src="assets/head-assembly/02-camera-ribbon.jpg" width="480" alt="Install the IMX219 and its ribbon cable" /></a>
+Centre the lens in the round opening with the IMX219 marking facing up. Guide the gold ribbon between the two lower posts, then fasten all four corners.
 
-Choose the face-panel print for your camera variant. Check the actual connector to determine ribbon contact orientation.
+<a href="assets/head-assembly/02a-imx219-white.webp"><img src="assets/head-assembly/02a-imx219-white.webp" width="480" alt="Fit the IMX219 camera" /></a>
 
-## 03 · Mount the ZERO and leave room for the ribbon
+Check the lens from the front and make sure the board does not pinch the ribbon.
 
-Mount the ZERO on the face-panel standoffs. Use this side view to check the space behind the camera. Let the ribbon bend naturally through the gap, clear of screws and standoffs.
+[Original photo](assets/head-assembly/02a-imx219-original.webp)
 
-<a href="assets/head-assembly/03-zero-clearance.jpg"><img src="assets/head-assembly/03-zero-clearance.jpg" width="480" alt="Mount the ZERO and leave room for the ribbon" /></a>
+## 02B · Connect the two cables
 
-Keep the ribbon relaxed without sharp creases. Check the orientation of the 40-pin header and the HAT's mating socket.
+Seat the gold ribbon in the CSI connector on the ZERO 3W at lower right and close the latch. Connect the ToF board to J5 on the HAT at upper right with the supplied four-wire lead.
 
-## 04 · Connect the ToF and speaker to the HAT
+<a href="assets/head-assembly/02b-csi-tof-white.webp"><img src="assets/head-assembly/02b-csi-tof-white.webp" width="480" alt="Connect the two cables" /></a>
 
-Connect the four-wire ToF harness to HAT J5 and the speaker lead to J1. J2 and J9 are microphone connectors. Check the mating orientation before joining the HAT and ZERO.
+Connect both cables before stacking the boards.
 
-<a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="Connect the ToF and speaker to the HAT" /></a>
+[Original photo](assets/head-assembly/02b-csi-tof-original.webp)
 
-Match connector numbers and signal names. The ToF and speaker pin tables are below.
+## 03A · Fasten the ZERO to the panel
+
+Let the ribbon curve gently between the camera and the ZERO. With the 40-pin header at the top and the USB-C ports at the bottom, fasten the board to all four posts.
+
+<a href="assets/head-assembly/03a-zero-mount-white.webp"><img src="assets/head-assembly/03a-zero-mount-white.webp" width="480" alt="Fasten the ZERO to the panel" /></a>
+
+The ToF lead comes from behind the panel, passes below the USB-C port and stays connected to the HAT.
+
+[Original photo](assets/head-assembly/03a-zero-mount-original.webp)
+
+## 03B · Align and seat the HAT
+
+Turn the HAT 180° on the table so the solder rows are at the top and the white J13 socket is on the left. Check pin 1, align J4 underneath with both rows of pins on the ZERO and press evenly at both ends.
+
+<a href="assets/head-assembly/03b-hat-stack-white.webp"><img src="assets/head-assembly/03b-hat-stack-white.webp" width="480" alt="Align and seat the HAT" /></a>
+
+Check that the boards are parallel and the ToF lead loops freely around the edge.
+
+[Original photo](assets/head-assembly/03b-hat-stack-original.webp)
+
+## 04 · Check J5 and connect the speaker
+
+Check that the ToF lead is seated in J5 on the HAT, then connect the speaker to J1. J2 and J9 are microphone sockets.
+
+<a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="Check J5 and connect the speaker" /></a>
+
+Check the board markings against the connector diagram below.
 
 ## 05 · Fit the head shell and secure the wiring
 
@@ -56,14 +82,14 @@ Look at the component side of the AMP2.0 HAT Rev.A with the 40-pin header holes 
 
 <a href="assets/hat-reva-amp20-tof-pinout.webp"><img src="assets/hat-reva-amp20-tof-pinout.webp" width="480" alt="HAT connector locations and J5 ToF pinout, pins 4 to 1 from top to bottom" /></a>
 
-| J5 pin | HAT signal | ToF module pad |
+| J5 pin | HAT signal | Soldered ToF module pad |
 | --- | --- | --- |
 | 4 | SCL | SCL |
 | 3 | SDA | SDA |
 | 2 | 3.3 V | VIN |
 | 1 | GND | GND |
 
-J5 (SH1.0 / 4P) accepts a separate ToF module or the M4 face board. Leave INT and LPn open on the separate module shown here.
+The ToF R2 in step 01 plugs into J5 (SH1.0 / 4P) with the supplied cable. J5 also accepts the M4 face board. Only soldered modules use the pad names in the table. Leave INT and LPn open on those modules.
 
 The speaker connects to J1 (HP1.25 / 2P). Pin 1 is SPK_R_P (+) and pin 2 is SPK_R_N (−). Keep the differential speaker output on pin 2 isolated from ground. J2 is the left microphone and J9 is the right microphone.
 

@@ -40,7 +40,7 @@ An assembled IMU needs no programming tools. For DIY boards, see the [tool list]
 
 **[Follow the assembly and wiring steps (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/assembly.html)** · **[Open the 3D assembly reference (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)** Rotate and zoom the model to inspect joint positions, IDs and orientation without connecting a robot. The model is a structural reference; use the printing and hardware guides for Feetech-specific parts, fasteners and wiring.
 
-**Head assembly:** [Follow the five-photo guide for the ToF, IMX219, ZERO and HAT](HEAD-ASSEMBLY.en.md), or [open the web photo steps (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos).
+**Head assembly:** [Follow the five-step guide for the ToF R2, IMX219, ZERO and HAT](HEAD-ASSEMBLY.en.md), or [open the web photo steps (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos).
 
 **Torso and legs:** [See the HUB harness, IMU mounting, leg assembly and head/neck photo references](BODY-ASSEMBLY.en.md), or [open their web assembly chapters (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos).
 

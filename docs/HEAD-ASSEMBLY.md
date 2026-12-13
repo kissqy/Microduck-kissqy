@@ -2,45 +2,71 @@
 
 # 头部安装与接线 · 五步实拍
 
-从鸭脸内侧开始，按 **ToF → IMX219 → ZERO 3W → HAT → 整理线束** 的顺序完成。断电后装配；鸭脸打印件需与实际 IMX219 摄像头版本对应。
+适用于第 3 盘的无 LED 鸭脸、IMX219 摄像头和独立 ToF R2 小板。请先断电再装配。白底图展示安装方向，接口和线序请对照原始实拍与下方接线图。
 
 [在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
-[全套打印包内选 M4 头部件 · 第 1、2、8 盘](../hardware/3d-print-frankenduck/README.md)
+[打印包选件 · 无 LED 鸭脸选第 3 盘，M4 头部件选第 1、2、8 盘](../hardware/3d-print-frankenduck/README.md)
 
 [含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
 
-## 01 · 先固定 ToF 模块
+## 01 · 固定独立 ToF R2
 
-将 ToF 固定在鸭脸内侧的小板安装位，四根线从侧面引出，给摄像头和上层板卡留出空间。
+将鸭脸内侧朝上，长直边朝左。让测距面朝向小窗口，白色 4P 插座朝右，用上下两颗螺丝固定小板。
 
-<a href="assets/head-assembly/01-tof-mount.jpg"><img src="assets/head-assembly/01-tof-mount.jpg" width="480" alt="先固定 ToF 模块" /></a>
+<a href="assets/head-assembly/01-tof-r2-white.webp"><img src="assets/head-assembly/01-tof-r2-white.webp" width="480" alt="固定独立 ToF R2" /></a>
 
-按这张模块实拍的朝向，四个接线焊孔自上而下是 VIN、GND、SCL、SDA。
+从正面确认测距窗口没有被面板挡住。
 
-## 02 · 安装 IMX219 与摄像头排线
+[查看原始实拍](assets/head-assembly/01-tof-r2-original.webp)
 
-摄像头对准鸭脸开孔，按四角安装位固定。将摄像头排线接到 ZERO 的 CSI 接口，确认插入到位、锁扣扣好。
+## 02A · 安装 IMX219 摄像头
 
-<a href="assets/head-assembly/02-camera-ribbon.jpg"><img src="assets/head-assembly/02-camera-ribbon.jpg" width="480" alt="安装 IMX219 与摄像头排线" /></a>
+把镜头对准中央圆孔，背面 IMX219 字样朝上。让金色排线从下方两根立柱之间引出，再固定摄像头四角。
 
-先选与摄像头版本对应的鸭脸打印件；排线接触面按实际接口确认。
+<a href="assets/head-assembly/02a-imx219-white.webp"><img src="assets/head-assembly/02a-imx219-white.webp" width="480" alt="安装 IMX219 摄像头" /></a>
 
-## 03 · 固定 ZERO，留出排线弯曲空间
+从正面检查镜头是否居中，再看排线有没有被板角压住。
 
-将 ZERO 装到鸭脸立柱上，参照侧视图检查摄像头与主控之间的间距。排线沿空隙自然折回，避开螺丝和立柱。
+[查看原始实拍](assets/head-assembly/02a-imx219-original.webp)
 
-<a href="assets/head-assembly/03-zero-clearance.jpg"><img src="assets/head-assembly/03-zero-clearance.jpg" width="480" alt="固定 ZERO，留出排线弯曲空间" /></a>
+## 02B · 接好排线和四芯线
 
-排线不绷紧、不折成死角；核对 40 针排针与 HAT 配对座的朝向。
+打开右下方 ZERO 3W 的 CSI 锁扣，平直插入金色排线，确认到位后扣紧。用配套四芯线把 ToF 小板接到右上方 HAT 的 J5。
 
-## 04 · 连接 HAT 的 ToF 与喇叭
+<a href="assets/head-assembly/02b-csi-tof-white.webp"><img src="assets/head-assembly/02b-csi-tof-white.webp" width="480" alt="接好排线和四芯线" /></a>
 
-四芯 ToF 线束接 HAT J5，喇叭线接 J1。J2、J9 为麦克风接口；外围接好后，再核对 HAT 与 ZERO 的配对朝向。
+宽排线接 ZERO，四芯线接 HAT。先接好两条线，再叠板。
 
-<a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="连接 HAT 的 ToF 与喇叭" /></a>
+[查看原始实拍](assets/head-assembly/02b-csi-tof-original.webp)
 
-按接口编号和信号名核对线序；ToF 与喇叭的完整针序见下方。
+## 03A · 把 ZERO 固定到鸭脸
+
+让排线自然弯回摄像头与 ZERO 之间。按图将 40 针排针放在上沿，USB-C 接口朝下，对准四根立柱并固定主板。
+
+<a href="assets/head-assembly/03a-zero-mount-white.webp"><img src="assets/head-assembly/03a-zero-mount-white.webp" width="480" alt="把 ZERO 固定到鸭脸" /></a>
+
+四芯线从鸭脸内侧绕出，经过 USB-C 口下方，另一端仍接在 HAT 上。
+
+[查看原始实拍](assets/head-assembly/03a-zero-mount-original.webp)
+
+## 03B · 对齐排针，叠装 HAT
+
+将 HAT 在桌面上旋转 180°，让双排焊点朝上沿，白色 J13 插座在左。核对 1 脚，把背面的 J4 排母对准 ZERO 的两排针脚，两端均匀按下。
+
+<a href="assets/head-assembly/03b-hat-stack-white.webp"><img src="assets/head-assembly/03b-hat-stack-white.webp" width="480" alt="对齐排针，叠装 HAT" /></a>
+
+从侧面看两块板应平行，四芯线在板边自然弯回，不能夹在板间。
+
+[查看原始实拍](assets/head-assembly/03b-hat-stack-original.webp)
+
+## 04 · 核对 ToF 接口，接上喇叭
+
+确认四芯 ToF 线已接到 HAT J5，再将喇叭线插入 HAT J1。旁边的 J2 和 J9 是麦克风接口。
+
+<a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="核对 ToF 接口，接上喇叭" /></a>
+
+按实板丝印核对接口。下方有 HAT 接口图和针序表。
 
 ## 05 · 装入头壳，整理并固定线束
 
@@ -56,14 +82,14 @@ HAT Rev.A · AMP2.0。元件面朝上，40 针双排孔在上。下表按 J5 从
 
 <a href="assets/hat-reva-amp20-tof-pinout.webp"><img src="assets/hat-reva-amp20-tof-pinout.webp" width="480" alt="HAT 接口位置与 ToF 线序，J5 从上往下为 ④ 到 ①" /></a>
 
-| J5 针号 | HAT 信号 | ToF 模块焊孔 |
+| J5 针号 | HAT 信号 | 焊线版 ToF 焊孔 |
 | --- | --- | --- |
 | 4 | SCL | SCL |
 | 3 | SDA | SDA |
 | 2 | 3.3 V | VIN |
 | 1 | GND | GND |
 
-J5（SH1.0 / 4P）可接独立 ToF 模块或鸭脸集成板。图示独立模块的 INT、LPn 留空。
+第 01 步的 ToF R2 用配套四芯线直插 HAT J5（SH1.0 / 4P），免焊。J5 也可接 M4 鸭脸集成板。仅焊线版模块需要按表中焊孔名接线，INT、LPn 留空。
 
 喇叭接 J1（HP1.25 / 2P）。① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。J2 接左麦克风，J9 接右麦克风。
 

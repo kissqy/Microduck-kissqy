@@ -56,7 +56,7 @@ IMU J2 remains **1=3V3, 2=SWDIO, 3=GND, 4=SWCLK, 5=NRST**. See the [FT6 flashing
 
 ## ToF and speaker wiring photo
 
-See the [five-photo head assembly guide](../docs/HEAD-ASSEMBLY.en.md) for ToF mounting, the IMX219 ribbon, ZERO clearance and cable routing inside the head.
+See the [five-step head assembly guide](../docs/HEAD-ASSEMBLY.en.md) for ToF mounting, the IMX219 ribbon, ZERO clearance and cable routing inside the head.
 
 <a href="../docs/assets/hat-reva-amp20-tof-pinout.webp"><img src="../docs/assets/hat-reva-amp20-tof-pinout.webp" alt="HAT Rev.A connector locations and J5 ToF pin order, pins 4 to 1 from top to bottom" width="480" /></a>
 

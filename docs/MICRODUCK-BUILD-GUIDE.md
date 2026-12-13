@@ -38,7 +38,7 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 **[按步骤装配与接线 →](https://kissqy.github.io/Microduck-kissqy/build/assembly.html)** · **[打开 3D 装配参考 →](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)** 旋转、放大模型，按部位查看关节位置、编号与安装朝向，无须连接机器人。模型用于结构参考；飞特改件与螺丝、走线细节以打印件及硬件说明为准。
 
-**头部安装：** [跟着五张实拍完成 ToF、IMX219、ZERO 与 HAT 的安装和接线](HEAD-ASSEMBLY.md)；[直接打开网页实拍步骤](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos)。
+**头部安装：** [跟着五步图解安装 ToF R2、IMX219、ZERO 与 HAT](HEAD-ASSEMBLY.md)；[直接打开网页实拍步骤](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos)。
 
 **躯干与双腿：** [查看 HUB 分线、IMU 固定、双腿合装与头颈连接实拍](BODY-ASSEMBLY.md)，也可[在网页对应章节查看](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos)。
 

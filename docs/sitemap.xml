@@ -78,13 +78,19 @@
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-battery-rear-white.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/01-tof-mount.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/01-tof-r2-white.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/02-camera-ribbon.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/02a-imx219-white.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/03-zero-clearance.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/02b-csi-tof-white.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/03a-zero-mount-white.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/03b-hat-stack-white.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched</image:loc>

@@ -275,7 +275,7 @@
   "boards": [
     {
       "id": "hat",
-      "name": "kissqy自制 HAT 成品板",
+      "name": "kissqy自制 HAT ZERO3W主控扩展板",
       "spec": "AMP2.0 舵机接口；喇叭直插即用，无需自行短接；通信稳定不丢包。",
       "unit": "块",
       "quantity": 1,
@@ -292,11 +292,11 @@
       ],
       "detailsUrl": "assembly.html#hat-installation",
       "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2",
-      "nameEn": "kissqy-made HAT board"
+      "nameEn": "kissqy-made HAT expansion board for ZERO 3W"
     },
     {
       "id": "imu",
-      "name": "kissqy自制 IMU 成品板",
+      "name": "kissqy自制 IMU姿态模块",
       "spec": "AMP2.0 接口；姿态稳定不漂移；已预烧录 FT6，无需另行烧录。",
       "unit": "块",
       "quantity": 1,
@@ -313,7 +313,7 @@
       ],
       "detailsUrl": "assembly.html#imu-installation",
       "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2",
-      "nameEn": "kissqy-made IMU board (FT6 preflashed)"
+      "nameEn": "kissqy-made IMU orientation module"
     },
     {
       "id": "hub",

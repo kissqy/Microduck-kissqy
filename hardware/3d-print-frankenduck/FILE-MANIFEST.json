@@ -1,16 +1,16 @@
 {
-  "publication_date": "2026-12-11",
+  "publication_date": "2026-12-13",
   "archive": {
     "file": "全新优化缝合怪鸭鸭3D打印.rar",
-    "bytes": 19391369,
-    "sha256": "49570f4c0ec5749b1b649e86f71f0e9693776a1ad56d4571b36e4473d252a75f",
+    "bytes": 19263543,
+    "sha256": "961b3e1b5460c0ff8047d69e7965325f80970bd4f39493a98dc4e836f64d257f",
     "uploaded_content_unchanged": true
   },
   "contents": {
     "stl_files": 46,
     "project_3mf_files": 1,
-    "plates": 10,
-    "placed_instances": 44
+    "plates": 11,
+    "placed_instances": 46
   },
   "files": [
     {
@@ -240,13 +240,13 @@
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/鸭脸_仓库IMX219.stl",
-      "bytes": 635784,
-      "sha256": "eae77da5453eb9ac7dc8a972263fcea2a19b08cc2218bcfef4c07930f735b2ff"
+      "bytes": 634884,
+      "sha256": "092b6072f2116b62f84ccc8ff4d6a5b26cadcd6e80785b2e4929dbe4d6be0920"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/全新优化版缝合怪摆盘.3mf",
-      "bytes": 8298307,
-      "sha256": "eea24a0613fc4d2cc418f9762b52807efe8e12c150368dad344f03908ad0778a"
+      "bytes": 8545621,
+      "sha256": "0c2ae818fcdf9587e465df83e1b9d636a9442b2e57f35ff668b11ec858db5ea2"
     }
   ],
   "plate_layout": [
@@ -352,6 +352,14 @@
       "objects": [
         "左躯干壳圆形开关.stl",
         "圆形开关按键帽.stl"
+      ]
+    },
+    {
+      "plate": 11,
+      "project_label": "这一盘是1mm铝合金嵌入式鸭腿",
+      "objects": [
+        "铝合金嵌入式鸭腿.stl",
+        "铝合金嵌入式鸭腿1.stl"
       ]
     }
   ]

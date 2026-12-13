@@ -15,7 +15,7 @@
 
 ## Microduck 复刻的 3D 打印 STL 和摆盘在哪里？
 
-[缝合怪打印指南](../hardware/3d-print-frankenduck/README.md)提供统一下载、优化说明、切片图和校验值。整包有 46 个 STL 和十盘 3MF，含 M4 带灯和普通 IMX219 两种鸭脸。
+[缝合怪打印指南](../hardware/3d-print-frankenduck/README.md)提供统一下载、优化说明、切片图和校验值。整包有 46 个 STL 和11 盘 3MF。M4 带灯鸭脸选第 2 盘，无 LED 的 IMX219 鸭脸选第 3 盘。
 
 ## Microduck 飞特 HD1910 版需要下载什么？
 

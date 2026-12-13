@@ -1,6 +1,6 @@
 # 压缩包文件与摆盘 / Archive contents and plates
 
-**全新优化缝合怪鸭鸭3D打印.rar** · 46 STL · 1 × 3MF · 10 盘 / plates
+**全新优化缝合怪鸭鸭3D打印.rar** · 46 STL · 1 × 3MF · 11 盘 / plates
 
 [返回打印指南](README.md) · [English guide](README.en.md) · [逐文件 SHA-256 / Checksums](FILE-MANIFEST.json)
 
@@ -16,8 +16,9 @@
 | 8 | 头盖上壳、头部集成盖、电池仓、原版左壳、原版右壳、左胯外盖、右胯外壳、头部侧倾、右膝支撑、左膝支撑、颈部固定右、颈部固定左、右胯侧摆、左胯侧摆、头部旋转 |
 | 9 | 右脚底、左脚底、滑轮 × 4 |
 | 10 | 左躯干壳圆形开关、圆形开关按键帽 |
+| 11 | 铝合金嵌入式鸭腿、铝合金嵌入式鸭腿1 |
 
-两份铝合金嵌入式鸭腿 STL 需单独导入。 / Import the two aluminium-inlay leg STLs separately.
+第 3 盘是新版无 LED 鸭脸，ToF 开窗向外扩 45°。 / Plate 3 contains the updated non-LED face with a 45° outward flare around the ToF opening.
 
 ## 文件 / Files
 
@@ -70,5 +71,5 @@
 | `STL文件/铝合金嵌入式鸭腿1.stl.stl` | 894,884 |
 | `STL文件/颈部固定右.stl.stl` | 73,484 |
 | `STL文件/颈部固定左.stl.stl` | 73,484 |
-| `STL文件/鸭脸_仓库IMX219.stl` | 635,784 |
-| `全新优化版缝合怪摆盘.3mf` | 8,298,307 |
+| `STL文件/鸭脸_仓库IMX219.stl` | 634,884 |
+| `全新优化版缝合怪摆盘.3mf` | 8,545,621 |

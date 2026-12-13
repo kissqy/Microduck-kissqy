@@ -15,7 +15,7 @@ The [shopping guide and cost breakdown](../DUCK-SHOPPING-LIST.en.md) separate bo
 
 ## Where are the replica STL files and 3MF plates?
 
-The [FrankenDuck printing guide](../hardware/3d-print-frankenduck/README.en.md) provides the single archive with 46 STLs, a ten-plate 3MF, previews and checksums. It includes both the M4 LED and standard IMX219 faces.
+The [FrankenDuck printing guide](../hardware/3d-print-frankenduck/README.en.md) provides the single archive with 46 STLs, an 11-plate 3MF, previews and checksums. Choose plate 2 for the M4 LED face or plate 3 for the IMX219 face without LEDs.
 
 ## What do I download for the HD1910 build?
 

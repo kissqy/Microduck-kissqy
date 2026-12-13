@@ -35,7 +35,7 @@
 
 **Use the [IMU FT6 download and flashing guide](IMU-FIRMWARE.en.md) for a self-soldered board, replacement MCU, maintenance or upgrades. The author's assembled IMU already has FT6 and needs no reflashing for initial assembly.** STM32 IMU firmware and ZERO control.43 services are installed separately.
 
-The head, switch shells, battery holder, legs and interchangeable shoes use one print package. [Download and choose from the ten plates](3d-print-frankenduck/README.en.md).
+The head, switch shells, battery holder, legs and interchangeable shoes use one print package. [Download and choose from the 11 plates](3d-print-frankenduck/README.en.md).
 
 **Only the latest AMP2.0 projects are provided.** [Current connectors, pin assignments and parts](AMP2.0-VERSION.en.md).
 

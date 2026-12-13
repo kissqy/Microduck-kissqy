@@ -37,7 +37,7 @@ Open either image for a full-size view.
 | 3D printer allowance | +¥3500 | +¥3500 |
 | **Total including a printer** | **¥6604.94** | **¥7281.16–7521.16** |
 
-Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and ten plate previews](hardware/3d-print-frankenduck/README.en.md).
+Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and previews for all 11 plates](hardware/3d-print-frankenduck/README.en.md).
 
 - **The base table excludes printed parts or filament; printing costs are additional, based on an actual quote or filament budget. Robot-assembly labor, a computer, additional cables, new-order shipping and losses are extra.** The body includes 15 HD1910 servos at ¥123 each; the microSD card and card reader are priced and included.
 - HAT, IMU and HUB are listed separately in the board purchasing table below. The HUB includes the main-power buffer capacitor; no separate capacitor purchase is needed.

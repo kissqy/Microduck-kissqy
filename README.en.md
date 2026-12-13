@@ -76,7 +76,7 @@ R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 i
 
 ### 🖨️ Complete optimized FrankenDuck print set
 
-One download for the HD1910 build, including the M4 LED face, the IMX219 face with M2 mounting and updated eyes, switch shells, aluminium-inlay knees and roller shoes. The Bambu Studio project contains 10 plates and the archive includes 46 STLs.
+The HD1910 download includes 46 STLs and an 11-plate Bambu Studio project. Choose plate 2 for the M4 LED face or **plate 3 for the IMX219 face without LEDs**. The December 13 update adds a 45° outward flare to the ToF opening on plate 3 and keeps the M2 mounting holes and updated eye mounts. The set also includes switch shells, roller shoes and the aluminium-inlay legs on plate 11.
 
 <p><a href="docs/assets/frankenduck-print/plate-02.webp"><img src="docs/assets/frankenduck-print/layout-02.webp" width="30%" alt="Plate 2 · LED face and lens holder"></a> <a href="docs/assets/frankenduck-print/plate-08.webp"><img src="docs/assets/frankenduck-print/layout-08.webp" width="30%" alt="Plate 8 · Upper head shell, body shells and battery holder"></a> <a href="docs/assets/frankenduck-print/plate-09.webp"><img src="docs/assets/frankenduck-print/layout-09.webp" width="30%" alt="Plate 9 · 90A TPU soles and wheels"></a></p>
 

@@ -512,9 +512,9 @@
     "features": [
       {
         "title": "鸭脸与头盖",
-        "description": "带灯 M4 和普通 IMX219 分盘，灯镜座独立打印，上下头壳改进通风与尾部加强。",
+        "description": "第 2 盘为 M4 带灯鸭脸和独立灯镜座。第 3 盘为无 LED 的 IMX219 鸭脸，ToF 开窗改为 45° 喇叭口。头盖保留通风格栅和尾部加强筋。",
         "titleEn": "Face and head",
-        "descriptionEn": "Separate M4 and IMX219 plates, a removable lens holder, revised vents and rear reinforcement."
+        "descriptionEn": "Plate 2 holds the M4 LED face and separate lens holder. The non-LED IMX219 face on plate 3 has a 45° flared ToF opening. The head shells retain their vents and rear ribs."
       },
       {
         "title": "躯干与开关",

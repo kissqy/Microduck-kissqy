@@ -165,6 +165,12 @@
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-switch-white.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/02b-csi-tof-white.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/tof-r2-both-white.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/frankenduck-print/m4-face.webp</image:loc>
     </image:image>
     <image:image>

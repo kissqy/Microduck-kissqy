@@ -183,22 +183,55 @@
   .face-print-parts > div { gap: 3px; }
 }
 
-.face-power-media {
+.face-board-pair {
   display: grid;
-  grid-template-columns: minmax(0, 230px) minmax(0, 42rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.face-board-pair > .chapter { margin: 0; }
+.face-board-pair figure { margin: 0; }
+.face-board-pair p { text-wrap: pretty; }
+.face-board-pair .chapter > p { text-wrap: balance; }
+.face-pair-media {
+  --media-width: clamp(170px, 14vw, 230px);
+  display: grid;
+  grid-template-columns: var(--media-width) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(16px, 2vw, 32px);
+  gap: clamp(16px, 1.5vw, 28px);
 }
-.face-power-parts {
-  display: grid;
-  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
+#standalone-tof .face-pair-media {
+  grid-template-columns: calc(var(--media-width) * 1.35) minmax(0, 1fr);
 }
-.face-power-parts figure { margin: 0; }
-.face-power-parts h3, .face-power-parts p { margin: 0 0 8px; }
-@media (max-width: 760px) {
-  .face-power-media { grid-template-columns: 1fr; }
-  .face-power-media .face-demo { width: min(100%, 230px); }
-  .face-power-parts { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 12px; }
+.face-pair-details { display: grid; gap: 16px; }
+.face-pair-details img {
+  height: calc(var(--media-width) * 1.12);
+  object-fit: contain;
+  background: #fff;
+}
+.face-pair-details h3, .face-pair-details p { margin: 0 0 8px; }
+.tof-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+@media (min-width: 1024px) {
+  .face-board-pair > .chapter {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .face-board-pair { grid-template-columns: minmax(0, 1fr); }
+  .face-pair-media { --media-width: clamp(170px, 26vw, 230px); }
+}
+@media (max-width: 640px), (min-width: 1024px) and (max-width: 1249px) {
+  .face-board-pair { gap: 16px; }
+  .face-pair-media, #standalone-tof .face-pair-media {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 14px 12px;
+  }
+  .face-pair-media .face-demo { width: 100%; }
+  .face-pair-details { display: contents; }
+  .face-pair-details > div { grid-column: 1 / -1; }
+  .face-pair-details img { height: auto; aspect-ratio: 7 / 9; }
+  .tof-connection img { aspect-ratio: 5 / 9; object-fit: contain; background: #fff; }
 }

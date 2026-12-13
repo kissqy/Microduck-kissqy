@@ -1,4 +1,4 @@
-import {configureShopping} from './build-shopping-route.js?v=20261208-checklist';
+import {configureShopping} from './build-shopping-route.js?v=20261213-tof-r2';
 
 const storageKey='microduck-build-v1';
 const money=cents=>'¥'+(cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -24,6 +24,8 @@ if(document.getElementById('prepared-count')){
    const done=new Set([...prepared].filter(id=>requiredIds.has(id)));
    document.querySelectorAll('[data-prepared]').forEach(input=>{
     input.checked=done.has(input.dataset.prepared);
+    input.disabled=shopping.included.has(input.dataset.prepared);
+    input.closest('tr')?.classList.toggle('included-row',input.disabled);
     input.closest('tr')?.classList.toggle('prepared-row',input.checked);
    });
    document.querySelectorAll('[data-base-total]').forEach(element=>element.textContent=money(shopping.total));

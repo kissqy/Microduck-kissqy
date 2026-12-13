@@ -9,7 +9,7 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 3104.94**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3150.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -27,15 +27,15 @@ Open either image for a full-size view.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2739.94 | ¥2739.94 |
+| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2785.06 | ¥2785.06 |
 | HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | Assembled HUB (buffer capacitor included) | ¥69 | ¥69 |
 | Banana power board (AMP2.0) | ¥39 | ¥39 |
 | Neck integration board | ¥39 | ¥39 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥3104.94** | **¥3781.16–4021.16** |
+| **Total without a printer** | **¥3150.06** | **¥3826.28–4066.28** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6604.94** | **¥7281.16–7521.16** |
+| **Total including a printer** | **¥6650.06** | **¥7326.28–7566.28** |
 
 Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and previews for all 11 plates](hardware/3d-print-frankenduck/README.en.md).
 
@@ -86,7 +86,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **SAMZHE dual-head high-speed card reader**<br>Simultaneous SD / TF card reading; reference price supplied by the author; reuse one you already have | unit | 1 | ¥22.90 | JD.com<br>[Product](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |
 | **NP-F550 电池与双充套装**<br>【NP-F550补光灯专用▲2200mAh】2电+标准双充套裝；沣标 NP-F550 / 2200mAh / 2块电池＋标准双充 | 套 | 1 | ¥84.59 | fb数码旗舰店<br>[Product](https://item.taobao.com/item.htm?id=585415365001) |
 | **IMX219 160° camera**<br>SKU: **IMX219 160度摄像头** | 个 | 1 | ¥64.35 | 树莓派零售商<br>[Product](https://item.taobao.com/item.htm?id=1083291197130&skuId=6300750750661) |
-| **8×8 ToF distance sensor module**<br>VL53L5CX with cover glass (select “VL53L5X V2模块配盖片” in the listing).<br>The standalone module needs four hand-soldered wires. For solder-free ToF, the M4 face board includes the sensor and plugs straight into the HAT with its four-pin cable. No separate module is needed. | pc | 1 | ¥49.50 | 都会明武电子<br>[Buy](https://item.taobao.com/item.htm?id=737603917521) · [Buy the M4 LED face board · ¥198](https://item.taobao.com/item.htm?id=1095121548583) |
+| **KISSQY ToF R2 · 8×8 laser ranging module**<br>**Plug and play. No soldering required.**<br>Includes the VL53L5CX module, a four-wire cable and an optical lens cover.<br>Skip the R2 if you use the M4 face board with built-in ToF. | kit | 1 | ¥98.00 | [Buy R2](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356)<br><a href="docs/assets/boards/tof-r2.webp"><img src="docs/assets/boards/tof-r2.webp" width="128" alt="KISSQY ToF R2" /></a> |
 | **扬声器**<br>3525腔体-4Ω3W/喇叭；3525 腔体 / 4Ω 3W | 个 | 1 | ¥3.08 | 深圳市优信电子科技有限公司<br>[Product](https://item.taobao.com/item.htm?id=683920556900) |
 | **GameSir 启明星2 wireless gamepad**<br>盖世小鸡启明星2；Bluetooth / Xbox mode | 个 | 1 | ¥89.91 | Taobao<br>[Product](https://e.tb.cn/h.j3ZcczhbdezbYBk?tk=1u6dTxTGFkS) |
 
@@ -118,7 +118,6 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |
 | --- | --- | ---: | ---: | --- |
-| **SH1.0 4P ToF-to-HAT cable**<br>SH1.0 / 4P / single-ended / 100mm / 5 cables/pack | pack (5 cables) | 1 | ¥3.38 | [Product](https://detail.tmall.com/item.htm?id=624787779569&skuId=5070155728412) |
 | **100 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>10 cm / 24 AWG / reversed connector orientation | cable | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
 | **200 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>20 cm / 24 AWG / reversed connector orientation | cable | 10 | ¥15.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
 
@@ -131,7 +130,7 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **Radxa ZERO 3W**：已完成订单的主板款式；属于配套主控，不计入 HAT 86 个器件。
 - **NP-F550 电池与双充套装**：按“NP-F550补光灯专用▲2200mAh，2电+标准双充套裝”原款式购买。
 - **IMX219 160° camera**: buy from **树莓派零售商**, selecting the exact SKU **IMX219 160度摄像头** (SKU ID `6300750750661`). Reference unit price: **¥64.35**, included in the totals above; check the product page at checkout for the final price.
-- **8×8 ToF 测距模块**：外接模块，不是 PCB 上的裸芯片；模块接线和供电按已验证方案。
+- **KISSQY ToF R2** — Use the supplied four-wire cable to connect J1 on the R2 to J5 on the HAT. No separate cable or soldering is needed.
 - **Speaker / 扬声器**: choose the 3525 enclosure / 4Ω 3W variant. Match its connector to the assembled HAT and use a matching ready-made cable or adapter cable.
 - **GameSir 启明星2 wireless gamepad**: one unit at the author's reference price of **¥89.91**, included in the duck body subtotal and whole-duck totals. Select the listed model; color and bundle are subject to the product page.
 - **6700 开式薄壁轴承**：按订单参考采购数量计入，包含备料；尺寸顺序为内径×外径×宽度；两次订单为3只和2只。
@@ -142,7 +141,6 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **M2×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **M2×20 十字盘头平尾自攻螺丝**：Budget for one pack of 200. The CNY 3.88 estimate carries over from the previous list. Check the listed price for M2×20.
 - **M2.6×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
-- **SH1.0 4P ToF-to-HAT cable**: 100 mm, single-ended, 5 cables per pack at CNY 3.38 per pack, connecting the ToF module to HAT J5. Check the pin order at both ends before connecting.
 - The cable budget uses the previous reference price of ¥1.50 per cable. Check the price for the extra-flexible silicone option when ordering.
 
 </details>

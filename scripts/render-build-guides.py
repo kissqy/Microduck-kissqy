@@ -116,7 +116,7 @@ def shell(filename,title,description,content,index=-1):
     content=content.replace('<section class="page-next">',solder.group()+'<section class="page-next">',1)
    page=prefix+content+footer
    if filename=='shopping.html':
-    page=re.sub(r'build\.js\?v=[\w-]+','build.js?v=20261208-checklist',page)
+    page=re.sub(r'build\.(js|css)\?v=[\w-]+',r'build.\1?v=20261213-tof-r2',page)
     return page
    return re.sub(r'(build.js|power-reference.js)\?v=[\w-]+',r'\1?v=20261130-shopping-links',page)
  raise RuntimeError('Canonical build page missing: '+filename)
@@ -144,6 +144,8 @@ def purchase_translation(item,key,label):
  translation=item.get(key+'En')
  if not translation:
   return label
+ if item[key] in item.get('highlights',[]):
+  return f'<strong class="board-feature" data-en="{E(translation,quote=True)}">{E(item[key])}</strong>'
  return f'<span data-en="{E(translation,quote=True)}">{label}</span>'
 
 def purchase_row(item,optional=False):
@@ -157,12 +159,18 @@ def purchase_row(item,optional=False):
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+details+'</span></label>'
  buy_label='购买 ↗'
  choice=item.get('purchaseAlternative')
+ amount=money(item['subtotalCents'])
  if choice:
   alternative=next(option for option in D['optional'] if option['id']==choice['itemId'])
   price='¥'+E(alternative['unitQuote'])
   buy_label=f'<span data-en="{E(choice["standaloneEn"],quote=True)}">{E(choice["standaloneZh"])}</span>'
   body+=(f'<div class="spec purchase-alternative"><span data-en="{E(choice["en"],quote=True)}">{E(choice["zh"])}</span> '
-         f'<a href="{E(alternative["url"],quote=True)}"><span data-en="{E(choice["buyEn"],quote=True)}">选购 {E(alternative["name"])}</span> · {price} ↗</a></div>')
+         f'<a href="{E(alternative["url"],quote=True)}"><span data-en="{E(choice["buyEn"],quote=True)}">{E(choice["buyZh"])}</span> · {price} ↗</a></div>')
+  amount=f'<span class="standalone-price">{amount}</span><span class="included-price" data-en="Included">已包含</span>'
+ if item.get('photoUrl'):
+  photo=E(item['photoUrl'],quote=True)
+  body=(f'<div class="purchase-with-photo"><div>{body}</div><a class="purchase-photo" href="{photo}" target="_blank" rel="noopener">'
+        f'<img src="{photo}" alt="{E(item["photoAlt"],quote=True)}" width="128" height="128" loading="lazy" decoding="async"></a></div>')
  row_id='optional' if optional and item['id']=='rollers' else item.get('anchorId')
  anchor=f' id="{E(row_id,quote=True)}"' if row_id else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
@@ -173,7 +181,7 @@ def purchase_row(item,optional=False):
   purchase+=' · '+link(item['guideUrl'],'板卡专题')
  if item.get('projectUrl'):
   purchase+=' · '+link(item['projectUrl'],'<span data-en="EDA project">EDA 工程</span>')
- return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{money(item["subtotalCents"])}</td><td class="buy">'+purchase+'</td></tr>'
+ return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{amount}</td><td class="buy">'+purchase+'</td></tr>'
 
 def purchase_table(rows):
  return ('<div class="table-wrap"><table class="shopping-table"><thead><tr>'
@@ -189,7 +197,7 @@ shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],pur
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]
  subtotal=group_price(group['id'])
- if any(item.get('includeWhenChecked') for item in optional_items):
+ if any(item.get('includeWhenChecked') for item in optional_items) or any(item.get('purchaseAlternative') and item['group']==group['id'] for item in D['items']):
   subtotal=f'<span data-group-total="{group["id"]}">{subtotal}</span>'
  subtotal_note='（必选小计，选配另计）' if any(not item.get('includeWhenChecked') for item in optional_items) else ''
  shop+=f'<section class="purchase-group" id="{group["id"]}">'
@@ -222,15 +230,9 @@ assembly+='<section class="chapter" id="wiring"><div class="chapter-head"><span 
 assembly+='<section class="chapter" id="check"><div class="chapter-head"><span class="number">06</span><h2>装完先核对，再刷机连接</h2></div><ul><li>舵机位置与 ID 对应，左右腿分清，机械连接固定。</li><li>HAT／ZERO 排针及板卡线束方向正确，电池正负极和电容极性确认。</li><li>IMU 已固定，头盖及各关节不会压线、卡线。</li><li>已准备 TF 卡、读卡器和电脑，下一步使用配套系统镜像与机器人中控。</li></ul><p class="done">装配完成后仍需完成本机舵机标定并核对 IMU 方向，再执行 HOME 与行走。</p></section>'+next_page(1)
 (OUT/'assembly.html').write_text(shell('assembly.html','我要怎么装','Microduck 按部位组装与接线步骤，配合实物图、舵机编号、开盖与爆炸 3D 参考。',assembly,1))
 
-start=head('03 / FIRST WALK','让鸭子走出第一步。','使用发布包里的现成动作模型，按下面六步完成。','无须自己训练')
-start+='''<nav class="toc" aria-label="首次行走流程"><a href="#flash">01 刷镜像</a><a href="#network">02 配网查 IP</a><a href="#connect">03 连接中控</a><a href="#calibration">04 标定</a><a href="#home">05 HOME 检查</a><a href="#walk">06 保持与行走</a></nav><div class="note-box"><p>这一步使用<strong>机器人中控</strong>。系统镜像已预装机器人服务与运动模型；在电脑上完整解压并启动中控后连接自己的 ZERO。</p></div>'''
-start+='<section class="chapter" id="flash"><div class="chapter-head"><span class="number">01</span><h2>下载并刷入配套系统镜像</h2></div><p class="needed">需要：已装配机器人、TF 卡与读卡器、电脑。</p>'+actions(link(IMAGE,'下载系统镜像 R3 · .img.xz','btn primary'),link('https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52','百度网盘下载 R3 · 提取码 km52','btn'),link('https://imager.armbian.com/','下载 Armbian Imager ↗','btn'),link(IMAGE_RELEASE,'R3 刷卡图解与更新说明','btn'))+'<ol><li>打开 Armbian Imager，选择下载的自定义镜像与正确的 TF 卡。</li><li>直接写入 <code>.img.xz</code>，不用先手动解压；确认目标是要刷写的 TF 卡。</li><li>完成后将卡插入 Radxa ZERO 3W，上电等待首次初始化。</li></ol><p class="done">正常结果：开机等待网卡和网络服务就绪；没有连上已保存 Wi-Fi 时，手机能找到热点 Microduck-kissqy。</p><details><summary>没有看到热点？</summary><p>先核对供电、TF 卡刷写是否完成及首次启动初始化，再按镜像说明排查。当前步骤尚不要求知道机器人的家庭网络 IP。</p></details><a class="step-next" href="#network">下一步：配网与查 IP ↓</a></section>'
-start+='''<section class="chapter" id="network"><div class="chapter-head"><span class="number">02</span><h2>手机配网，找到鸭鸭的 IP</h2></div><ol><li>手机连接热点 <code>Microduck-kissqy</code>，热点密码 <code>12345678</code>。</li><li>打开弹出的配网页面；没弹出时访问下面的地址。</li><li>填写家里的 <strong>5 GHz Wi-Fi</strong>，并设置自己的 radxa 系统登录密码。</li><li>手机和电脑接回同一个家庭路由器，在路由器 App／后台的在线设备列表找到机器人，记下它的 IPv4 地址。装好 V340 后，也可在手机或电脑的蓝牙设备列表查看 <code>kissqy</code> 后面的 IP。</li></ol><div class="address"><span class="small">连接机器人热点时的配网入口</span><br><code>http://10.42.0.1:8088</code></div><div class="address"><span class="small">假设路由器查到 IP 为 192.168.1.123，中控填写</span><br><code>radxa@192.168.1.123</code></div><p class="small">示例 IP 要换成自己的。热点密码、家庭 Wi-Fi 密码、radxa 系统密码用途不同；中控使用最后一个。R3 / R10 仅在开机未连上 Wi-Fi 时开启配网热点；运行中断网不自动切换热点。</p><div class="actions"><a class="btn primary" href="../console-guide.html#network">跟着图文查找 IP →</a></div><p class="done">正常结果：已知道机器人在家庭网络中的 IP，并记住自己设置的系统登录密码。</p><a class="step-next" href="#connect">下一步：连接机器人中控 ↓</a></section>'''
-start+='<section class="chapter" id="connect"><div class="chapter-head"><span class="number">03</span><h2>在电脑启动机器人中控</h2></div>'+actions(link(CONSOLE,'下载机器人中控 Studio V340','btn primary'),link('../console-guide.html#connect','看实际连接界面','btn'))+'<ol><li>完整解压 ZIP：Windows 运行 <code>start.cmd</code>，macOS 运行 <code>start.command</code>。</li><li>在本地打开的中控页面，填写 <code>radxa@自己的IP</code> 和配网时设置的系统登录密码，点击连接。</li><li>等待启动步骤 1/4～4/4 完成，查看关节与 IMU 反馈。</li><li>打开「系统维护」，选择随包固件并点击「升级所选固件」，安装 V340 配套的手机中控。</li></ol><div class="note-box"><p>仓库的中控在线演示用于熟悉界面。连接实体鸭子时，使用下载并启动的本地机器人中控。</p></div><p class="done">正常结果：本地中控连接成功，15 个关节与 IMU 反馈正常，实际运行版本已确认。</p><details><summary>已经刷过系统，只想升级？</summary><p>保留现有系统卡，在 V340 的「系统维护」执行随包升级。R3 自带的 control.127 可直接升至 control.128，原有配网和标定可继续使用。</p></details><a class="step-next" href="#calibration">下一步：本机标定 ↓</a></section>'
-start+='''<section class="chapter" id="calibration"><div class="chapter-head"><span class="number">04</span><h2>先标定这只鸭子，再运行模型</h2></div><p>配套模型可以直接使用；关节零位、方向、限位和 IMU 安装方向需要按自己这只鸭子核对。</p><ol><li>在标定模式下逐个核对关节 ID：右腿 10–14，左腿 20–24，头颈 30–34。</li><li>对照 3D 的独立零位与正向参考，核对并保存每个关节的本机标定。</li><li>使用本仓库电池仓与本项目 IMU 成品板，按规定方向安装后，可直接使用作者的 IMU 标定参数；缓慢前后、左右倾斜实物，对照实测 3D 核对方向。其他安装方案再做本机 IMU 安装标定。</li></ol><div class="actions"><a class="btn primary" href="../console-guide.html#calibration">逐关节标定图文 →</a><a class="btn" href="../console-guide.html#imu">IMU 核对图文 →</a></div><p class="done">正常结果：15 个关节已逐一核对，屏幕姿态与实物倾斜方向对应。</p><details><summary>标定参考按钮会让实物运动吗？</summary><p>3D 的“零位 0°”“HOME 站姿”“0 → +10°”只改变屏幕参考模型。已装配机器人不要用“全部顺序回到 2048”代替逐轴标定。</p></details><a class="step-next" href="#home">下一步：检查 HOME ↓</a></section>'''
-start+='''<section class="chapter" id="home"><div class="chapter-head"><span class="number">05</span><h2>先回到 HOME，观察站姿</h2></div><p>首次使用实体手柄，先按图完成配对，再继续下面的 HOME 操作。<a href="#gamepad-pairing">查看 V365 遥控器配对与操作图</a></p><figure id="gamepad-pairing" class="gamepad-pairing-guide" style="max-width:780px;margin:20px auto"><a href="../assets/gamepad-buttons-guide.webp?v=365" target="_blank" rel="noopener" aria-label="查看 V365 遥控器配对与操作原图"><img src="../assets/gamepad-buttons-guide.webp?v=365" alt="盖世小鸡启明星 2 首次配对步骤和配对成功提示，飞特版中控 V365" width="1267" height="2048" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:1267/944;object-fit:cover;object-position:center top"></a><figcaption data-en="GameSir Nova 2 Lite first-time pairing for V365. Select the image to open the full guide.">盖世小鸡启明星 2 首次配对（飞特版中控 V365），点击查看完整配对与操作图。</figcaption></figure><ol><li>确认标定完成、反馈正常，扶稳机器人并松开摇杆。</li><li>切到运动模式，等待启动完成。使用实体手柄时，首次按 <strong>Start</strong> 回 HOME。</li><li>等站姿到位，核对左右腿、头部姿态和机械活动范围；姿势异常时先回到标定与装配核对。</li></ol><div class="actions"><a class="btn primary" href="../console-guide.html#control">查看 HOME 与手柄操作 →</a></div><p class="done">正常结果：鸭子完成 HOME 回位，站姿与装配、标定相符。</p><a class="step-next" href="#walk">下一步：保持与第一次行走 ↓</a></section>'''
-start+='''<section class="chapter" id="walk"><div class="chapter-head"><span class="number">06</span><h2>启用现成模型，先保持，再迈步</h2></div><ol><li>HOME 到位后，再按 <strong>Start</strong> 启用策略，先观察零速度保持。</li><li>保持正常后，用左摇杆小幅输入尝试前后行走；右摇杆左右控制转向。</li><li>松开摇杆回到零速度保持；Start 关闭策略并回 HOME。需要卸力时，扶稳后短按并松开 Select。</li></ol><div class="note-box"><p>实体手柄接入时，网页输入会暂停。先选定一种操控方式，再跟随对应的中控说明操作。</p></div><p class="done">完成标准：能使用配套模型保持、迈步，并能回 HOME 或按需卸力。</p><div class="actions"><a class="btn primary" href="../console-guide.html#buttons">继续看常用动作与按键 →</a><a class="btn" href="../console-guide.html#help">连接了却不走？按现象排查</a></div></section>'''+next_page(2)
-(OUT/'start.html').write_text(shell('start.html','我要让鸭子走起来','Microduck 使用现成模型，从刷镜像、配网查 IP、连接中控、标定到 HOME 和第一次行走。',start,2))
+# shell() keeps the published first-walk guide. Do not duplicate its network
+# settings or download credentials in the shopping-page generator.
+(OUT/'start.html').write_text(shell('start.html','我要让鸭子走起来','','',2))
 
 advanced=head('04 / OPTIONAL','进阶玩法：训练自己的动作。','正常复刻无需训练，直接使用配套现成模型即可。只有想自己训练新动作，或想学习强化学习训练流程时，再进入这里。','可选 · 不影响正常复刻')
 advanced+='<section class="note-box"><p><strong>只是想装好、让鸭子走起来？完成前三步就够了。</strong>刷入配套镜像、完成本机标定后，即可使用已提供的动作模型。</p>'+actions(link('start.html','回到第三步：让鸭子走起来 →','btn primary'))+'</section>'

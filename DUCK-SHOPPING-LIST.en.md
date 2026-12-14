@@ -9,7 +9,7 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 3150.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3170.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. The HUB is included at CNY 69; the banana power board is included at CNY 39; additional cables and shipping are extra.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -27,16 +27,16 @@ Open either image for a full-size view.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2687.06 | ¥2687.06 |
+| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2707.06 | ¥2707.06 |
 | kissqy-made HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | kissqy-made HUB (buffer capacitor included) | ¥69 | ¥69 |
 | kissqy-made banana power board (AMP2.0) | ¥39 | ¥39 |
 | kissqy-made neck integration board | ¥39 | ¥39 |
 | kissqy-made ToF | ¥98 | ¥98 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥3150.06** | **¥3826.28–4066.28** |
+| **Total without a printer** | **¥3170.06** | **¥3846.28–4086.28** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6650.06** | **¥7326.28–7566.28** |
+| **Total including a printer** | **¥6670.06** | **¥7346.28–7586.28** |
 
 Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and previews for all 11 plates](hardware/3d-print-frankenduck/README.en.md).
 
@@ -60,11 +60,11 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 
 ### Foot covers and metal parts
 
-All three items are included in the base budget at CNY 104.40 combined.
+All three items are included in the base budget at CNY 124.40 combined.
 
 | Accessory | Quantity | Reference price | Benefits | Shop |
 | --- | ---: | ---: | --- | --- |
-| **Microduck TPU anti-slip foot covers** | 1 set | CNY 39.00 per set | Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor. | [Buy on Taobao](https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF) |
+| **Microduck TPU anti-slip foot covers** | 1 set | CNY 59.00 per set | Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor. | [Buy on Taobao](https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF) |
 | **Metal kit (body brackets)** | 1 set | CNY 12.90 per set | Rigid brackets reinforce the body-to-leg connections and reduce flex under load. | [Buy on Taobao](https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8) |
 | **Metal servo horn** | 15 | CNY 3.50 each, CNY 52.50 total | Transfers torque from the servo shaft to the joint. | [Buy on Taobao](https://item.taobao.com/item.htm?id=1099891150825&skuId=6323184222733) |
 

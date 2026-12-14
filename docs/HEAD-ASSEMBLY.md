@@ -28,11 +28,11 @@
 
 ## 02B · 接好排线和四芯线
 
-打开右下方 ZERO 3W 的 CSI 锁扣，平直插入金色排线，确认到位后扣紧。用配套四芯线把 ToF 小板接到右上方 HAT 的 J5。
+将右下方 ZERO 3W 的 TF 卡槽面朝上，打开 CSI 锁扣。让排线末端的金手指朝上（背离主板），平直插到底后扣紧。用配套四芯线将 ToF 小板接到右上方 HAT 的 J5。
 
 <a href="assets/head-assembly/02b-csi-tof-white.webp"><img src="assets/head-assembly/02b-csi-tof-white.webp" width="480" alt="接好排线和四芯线" /></a>
 
-宽排线接 ZERO，四芯线接 HAT。先接好两条线，再叠板。
+图中已高亮金手指。插到底后，大部分金属触点会被插座遮住。两条线都接好后再叠板。
 
 ## 03A · 把 ZERO 固定到鸭脸
 

@@ -22,8 +22,8 @@ STEPS = [
             },
             {
                 "slug": "02b-csi-tof", "size": (1087, 1447),
-                "zh": ("接好排线和四芯线", "打开右下方 ZERO 3W 的 CSI 锁扣，平直插入金色排线，确认到位后扣紧。用配套四芯线把 ToF 小板接到右上方 HAT 的 J5。", "宽排线接 ZERO，四芯线接 HAT。先接好两条线，再叠板。"),
-                "en": ("Connect the two cables", "Seat the gold ribbon in the CSI connector on the ZERO 3W at lower right and close the latch. Connect the ToF board to J5 on the HAT at upper right with the supplied four-wire lead.", "Connect both cables before stacking the boards."),
+                "zh": ("接好排线和四芯线", "将右下方 ZERO 3W 的 TF 卡槽面朝上，打开 CSI 锁扣。让排线末端的金手指朝上（背离主板），平直插到底后扣紧。用配套四芯线将 ToF 小板接到右上方 HAT 的 J5。", "图中已高亮金手指。插到底后，大部分金属触点会被插座遮住。两条线都接好后再叠板。"),
+                "en": ("Connect the two cables", "Place the ZERO 3W at lower right with the microSD slot facing up. Open the CSI latch. Keep the gold contacts on the end of the ribbon facing up, away from the board. Slide the ribbon straight in until fully seated, then close the latch. Use the supplied four-wire lead to connect the ToF board to J5 on the HAT at upper right.", "The illustration highlights the gold contacts. The connector hides most of them when the ribbon is fully seated. Connect both cables before stacking the boards."),
             },
         ],
     },

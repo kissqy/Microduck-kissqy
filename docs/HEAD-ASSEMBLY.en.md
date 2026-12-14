@@ -28,11 +28,11 @@ Check the lens from the front and make sure the board does not pinch the ribbon.
 
 ## 02B · Connect the two cables
 
-Seat the gold ribbon in the CSI connector on the ZERO 3W at lower right and close the latch. Connect the ToF board to J5 on the HAT at upper right with the supplied four-wire lead.
+Place the ZERO 3W at lower right with the microSD slot facing up. Open the CSI latch. Keep the gold contacts on the end of the ribbon facing up, away from the board. Slide the ribbon straight in until fully seated, then close the latch. Use the supplied four-wire lead to connect the ToF board to J5 on the HAT at upper right.
 
 <a href="assets/head-assembly/02b-csi-tof-white.webp"><img src="assets/head-assembly/02b-csi-tof-white.webp" width="480" alt="Connect the two cables" /></a>
 
-Connect both cables before stacking the boards.
+The illustration highlights the gold contacts. The connector hides most of them when the ribbon is fully seated. Connect both cables before stacking the boards.
 
 ## 03A · Fasten the ZERO to the panel
 

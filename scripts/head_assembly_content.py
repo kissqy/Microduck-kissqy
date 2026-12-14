@@ -21,7 +21,7 @@ STEPS = [
                 "en": ("Fit the IMX219 camera", "Centre the lens in the round opening with the IMX219 marking facing up. Guide the gold ribbon between the two lower posts, then fasten all four corners.", "Check the lens from the front and make sure the board does not pinch the ribbon."),
             },
             {
-                "slug": "02b-csi-tof", "size": (1087, 1447),
+                "slug": "02b-csi-tof", "anchor": "camera-csi", "size": (1087, 1447),
                 "zh": ("接好排线和四芯线", "将右下方 ZERO 3W 的 TF 卡槽面朝上，打开 CSI 锁扣。让排线末端的金手指朝上（背离主板），平直插到底后扣紧。用配套四芯线将 ToF 小板接到右上方 HAT 的 J5。", "图中已高亮金手指。插到底后，大部分金属触点会被插座遮住。两条线都接好后再叠板。"),
                 "en": ("Connect the two cables", "Place the ZERO 3W at lower right with the microSD slot facing up. Open the CSI latch. Keep the gold contacts on the end of the ribbon facing up, away from the board. Slide the ribbon straight in until fully seated, then close the latch. Use the supplied four-wire lead to connect the ToF board to J5 on the HAT at upper right.", "The illustration highlights the gold contacts. The connector hides most of them when the ribbon is fully seated. Connect both cables before stacking the boards."),
             },
@@ -99,8 +99,9 @@ def _view(number, letter, info):
     title, body, detail = info["zh"]
     en_title, en_body, en_detail = info["en"]
     width, height = info["size"]
+    anchor = f' id="{escape(info["anchor"], quote=True)}"' if "anchor" in info else ""
     return (
-        '<figure class="head-view">'
+        f'<figure{anchor} class="head-view">'
         f'<a class="head-step__photo" href="{base}-white.webp" target="_blank" rel="noopener">'
         f'<img src="{base}-white.webp" alt="{escape(title)}" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
         '<figcaption class="head-step__copy">'

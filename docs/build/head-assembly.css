@@ -27,9 +27,13 @@
 .head-pinout-section .two-col>div{min-width:0}
 
 .head-pinout-section .hat-pinout-layout {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: clamp(50%, 38% + 235px, 61%) minmax(0, 1fr);
 }
 .hat-pinout-figure { margin: 0; }
+.hat-tof-link { margin-top: 20px; }
+@media (min-width: 901px) and (max-width: 1440px) {
+  .hat-pinout-layout :is(th, td) { padding: 6px 9px; }
+}
 .hat-pinout-figure a,
 .hat-pinout-figure img { display: block; }
 .hat-pinout-figure a { cursor: zoom-in; }

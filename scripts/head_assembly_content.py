@@ -66,6 +66,7 @@ J5_PINS = (
 
 def render_hat_wiring():
     image = "../assets/" + HAT_PINOUT_IMAGE
+    photo = "../assets/hat-tof-r2-j5.webp"
     rows = "".join(
         f'<tr><td>{pin}</td><td>{signal}</td><td>{pad}</td></tr>'
         for pin, signal, pad in J5_PINS
@@ -86,6 +87,10 @@ def render_hat_wiring():
 <p class="small" data-en="Pin 1 is SPK_R_P (+). Pin 2 is SPK_R_N (−), the differential speaker output. Keep pin 2 isolated from ground.">① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。</p>
 <p class="small" data-en="J2 is the left microphone and J9 is the right microphone. J13 is the fitted servo bus connector in the diagram. J14 is unpopulated.">J2 接左麦克风，J9 接右麦克风。图中舵机总线使用已装座的 J13，J14 为空焊位。</p>
 <a class="btn" href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线" data-en="Board pinouts and wiring photo ↗">板卡接口与接线实拍 ↗</a>
+<figure class="hat-pinout-figure hat-tof-link">
+<a href="{photo}" target="_blank" rel="noopener"><img src="{photo}" width="1400" height="1216" alt="四芯线连接 HAT 的 J5 和 ToF R2 背面插座，HAT 的 40 针双排孔朝上" loading="lazy" decoding="async"></a>
+<figcaption class="small" data-en="HAT J5 to ToF R2 via the supplied four-wire cable. Check pin numbers, not wire colors. Select to enlarge.">点图放大 · 请按针号核对线序，勿按线色判断。</figcaption>
+</figure>
 </div></div></section>'''
 
 

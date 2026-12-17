@@ -2,38 +2,169 @@
 from html import escape
 from pathlib import Path
 
+# Photo numbers are shared between the web guide, both Markdown editions and
+# the source WebPs. Use the printed connector IDs even if the harness changes.
+TORSO = [
+    (("固定两只髋部舵机", "把 10、20 号舵机并排装到金属板背面。两个舵盘从圆孔露出，中心螺丝朝外。", "对照图中下沿，先固定两角的螺丝。中间的长孔留给线束。"),
+     ("Mount servos 10 and 20", "Fit the two hip servos behind the metal plate. Both horns come through the round openings with their centre screws facing out.", "Fasten the screws at the two lower corners as shown. Keep the slot clear for the cables.")),
+    (("翻到插座这一面", "翻过金属板，找到每只舵机两侧的三针插座。两只舵机的输出轴在同一端。", "靠近长孔的是内侧插座，靠近板边的是外侧插座。"),
+     ("Turn the plate over", "Find the two three-pin sockets on each servo. Both output shafts should be at the same end.", "The inner sockets face the slot. The outer sockets face the edges of the plate.")),
+    (("把内侧两束线穿过长孔", "每只舵机接两条三芯线。内侧两条穿到舵盘面，外侧两条留在插座面。", "穿过去的两条线留给下一对腿部舵机，外侧两条接 HUB。"),
+     ("Pass the inner leads through the slot", "Plug two three-wire leads into each servo. Pass the two inner leads through to the horn side. Keep the outer leads on the socket side.", "The inner leads go to the next two leg servos. The outer leads go to the HUB.")),
+    (("接好 HUB 的四路总线", "将两条外侧线接到 HUB，再接上通往躯干 IMU 和头颈的两条线。头颈线要能伸出上方开口。", "CN2–CN5 共用总线，按走线选择端口。另一面的 CN1 只接电源。"),
+     ("Wire the four HUB branches", "Connect both outer leads to the HUB. Add the torso IMU lead and a lead long enough to reach the neck through the top opening.", "CN2–CN5 share the bus. Choose ports to suit the routing. CN1 on the other side is for power only.")),
+    (("翻转 HUB，先固定一端", "把电容和四个总线插座朝下，CN1 朝上。HUB 跨在两只舵机上方，长边沿机身前后方向。", "把 IMU 线从长孔穿出。先固定图中上方两颗螺丝，下方两孔留给电池仓支架。"),
+     ("Turn the HUB over and secure one end", "Face the capacitor and four bus sockets down and CN1 up. Lay the HUB across the servos with its long edges running front to back.", "Pass the IMU lead through the slot. Fit the top two screws shown and leave the other holes for the cradle.")),
+    (("把 IMU 固定到电池仓背板", "让独立 IMU 平贴背板，J1 三针插座朝上，靠近横向支架。对齐四角孔位后拧紧。", "对照图中方向，五个焊孔在右侧。用 J1 的位置判断朝向。"),
+     ("Mount the IMU on the battery backplate", "Seat the torso IMU flat on the backplate with the three-pin J1 socket at the top, next to the crosspiece. Secure all four corners.", "In this view the five pads are on the right. Use J1 to check the orientation.")),
+    (("装上电池仓，连接香蕉取电板", "把电池仓支架对准 HUB 预留的两孔并固定。将自锁开关香蕉板放入顶槽，用配套电源线接到 HUB V3 的 CN1。", "按实板丝印核对 CN1。1 脚留空，2 脚接 VIN，3 脚接 GND。"),
+     ("Fit the cradle and connect the power board", "Secure the cradle at the two remaining HUB holes. Seat the switched banana board in the top slot and connect its power lead to CN1 on HUB V3.", "Check CN1 against the board markings. Pin 1 is unused, pin 2 is VIN and pin 3 is GND.")),
+    (("翻回舵盘面，接上 IMU", "将从长孔穿出的 IMU 线插入 J1。把先前穿过长孔的两条腿部线分到左右两侧。", "中间一束接 IMU，两侧各留一个插头。线束绕开舵盘和电池滑槽。"),
+     ("Turn back to the horn side and plug in J1", "Plug the IMU lead you routed through the slot into J1. Separate the two leg leads to the left and right.", "The middle lead goes to the IMU. Leave one free plug per side, clear of the horns and battery rails.")),
+    (("选配套的左壳和键帽", "图中是圆形按键。对照左壳上的开孔，准备形状相同的 TPU 键帽。", "圆形用第 10 盘，方形用第 7 盘，两种都配第 8 盘右壳。普通取电板用第 8 盘原版左右壳，跳过键帽，按第 11、13 步对位合壳。"),
+     ("Match the left shell and button cap", "The photo shows the round switch. Match the TPU cap to the opening in the left shell.", "Use plate 10 for round or 7 for square, with the right shell from plate 8. For the plain board, use both original shells from plate 8 and follow steps 11 and 13 without a button.")),
+    (("从左壳内侧装入键帽", "把按压面从内侧推向壳外，让方形底边贴合内槽，中央凹口朝向开关。", "看图中右下角，底边要平放在槽内。翻到外侧，确认按压面能自由移动。"),
+     ("Insert the cap from inside", "Push the button face out through the opening. Seat the square flange in the recess with its centre pocket facing the switch.", "Check the lower-right corner of the photo. The flange should sit flat and the button should move freely.")),
+    (("对准两根香蕉插针", "从电池仓内侧看，绿色取电板要落在定位槽里，两根金色插针分别从缺口伸入电池仓。", "确认两根插针都没有被壳边顶歪，电池滑入的位置没有线束。"),
+     ("Check both banana pins", "Look into the battery bay. Seat the green board in its groove with one gold pin projecting through each cutout into the bay.", "Neither pin should press against the shell. Keep the battery slide clear.")),
+    (("先扣上带按键的左壳", "让键帽内侧凹口对准开关，再把左壳贴到总成上。电源线在壳内自然弯回 HUB。", "把头颈线引出上方开口，确认键帽没有偏到开关旁边。"),
+     ("Fit the left shell first", "Align the recess in the cap with the switch and seat the shell against the assembly. Let the power cable curve back to the HUB.", "Bring the neck cable out through the top. Make sure the cap is centred over the switch.")),
+    (("合上右壳，检查接缝", "把两侧壳体对齐后再固定。检查上方开口、两侧出线口和壳体接缝，确保没有夹线。", "开关版在断电状态下按两次键帽，确认能锁定、释放，壳边不蹭键帽。"),
+     ("Close the right shell", "Align the halves before tightening. Check that no cable is pinched at the top opening, side exits or seam.", "With power disconnected, press the switched version twice to check that it latches and releases without rubbing.")),
+    (("把轴承装进两只髋部支架", "把轴承平稳压入黑色支架的圆形座。左边看侧面，右边看正面。", "从侧面看，轴承边缘应与座面平行。检查两只轴承都能顺畅转动。"),
+     ("Seat the bearings in the hip brackets", "Press each bearing evenly into its circular seat. The left example shows the side and the right example shows the face.", "Check that each bearing sits level and turns smoothly.")),
+    (("将两只支架固定到舵盘", "轴承侧朝向金属板，支架对准左右舵盘。每侧用四颗螺丝固定，对角逐步拧紧。", "两侧腿部线从支架旁引出，留在外面，避开轴承和螺孔。"),
+     ("Fasten the brackets to the horns", "Face the bearings toward the metal plate. Align each bracket with its horn and tighten four screws per side in a cross pattern.", "Bring the two leg leads out beside the brackets, away from the bearings and screw holes.")),
+    (("先装一侧腿部舵机", "对照图中空支架的孔位，将下一只舵机装到支架上。先对准中心孔，再固定两侧。", "图中左侧已装，右侧留空作对照。实际左右按鸭子自身判断。"),
+     ("Fit one leg servo first", "Use the empty bracket as a guide. Align the centre hole of the next servo, then fasten the two sides.", "The left of the photo shows the installed servo. Use the robot’s own left and right for the IDs.")),
+    (("装好另一侧，接上两条腿部线", "两只舵机镜像安装。将第 03 步留下的两条线分别绕到同侧外边，插入外侧插座。", "右腿 10 接 11，左腿 20 接 21。内侧两个插座留给后续腿部连接。"),
+     ("Mirror the second servo and connect both legs", "Mount the other servo as a mirror image. Loop the leads from step 03 around their respective sides and plug them into the outer sockets.", "Connect 10 to 11 on the right and 20 to 21 on the left. Leave both inner sockets free for the rest of each leg.")),
+    (("翻到正面，核对两只舵盘", "两只圆形舵盘都应朝向你，靠近上方的轴承。核对中心螺丝和两侧安装方向。", "盖板装上前，确认两侧线束都避开舵盘和支架的活动范围。"),
+     ("Check the front of both horns", "Both circular horns should face you near the bearings above them. Check the centre screws and the orientation on each side.", "Before fitting the plates, make sure the leads clear the moving horns and brackets.")),
+    (("装上两侧盖板", "让舵盘从盖板圆孔露出，两侧各固定四角螺丝。保留上方伸出的头颈线。", "最后检查舵盘不蹭盖板、轴承转动顺畅、关节活动时线束不会绷紧。"),
+     ("Fit both cover plates", "Centre each opening over its horn and fasten all four corners of each cover. Leave the neck lead accessible at the top.", "Check that both horns clear the covers, the bearings turn smoothly and the cables have slack throughout the motion.")),
+]
+
+# Each row specifies the first/last step and intrinsic WebP dimensions.
+PHASES = [
+    ('body-photos', '髋部舵机与 HUB 分线', 'Hip servos and HUB wiring',
+     [(1, 2, 1440, 960), (3, 5, 1280, 1280)]),
+    ('imu-installation', '电池仓、IMU 与取电板', 'Battery cradle, IMU and power board',
+     [(6, 8, 1280, 1280)]),
+    ('body-shell', '键帽与躯干合壳', 'Button cap and shell',
+     [(9, 10, 1440, 1080), (11, 13, 1280, 1280)]),
+    ('hip-brackets', '髋部轴承与腿部舵机', 'Hip bearings and leg servos',
+     [(14, 15, 1440, 1080), (16, 19, 1200, 1500)]),
+]
+INTRO = (
+    '舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点击照片可放大。',
+    'After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select a photo to enlarge it.',
+)
+PLAIN = ('普通香蕉板（无开关）接法', 'Plain banana board without a switch')
+
+
+def bilingual(zh, en):
+    return f'<span data-en="{escape(en, quote=True)}">{escape(zh)}</span>'
+
+
+def torso_card(number, width, height):
+    zh, en = TORSO[number - 1]
+    title, body, check = [bilingual(*pair) for pair in zip(zh, en)]
+    image = f'../assets/body-assembly/torso-{number:02d}.webp'
+    anchor = {4: 'hub-installation', 7: 'switch-board', 8: 'imu-wiring'}.get(number, f'torso-{number:02d}')
+    return (
+        f'<article class="head-step" id="{anchor}">'
+        f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener">'
+        f'<img src="{image}" width="{width}" height="{height}" alt="{escape(zh[0])}" loading="lazy" decoding="async"></a>'
+        '<div class="head-step__copy">'
+        f'<h4><span class="head-step__number">{number:02d}</span>{title}</h4>'
+        f'<p>{body}</p><p class="head-step__detail">{check}</p></div></article>'
+    )
+
+
+def render_torso():
+    parts = ['<div class="torso-guide">']
+    for anchor, zh, en, rows in PHASES:
+        first, last = rows[0][0], rows[-1][1]
+        parts.append(
+            f'<section class="head-photos body-photos" id="{anchor}" aria-labelledby="{anchor}-title">'
+            f'<div class="head-photos__heading"><h3 id="{anchor}-title">{bilingual(zh, en)}</h3>'
+            f'<span class="badge">{first:02d} – {last:02d}</span></div>'
+        )
+        if first == 1:
+            parts.append(f'<p class="head-photos__intro">{bilingual(*INTRO)}</p>')
+        for start, end, width, height in rows:
+            parts.append(f'<div class="head-photo-grid torso-row-{end - start + 1}">')
+            parts.extend(torso_card(i, width, height) for i in range(start, end + 1))
+            parts.append('</div>')
+        if last == 8:
+            parts.append('<details id="banana-installation" class="torso-plain">'
+                         f'<summary>{bilingual(*PLAIN)}</summary><div class="head-photo-grid">')
+            for step in STEPS:
+                if step['group'] != 'plain':
+                    continue
+                title, text, note = [bilingual(*pair) for pair in zip(step['zh'], step['en'])]
+                if 'project_url' in step:
+                    note += f' <a href="{step["project_url"]}" data-en="EasyEDA project">嘉立创 EDA 工程</a>'
+                    note += f' · <a href="{step["personal_use_license_url"]}" data-en="Personal non-commercial use">个人非商业复刻许可</a>'
+                img = step['image']
+                w, h = (1447, 1087) if step.get('landscape') else (1087, 1447)
+                parts.append(
+                    f'<article class="head-step"><a class="head-step__photo" href="{img}" target="_blank" rel="noopener">'
+                    f'<img src="{img}" width="{w}" height="{h}" alt="{escape(step["zh"][0])}" loading="lazy" decoding="async"></a>'
+                    f'<div class="head-step__copy"><h4>{title}</h4><p>{text}</p><p class="head-step__detail">{note}</p></div></article>'
+                )
+            parts.append('</div></details>')
+        parts.append('</section>')
+    parts.append('<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md" data-en="Full torso, leg and neck photo guide ↗">查看躯干、双腿与头颈完整实拍 ↗</a></p></div>')
+    return ''.join(parts)
+
+
+def torso_markdown(english):
+    lines = [INTRO[english], '']
+    for _, zh, en, rows in PHASES:
+        lines += ['## ' + (en if english else zh), '']
+        for first, last, w, h in rows:
+            for i in range(first, last + 1):
+                title, body, note = TORSO[i - 1][english]
+                img = f'assets/body-assembly/torso-{i:02d}.webp'
+                width = 600 if w >= h else 480
+                lines += [f'### {i:02d} · {title}', '', body, '',
+                          f'<a href="{img}"><img src="{img}" width="{width}" alt="{escape(title)}" /></a>', '', note, '']
+        if rows[-1][1] == 8:
+            lines += [f'<details><summary>{PLAIN[english]}</summary>', '']
+            for step in STEPS:
+                if step['group'] != 'plain':
+                    continue
+                title, body, note = step['en' if english else 'zh']
+                if 'project_url' in step:
+                    label = 'EasyEDA project' if english else '嘉立创 EDA 工程'
+                    note += f' [{label}]({step["project_url"]})'
+                    license_label = 'Personal non-commercial use' if english else '个人非商业复刻许可'
+                    note += f' · [{license_label}]({step["personal_use_license_url"]})'
+                img = step['image'].removeprefix('../')
+                lines += [f'**{title}**', '', body, '', f'<a href="{img}"><img src="{img}" width="460" alt="{escape(title)}" /></a>', '', note, '']
+            lines += ['</details>', '']
+    return lines
+
+
 STEPS = [
     {
-        "slug": "01-hub-harness", "anchor": "hub-installation", "group": "body",
-        "zh": ("先接好 HUB 四路分线", "将四组三芯线束接入 HUB，插头插到底。四路总线分别用于头颈、左腿、右腿和 IMU，按实际装配位置安排线长。", "四个总线口电气共网，不限定哪一个口接哪条支路。全黑线束按 GND、电源、DATA 信号核对，不凭线色判断。"),
-        "en": ("Prepare the four HUB branches", "Seat four three-wire harnesses in the HUB. The branches serve the head/neck, left leg, right leg and IMU. Choose cable lengths for their installed locations.", "The four bus ports share the same electrical nets; branch-to-port positions are not fixed. Match GND, power and DATA signals rather than relying on the all-black wire colors."),
-    },
-    {
-        "slug": "02-body-prewire", "group": "body",
-        "zh": ("躯干总成预接线，先留出各支路", "参照实拍将 HUB、躯干舵机和 IMU 支路预先接好，先把线束从支架空隙中引出，再装电池仓，避免固定后难以穿线。", "这张图是预接线阶段：IMU 暂未固定，下一步要装到电池仓定位位，不能悬空运行。"),
-        "en": ("Prewire the torso and leave the branches accessible", "Connect the HUB, torso servos and IMU branch as shown. Route the harnesses through the bracket gaps before installing the battery holder, while the wiring is still accessible.", "This is the prewiring stage: the IMU is temporarily loose. Secure it to the battery-holder mounting position in the next step before operation."),
-    },
-    {
-        "slug": "03-imu-holder", "anchor": "imu-installation", "group": "body",
-        "zh": ("固定电池仓与 IMU，收好余线", "将电池仓装到躯干总成，把 IMU 贴合固定在背板定位位，保持规定的安装方向。线束沿两侧收纳，给电池滑入和卡扣动作留出空间。", "板卡与插头固定后再整理余线，避开舵机、轴承和连接件的活动区；IMU 的朝向与 3D 装配说明一致。"),
-        "en": ("Secure the battery holder and IMU, then tuck the wiring", "Install the battery holder on the torso and fasten the IMU flat against its locating position on the backplate, in the specified orientation. Tuck spare cable to the sides, clear of the battery slide and latch.", "Secure the board and plugs before tucking spare cable. Keep wiring clear of servos, bearings and moving brackets, and match the IMU orientation in the 3D assembly reference."),
-    },
-    {
-        "slug": "banana-battery-front-white", "anchor": "banana-installation", "group": "body", "image": "../assets/boards/banana-battery-front-white.jpg",
+        "slug": "banana-battery-front-white", "group": "plain", "image": "../assets/boards/banana-battery-front-white.jpg",
         "project_url": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2",
         "personal_use_license_url": "https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE",
-        "zh": ("插入香蕉取电板，核对电池触点", "将双香蕉插针插入 NP-F550 电池触点，取电板位于电池仓顶部。新版香蕉取电板 ¥39，白色 AMP2.0 卧式插口留出插线空间。", "该板由群友 小鹏造旗舰 原创 感谢群友无私奉献"),
-        "en": ("Fit the banana board to the battery contacts", "Insert the dual banana contacts into the NP-F550 battery at the top of the holder. The board is ¥39; leave space at its right-angle AMP2.0 socket.", "Original design by community member 小鹏造旗舰. Thank you for generously sharing it."),
+        "zh": ("普通取电板与电池触点", "普通版用第 8 盘原版左右壳，省略键帽。把取电板装在电池仓顶部，双插针对准 NP-F550 触点。图示为装好后的状态。", "普通香蕉板由群友小鹏造旗舰原创。"),
+        "en": ("Fit the banana board to the battery contacts", "Use both original shells from plate 8 and omit the button. Align the two pins at the top of the cradle with the NP-F550 contacts. The photo shows the final fit.", "Original design by community member 小鹏造旗舰. Thank you for generously sharing it."),
     },
     {
-        "slug": "banana-battery-rear-white", "group": "body", "landscape": True, "image": "../assets/boards/banana-battery-rear-white.jpg",
-        "zh": ("接好电源线，沿背板收纳余线", "香蕉板的 AMP2.0 配套电源线接入 HUB V3 CN1：VIN 对应 2 脚，GND 对应 3 脚，1 脚 NC 留空。对照背面实拍整理线束。", "全黑线束按信号与实板丝印核对；电源插头的第三位置不接 DATA。余线避开电池卡扣和舵机活动区。"),
-        "en": ("Connect power and tuck cables along the backplate", "Connect the matching power harness to HUB V3 CN1: VIN to pin 2, GND to pin 3, pin 1 NC. Compare the rear view when tucking cables.", "Match actual signals, not wire colors. The third power position is not DATA; keep cable slack clear of the battery latch and joints."),
+        "slug": "banana-battery-rear-white", "group": "plain", "landscape": True, "image": "../assets/boards/banana-battery-rear-white.jpg",
+        "zh": ("接好电源线，沿背板收纳余线", "用配套 AMP2.0 电源线接入 HUB V3 的 CN1。1 脚留空，2 脚接 VIN，3 脚接 GND。", "按丝印核对极性，余线避开电池卡扣和舵机活动区。"),
+        "en": ("Connect power and tuck cables along the backplate", "Plug the matching AMP2.0 power lead into HUB V3 CN1. Leave pin 1 open, connect VIN to pin 2 and GND to pin 3.", "Check polarity against the markings. Keep the cable clear of the battery latch and joints."),
     },
     {
         "slug": "04-legs-body", "group": "legs", "landscape": True,
-        "zh": ("两条腿与躯干合装", "两腿分别装好后，与躯干总成连接。对照实拍检查白色连接件、金属支撑板和脚掌朝向，再核对各关节的位置与编号。", "左右以鸭子自身为准：右腿 10–14，左腿 20–24。跨关节的线束保留活动余量，不要拉紧或夹在连接件之间。"),
-        "en": ("Join both legs to the torso", "Attach the assembled legs to the torso. Compare the white brackets, metal support plates and foot orientation with the photograph, then check each joint position and ID.", "Left and right refer to the robot itself: right leg 10–14, left leg 20–24. Leave slack across joints, with no cable trapped between brackets."),
+        "zh": ("两条腿与躯干合装", "先对照全腿实拍检查连接件和脚掌朝向。10、20 号舵机随躯干金属板一起装，11、21 号等髋部支架固定后再接，具体顺序见躯干装配图解。", "左右以鸭子自身为准：右腿 10–14，左腿 20–24。跨关节的线束保留活动余量，不要拉紧或夹在连接件之间。"),
+        "en": ("Join both legs to the torso", "Check the brackets and feet against the assembled view. Fit servos 10 and 20 to the torso plate, then add 11 and 21 after the hip brackets as shown in the torso guide.", "Left and right refer to the robot itself: right leg 10–14, left leg 20–24. Leave slack across joints, with no cable trapped between brackets."),
     },
     {
         "slug": "05-head-neck", "group": "neck",
@@ -50,13 +181,14 @@ STEPS = [
 ]
 
 GROUPS = {
-    "body": ("body-photos", "HUB、IMU 与电池仓，跟着实拍接好装稳", "先分线，再预接躯干总成，最后固定电池仓与 IMU，再接入香蕉取电板。照片中的黑线按信号名核对；点击图片可放大查看。", "HUB · IMU · 电池仓"),
     "legs": ("leg-photos", "双腿与躯干合装参考", "对照实拍看脚掌、连接件与躯干的相对位置，配合 3D 视角核对左右方向。", "HD1910 · 双腿 · 躯干"),
     "neck": ("neck-photos", "头颈连接与线束预留", "头部内部装好后，再核对颈部连接件和线束出口，让关节活动时线束有余量。", "头壳 · 颈部支架 · 理线"),
 }
 
 
 def render_photo_group(group):
+    if group == "body":
+        return render_torso()
     identifier, title, intro, badge = GROUPS[group]
     selected = [s for s in STEPS if s["group"] == group]
     cards = []
@@ -95,10 +227,12 @@ def render_markdown(language):
     lines = [
         '[简体中文](BODY-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md)', '',
         '# Torso, legs and head/neck connections · photo guide' if english else '# 躯干、双腿与头颈连接 · 装配实拍', '',
-        ('These photos cover the four-way HUB harness, torso prewiring, battery-holder and IMU mounting, the leg/torso assembly and the head/neck connection. Assemble with power disconnected. Follow the connector signals and the actual mounting positions.' if english else '这组实拍补齐 **HUB 四路分线 → 躯干预接线 → 电池仓与 IMU 固定 → 双腿合装 → 头颈连接**。断电后装配，按接口信号与实际安装位核对。'), '',
         ('[Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]
-    for number, step in enumerate(STEPS, 1):
+    lines += torso_markdown(english)
+    for step in STEPS:
+        if step["group"] == "plain":
+            continue
         title, body, detail = step[language]
         if step.get("project_url"):
             label = "EasyEDA Pro project" if english else "嘉立创 EDA 工程"
@@ -108,7 +242,7 @@ def render_markdown(language):
             detail += f' · [{label}]({step["personal_use_license_url"]})'
         image = step['image'].removeprefix('../') if step.get('image') else 'assets/body-assembly/' + step['slug'] + '.jpg'
         width = 680 if step.get('landscape') else 480
-        lines += [f'## {number:02d} · {title}', '', body, '', f'<a href="{image}"><img src="{image}" width="{width}" alt="{escape(title, quote=True)}" /></a>', '', detail, '']
+        lines += [f'## {title}', '', body, '', f'<a href="{image}"><img src="{image}" width="{width}" alt="{escape(title, quote=True)}" /></a>', '', detail, '']
     if english:
         lines += ['## Match the branch connections', '', '| Branch | Connection reference |', '| --- | --- |', '| Head/neck | HAT → 34 → 33 → 32 → 31 → 30 → HUB |', '| Right leg | HUB → 10 → 11 → 12 → 13 → 14 |', '| Left leg | HUB → 20 → 21 → 22 → 23 → 24 |', '| IMU | HUB → IMU bus connector J1 |', '', 'The four HUB bus ports share their nets. Port-to-branch positions in a photo are not mandatory. With an all-black harness, check GND, power and DATA by connector signals rather than wire color.', '', '[HUB hardware and power connections](../hardware/README.en.md) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)']
     else:
@@ -120,4 +254,13 @@ if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     for language, filename in [('zh', 'BODY-ASSEMBLY.md'), ('en', 'BODY-ASSEMBLY.en.md')]:
         (root / 'docs' / filename).write_text(render_markdown(language))
-    print('Rendered Chinese and English body assembly photo guides.')
+    page = root / 'docs/build/assembly.html'
+    html = page.read_text()
+    start = '<!-- torso-guide:start -->'
+    end = '<!-- torso-guide:end -->'
+    if html.count(start) != 1 or html.count(end) != 1:
+        raise ValueError('Expected one torso guide in the assembly page')
+    prefix, rest = html.split(start)
+    _, suffix = rest.split(end)
+    page.write_text(prefix + start + render_torso() + end + suffix)
+    print('Rendered torso photos for the assembly page and both Markdown guides.')

@@ -106,3 +106,45 @@
   #head-photos .head-view { background: white; break-inside: avoid; }
   #head-photos .head-view .head-step__copy { padding: 10px; }
 }
+
+/* The torso guide uses landscape pairs, three square views and four upright views. */
+.torso-guide { container-type: inline-size; }
+.torso-guide .head-photos__heading { display: flex; margin-bottom: 16px; }
+.torso-guide .head-photos__heading .badge { margin: 0; font-variant-numeric: tabular-nums; font-size: 12px; }
+.torso-guide .head-photos__intro { max-width: none; margin-bottom: 18px; }
+.torso-guide .head-photo-grid { gap: 16px; }
+.torso-guide .head-photo-grid + .head-photo-grid { margin-top: 16px; }
+.torso-guide .head-step__photo { background: white; cursor: zoom-in; }
+.torso-guide .head-step__photo img { aspect-ratio: auto; max-height: none; }
+.torso-guide .head-step__copy { padding: 17px 18px 18px; }
+.torso-guide .head-step h4 { display: flex; align-items: baseline; gap: 10px; font-size: 17px; margin: 0 0 8px; }
+.torso-guide .head-step__number { flex: none; margin: 0; font-variant-numeric: tabular-nums; }
+.torso-guide .head-step__detail { margin: 12px 0 0; }
+.torso-guide .head-step:target { outline: 2px solid var(--green); outline-offset: 2px; }
+.torso-plain { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; }
+.torso-plain summary { padding: 14px 18px; font-weight: 600; font-size: 14px; color: var(--green); cursor: pointer; }
+.torso-plain .head-photo-grid { padding: 0 14px 14px; }
+.torso-plain .head-step__photo img { aspect-ratio: 4/3; max-height: 390px; }
+@container (min-width: 800px) {
+  .torso-guide .torso-row-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .torso-guide .torso-row-2 .head-step__photo img { max-height: 490px; }
+}
+@container (min-width: 1160px) {
+  .torso-guide .torso-row-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+@container (min-width: 580px) and (max-width: 799px) {
+  .torso-guide .torso-row-3 .head-step:last-child {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  }
+}
+@container (max-width: 579px) {
+  .torso-guide .head-photo-grid { grid-template-columns: minmax(0,1fr); }
+  .torso-guide .head-photos__heading h3 { font-size: 20px; }
+  .torso-guide .head-photos__heading { gap: 8px; }
+  .torso-guide .head-step__copy { padding: 15px; }
+}
+@media print {
+  .torso-guide .head-photo-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .torso-guide .head-step__photo img { max-height: 240px; }
+  .torso-guide .head-step__copy { padding: 10px; }
+}

@@ -101,9 +101,9 @@ V3 使用匹配的 AMP2.0 成品电源线，按实板丝印核对接线和极性
 
 ### HUB 装配参考
 
-<a href="../docs/BODY-ASSEMBLY.md"><img src="../docs/assets/body-assembly/01-hub-harness.jpg" width="320" alt="HUB 四路总线分线实拍" /></a>
+<a href="../docs/BODY-ASSEMBLY.md"><img src="../docs/assets/body-assembly/torso-04.webp" width="320" alt="两只髋部舵机与 HUB 四路总线接线实拍" /></a>
 
-[HUB 分线、IMU 固定与躯干装配实拍](../docs/BODY-ASSEMBLY.md)。电源使用当前 HUB V3 配套 AMP2.0 线束：CN1 的 1 脚留空、2 脚 VIN、3 脚 GND，按实板丝印核对。
+[躯干装配 19 步实拍（含 HUB 分线、IMU 固定和髋部装配）](../docs/BODY-ASSEMBLY.md)。电源使用当前 HUB V3 配套 AMP2.0 线束：CN1 的 1 脚留空、2 脚 VIN、3 脚 GND，按实板丝印核对。
 
 > [!NOTE]
 > **🌙 题外话 · 给自己留一个做板子的夜晚**

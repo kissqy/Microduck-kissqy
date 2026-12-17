@@ -42,7 +42,7 @@
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/</loc>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/03-imu-holder.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-08.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -63,13 +63,61 @@
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/04-legs-body.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/01-hub-harness.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-01.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/02-body-prewire.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-02.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/03-imu-holder.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-06.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-07.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-08.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-09.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-10.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-11.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-12.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-13.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-14.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-15.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-16.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-17.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-18.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-19.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-battery-front-white.jpg</image:loc>
@@ -339,7 +387,7 @@
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/topics/boards.html</loc>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/01-hub-harness.jpg</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-04.webp</image:loc>
     </image:image>
   </url>
   <url>

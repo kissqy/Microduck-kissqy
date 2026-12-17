@@ -2,59 +2,199 @@
 
 # Torso, legs and head/neck connections · photo guide
 
-These photos cover the four-way HUB harness, torso prewiring, battery-holder and IMU mounting, the leg/torso assembly and the head/neck connection. Assemble with power disconnected. Follow the connector signals and the actual mounting positions.
-
 [Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)
 
-## 01 · Prepare the four HUB branches
+After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select a photo to enlarge it.
 
-Seat four three-wire harnesses in the HUB. The branches serve the head/neck, left leg, right leg and IMU. Choose cable lengths for their installed locations.
+## Hip servos and HUB wiring
 
-<a href="assets/body-assembly/01-hub-harness.jpg"><img src="assets/body-assembly/01-hub-harness.jpg" width="480" alt="Prepare the four HUB branches" /></a>
+### 01 · Mount servos 10 and 20
 
-The four bus ports share the same electrical nets; branch-to-port positions are not fixed. Match GND, power and DATA signals rather than relying on the all-black wire colors.
+Fit the two hip servos behind the metal plate. Both horns come through the round openings with their centre screws facing out.
 
-## 02 · Prewire the torso and leave the branches accessible
+<a href="assets/body-assembly/torso-01.webp"><img src="assets/body-assembly/torso-01.webp" width="600" alt="Mount servos 10 and 20" /></a>
 
-Connect the HUB, torso servos and IMU branch as shown. Route the harnesses through the bracket gaps before installing the battery holder, while the wiring is still accessible.
+Fasten the screws at the two lower corners as shown. Keep the slot clear for the cables.
 
-<a href="assets/body-assembly/02-body-prewire.jpg"><img src="assets/body-assembly/02-body-prewire.jpg" width="480" alt="Prewire the torso and leave the branches accessible" /></a>
+### 02 · Turn the plate over
 
-This is the prewiring stage: the IMU is temporarily loose. Secure it to the battery-holder mounting position in the next step before operation.
+Find the two three-pin sockets on each servo. Both output shafts should be at the same end.
 
-## 03 · Secure the battery holder and IMU, then tuck the wiring
+<a href="assets/body-assembly/torso-02.webp"><img src="assets/body-assembly/torso-02.webp" width="600" alt="Turn the plate over" /></a>
 
-Install the battery holder on the torso and fasten the IMU flat against its locating position on the backplate, in the specified orientation. Tuck spare cable to the sides, clear of the battery slide and latch.
+The inner sockets face the slot. The outer sockets face the edges of the plate.
 
-<a href="assets/body-assembly/03-imu-holder.jpg"><img src="assets/body-assembly/03-imu-holder.jpg" width="480" alt="Secure the battery holder and IMU, then tuck the wiring" /></a>
+### 03 · Pass the inner leads through the slot
 
-Secure the board and plugs before tucking spare cable. Keep wiring clear of servos, bearings and moving brackets, and match the IMU orientation in the 3D assembly reference.
+Plug two three-wire leads into each servo. Pass the two inner leads through to the horn side. Keep the outer leads on the socket side.
 
-## 04 · Fit the banana board to the battery contacts
+<a href="assets/body-assembly/torso-03.webp"><img src="assets/body-assembly/torso-03.webp" width="600" alt="Pass the inner leads through the slot" /></a>
 
-Insert the dual banana contacts into the NP-F550 battery at the top of the holder. The board is ¥39; leave space at its right-angle AMP2.0 socket.
+The inner leads go to the next two leg servos. The outer leads go to the HUB.
 
-<a href="assets/boards/banana-battery-front-white.jpg"><img src="assets/boards/banana-battery-front-white.jpg" width="480" alt="Fit the banana board to the battery contacts" /></a>
+### 04 · Wire the four HUB branches
 
-Original design by community member 小鹏造旗舰. Thank you for generously sharing it. [EasyEDA Pro project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [Personal non-commercial use](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE)
+Connect both outer leads to the HUB. Add the torso IMU lead and a lead long enough to reach the neck through the top opening.
 
-## 05 · Connect power and tuck cables along the backplate
+<a href="assets/body-assembly/torso-04.webp"><img src="assets/body-assembly/torso-04.webp" width="600" alt="Wire the four HUB branches" /></a>
 
-Connect the matching power harness to HUB V3 CN1: VIN to pin 2, GND to pin 3, pin 1 NC. Compare the rear view when tucking cables.
+CN2–CN5 share the bus. Choose ports to suit the routing. CN1 on the other side is for power only.
 
-<a href="assets/boards/banana-battery-rear-white.jpg"><img src="assets/boards/banana-battery-rear-white.jpg" width="680" alt="Connect power and tuck cables along the backplate" /></a>
+### 05 · Turn the HUB over and secure one end
 
-Match actual signals, not wire colors. The third power position is not DATA; keep cable slack clear of the battery latch and joints.
+Face the capacitor and four bus sockets down and CN1 up. Lay the HUB across the servos with its long edges running front to back.
 
-## 06 · Join both legs to the torso
+<a href="assets/body-assembly/torso-05.webp"><img src="assets/body-assembly/torso-05.webp" width="600" alt="Turn the HUB over and secure one end" /></a>
 
-Attach the assembled legs to the torso. Compare the white brackets, metal support plates and foot orientation with the photograph, then check each joint position and ID.
+Pass the IMU lead through the slot. Fit the top two screws shown and leave the other holes for the cradle.
+
+## Battery cradle, IMU and power board
+
+### 06 · Mount the IMU on the battery backplate
+
+Seat the torso IMU flat on the backplate with the three-pin J1 socket at the top, next to the crosspiece. Secure all four corners.
+
+<a href="assets/body-assembly/torso-06.webp"><img src="assets/body-assembly/torso-06.webp" width="600" alt="Mount the IMU on the battery backplate" /></a>
+
+In this view the five pads are on the right. Use J1 to check the orientation.
+
+### 07 · Fit the cradle and connect the power board
+
+Secure the cradle at the two remaining HUB holes. Seat the switched banana board in the top slot and connect its power lead to CN1 on HUB V3.
+
+<a href="assets/body-assembly/torso-07.webp"><img src="assets/body-assembly/torso-07.webp" width="600" alt="Fit the cradle and connect the power board" /></a>
+
+Check CN1 against the board markings. Pin 1 is unused, pin 2 is VIN and pin 3 is GND.
+
+### 08 · Turn back to the horn side and plug in J1
+
+Plug the IMU lead you routed through the slot into J1. Separate the two leg leads to the left and right.
+
+<a href="assets/body-assembly/torso-08.webp"><img src="assets/body-assembly/torso-08.webp" width="600" alt="Turn back to the horn side and plug in J1" /></a>
+
+The middle lead goes to the IMU. Leave one free plug per side, clear of the horns and battery rails.
+
+<details><summary>Plain banana board without a switch</summary>
+
+**Fit the banana board to the battery contacts**
+
+Use both original shells from plate 8 and omit the button. Align the two pins at the top of the cradle with the NP-F550 contacts. The photo shows the final fit.
+
+<a href="assets/boards/banana-battery-front-white.jpg"><img src="assets/boards/banana-battery-front-white.jpg" width="460" alt="Fit the banana board to the battery contacts" /></a>
+
+Original design by community member 小鹏造旗舰. Thank you for generously sharing it. [EasyEDA project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [Personal non-commercial use](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE)
+
+**Connect power and tuck cables along the backplate**
+
+Plug the matching AMP2.0 power lead into HUB V3 CN1. Leave pin 1 open, connect VIN to pin 2 and GND to pin 3.
+
+<a href="assets/boards/banana-battery-rear-white.jpg"><img src="assets/boards/banana-battery-rear-white.jpg" width="460" alt="Connect power and tuck cables along the backplate" /></a>
+
+Check polarity against the markings. Keep the cable clear of the battery latch and joints.
+
+</details>
+
+## Button cap and shell
+
+### 09 · Match the left shell and button cap
+
+The photo shows the round switch. Match the TPU cap to the opening in the left shell.
+
+<a href="assets/body-assembly/torso-09.webp"><img src="assets/body-assembly/torso-09.webp" width="600" alt="Match the left shell and button cap" /></a>
+
+Use plate 10 for round or 7 for square, with the right shell from plate 8. For the plain board, use both original shells from plate 8 and follow steps 11 and 13 without a button.
+
+### 10 · Insert the cap from inside
+
+Push the button face out through the opening. Seat the square flange in the recess with its centre pocket facing the switch.
+
+<a href="assets/body-assembly/torso-10.webp"><img src="assets/body-assembly/torso-10.webp" width="600" alt="Insert the cap from inside" /></a>
+
+Check the lower-right corner of the photo. The flange should sit flat and the button should move freely.
+
+### 11 · Check both banana pins
+
+Look into the battery bay. Seat the green board in its groove with one gold pin projecting through each cutout into the bay.
+
+<a href="assets/body-assembly/torso-11.webp"><img src="assets/body-assembly/torso-11.webp" width="600" alt="Check both banana pins" /></a>
+
+Neither pin should press against the shell. Keep the battery slide clear.
+
+### 12 · Fit the left shell first
+
+Align the recess in the cap with the switch and seat the shell against the assembly. Let the power cable curve back to the HUB.
+
+<a href="assets/body-assembly/torso-12.webp"><img src="assets/body-assembly/torso-12.webp" width="600" alt="Fit the left shell first" /></a>
+
+Bring the neck cable out through the top. Make sure the cap is centred over the switch.
+
+### 13 · Close the right shell
+
+Align the halves before tightening. Check that no cable is pinched at the top opening, side exits or seam.
+
+<a href="assets/body-assembly/torso-13.webp"><img src="assets/body-assembly/torso-13.webp" width="600" alt="Close the right shell" /></a>
+
+With power disconnected, press the switched version twice to check that it latches and releases without rubbing.
+
+## Hip bearings and leg servos
+
+### 14 · Seat the bearings in the hip brackets
+
+Press each bearing evenly into its circular seat. The left example shows the side and the right example shows the face.
+
+<a href="assets/body-assembly/torso-14.webp"><img src="assets/body-assembly/torso-14.webp" width="600" alt="Seat the bearings in the hip brackets" /></a>
+
+Check that each bearing sits level and turns smoothly.
+
+### 15 · Fasten the brackets to the horns
+
+Face the bearings toward the metal plate. Align each bracket with its horn and tighten four screws per side in a cross pattern.
+
+<a href="assets/body-assembly/torso-15.webp"><img src="assets/body-assembly/torso-15.webp" width="600" alt="Fasten the brackets to the horns" /></a>
+
+Bring the two leg leads out beside the brackets, away from the bearings and screw holes.
+
+### 16 · Fit one leg servo first
+
+Use the empty bracket as a guide. Align the centre hole of the next servo, then fasten the two sides.
+
+<a href="assets/body-assembly/torso-16.webp"><img src="assets/body-assembly/torso-16.webp" width="480" alt="Fit one leg servo first" /></a>
+
+The left of the photo shows the installed servo. Use the robot’s own left and right for the IDs.
+
+### 17 · Mirror the second servo and connect both legs
+
+Mount the other servo as a mirror image. Loop the leads from step 03 around their respective sides and plug them into the outer sockets.
+
+<a href="assets/body-assembly/torso-17.webp"><img src="assets/body-assembly/torso-17.webp" width="480" alt="Mirror the second servo and connect both legs" /></a>
+
+Connect 10 to 11 on the right and 20 to 21 on the left. Leave both inner sockets free for the rest of each leg.
+
+### 18 · Check the front of both horns
+
+Both circular horns should face you near the bearings above them. Check the centre screws and the orientation on each side.
+
+<a href="assets/body-assembly/torso-18.webp"><img src="assets/body-assembly/torso-18.webp" width="480" alt="Check the front of both horns" /></a>
+
+Before fitting the plates, make sure the leads clear the moving horns and brackets.
+
+### 19 · Fit both cover plates
+
+Centre each opening over its horn and fasten all four corners of each cover. Leave the neck lead accessible at the top.
+
+<a href="assets/body-assembly/torso-19.webp"><img src="assets/body-assembly/torso-19.webp" width="480" alt="Fit both cover plates" /></a>
+
+Check that both horns clear the covers, the bearings turn smoothly and the cables have slack throughout the motion.
+
+## Join both legs to the torso
+
+Check the brackets and feet against the assembled view. Fit servos 10 and 20 to the torso plate, then add 11 and 21 after the hip brackets as shown in the torso guide.
 
 <a href="assets/body-assembly/04-legs-body.jpg"><img src="assets/body-assembly/04-legs-body.jpg" width="680" alt="Join both legs to the torso" /></a>
 
 Left and right refer to the robot itself: right leg 10–14, left leg 20–24. Leave slack across joints, with no cable trapped between brackets.
 
-## 07 · Connect the head and neck, leaving cable slack
+## Connect the head and neck, leaving cable slack
 
 Join the head shell to the white neck bracket, checking the bracket, bearing and fastener positions. Route the black bus harness along the side with a relaxed bend for head rotation and pitch movement.
 
@@ -62,7 +202,7 @@ Join the head shell to the white neck bracket, checking the bracket, bearing and
 
 Do not trap spare cable between the head-shell opening and the bracket. This photo shows the head/neck connection; the neck assembly must still be joined to the torso.
 
-## 08 · Neck board installation photos
+## Neck board installation photos
 
 Mount the board behind the two neck servos and route the cables from the sockets on the side.
 

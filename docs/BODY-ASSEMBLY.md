@@ -2,59 +2,199 @@
 
 # 躯干、双腿与头颈连接 · 装配实拍
 
-这组实拍补齐 **HUB 四路分线 → 躯干预接线 → 电池仓与 IMU 固定 → 双腿合装 → 头颈连接**。断电后装配，按接口信号与实际安装位核对。
-
 [在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)
 
-## 01 · 先接好 HUB 四路分线
+舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点击照片可放大。
 
-将四组三芯线束接入 HUB，插头插到底。四路总线分别用于头颈、左腿、右腿和 IMU，按实际装配位置安排线长。
+## 髋部舵机与 HUB 分线
 
-<a href="assets/body-assembly/01-hub-harness.jpg"><img src="assets/body-assembly/01-hub-harness.jpg" width="480" alt="先接好 HUB 四路分线" /></a>
+### 01 · 固定两只髋部舵机
 
-四个总线口电气共网，不限定哪一个口接哪条支路。全黑线束按 GND、电源、DATA 信号核对，不凭线色判断。
+把 10、20 号舵机并排装到金属板背面。两个舵盘从圆孔露出，中心螺丝朝外。
 
-## 02 · 躯干总成预接线，先留出各支路
+<a href="assets/body-assembly/torso-01.webp"><img src="assets/body-assembly/torso-01.webp" width="600" alt="固定两只髋部舵机" /></a>
 
-参照实拍将 HUB、躯干舵机和 IMU 支路预先接好，先把线束从支架空隙中引出，再装电池仓，避免固定后难以穿线。
+对照图中下沿，先固定两角的螺丝。中间的长孔留给线束。
 
-<a href="assets/body-assembly/02-body-prewire.jpg"><img src="assets/body-assembly/02-body-prewire.jpg" width="480" alt="躯干总成预接线，先留出各支路" /></a>
+### 02 · 翻到插座这一面
 
-这张图是预接线阶段：IMU 暂未固定，下一步要装到电池仓定位位，不能悬空运行。
+翻过金属板，找到每只舵机两侧的三针插座。两只舵机的输出轴在同一端。
 
-## 03 · 固定电池仓与 IMU，收好余线
+<a href="assets/body-assembly/torso-02.webp"><img src="assets/body-assembly/torso-02.webp" width="600" alt="翻到插座这一面" /></a>
 
-将电池仓装到躯干总成，把 IMU 贴合固定在背板定位位，保持规定的安装方向。线束沿两侧收纳，给电池滑入和卡扣动作留出空间。
+靠近长孔的是内侧插座，靠近板边的是外侧插座。
 
-<a href="assets/body-assembly/03-imu-holder.jpg"><img src="assets/body-assembly/03-imu-holder.jpg" width="480" alt="固定电池仓与 IMU，收好余线" /></a>
+### 03 · 把内侧两束线穿过长孔
 
-板卡与插头固定后再整理余线，避开舵机、轴承和连接件的活动区；IMU 的朝向与 3D 装配说明一致。
+每只舵机接两条三芯线。内侧两条穿到舵盘面，外侧两条留在插座面。
 
-## 04 · 插入香蕉取电板，核对电池触点
+<a href="assets/body-assembly/torso-03.webp"><img src="assets/body-assembly/torso-03.webp" width="600" alt="把内侧两束线穿过长孔" /></a>
 
-将双香蕉插针插入 NP-F550 电池触点，取电板位于电池仓顶部。新版香蕉取电板 ¥39，白色 AMP2.0 卧式插口留出插线空间。
+穿过去的两条线留给下一对腿部舵机，外侧两条接 HUB。
 
-<a href="assets/boards/banana-battery-front-white.jpg"><img src="assets/boards/banana-battery-front-white.jpg" width="480" alt="插入香蕉取电板，核对电池触点" /></a>
+### 04 · 接好 HUB 的四路总线
 
-该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 [嘉立创 EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE)
+将两条外侧线接到 HUB，再接上通往躯干 IMU 和头颈的两条线。头颈线要能伸出上方开口。
 
-## 05 · 接好电源线，沿背板收纳余线
+<a href="assets/body-assembly/torso-04.webp"><img src="assets/body-assembly/torso-04.webp" width="600" alt="接好 HUB 的四路总线" /></a>
 
-香蕉板的 AMP2.0 配套电源线接入 HUB V3 CN1：VIN 对应 2 脚，GND 对应 3 脚，1 脚 NC 留空。对照背面实拍整理线束。
+CN2–CN5 共用总线，按走线选择端口。另一面的 CN1 只接电源。
 
-<a href="assets/boards/banana-battery-rear-white.jpg"><img src="assets/boards/banana-battery-rear-white.jpg" width="680" alt="接好电源线，沿背板收纳余线" /></a>
+### 05 · 翻转 HUB，先固定一端
 
-全黑线束按信号与实板丝印核对；电源插头的第三位置不接 DATA。余线避开电池卡扣和舵机活动区。
+把电容和四个总线插座朝下，CN1 朝上。HUB 跨在两只舵机上方，长边沿机身前后方向。
 
-## 06 · 两条腿与躯干合装
+<a href="assets/body-assembly/torso-05.webp"><img src="assets/body-assembly/torso-05.webp" width="600" alt="翻转 HUB，先固定一端" /></a>
 
-两腿分别装好后，与躯干总成连接。对照实拍检查白色连接件、金属支撑板和脚掌朝向，再核对各关节的位置与编号。
+把 IMU 线从长孔穿出。先固定图中上方两颗螺丝，下方两孔留给电池仓支架。
+
+## 电池仓、IMU 与取电板
+
+### 06 · 把 IMU 固定到电池仓背板
+
+让独立 IMU 平贴背板，J1 三针插座朝上，靠近横向支架。对齐四角孔位后拧紧。
+
+<a href="assets/body-assembly/torso-06.webp"><img src="assets/body-assembly/torso-06.webp" width="600" alt="把 IMU 固定到电池仓背板" /></a>
+
+对照图中方向，五个焊孔在右侧。用 J1 的位置判断朝向。
+
+### 07 · 装上电池仓，连接香蕉取电板
+
+把电池仓支架对准 HUB 预留的两孔并固定。将自锁开关香蕉板放入顶槽，用配套电源线接到 HUB V3 的 CN1。
+
+<a href="assets/body-assembly/torso-07.webp"><img src="assets/body-assembly/torso-07.webp" width="600" alt="装上电池仓，连接香蕉取电板" /></a>
+
+按实板丝印核对 CN1。1 脚留空，2 脚接 VIN，3 脚接 GND。
+
+### 08 · 翻回舵盘面，接上 IMU
+
+将从长孔穿出的 IMU 线插入 J1。把先前穿过长孔的两条腿部线分到左右两侧。
+
+<a href="assets/body-assembly/torso-08.webp"><img src="assets/body-assembly/torso-08.webp" width="600" alt="翻回舵盘面，接上 IMU" /></a>
+
+中间一束接 IMU，两侧各留一个插头。线束绕开舵盘和电池滑槽。
+
+<details><summary>普通香蕉板（无开关）接法</summary>
+
+**普通取电板与电池触点**
+
+普通版用第 8 盘原版左右壳，省略键帽。把取电板装在电池仓顶部，双插针对准 NP-F550 触点。图示为装好后的状态。
+
+<a href="assets/boards/banana-battery-front-white.jpg"><img src="assets/boards/banana-battery-front-white.jpg" width="460" alt="普通取电板与电池触点" /></a>
+
+普通香蕉板由群友小鹏造旗舰原创。 [嘉立创 EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/LICENSE)
+
+**接好电源线，沿背板收纳余线**
+
+用配套 AMP2.0 电源线接入 HUB V3 的 CN1。1 脚留空，2 脚接 VIN，3 脚接 GND。
+
+<a href="assets/boards/banana-battery-rear-white.jpg"><img src="assets/boards/banana-battery-rear-white.jpg" width="460" alt="接好电源线，沿背板收纳余线" /></a>
+
+按丝印核对极性，余线避开电池卡扣和舵机活动区。
+
+</details>
+
+## 键帽与躯干合壳
+
+### 09 · 选配套的左壳和键帽
+
+图中是圆形按键。对照左壳上的开孔，准备形状相同的 TPU 键帽。
+
+<a href="assets/body-assembly/torso-09.webp"><img src="assets/body-assembly/torso-09.webp" width="600" alt="选配套的左壳和键帽" /></a>
+
+圆形用第 10 盘，方形用第 7 盘，两种都配第 8 盘右壳。普通取电板用第 8 盘原版左右壳，跳过键帽，按第 11、13 步对位合壳。
+
+### 10 · 从左壳内侧装入键帽
+
+把按压面从内侧推向壳外，让方形底边贴合内槽，中央凹口朝向开关。
+
+<a href="assets/body-assembly/torso-10.webp"><img src="assets/body-assembly/torso-10.webp" width="600" alt="从左壳内侧装入键帽" /></a>
+
+看图中右下角，底边要平放在槽内。翻到外侧，确认按压面能自由移动。
+
+### 11 · 对准两根香蕉插针
+
+从电池仓内侧看，绿色取电板要落在定位槽里，两根金色插针分别从缺口伸入电池仓。
+
+<a href="assets/body-assembly/torso-11.webp"><img src="assets/body-assembly/torso-11.webp" width="600" alt="对准两根香蕉插针" /></a>
+
+确认两根插针都没有被壳边顶歪，电池滑入的位置没有线束。
+
+### 12 · 先扣上带按键的左壳
+
+让键帽内侧凹口对准开关，再把左壳贴到总成上。电源线在壳内自然弯回 HUB。
+
+<a href="assets/body-assembly/torso-12.webp"><img src="assets/body-assembly/torso-12.webp" width="600" alt="先扣上带按键的左壳" /></a>
+
+把头颈线引出上方开口，确认键帽没有偏到开关旁边。
+
+### 13 · 合上右壳，检查接缝
+
+把两侧壳体对齐后再固定。检查上方开口、两侧出线口和壳体接缝，确保没有夹线。
+
+<a href="assets/body-assembly/torso-13.webp"><img src="assets/body-assembly/torso-13.webp" width="600" alt="合上右壳，检查接缝" /></a>
+
+开关版在断电状态下按两次键帽，确认能锁定、释放，壳边不蹭键帽。
+
+## 髋部轴承与腿部舵机
+
+### 14 · 把轴承装进两只髋部支架
+
+把轴承平稳压入黑色支架的圆形座。左边看侧面，右边看正面。
+
+<a href="assets/body-assembly/torso-14.webp"><img src="assets/body-assembly/torso-14.webp" width="600" alt="把轴承装进两只髋部支架" /></a>
+
+从侧面看，轴承边缘应与座面平行。检查两只轴承都能顺畅转动。
+
+### 15 · 将两只支架固定到舵盘
+
+轴承侧朝向金属板，支架对准左右舵盘。每侧用四颗螺丝固定，对角逐步拧紧。
+
+<a href="assets/body-assembly/torso-15.webp"><img src="assets/body-assembly/torso-15.webp" width="600" alt="将两只支架固定到舵盘" /></a>
+
+两侧腿部线从支架旁引出，留在外面，避开轴承和螺孔。
+
+### 16 · 先装一侧腿部舵机
+
+对照图中空支架的孔位，将下一只舵机装到支架上。先对准中心孔，再固定两侧。
+
+<a href="assets/body-assembly/torso-16.webp"><img src="assets/body-assembly/torso-16.webp" width="480" alt="先装一侧腿部舵机" /></a>
+
+图中左侧已装，右侧留空作对照。实际左右按鸭子自身判断。
+
+### 17 · 装好另一侧，接上两条腿部线
+
+两只舵机镜像安装。将第 03 步留下的两条线分别绕到同侧外边，插入外侧插座。
+
+<a href="assets/body-assembly/torso-17.webp"><img src="assets/body-assembly/torso-17.webp" width="480" alt="装好另一侧，接上两条腿部线" /></a>
+
+右腿 10 接 11，左腿 20 接 21。内侧两个插座留给后续腿部连接。
+
+### 18 · 翻到正面，核对两只舵盘
+
+两只圆形舵盘都应朝向你，靠近上方的轴承。核对中心螺丝和两侧安装方向。
+
+<a href="assets/body-assembly/torso-18.webp"><img src="assets/body-assembly/torso-18.webp" width="480" alt="翻到正面，核对两只舵盘" /></a>
+
+盖板装上前，确认两侧线束都避开舵盘和支架的活动范围。
+
+### 19 · 装上两侧盖板
+
+让舵盘从盖板圆孔露出，两侧各固定四角螺丝。保留上方伸出的头颈线。
+
+<a href="assets/body-assembly/torso-19.webp"><img src="assets/body-assembly/torso-19.webp" width="480" alt="装上两侧盖板" /></a>
+
+最后检查舵盘不蹭盖板、轴承转动顺畅、关节活动时线束不会绷紧。
+
+## 两条腿与躯干合装
+
+先对照全腿实拍检查连接件和脚掌朝向。10、20 号舵机随躯干金属板一起装，11、21 号等髋部支架固定后再接，具体顺序见躯干装配图解。
 
 <a href="assets/body-assembly/04-legs-body.jpg"><img src="assets/body-assembly/04-legs-body.jpg" width="680" alt="两条腿与躯干合装" /></a>
 
 左右以鸭子自身为准：右腿 10–14，左腿 20–24。跨关节的线束保留活动余量，不要拉紧或夹在连接件之间。
 
-## 07 · 连接头部与颈部，预留线束活动量
+## 连接头部与颈部，预留线束活动量
 
 将头壳与白色颈部支架连接，核对连接件、轴承和螺丝位置。黑色总线线束从支架侧面引出，给转头和俯仰保留自然弯曲的余量。
 
@@ -62,7 +202,7 @@
 
 不要把余线夹在头壳开口与支架之间。本图为头颈连接参考，颈部总成仍需继续与躯干连接。
 
-## 08 · 鸭脖集成板装配实拍
+## 鸭脖集成板装配实拍
 
 板卡固定在两只颈部舵机背面，线束从侧面的插座引出。
 

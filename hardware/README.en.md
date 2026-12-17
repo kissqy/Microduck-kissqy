@@ -104,9 +104,9 @@ Match the pre-made power cable to the V3 board markings and polarity.
 
 ### HUB assembly reference
 
-<a href="../docs/BODY-ASSEMBLY.en.md"><img src="../docs/assets/body-assembly/torso-04.webp" width="320" alt="Hip servos and four HUB branches" /></a>
+<a href="../docs/BODY-ASSEMBLY.en.md"><img src="../docs/assets/body-assembly/torso-04-studio.webp" width="320" alt="Hip servos and four HUB branches" /></a>
 
-[Torso assembly in 19 photos, including the HUB, IMU and hip brackets](../docs/BODY-ASSEMBLY.en.md). Use the current HUB V3 power cable and board markings; CN1 pin 1 is unconnected, pin 2 is VIN and pin 3 is GND.
+[Torso assembly in 19 illustrated steps, including the HUB, IMU and hip brackets](../docs/BODY-ASSEMBLY.en.md). Use the current HUB V3 power cable and board markings; CN1 pin 1 is unconnected, pin 2 is VIN and pin 3 is GND.
 
 > [!NOTE]
 > **🌙 A little aside · An evening for building a board**

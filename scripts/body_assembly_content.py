@@ -45,7 +45,7 @@ TORSO = [
      ("Fit both cover plates", "Centre each opening over its horn and fasten all four corners of each cover. Leave the neck lead accessible at the top.", "Check that both horns clear the covers, the bearings turn smoothly and the cables have slack throughout the motion.")),
 ]
 
-# Each row specifies the first/last step and intrinsic WebP dimensions.
+# Each row specifies the first/last step and default WebP dimensions.
 PHASES = [
     ('body-photos', '髋部舵机与 HUB 分线', 'Hip servos and HUB wiring',
      [(1, 2, 1440, 960), (3, 5, 1280, 1280)]),
@@ -57,9 +57,10 @@ PHASES = [
      [(14, 15, 1440, 1080), (16, 19, 1200, 1500)]),
 ]
 INTRO = (
-    '舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点击照片可放大。',
-    'After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select a photo to enlarge it.',
+    '舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点图可放大。装配图经过精修，核对丝印、孔位和走线请点「对照实拍」。',
+    'After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select a retouched image to enlarge it. Use “View original photo” to check markings, mounting holes and cable routing.',
 )
+ORIGINAL = ('对照实拍 ↗', 'View original photo ↗')
 PLAIN = ('普通香蕉板（无开关）接法', 'Plain banana board without a switch')
 
 
@@ -67,18 +68,30 @@ def bilingual(zh, en):
     return f'<span data-en="{escape(en, quote=True)}">{escape(zh)}</span>'
 
 
+def torso_images(number):
+    stem = f'assets/body-assembly/torso-{number:02d}'
+    return f'{stem}-studio.webp', f'{stem}.webp?v=studio2'
+
+
 def torso_card(number, width, height):
     zh, en = TORSO[number - 1]
     title, body, check = [bilingual(*pair) for pair in zip(zh, en)]
-    image = f'../assets/body-assembly/torso-{number:02d}.webp?v=studio2'
+    image, original = torso_images(number)
+    # Keep the supplied photo intact inside the same square frame as steps 06 and 08.
+    frame = ''
+    if number == 7:
+        width, height = 1114, 1150
+        frame = ' style="aspect-ratio:1;object-fit:contain"'
     anchor = {4: 'hub-installation', 7: 'switch-board', 8: 'imu-wiring'}.get(number, f'torso-{number:02d}')
     return (
         f'<article class="head-step" id="{anchor}">'
-        f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener">'
-        f'<img src="{image}" width="{width}" height="{height}" alt="{escape(zh[0])}" loading="lazy" decoding="async"></a>'
+        f'<a class="head-step__photo" href="../{image}" target="_blank" rel="noopener">'
+        f'<img src="../{image}" width="{width}" height="{height}"{frame} alt="{escape(zh[0])}" loading="lazy" decoding="async"></a>'
         '<div class="head-step__copy">'
         f'<h4><span class="head-step__number">{number:02d}</span>{title}</h4>'
-        f'<p>{body}</p><p class="head-step__detail">{check}</p></div></article>'
+        f'<p>{body}</p><p class="head-step__detail">{check}</p>'
+        f'<a class="head-step__original" href="../{original}" target="_blank" rel="noopener" '
+        f'data-en="{ORIGINAL[1]}">{ORIGINAL[0]}</a></div></article>'
     )
 
 
@@ -116,7 +129,7 @@ def render_torso():
                 )
             parts.append('</div></details>')
         parts.append('</section>')
-    parts.append('<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md" data-en="Full torso, leg and neck photo guide ↗">查看躯干、双腿与头颈完整实拍 ↗</a></p></div>')
+    parts.append('<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md" data-en="Full illustrated torso, leg and neck guide ↗">查看躯干、双腿与头颈完整图解 ↗</a></p></div>')
     return ''.join(parts)
 
 
@@ -127,10 +140,11 @@ def torso_markdown(english):
         for first, last, w, h in rows:
             for i in range(first, last + 1):
                 title, body, note = TORSO[i - 1][english]
-                img = f'assets/body-assembly/torso-{i:02d}.webp'
+                img, original = torso_images(i)
                 width = 600 if w >= h else 480
                 lines += [f'### {i:02d} · {title}', '', body, '',
-                          f'<a href="{img}"><img src="{img}" width="{width}" alt="{escape(title)}" /></a>', '', note, '']
+                          f'<a href="{img}"><img src="{img}" width="{width}" alt="{escape(title)}" /></a>', '', note, '',
+                          f'[{ORIGINAL[english]}]({original})', '']
         if rows[-1][1] == 8:
             lines += [f'<details><summary>{PLAIN[english]}</summary>', '']
             for step in STEPS:
@@ -218,7 +232,7 @@ def render_photo_group(group):
         '<div class="head-photos__heading"><div><p class="eyebrow">ASSEMBLY / PHOTO REFERENCE</p>'
         f'<h3 id="{identifier}-title">{title}</h3></div><span class="badge">{badge}</span></div>'
         f'<p class="head-photos__intro">{intro}</p><div class="head-photo-grid">' + ''.join(cards) + '</div>'
-        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md">查看躯干、双腿与头颈完整实拍 ↗</a></p></section>'
+        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md">查看躯干、双腿与头颈完整图解 ↗</a></p></section>'
     )
 
 
@@ -226,7 +240,7 @@ def render_markdown(language):
     english = language == "en"
     lines = [
         '[简体中文](BODY-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md)', '',
-        '# Torso, legs and head/neck connections · photo guide' if english else '# 躯干、双腿与头颈连接 · 装配实拍', '',
+        '# Torso, legs and head/neck connections · illustrated guide' if english else '# 躯干、双腿与头颈连接 · 装配图解', '',
         ('[Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]
     lines += torso_markdown(english)

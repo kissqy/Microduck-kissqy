@@ -77,6 +77,7 @@ def torso_card(number, width, height):
     zh, en = TORSO[number - 1]
     title, body, check = [bilingual(*pair) for pair in zip(zh, en)]
     image, original = torso_images(number)
+    image += "?v=soft1"
     # Keep the supplied photo intact inside the same square frame as steps 06 and 08.
     frame = ''
     if number == 7:

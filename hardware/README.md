@@ -44,7 +44,7 @@
 | HAT 主板 | [2026-10-15 工程](ProPrj_HAT_REVA_SCH_2026-10-15.epro2)，音频 HP1.25、RX 指示灯 | [制作时间线](HAT-TIMELINE.md) |
 | 独立躯干 IMU | [2026-11-13 工程](ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) | [制作视频](https://www.bilibili.com/video/BV1qapz6PERs/) · [时间线](IMU-TIMELINE.md) |
 | HUB V3 | [2026-11-14 工程](ProPrj_DXL_HUB_V3_2026-11-14.epro2)，全部接口 AMP2.0 | [接线与用料](AMP2.0-VERSION.md) |
-| 香蕉取电板（无开关） | [下载原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](LICENSE) · [实拍与接线](BANANA-POWER.md) | 该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 |
+| 香蕉取电板（无开关） | [下载原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) · [个人非商业复刻许可](LICENSE) · [安装与接线](BANANA-POWER.md) | 该板由群友 小鹏造旗舰 原创 感谢群友无私奉献 |
 | 鸭脖集成板 R6 | [下载嘉立创 EDA 专业版工程（原理图与 PCB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) · [个人非商业复刻许可](LICENSE) | 设计参考了 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)，感谢 lxm 分享。 |
 
 HAT 的思路是先分析官方器件及外围，按实际需要精简，再用两层板和家庭回流完成实物。IMU 先跑通独立硬件及原版协议，再复用硬件接入飞特和 15 个舵机。
@@ -57,7 +57,7 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ### 电源模式
 
-<a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="测试模式：IMU、HAT、HUB 与扬声器白底接线实拍" width="420" /></a>
+<a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="测试模式：IMU、HAT、HUB 与扬声器白底接线图" width="420" /></a>
 
 ### 电池模式
 
@@ -73,7 +73,7 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ### 电源模式
 
-<a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线实拍" width="720" /></a>
+<a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线图" width="720" /></a>
 
 ### 电池模式
 
@@ -89,7 +89,7 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 <a href="../docs/assets/hat-reva-amp20-tof-pinout.webp"><img src="../docs/assets/hat-reva-amp20-tof-pinout.webp" alt="HAT Rev.A 接口与 ToF 线序，J5 从上往下为 ④ 到 ①" width="480" /></a>
 
-元件面朝上、40 针双排孔在上时，J5 从上往下依次为 ④ SCL、③ SDA、② 3.3 V（接 ToF 的 VIN）、① GND。喇叭接 J1。 [查看完整针号表与接线实拍](AMP2.0-VERSION.md#tof-与喇叭实拍接线)
+元件面朝上、40 针双排孔在上时，J5 从上往下依次为 ④ SCL、③ SDA、② 3.3 V（接 ToF 的 VIN）、① GND。喇叭接 J1。 [查看完整针号表与接线图](AMP2.0-VERSION.md#tof-与喇叭接线图解)
 
 ## HUB V3 分线板 · 2026-11-14
 
@@ -429,4 +429,4 @@ PCB无券按每种 ¥20/5张；U2 LSM6DSV16XTR 按 ¥13.80/个，其余器件沿
 
 </details>
 
-[新版香蕉取电板实拍与安装接线 · ¥39](BANANA-POWER.md)
+[新版香蕉取电板安装与接线 · ¥39](BANANA-POWER.md)

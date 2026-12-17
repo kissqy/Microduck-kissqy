@@ -38,9 +38,9 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 **[按步骤装配与接线 →](https://kissqy.github.io/Microduck-kissqy/build/assembly.html)** · **[打开 3D 装配参考 →](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)** 旋转、放大模型，按部位查看关节位置、编号与安装朝向，无须连接机器人。模型用于结构参考；飞特改件与螺丝、走线细节以打印件及硬件说明为准。
 
-**头部安装：** [跟着五步图解安装 ToF R2、IMX219、ZERO 与 HAT](HEAD-ASSEMBLY.md)；[直接打开网页实拍步骤](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos)。
+**头部安装：** [跟着五步图解安装 ToF R2、IMX219、ZERO 与 HAT](HEAD-ASSEMBLY.md)；[直接打开网页装配步骤](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos)。
 
-**躯干与双腿：** [查看 HUB 分线、IMU 固定、双腿合装与头颈连接实拍](BODY-ASSEMBLY.md)，也可[在网页对应章节查看](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos)。
+**躯干与双腿：** [查看 HUB 分线、IMU 固定、双腿合装与头颈连接图解](BODY-ASSEMBLY.md)，也可[在网页对应章节查看](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos)。
 
 下载[全新缝合怪打印包](../hardware/3d-print-frankenduck/README.md)。带灯 M4 鸭脸选第 2 盘，普通 IMX219 鸭脸选第 3 盘。第 8 盘含电池仓和原版躯壳。安装方形或圆形自锁开关时，分别选第 7 或第 10 盘的左壳和同盘键帽。第 9 盘脚底、滑轮用 90A TPU，滑轮配 623ZZ 轴承。
 

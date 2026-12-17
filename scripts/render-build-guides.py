@@ -44,7 +44,7 @@ def parts_overview():
     return (
         '<section class="panel" id="parts-overview" aria-labelledby="parts-overview-title">'
         '<div class="parts-overview-heading"><h2 id="parts-overview-title">整机零件一览</h2>'
-        '<span class="small" data-en="Open either image for a full-size view">点击图片查看原图</span></div>'
+        '<span class="small" data-en="Open either image for a full-size view">点图放大查看</span></div>'
         '<div class="parts-overview-row">' + ''.join(figures) + '</div></section>'
     )
 
@@ -169,7 +169,7 @@ def purchase_row(item,optional=False):
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
  purchase=link(item['url'],buy_label)
  if item.get('detailsUrl'):
-  purchase+=' · '+link(item['detailsUrl'],'装配实拍')
+  purchase+=' · '+link(item['detailsUrl'],'装配图解')
  if item.get('guideUrl'):
   purchase+=' · '+link(item['guideUrl'],'板卡专题')
  if item.get('projectUrl'):
@@ -186,7 +186,7 @@ shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COU
 shop+='<div class="shopping-actions">'+link('#boards','查看采购明细 ↓','btn')+'<button class="btn" id="print-list" type="button" data-en="Print checklist">打印这份清单</button></div></div>'
 shop+=f'<div class="check-status"><div class="shopping-progress"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><span><span data-en="Remaining priced items">未勾选的已列价项目合计</span> <strong id="remaining-total">{money(BASE)}</strong></span></div><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
 shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。舵机线按建议购买的根数列出。其他物料的参考采购量含整包备料，实际装机用量可按打印件与走线核对。</p>'
-shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],purchase_translation(g,'name',E(g['name']))) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件实拍')+'</nav>'
+shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],purchase_translation(g,'name',E(g['name']))) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件一览')+'</nav>'
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]
  subtotal=group_price(group['id'])

@@ -213,10 +213,10 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 | **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信和音频接口。 [接口与线序](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring) |
 | **HUB V3** | 通过 AMP2.0 接口分接电池供电和舵机总线，板载 1000 µF 电容，缓冲舵机启动时的电压波动。 |
 | **躯干 IMU** | 独立测量躯干姿态。成品已烧录 FT6，装在仓库配套的打印电池仓上可沿用作者标定。 |
-| **香蕉取电板** | 双香蕉插针从 NP-F550 电池取电，配套线从 AMP2.0 接口直插 HUB V3，免焊。<br>[实拍与接线](hardware/BANANA-POWER.md) · [原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) |
-| **鸭脖集成板** | 固定在两只颈部舵机背面，线束集中从侧面引出，转头、抬头时不易夹线。 设计参考 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)。 [装配实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 工程](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
+| **香蕉取电板** | 双香蕉插针从 NP-F550 电池取电，配套线从 AMP2.0 接口直插 HUB V3，免焊。<br>[安装与接线](hardware/BANANA-POWER.md) · [原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) |
+| **鸭脖集成板** | 固定在两只颈部舵机背面，线束集中从侧面引出，转头、抬头时不易夹线。 设计参考 [lxm 的颈部舵机连接板](https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect)。 [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 工程](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
 | **自锁开关香蕉板** | 电池留在仓内即可开关整机电源。双香蕉插针从 NP-F550 取电，按下按键接通供电，再按一次断电。[自锁开关实机演示](https://kissqy.github.io/Microduck-kissqy/build/face.html#banana-switch-demo)。 |
-| **LED 鸭脸板 M4** | 七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。正面 ToF 测前方距离，背面 IMU 感知头部姿态，一根 4P 线即可连接原有 HAT。 [鸭脸专题与安装实拍](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
+| **LED 鸭脸板 M4** | 七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。正面 ToF 测前方距离，背面 IMU 感知头部姿态，一根 4P 线即可连接原有 HAT。 [鸭脸专题与安装图解](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
 | **ToF&nbsp;R2&nbsp;·&nbsp;VL53L5CX** | 普通鸭脸也能用上 **8×8 分区测距**。这块独立小板能同时测量前方 64 个区域的距离，判断障碍物的方向和远近。四芯线直插 HAT J5，**免焊接，即插即用**。 |
 
 **配套成品线束可直插，免焊装配。** 选择成品 HAT／IMU／HUB V3、配套成品线与香蕉取电板，板卡和取电线束可直接插接。

@@ -34,7 +34,7 @@ STEPS = [
                 "zh": ("把 ZERO 固定到鸭脸", "让排线自然弯回摄像头与 ZERO 之间。按图将 40 针排针放在上沿，USB-C 接口朝下，对准四根立柱并固定主板。", "四芯线从鸭脸内侧绕出，经过 USB-C 口下方，另一端仍接在 HAT 上。"),
                 "en": ("Fasten the ZERO to the panel", "Let the ribbon curve gently between the camera and the ZERO. With the 40-pin header at the top and the USB-C ports at the bottom, fasten the board to all four posts.", "The ToF lead comes from behind the panel, passes below the USB-C port and stays connected to the HAT."),
                 "side_view": {
-                    "slug": "03-zero-clearance", "original": True, "anchor": "zero-clearance", "size": (1086, 1448),
+                    "slug": "03-zero-clearance", "anchor": "zero-clearance", "size": (1086, 1448),
                     "zh": ("检查摄像头排线", "扶住 ZERO，让金色排线在摄像头与主板之间自然弯回。拧紧螺丝前，从侧面确认排线没有被立柱或板边夹住。", "图中彩线属于旧版 ToF，ToF R2 的接法见 02B。"),
                     "en": ("Check the camera ribbon", "Hold the ZERO in place and look from the side. Let the gold ribbon loop gently between the camera and the board. Check that the posts and board edges do not pinch it before you tighten the screws.", "The coloured wires are for an older ToF module. For the ToF R2, follow step 02B."),
                 },
@@ -82,7 +82,7 @@ def render_hat_wiring():
 <div class="two-col hat-pinout-layout">
 <figure class="hat-pinout-figure">
 <a href="{image}" target="_blank" rel="noopener"><img src="{image}" width="1465" height="2048" alt="HAT Rev.A 接口位置和 J5 针号，元件面朝上，④ SCL、③ SDA、② 3.3 V、① GND" loading="lazy" decoding="async"></a>
-<figcaption class="small" data-en="Select the diagram to see it at full resolution.">点图查看高清原图</figcaption>
+<figcaption class="small" data-en="Select the diagram to see it at full resolution.">点图放大查看</figcaption>
 </figure>
 <div>
 <h4 data-en="J5 · ToF (SH1.0, 4-pin)">J5 · ToF 测距（SH1.0 / 4P）</h4>
@@ -91,7 +91,7 @@ def render_hat_wiring():
 <h4 data-en="J1 · Speaker (HP1.25, 2-pin)">J1 · 喇叭（HP1.25 / 2P）</h4>
 <p class="small" data-en="Pin 1 is SPK_R_P (+). Pin 2 is SPK_R_N (−), the differential speaker output. Keep pin 2 isolated from ground.">① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。</p>
 <p class="small" data-en="J2 is the left microphone and J9 is the right microphone. J13 is the fitted servo bus connector in the diagram. J14 is unpopulated.">J2 接左麦克风，J9 接右麦克风。图中舵机总线使用已装座的 J13，J14 为空焊位。</p>
-<a class="btn" href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线" data-en="Board pinouts and wiring photo ↗">板卡接口与接线实拍 ↗</a>
+<a class="btn" href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md#tof-与喇叭接线图解" data-en="Board pinouts and wiring guide ↗">板卡接口与接线图 ↗</a>
 <figure class="hat-pinout-figure hat-tof-link">
 <a href="{photo}" target="_blank" rel="noopener"><img src="{photo}" width="1600" height="1390" alt="四芯线连接 HAT 的 J5 和 ToF R2 背面插座，HAT 的 40 针双排孔朝上" loading="lazy" decoding="async"></a>
 <figcaption class="small" data-en="HAT J5 and ToF R2 wiring diagram. Check the pin numbers regardless of wire color. Select to enlarge.">接线示意图（点图放大） · 按针号核对，勿按线色判断。</figcaption>
@@ -113,7 +113,7 @@ def _photo_views(number, step):
         # Keep a side view with its mounting step without renumbering the next view.
         if "side_view" in view:
             side = view["side_view"]
-            yield (code + " · 侧视", code + " · Side view"), side, side["slug"] + ".jpg"
+            yield (code + " · 侧视", code + " · Side view"), side, side["slug"] + "-white.webp"
 
 
 def _view(labels, info, filename):
@@ -132,9 +132,6 @@ def _view(labels, info, filename):
         + _label('h4', title, en_title)
         + _label('p', body, en_body)
         + _label('p', detail, en_detail, 'head-step__detail')
-        + (f'<a class="head-step__original" href="../assets/head-assembly/originals/{filename}" '
-           'target="_blank" rel="noopener" data-en="Original photo ↗">对照实拍 ↗</a>'
-           if info.get("original") else "")
         + '</figcaption></figure>'
     )
 
@@ -148,9 +145,7 @@ def render_gallery():
             continue
         title, body, detail = step["zh"]
         en_title, en_body, en_detail = step["en"]
-        image = "../assets/head-assembly/" + step["slug"] + ".jpg"
-        if number == 4:
-            image += "?v=20261109-retouched"
+        image = "../assets/head-assembly/" + step["slug"] + "-white.webp"
         photo_style = " head-step__photo--wiring" if number == 4 else ""
         anchor = f' id="{escape(step["anchor"], quote=True)}"' if "anchor" in step else ""
         cards.append(
@@ -166,12 +161,12 @@ def render_gallery():
         )
     return (
         '<section class="head-photos" id="head-photos" aria-labelledby="head-photos-title">'
-        '<div class="head-photos__heading"><div><p class="eyebrow">HEAD ASSEMBLY / PHOTO GUIDE</p>'
+        '<div class="head-photos__heading"><div><p class="eyebrow">HEAD ASSEMBLY / GUIDE</p>'
         '<h3 id="head-photos-title" data-en="Non-LED head assembly in five steps">头部安装 · 无 LED 鸭脸五步图解</h3></div>'
         '<span class="badge">ToF · IMX219 · ZERO · HAT</span></div>'
-        '<p class="head-photos__intro" data-en="Use the non-LED face panel from plate 3 with a separate ToF R2 board. Disconnect power first. Select a photo to enlarge it. Check the connector markings against the pinout below.">选第 3 盘的无 LED 鸭脸，搭配独立 ToF R2 小板。先断电再装配。点击图片可放大，接口和线序请对照实板丝印与下方接线图。</p>'
+        '<p class="head-photos__intro" data-en="Use the non-LED face panel from plate 3 with a separate ToF R2 board. Disconnect power first. Select an image to enlarge it. Check the connector markings against the pinout below.">选第 3 盘的无 LED 鸭脸，搭配独立 ToF R2 小板。先断电再装配。点击图片可放大，接口和线序请对照实板丝印与下方接线图。</p>'
         '<div class="head-photo-grid">' + ''.join(cards) + '</div>'
-        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/HEAD-ASSEMBLY.md" data-en="Full photo guide ↗">查看完整图文说明 ↗</a> · '
+        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/HEAD-ASSEMBLY.md" data-en="Full illustrated guide ↗">查看完整图文说明 ↗</a> · '
         '<a target="_self" href="#hat-wiring" data-en="HAT connectors and ToF pinout ↓">查看 HAT 接口与 ToF 线序图 ↓</a></p></section>'
     )
 
@@ -209,7 +204,7 @@ def render_face_m4_gallery():
         cards.append(
             '<article class="head-step">'
             f'<a class="head-step__photo" href="{photo}" target="_blank" rel="noopener">'
-            f'<img src="{photo}" alt="第 {step} 步实拍：{escape(title)}" '
+            f'<img src="{photo}" alt="第 {step} 步 · {escape(title)}" '
             f'width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
             '<div class="head-step__copy">'
             f'<span class="head-step__number">{step:02}</span>'
@@ -221,8 +216,8 @@ def render_face_m4_gallery():
         '<div class="head-photos__heading"><h3 id="face-m4-install-title" '
         'data-en="Face assembly with the M4 integrated board">含集成脸板安装教程</h3></div>'
         '<p class="head-photos__intro" '
-        'data-en="For the M4 face board and matching face panel. Disconnect power before assembly. Tap any photo to enlarge it.">'
-        '适用于 M4 鸭脸集成板和配套鸭脸面板。先断电再装配，点开实拍可放大看接口与走线。</p>'
+        'data-en="For the M4 face board and matching face panel. Disconnect power before assembly. Tap any image to enlarge it.">'
+        '适用于 M4 鸭脸集成板和配套鸭脸面板。先断电再装配，点图可放大查看接口与走线。</p>'
         '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck" data-en="Choose M4 head parts on plates 1, 2 and 8 →">在整包第 1、2、8 盘选 M4 头部件 →</a></p>'
         '<div class="head-photo-grid">' + ''.join(cards) + '</div></section>'
     )
@@ -233,15 +228,15 @@ def render_markdown(language):
     lines = [
         '[简体中文](HEAD-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](HEAD-ASSEMBLY.en.md)',
         '',
-        '# Head assembly and wiring · photo guide' if english else '# 头部安装与接线 · 五步实拍',
+        '# Head assembly and wiring · illustrated guide' if english else '# 头部安装与接线 · 五步图解',
         '',
         ('Use this guide for the non-LED IMX219 face panel on plate 3 and the separate ToF R2 board. Disconnect power before assembly. Check the markings on your board against the pinout below.' if english else '适用于第 3 盘的无 LED 鸭脸、IMX219 摄像头和独立 ToF R2 小板。请先断电再装配。接口和线序请对照实板丝印与下方接线图。'),
         '',
-        ('[Open the web photo guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)' if english else '[在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)'),
+        ('[Open the illustrated guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)' if english else '[在线查看五步图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)'),
         '',
     ]
     lines += ['[Print set · plate 3 for the non-LED panel, plates 1, 2 and 8 for M4 head parts](../hardware/3d-print-frankenduck/README.en.md)' if english else '[打印包选件 · 无 LED 鸭脸选第 3 盘，M4 头部件选第 1、2、8 盘](../hardware/3d-print-frankenduck/README.md)', '']
-    lines += ['[Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)' if english else '[含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)', '']
+    lines += ['[Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)' if english else '[含集成脸板安装教程 · 六步图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)', '']
     for number, step in enumerate(STEPS, 1):
         if "views" in step:
             for labels, view, filename in _photo_views(number, step):
@@ -253,14 +248,9 @@ def render_markdown(language):
                     f'<a href="{image}"><img src="{image}" width="480" alt="{escape(title, quote=True)}" /></a>',
                     '', detail, ''
                 ]
-                if view.get("original"):
-                    link = "Original photo" if english else "查看原始实拍"
-                    lines += [f'[{link}](assets/head-assembly/originals/{filename})', '']
             continue
         title, body, detail = step[language]
-        image = 'assets/head-assembly/' + step['slug'] + '.jpg'
-        if number == 4:
-            image += "?v=20261109-retouched"
+        image = 'assets/head-assembly/' + step['slug'] + '-white.webp'
         lines += [f'## {number:02d} · {title}', '', body, '', f'<a href="{image}"><img src="{image}" width="480" alt="{escape(title, quote=True)}" /></a>', '', detail, '']
     image = 'assets/' + HAT_PINOUT_IMAGE
     if english:
@@ -282,13 +272,13 @@ def render_markdown(language):
         lines += [
             '', 'The ToF R2 in step 01 plugs into J5 (SH1.0 / 4P) with the supplied cable. J5 also accepts the M4 face board. Only soldered modules use the pad names in the table. Leave INT and LPn open on those modules.', '',
             'The speaker connects to J1 (HP1.25 / 2P). Pin 1 is SPK_R_P (+) and pin 2 is SPK_R_N (−). Keep the differential speaker output on pin 2 isolated from ground. J2 is the left microphone and J9 is the right microphone.', '',
-            '[HAT connector reference and wiring photo](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)',
+            '[HAT connector reference and wiring guide](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-guide) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)',
         ]
     else:
         lines += [
             '', '第 01 步的 ToF R2 用配套四芯线直插 HAT J5（SH1.0 / 4P），免焊。J5 也可接 M4 鸭脸集成板。仅焊线版模块需要按表中焊孔名接线，INT、LPn 留空。', '',
             '喇叭接 J1（HP1.25 / 2P）。① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。J2 接左麦克风，J9 接右麦克风。', '',
-            '[HAT 接口与接线实拍](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)',
+            '[HAT 接口与接线图](../hardware/AMP2.0-VERSION.md#tof-与喇叭接线图解) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)',
         ]
     return '\n'.join(lines) + '\n'
 

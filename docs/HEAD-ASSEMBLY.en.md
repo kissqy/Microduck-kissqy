@@ -1,10 +1,10 @@
 [简体中文](HEAD-ASSEMBLY.md) | **English**
 
-# Head assembly and wiring · photo guide
+# Head assembly and wiring · illustrated guide
 
 Use this guide for the non-LED IMX219 face panel on plate 3 and the separate ToF R2 board. Disconnect power before assembly. Check the markings on your board against the pinout below.
 
-[Open the web photo guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
+[Open the illustrated guide](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [3D head reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
 [Print set · plate 3 for the non-LED panel, plates 1, 2 and 8 for M4 head parts](../hardware/3d-print-frankenduck/README.en.md)
 
@@ -46,11 +46,9 @@ The ToF lead comes from behind the panel, passes below the USB-C port and stays 
 
 Hold the ZERO in place and look from the side. Let the gold ribbon loop gently between the camera and the board. Check that the posts and board edges do not pinch it before you tighten the screws.
 
-<a href="assets/head-assembly/03-zero-clearance.jpg"><img src="assets/head-assembly/03-zero-clearance.jpg" width="480" alt="Check the camera ribbon" /></a>
+<a href="assets/head-assembly/03-zero-clearance-white.webp"><img src="assets/head-assembly/03-zero-clearance-white.webp" width="480" alt="Check the camera ribbon" /></a>
 
 The coloured wires are for an older ToF module. For the ToF R2, follow step 02B.
-
-[Original photo](assets/head-assembly/originals/03-zero-clearance.jpg)
 
 ## 03B · Align and seat the HAT
 
@@ -64,7 +62,7 @@ Check that the boards are parallel and the ToF lead loops freely around the edge
 
 Check that the ToF lead is seated in J5 on the HAT, then connect the speaker to J1. J2 and J9 are microphone sockets.
 
-<a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="Check J5 and connect the speaker" /></a>
+<a href="assets/head-assembly/04-hat-wiring-white.webp"><img src="assets/head-assembly/04-hat-wiring-white.webp" width="480" alt="Check J5 and connect the speaker" /></a>
 
 Check the board markings against the connector diagram below.
 
@@ -72,7 +70,7 @@ Check the board markings against the connector diagram below.
 
 Fit the stacked ZERO/HAT assembly and speaker into the head. Tuck spare cable into the side gaps and secure it as shown. Leave slack for the servos, mouth and opening the cover.
 
-<a href="assets/head-assembly/05-head-overview.jpg"><img src="assets/head-assembly/05-head-overview.jpg" width="480" alt="Fit the head shell and secure the wiring" /></a>
+<a href="assets/head-assembly/05-head-overview-white.webp"><img src="assets/head-assembly/05-head-overview-white.webp" width="480" alt="Fit the head shell and secure the wiring" /></a>
 
 Before closing: keep the ribbon clear of standoffs, wiring clear of moving parts, and plugs free of tension.
 
@@ -93,4 +91,4 @@ The ToF R2 in step 01 plugs into J5 (SH1.0 / 4P) with the supplied cable. J5 als
 
 The speaker connects to J1 (HP1.25 / 2P). Pin 1 is SPK_R_P (+) and pin 2 is SPK_R_N (−). Keep the differential speaker output on pin 2 isolated from ground. J2 is the left microphone and J9 is the right microphone.
 
-[HAT connector reference and wiring photo](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)
+[HAT connector reference and wiring guide](../hardware/AMP2.0-VERSION.en.md#tof-and-speaker-wiring-guide) · [Full build guide](MICRODUCK-BUILD-GUIDE.en.md)

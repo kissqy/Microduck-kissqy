@@ -57,10 +57,9 @@ PHASES = [
      [(14, 15, 1440, 1080), (16, 19, 1200, 1500)]),
 ]
 INTRO = (
-    '舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点图可放大。装配图经过精修，核对丝印、孔位和走线请点「对照实拍」。',
-    'After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select a retouched image to enlarge it. Use “View original photo” to check markings, mounting holes and cable routing.',
+    '舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点图可放大。接口、针序和孔位以实物及接线图为准。',
+    'After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select an image to enlarge it. Verify the connectors, pin order and mounting holes against your parts and the wiring diagram.',
 )
-ORIGINAL = ('对照实拍 ↗', 'View original photo ↗')
 PLAIN = ('普通香蕉板（无开关）接法', 'Plain banana board without a switch')
 
 
@@ -109,8 +108,8 @@ JOIN_PHASES = [
     ('leg-join', '双腿并入躯干', 'Join both legs to the torso', [(14, 16, 1200, 1500)]),
 ]
 LEG_INTRO = (
-    '左右以鸭子自身为准。舵机编号并回中后，断开外接电源，取下电池。先完成双腿 01–13，再装躯干，最后合装双腿。点白底图可放大，孔位、标签和接线请点「对照实拍」核对。',
-    'Use the robot’s own left and right. Set the IDs and centre the servos, then unplug power and remove the battery. Complete leg steps 01–13, build the torso, then join the legs. Select a retouched image to enlarge it. Check the original photo for holes, labels and wiring.',
+    '左右以鸭子自身为准。舵机编号并回中后，断开外接电源，取下电池。先完成双腿 01–13，再装躯干，最后合装双腿。点图可放大，孔位和插座方向请对照实物核对。',
+    'Use the robot’s own left and right. Set the IDs and centre the servos, then unplug power and remove the battery. Complete leg steps 01–13, build the torso, then join the legs. Select an image to enlarge it. Verify the holes and connector orientation on your parts.',
 )
 JOIN_INTRO = (
     '完成双腿第 13 步和躯干第 19 步后再合装。保持断电，先认准上方伸出的头颈线和下方两个露出的舵盘。',
@@ -122,25 +121,19 @@ def bilingual(zh, en):
     return f'<span data-en="{escape(en, quote=True)}">{escape(zh)}</span>'
 
 
-def torso_images(number):
-    stem = f'assets/body-assembly/torso-{number:02d}'
-    return f'{stem}-studio.webp', f'{stem}.webp?v=studio2'
-
-
-def leg_images(number):
-    stem = f'assets/body-assembly/leg-{number:02d}'
-    return f'{stem}-studio.webp', f'{stem}.webp'
+def studio_image(number, *, leg):
+    part = 'leg' if leg else 'torso'
+    return f'assets/body-assembly/{part}-{number:02d}-studio.webp'
 
 
 def photo_card(number, width, height, *, leg):
     zh, en = (LEG_STEPS if leg else TORSO)[number - 1]
     title, body, check = [bilingual(*pair) for pair in zip(zh, en)]
+    image = studio_image(number, leg=leg)
     frame = ''
     if leg:
-        image, original = leg_images(number)
         anchor = f'leg-{number:02d}'
     else:
-        image, original = torso_images(number)
         image += "?v=level1" if number == 17 else "?v=soft1"
         # Keep the supplied photo intact inside the same square frame as steps 06 and 08.
         if number == 7:
@@ -154,8 +147,7 @@ def photo_card(number, width, height, *, leg):
         '<div class="head-step__copy">'
         f'<h4><span class="head-step__number">{number:02d}</span>{title}</h4>'
         f'<p>{body}</p><p class="head-step__detail">{check}</p>'
-        f'<a class="head-step__original" href="../{original}" target="_blank" rel="noopener" '
-        f'data-en="{ORIGINAL[1]}">{ORIGINAL[0]}</a></div></article>'
+        '</div></article>'
     )
 
 
@@ -216,17 +208,16 @@ def render_torso():
 
 def phase_markdown(english, phases, intro, *, leg=False):
     lines = [intro[english], '']
-    steps, images = (LEG_STEPS, leg_images) if leg else (TORSO, torso_images)
+    steps = LEG_STEPS if leg else TORSO
     for anchor, zh, en, rows in phases:
         lines += ['## ' + (en if english else zh), '']
         for first, last, w, h in rows:
             for i in range(first, last + 1):
                 title, body, note = steps[i - 1][english]
-                img, original = images(i)
+                img = studio_image(i, leg=leg)
                 width = 600 if w >= h else 480
                 lines += [f'### {i:02d} · {title}', '', body, '',
-                          f'<a href="{img}"><img src="{img}" width="{width}" alt="{escape(title)}" /></a>', '', note, '',
-                          f'[{ORIGINAL[english]}]({original})', '']
+                          f'<a href="{img}"><img src="{img}" width="{width}" alt="{escape(title)}" /></a>', '', note, '']
         if anchor == "imu-installation":
             lines += [f'<details><summary>{PLAIN[english]}</summary>', '']
             for step in STEPS:
@@ -266,7 +257,7 @@ STEPS = [
         "slug": "neck-board", "anchor": "neck-board", "group": "neck",
         "project_url": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2",
         "image": "../assets/boards/neck-integrated-white-20261207.jpg", "size": (1440, 1440),
-        "zh": ("鸭脖集成板装配实拍", "板卡固定在两只颈部舵机背面，线束从侧面的插座引出。", "下排照片可放大查看插头朝向和固定位置。给线束留出自然的弯曲余量，转头、抬头时不易夹线。"),
+        "zh": ("鸭脖集成板安装位置", "板卡固定在两只颈部舵机背面，线束从侧面的插座引出。", "点图放大，核对插头朝向和固定位置。给线束留出自然的弯曲余量，转头、抬头时不易夹线。"),
         "en": ("Neck board installation photos", "Mount the board behind the two neck servos and route the cables from the sockets on the side.", "Enlarge the photos in the bottom row to check plug orientation and mounting position. Leave a gentle bend in the cables so they can move freely as the head turns and tilts."),
     },
 ]
@@ -300,7 +291,7 @@ def render_photo_group(group):
         cards.append(
             f'<article{anchor} class="head-step{overview}{landscape}">'
             f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener" aria-label="放大查看：{heading}">'
-            f'<img src="{image}" alt="{heading}的装配实拍" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
+            f'<img src="{image}" alt="{heading}" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
             f'<div class="head-step__copy"><span class="head-step__number">{number:02d}</span><h4>{heading}</h4>'
             f'<p>{body}</p><p class="head-step__detail">{detail}</p>'
             '</div></article>'
@@ -319,7 +310,7 @@ def render_markdown(language):
     lines = [
         '[简体中文](BODY-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md)', '',
         '# Torso, legs and head/neck connections · illustrated guide' if english else '# 躯干、双腿与头颈连接 · 装配图解', '',
-        ('[Legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [Torso](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Join the legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[双腿装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [躯干装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [双腿合装](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
+        ('[Legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [Torso](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Join the legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[双腿装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [躯干装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [双腿合装](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [头部内部安装五步图解](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]
     lines += phase_markdown(english, LEG_PHASES, LEG_INTRO, leg=True)
     lines += phase_markdown(english, PHASES, INTRO)

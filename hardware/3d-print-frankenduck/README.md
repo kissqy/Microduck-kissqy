@@ -48,10 +48,10 @@
 
 直接切片第 11 盘即可。单独使用 STL 时，选 `铝合金嵌入式鸭腿.stl.stl` 和 `铝合金嵌入式鸭腿1.stl.stl`，按 100% 原尺寸打印。装配时让 1 mm 铝合金嵌片的方孔对齐定位凸台，贴合承托面。第 6 盘的金属件建议只涉及躯干台和两片腿固定片。
 
-[![膝支撑与铝片装配实拍](previews/knee-inlay-assembly.jpg)](previews/knee-inlay-assembly.jpg) · [查看铝片定位孔实拍](previews/knee-inlay-insert.jpg)
+[![膝支撑与铝片装配图解](previews/knee-inlay-assembly.jpg)](previews/knee-inlay-assembly.jpg) · [查看铝片定位孔示意图](previews/knee-inlay-insert.jpg)
 
 ## 来源与整理
 
 基于 Pollen Robotics 的 Microduck 结构，汇集社区制作者的改进，由 kissqy 结合实机装配整理和适配。感谢官方与社区原作者。上游和社区原作各自保留原许可，kissqy 的原创修改适用项目分项许可。[许可与来源](../../LICENSE)
 
-[鸭脸集成板安装实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install) · [采购清单](../../DUCK-SHOPPING-LIST.md) · [联系作者代打](../../docs/assets/purchase-wechat-qr.jpg) · [返回仓库首页](../../README.md)
+[鸭脸集成板安装图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install) · [采购清单](../../DUCK-SHOPPING-LIST.md) · [联系作者代打](../../docs/assets/purchase-wechat-qr.jpg) · [返回仓库首页](../../README.md)

@@ -92,7 +92,7 @@ Right leg: **10–14**; left leg: **20–24**; neck/head: **30–34**. The IMU u
 
 <a href="../docs/assets/hat-reva-amp20-tof-pinout.webp"><img src="../docs/assets/hat-reva-amp20-tof-pinout.webp" alt="HAT Rev.A connector locations and J5 ToF pin order, pins 4 to 1 from top to bottom" width="480" /></a>
 
-With the component side facing you and the 40-pin header holes at the top, read J5 from top to bottom: ④ SCL, ③ SDA, ② 3.3 V (ToF VIN), ① GND. The speaker plugs into J1. [Full pin table and assembly photo](AMP2.0-VERSION.en.md#tof-and-speaker-wiring-photo)
+With the component side facing you and the 40-pin header holes at the top, read J5 from top to bottom: ④ SCL, ③ SDA, ② 3.3 V (ToF VIN), ① GND. The speaker plugs into J1. [Full pin table and assembly photo](AMP2.0-VERSION.en.md#tof-and-speaker-wiring-guide)
 
 ## HUB V3 distribution board · November 14, 2026
 

@@ -20,7 +20,7 @@ nmcli -f IN-USE,SSID,FREQ,SIGNAL device wifi list
 
 ## ToF 与喇叭接线
 
-元件面朝上、40 针双排孔在上，J5 从上往下依次为 ④ SCL、③ SDA、② 3.3 V（接 ToF 的 VIN）、① GND。喇叭接 J1，① SPK_R_P（＋），② SPK_R_N（−），② 勿接 GND。[HAT 线序图与接线实拍](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [在线装配页](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
+元件面朝上、40 针双排孔在上，J5 从上往下依次为 ④ SCL、③ SDA、② 3.3 V（接 ToF 的 VIN）、① GND。喇叭接 J1，① SPK_R_P（＋），② SPK_R_N（−），② 勿接 GND。[HAT 接线与线序图](../hardware/AMP2.0-VERSION.md#tof-与喇叭接线图解) · [在线装配页](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
 
 ## 电池取电与 HUB 接入
 

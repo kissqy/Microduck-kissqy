@@ -1,14 +1,14 @@
 **简体中文** | [English](HEAD-ASSEMBLY.en.md)
 
-# 头部安装与接线 · 五步实拍
+# 头部安装与接线 · 五步图解
 
 适用于第 3 盘的无 LED 鸭脸、IMX219 摄像头和独立 ToF R2 小板。请先断电再装配。接口和线序请对照实板丝印与下方接线图。
 
-[在线查看五步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
+[在线查看五步图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
 
 [打印包选件 · 无 LED 鸭脸选第 3 盘，M4 头部件选第 1、2、8 盘](../hardware/3d-print-frankenduck/README.md)
 
-[含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
+[含集成脸板安装教程 · 六步图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)
 
 ## 01 · 固定独立 ToF R2
 
@@ -46,11 +46,9 @@
 
 扶住 ZERO，让金色排线在摄像头与主板之间自然弯回。拧紧螺丝前，从侧面确认排线没有被立柱或板边夹住。
 
-<a href="assets/head-assembly/03-zero-clearance.jpg"><img src="assets/head-assembly/03-zero-clearance.jpg" width="480" alt="检查摄像头排线" /></a>
+<a href="assets/head-assembly/03-zero-clearance-white.webp"><img src="assets/head-assembly/03-zero-clearance-white.webp" width="480" alt="检查摄像头排线" /></a>
 
 图中彩线属于旧版 ToF，ToF R2 的接法见 02B。
-
-[查看原始实拍](assets/head-assembly/originals/03-zero-clearance.jpg)
 
 ## 03B · 对齐排针，叠装 HAT
 
@@ -64,7 +62,7 @@
 
 确认四芯 ToF 线已接到 HAT J5，再将喇叭线插入 HAT J1。旁边的 J2 和 J9 是麦克风接口。
 
-<a href="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched"><img src="assets/head-assembly/04-hat-wiring.jpg?v=20261109-retouched" width="480" alt="核对 ToF 接口，接上喇叭" /></a>
+<a href="assets/head-assembly/04-hat-wiring-white.webp"><img src="assets/head-assembly/04-hat-wiring-white.webp" width="480" alt="核对 ToF 接口，接上喇叭" /></a>
 
 按实板丝印核对接口。下方有 HAT 接口图和针序表。
 
@@ -72,7 +70,7 @@
 
 将叠装好的 ZERO／HAT 和喇叭装入头部，余线收进两侧空隙，参照照片固定。给舵机、嘴部活动和开盖留出余量。
 
-<a href="assets/head-assembly/05-head-overview.jpg"><img src="assets/head-assembly/05-head-overview.jpg" width="480" alt="装入头壳，整理并固定线束" /></a>
+<a href="assets/head-assembly/05-head-overview-white.webp"><img src="assets/head-assembly/05-head-overview-white.webp" width="480" alt="装入头壳，整理并固定线束" /></a>
 
 合盖前检查：排线不卡立柱，线束不碰活动件，插头未被拉扯。
 
@@ -93,4 +91,4 @@ HAT Rev.A · AMP2.0。元件面朝上，40 针双排孔在上。下表按 J5 从
 
 喇叭接 J1（HP1.25 / 2P）。① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。J2 接左麦克风，J9 接右麦克风。
 
-[HAT 接口与接线实拍](../hardware/AMP2.0-VERSION.md#tof-与喇叭实拍接线) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)
+[HAT 接口与接线图](../hardware/AMP2.0-VERSION.md#tof-与喇叭接线图解) · [返回复刻总教程](MICRODUCK-BUILD-GUIDE.md)

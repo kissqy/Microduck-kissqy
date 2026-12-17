@@ -54,9 +54,11 @@
 IMU 的 J2 针序保持 **1=3V3、2=SWDIO、3=GND、4=SWCLK、5=NRST**；烧录与检查入口见 [IMU FT6 固件指南](IMU-FIRMWARE.md)。本次发布为接口工程更新。
 
 
-## ToF 与喇叭实拍接线
+<a id="tof-与喇叭实拍接线"></a>
 
-完整安装顺序见 [头部安装与接线 · 五步实拍](../docs/HEAD-ASSEMBLY.md)，包含 ToF 固定、IMX219 排线、ZERO 间距与头壳内走线。
+## ToF 与喇叭接线图解
+
+完整安装顺序见 [头部安装与接线 · 五步图解](../docs/HEAD-ASSEMBLY.md)，包含 ToF 固定、IMX219 排线、ZERO 间距与头壳内走线。
 
 <a href="../docs/assets/hat-reva-amp20-tof-pinout.webp"><img src="../docs/assets/hat-reva-amp20-tof-pinout.webp" alt="HAT Rev.A 接口与 ToF 线序，J5 从上往下为 ④ 到 ①" width="480" /></a>
 
@@ -71,11 +73,11 @@ IMU 的 J2 针序保持 **1=3V3、2=SWDIO、3=GND、4=SWCLK、5=NRST**；烧录�
 
 喇叭接 J1（HP1.25 / 2P）。① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。J2 接左麦克风，J9 接右麦克风。
 
-<a href="../docs/assets/hat-tof-speaker-wiring.jpg"><img src="../docs/assets/hat-tof-speaker-wiring.jpg" alt="HAT J5 的 ToF 四线接法及 J1 喇叭红黑线实拍" width="420" /></a>
+<a href="../docs/assets/hat-tof-speaker-wiring-white.webp"><img src="../docs/assets/hat-tof-speaker-wiring-white.webp" alt="HAT J5 的 ToF 四线接法及 J1 喇叭红黑线" width="420" /></a>
 
-这张装配实拍中，独立 ToF 模块左侧接线的四个焊孔自上而下是 VIN、GND、SCL、SDA。INT、LPn 留空。
+图中独立 ToF 模块左侧接线的四个焊孔自上而下是 VIN、GND、SCL、SDA。INT、LPn 留空。按实板丝印和上表核对信号，不按图中的线色判断。
 
-[在线装配页：查看实拍与线序](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
+[在线装配页：查看接线图与线序](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
 
 [当前 AMP2.0 工程总入口](README.md) · [鸭子采购总清单](../DUCK-SHOPPING-LIST.md) · [项目首页](../README.md)
 

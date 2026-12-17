@@ -54,7 +54,9 @@ IMU J2 remains **1=3V3, 2=SWDIO, 3=GND, 4=SWCLK, 5=NRST**. See the [FT6 flashing
 
 **IMU update, 2026-11-13:** J1 footprint pads 1 and 3 exchange physical positions. Electrical numbering remains **1=GND, 2=DXL_VDD, 3=DXL_DATA**. Follow the updated PCB connector orientation when matching the cable; the SWD J2 pinout is unchanged. Only the November 13 AMP2.0 project is provided for download.
 
-## ToF and speaker wiring photo
+<a id="tof-and-speaker-wiring-photo"></a>
+
+## ToF and speaker wiring guide
 
 See the [five-step head assembly guide](../docs/HEAD-ASSEMBLY.en.md) for ToF mounting, the IMX219 ribbon, ZERO clearance and cable routing inside the head.
 
@@ -71,11 +73,11 @@ Look at the component side of the AMP2.0 HAT Rev.A with the 40-pin header holes 
 
 The speaker connects to J1 (HP1.25 / 2P). Pin 1 is SPK_R_P (+) and pin 2 is SPK_R_N (−). Keep the differential output on pin 2 isolated from ground. J2 is the left microphone and J9 is the right microphone.
 
-<a href="../docs/assets/hat-tof-speaker-wiring.jpg"><img src="../docs/assets/hat-tof-speaker-wiring.jpg" alt="Real wiring from HAT J5 to the ToF module and red/black speaker leads at J1" width="420" /></a>
+<a href="../docs/assets/hat-tof-speaker-wiring-white.webp"><img src="../docs/assets/hat-tof-speaker-wiring-white.webp" alt="Wiring from HAT J5 to the ToF module and red/black speaker leads at J1" width="420" /></a>
 
-On the separate ToF module in this assembly photo, the four wired pads on the left are VIN, GND, SCL and SDA from top to bottom. INT and LPn are left open.
+On the separate ToF module in the illustration, the four wired pads on the left are VIN, GND, SCL and SDA from top to bottom. INT and LPn are left open. Check the labels on the board against the table above. Do not rely on wire colours.
 
-[Online assembly guide: photo and pin assignments](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
+[Online wiring guide and pin assignments](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring)
 
 [Current AMP2.0 projects](README.en.md) · [Duck shopping guide](../DUCK-SHOPPING-LIST.en.md) · [Homepage](../README.en.md)
 

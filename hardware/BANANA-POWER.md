@@ -10,7 +10,7 @@
 
 ![AMP2.0 banana power board](../docs/assets/boards/banana-white.png)
 
-## 安装与接线实拍
+## 安装与接线图解
 
 将两根金色香蕉插针插入 NP-F550 电池触点，PCB 位于打印电池仓顶部，白色卧式插口留出插线空间。
 

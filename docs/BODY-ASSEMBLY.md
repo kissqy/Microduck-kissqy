@@ -2,7 +2,145 @@
 
 # 躯干、双腿与头颈连接 · 装配图解
 
-[在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)
+[双腿装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [躯干装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [双腿合装](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)
+
+左右以鸭子自身为准。舵机编号并回中后，断开外接电源，取下电池。先完成双腿 01–13，再装躯干，最后合装双腿。点白底图可放大，孔位、标签和接线请点「对照实拍」核对。
+
+## 双腿装配 · 腿架与舵机
+
+### 01 · 把两只舵机固定到侧板
+
+每条腿用一块 L 形金属板。上端装髋俯仰舵机，右 12、左 22。下端装膝舵机，右 13、左 23。
+
+<a href="assets/body-assembly/leg-01-studio.webp"><img src="assets/body-assembly/leg-01-studio.webp" width="600" alt="把两只舵机固定到侧板" /></a>
+
+将舵盘朝上摆成镜像。下方两个舵盘朝外，长方形窄孔靠内。每块板用四颗螺丝固定。
+
+[对照实拍 ↗](assets/body-assembly/leg-01.webp)
+
+### 02 · 装上髋部短支架
+
+把白色短支架的圆头对准上端舵盘，另一端带轴承的部分向上立起。
+
+<a href="assets/body-assembly/leg-02-studio.webp"><img src="assets/body-assembly/leg-02-studio.webp" width="600" alt="装上髋部短支架" /></a>
+
+每侧用四颗螺丝对角拧紧，检查圆头与舵盘贴合。
+
+[对照实拍 ↗](assets/body-assembly/leg-02.webp)
+
+### 03 · 从背面看短支架朝向
+
+把两组舵机翻过来并排摆好。让两个短支架的空端相对，核对左右是否镜像。
+
+<a href="assets/body-assembly/leg-03-studio.webp"><img src="assets/body-assembly/leg-03-studio.webp" width="600" alt="从背面看短支架朝向" /></a>
+
+空端的孔先留着，合装时分别接躯干上的 11、21 号舵机。
+
+[对照实拍 ↗](assets/body-assembly/leg-03.webp)
+
+### 04 · 把长支架装到膝部
+
+回到舵盘面。长支架的宽圆头对准膝舵盘，每边用四颗螺丝固定。细端朝脚掌。
+
+<a href="assets/body-assembly/leg-04-studio.webp"><img src="assets/body-assembly/leg-04-studio.webp" width="600" alt="把长支架装到膝部" /></a>
+
+长支架中段两侧的小孔先留空，下一步从侧面检查贴合情况。
+
+[对照实拍 ↗](assets/body-assembly/leg-04.webp)
+
+### 05 · 检查长支架侧面
+
+从侧面看，白色长支架应贴着膝部轴承，左右两根的窄端都朝下。
+
+<a href="assets/body-assembly/leg-05-studio.webp"><img src="assets/body-assembly/leg-05-studio.webp" width="600" alt="检查长支架侧面" /></a>
+
+图中下端还没有舵机。若装了金属加强片，先检查边缘是否翘起。
+
+[对照实拍 ↗](assets/body-assembly/leg-05.webp)
+
+### 06 · 装入脚踝舵机
+
+把右腿 14 号、左腿 24 号舵机分别放到长支架背面。对准中段两侧的小孔，拧入螺丝。
+
+<a href="assets/body-assembly/leg-06-studio.webp"><img src="assets/body-assembly/leg-06-studio.webp" width="600" alt="装入脚踝舵机" /></a>
+
+踝部输出轴靠近脚掌，三针插座露在外面。两侧舵机的安装方向互为镜像。
+
+[对照实拍 ↗](assets/body-assembly/leg-06.webp)
+
+## 脚掌与轴承
+
+### 07 · 把小轴承压入脚掌侧片
+
+将两片橙色三角侧片平放。小轴承对准圆座，沿外圈均匀压入。
+
+<a href="assets/body-assembly/leg-07-studio.webp"><img src="assets/body-assembly/leg-07-studio.webp" width="600" alt="把小轴承压入脚掌侧片" /></a>
+
+从侧面看一圈，轴承边缘应与座面平行，不能一边高一边低。
+
+[对照实拍 ↗](assets/body-assembly/leg-07.webp)
+
+### 08 · 将侧片嵌进脚掌
+
+把带轴承的侧片下沿对准脚掌长槽，让整条底边落进槽里。
+
+<a href="assets/body-assembly/leg-08-studio.webp"><img src="assets/body-assembly/leg-08-studio.webp" width="600" alt="将侧片嵌进脚掌" /></a>
+
+从脚掌侧面检查两端。底边贴平后，侧片不应有一角翘在槽外。
+
+[对照实拍 ↗](assets/body-assembly/leg-08.webp)
+
+### 09 · 开口朝上，分清左右脚
+
+把脚掌开口朝上并排摆好。两只轴承相对，带四个固定孔的侧壁分别朝外。
+
+<a href="assets/body-assembly/leg-09-studio.webp"><img src="assets/body-assembly/leg-09-studio.webp" width="600" alt="开口朝上，分清左右脚" /></a>
+
+对照脚掌内侧，每只脚槽底各有一颗固定螺丝。
+
+[对照实拍 ↗](assets/body-assembly/leg-09.webp)
+
+## 脚踝与鞋套
+
+### 10 · 让白色轴头对准轴承
+
+将踝舵机放进橙色脚掌的两片侧壁之间。把长支架末端的白色轴头移到轴承中心。
+
+<a href="assets/body-assembly/leg-10-studio.webp"><img src="assets/body-assembly/leg-10-studio.webp" width="600" alt="让白色轴头对准轴承" /></a>
+
+图中白色轴头还在轴承上方。先对准，暂不拧另一面的螺丝。
+
+[对照实拍 ↗](assets/body-assembly/leg-10.webp)
+
+### 11 · 确认两边轴头都已入座
+
+让白色轴头进入轴承内圈。装好后，从轴承这一侧能看到白色圆面和中间的小孔。
+
+<a href="assets/body-assembly/leg-11-studio.webp"><img src="assets/body-assembly/leg-11-studio.webp" width="600" alt="确认两边轴头都已入座" /></a>
+
+对照两只脚的轴心位置。若仍能看到空的轴承内圈，回到上一步重新对准。
+
+[对照实拍 ↗](assets/body-assembly/leg-11.webp)
+
+### 12 · 翻面固定脚掌与舵盘
+
+翻到踝舵盘一侧。对准橙色侧壁上的四个小孔，每只脚各拧入四颗螺丝。
+
+<a href="assets/body-assembly/leg-12-studio.webp"><img src="assets/body-assembly/leg-12-studio.webp" width="600" alt="翻面固定脚掌与舵盘" /></a>
+
+四颗螺丝围着中心孔，中心孔保持露出。检查另一面的白色轴头仍在轴承内。
+
+[对照实拍 ↗](assets/body-assembly/leg-12.webp)
+
+### 13 · 套好白色 TPU 鞋套
+
+将白色鞋套包住橙色脚底，沿四周压平。两只脚并排，检查鞋边是否卷起。
+
+<a href="assets/body-assembly/leg-13-studio.webp"><img src="assets/body-assembly/leg-13-studio.webp" width="600" alt="套好白色 TPU 鞋套" /></a>
+
+断电接好同侧舵机线。右腿 12 → 13 → 14，左腿 22 → 23 → 24。12、22 的上口留给躯干。
+
+[对照实拍 ↗](assets/body-assembly/leg-13.webp)
 
 舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点图可放大。装配图经过精修，核对丝印、孔位和走线请点「对照实拍」。
 
@@ -224,13 +362,39 @@ CN2–CN5 共用总线，按走线选择端口。另一面的 CN1 只接电源�
 
 [对照实拍 ↗](assets/body-assembly/torso-19.webp?v=studio2)
 
-## 两条腿与躯干合装
+完成双腿第 13 步和躯干第 19 步后再合装。保持断电，先认准上方伸出的头颈线和下方两个露出的舵盘。
 
-先对照全腿实拍检查连接件和脚掌朝向。10、20 号舵机随躯干金属板一起装，11、21 号等髋部支架固定后再接，具体顺序见躯干装配图解。
+## 双腿并入躯干
 
-<a href="assets/body-assembly/04-legs-body.jpg"><img src="assets/body-assembly/04-legs-body.jpg" width="680" alt="两条腿与躯干合装" /></a>
+### 14 · 把双腿接到躯干舵盘
 
-左右以鸭子自身为准：右腿 10–14，左腿 20–24。跨关节的线束保留活动余量，不要拉紧或夹在连接件之间。
+将两只短支架的空端对准躯干盖板露出的舵盘。右腿接 11 号，左腿接 21 号，每侧用四颗螺丝固定。
+
+<a href="assets/body-assembly/leg-14-studio.webp"><img src="assets/body-assembly/leg-14-studio.webp" width="480" alt="把双腿接到躯干舵盘" /></a>
+
+将 11、21 的内侧插座分别接到 12、22 的上口。头颈线从躯干上方引出。
+
+[对照实拍 ↗](assets/body-assembly/leg-14.webp)
+
+### 15 · 从电池仓一侧检查走线
+
+翻到电池仓这一面。沿两条腿检查线束，让跨过髋、膝和脚踝的线保留自然弯曲的余量。
+
+<a href="assets/body-assembly/leg-15-studio.webp"><img src="assets/body-assembly/leg-15-studio.webp" width="480" alt="从电池仓一侧检查走线" /></a>
+
+线束避开电池滑槽、轴承和支架夹缝。左右各走一条支路，不要跨接到另一条腿。
+
+[对照实拍 ↗](assets/body-assembly/leg-15.webp)
+
+### 16 · 对照膝盖板，检查弯腿余量
+
+图中弯起的腿已装白色膝盖板，另一侧露出舵机供对照。理好线再装盖板，避免把线压在板边。
+
+<a href="assets/body-assembly/leg-16-studio.webp"><img src="assets/body-assembly/leg-16-studio.webp" width="480" alt="对照膝盖板，检查弯腿余量" /></a>
+
+断电轻弯两侧膝关节，确认线束不绷紧、盖板不蹭脚掌。图中的颈部在下一章安装。
+
+[对照实拍 ↗](assets/body-assembly/leg-16.webp)
 
 ## 连接头部与颈部，预留线束活动量
 

@@ -64,6 +64,60 @@ ORIGINAL = ('对照实拍 ↗', 'View original photo ↗')
 PLAIN = ('普通香蕉板（无开关）接法', 'Plain banana board without a switch')
 
 
+# Leg photos 01–13 precede the torso, 14–16 follow its exposed hip horns.
+LEG_STEPS = [
+    (("把两只舵机固定到侧板", "每条腿用一块 L 形金属板。上端装髋俯仰舵机，右 12、左 22。下端装膝舵机，右 13、左 23。", "将舵盘朝上摆成镜像。下方两个舵盘朝外，长方形窄孔靠内。每块板用四颗螺丝固定。"),
+     ("Mount two servos per plate", "Fit the hip pitch servo at the top of each L-shaped plate (right 12, left 22) and the knee at the bottom (right 13, left 23).", "With horns up, mirror the plates. The lower horns sit on the outside and the narrow slots face in. Use four screws per plate.")),
+    (("装上髋部短支架", "把白色短支架的圆头对准上端舵盘，另一端带轴承的部分向上立起。", "每侧用四颗螺丝对角拧紧，检查圆头与舵盘贴合。"),
+     ("Fit the short hip brackets", "Place the round end of each short white bracket over the upper horn. The bearing at the free end stands upright.", "Tighten the four screws on each side in a cross pattern. Check that the bracket sits flush on the horn.")),
+    (("从背面看短支架朝向", "把两组舵机翻过来并排摆好。让两个短支架的空端相对，核对左右是否镜像。", "空端的孔先留着，合装时分别接躯干上的 11、21 号舵机。"),
+     ("Check the back of each bracket", "Turn both assemblies over and place them side by side. The two free ends should point toward each other.", "Leave these holes open. They connect to torso servos 11 and 21 when the legs are fitted.")),
+    (("把长支架装到膝部", "回到舵盘面。长支架的宽圆头对准膝舵盘，每边用四颗螺丝固定。细端朝脚掌。", "长支架中段两侧的小孔先留空，下一步从侧面检查贴合情况。"),
+     ("Attach the lower leg brackets", "Return to the horn side. Fit the wide end of each long bracket onto the knee horn with four screws. Point the narrow end toward the foot.", "Leave the two small holes midway down each bracket open. Check the fit from the side next.")),
+    (("检查长支架侧面", "从侧面看，白色长支架应贴着膝部轴承，左右两根的窄端都朝下。", "图中下端还没有舵机。若装了金属加强片，先检查边缘是否翘起。"),
+     ("Check the side profile", "Look along the knee bearing. Each white bracket should sit flat against it, with the narrow end pointing down.", "The ankle servos are still absent. If using metal inserts, check for raised edges.")),
+    (("装入脚踝舵机", "把右腿 14 号、左腿 24 号舵机分别放到长支架背面。对准中段两侧的小孔，拧入螺丝。", "踝部输出轴靠近脚掌，三针插座露在外面。两侧舵机的安装方向互为镜像。"),
+     ("Fit the ankle servos", "Place servo 14 on the right and 24 on the left behind the long brackets. Fasten through the two small holes halfway down each bracket.", "The output shafts sit near the feet. Keep the three-pin sockets accessible and mirror the two sides.")),
+    (("把小轴承压入脚掌侧片", "将两片橙色三角侧片平放。小轴承对准圆座，沿外圈均匀压入。", "从侧面看一圈，轴承边缘应与座面平行，不能一边高一边低。"),
+     ("Seat the foot bearings", "Lay the two orange triangular side pieces flat. Centre a small bearing in each recess and press evenly around the outer ring.", "Look across the rim. Each bearing should sit level all the way around.")),
+    (("将侧片嵌进脚掌", "把带轴承的侧片下沿对准脚掌长槽，让整条底边落进槽里。", "从脚掌侧面检查两端。底边贴平后，侧片不应有一角翘在槽外。"),
+     ("Seat each side piece in its foot", "Line up the lower edge of the bearing support with the long groove in the foot. Seat the full length of the edge.", "Check both ends from the side. Neither corner should sit on top of the groove.")),
+    (("开口朝上，分清左右脚", "把脚掌开口朝上并排摆好。两只轴承相对，带四个固定孔的侧壁分别朝外。", "对照脚掌内侧，每只脚槽底各有一颗固定螺丝。"),
+     ("Check the left and right feet", "Set both feet open side up. The bearings face each other and the sides with four mounting holes face out.", "Look inside each foot for the single retaining screw in the base.")),
+    (("让白色轴头对准轴承", "将踝舵机放进橙色脚掌的两片侧壁之间。把长支架末端的白色轴头移到轴承中心。", "图中白色轴头还在轴承上方。先对准，暂不拧另一面的螺丝。"),
+     ("Align the white pivot", "Place the ankle servo between the two sides of the foot. Guide the white pivot at the end of the long bracket toward the bearing centre.", "Here the pivot is still above the bearing. Leave the opposite side unfastened until the pivot is seated.")),
+    (("确认两边轴头都已入座", "让白色轴头进入轴承内圈。装好后，从轴承这一侧能看到白色圆面和中间的小孔。", "对照两只脚的轴心位置。若仍能看到空的轴承内圈，回到上一步重新对准。"),
+     ("Check that both pivots are seated", "Seat each white pivot in its bearing. The white circular face and its small centre hole should be visible inside the metal ring.", "Compare both ankles. If the bearing still looks empty, realign the pivot before fastening.")),
+    (("翻面固定脚掌与舵盘", "翻到踝舵盘一侧。对准橙色侧壁上的四个小孔，每只脚各拧入四颗螺丝。", "四颗螺丝围着中心孔，中心孔保持露出。检查另一面的白色轴头仍在轴承内。"),
+     ("Fasten the feet to the horns", "Turn to the ankle horn side. Align the four small holes in each orange side wall and fit four screws per foot.", "Keep the centre opening clear. On the opposite side, check that the pivot is still seated.")),
+    (("套好白色 TPU 鞋套", "将白色鞋套包住橙色脚底，沿四周压平。两只脚并排，检查鞋边是否卷起。", "断电接好同侧舵机线。右腿 12 → 13 → 14，左腿 22 → 23 → 24。12、22 的上口留给躯干。"),
+     ("Fit the white TPU soles", "Stretch a white TPU cover over each orange foot. Press around the edges and check that the lips are flat.", "With power off, wire right 12 → 13 → 14 and left 22 → 23 → 24. Reserve the upper sockets of 12 and 22 for the torso.")),
+    (("把双腿接到躯干舵盘", "将两只短支架的空端对准躯干盖板露出的舵盘。右腿接 11 号，左腿接 21 号，每侧用四颗螺丝固定。", "将 11、21 的内侧插座分别接到 12、22 的上口。头颈线从躯干上方引出。"),
+     ("Attach both legs to the torso", "Fit the free ends of the short brackets to the exposed hip horns. Attach the right leg to 11 and the left to 21 with four screws each.", "Connect the inner sockets of 11 and 21 to the upper sockets of 12 and 22 respectively. Bring the neck lead out at the top.")),
+    (("从电池仓一侧检查走线", "翻到电池仓这一面。沿两条腿检查线束，让跨过髋、膝和脚踝的线保留自然弯曲的余量。", "线束避开电池滑槽、轴承和支架夹缝。左右各走一条支路，不要跨接到另一条腿。"),
+     ("Inspect routing from the battery side", "Turn the battery cradle toward you. Follow each cable down the leg and leave a gentle loop across the hip, knee and ankle.", "Avoid the battery rails, bearings and bracket gaps. Keep each leg on its own branch.")),
+    (("对照膝盖板，检查弯腿余量", "图中弯起的腿已装白色膝盖板，另一侧露出舵机供对照。理好线再装盖板，避免把线压在板边。", "断电轻弯两侧膝关节，确认线束不绷紧、盖板不蹭脚掌。图中的颈部在下一章安装。"),
+     ("Check knee cover clearance", "The bent leg shows the white knee cover. The opposite side is uncovered for comparison. Route the cables clear of the edges before fitting the covers.", "With power off, gently bend each knee. Check for cable tension and contact with the foot. The neck shown here is covered in the next chapter.")),
+]
+LEG_PHASES = [
+    ('leg-photos', '双腿装配 · 腿架与舵机', 'Leg assembly · brackets and servos',
+     [(1, 3, 1280, 1280), (4, 6, 1280, 1280)]),
+    ('leg-feet', '脚掌与轴承', 'Feet and bearings', [(7, 9, 1280, 1280)]),
+    ('leg-ankles', '脚踝与鞋套', 'Ankles and TPU soles', [(10, 11, 1280, 1280), (12, 13, 1440, 1152)]),
+]
+JOIN_PHASES = [
+    ('leg-join', '双腿并入躯干', 'Join both legs to the torso', [(14, 16, 1200, 1500)]),
+]
+LEG_INTRO = (
+    '左右以鸭子自身为准。舵机编号并回中后，断开外接电源，取下电池。先完成双腿 01–13，再装躯干，最后合装双腿。点白底图可放大，孔位、标签和接线请点「对照实拍」核对。',
+    'Use the robot’s own left and right. Set the IDs and centre the servos, then unplug power and remove the battery. Complete leg steps 01–13, build the torso, then join the legs. Select a retouched image to enlarge it. Check the original photo for holes, labels and wiring.',
+)
+JOIN_INTRO = (
+    '完成双腿第 13 步和躯干第 19 步后再合装。保持断电，先认准上方伸出的头颈线和下方两个露出的舵盘。',
+    'Complete leg step 13 and torso step 19 first. Keep power disconnected. Locate the neck lead at the top and the two exposed horns below.',
+)
+
+
 def bilingual(zh, en):
     return f'<span data-en="{escape(en, quote=True)}">{escape(zh)}</span>'
 
@@ -73,17 +127,26 @@ def torso_images(number):
     return f'{stem}-studio.webp', f'{stem}.webp?v=studio2'
 
 
-def torso_card(number, width, height):
-    zh, en = TORSO[number - 1]
+def leg_images(number):
+    stem = f'assets/body-assembly/leg-{number:02d}'
+    return f'{stem}-studio.webp', f'{stem}.webp'
+
+
+def photo_card(number, width, height, *, leg):
+    zh, en = (LEG_STEPS if leg else TORSO)[number - 1]
     title, body, check = [bilingual(*pair) for pair in zip(zh, en)]
-    image, original = torso_images(number)
-    image += "?v=level1" if number == 17 else "?v=soft1"
-    # Keep the supplied photo intact inside the same square frame as steps 06 and 08.
     frame = ''
-    if number == 7:
-        width, height = 1114, 1150
-        frame = ' style="aspect-ratio:1;object-fit:contain"'
-    anchor = {4: 'hub-installation', 7: 'switch-board', 8: 'imu-wiring'}.get(number, f'torso-{number:02d}')
+    if leg:
+        image, original = leg_images(number)
+        anchor = f'leg-{number:02d}'
+    else:
+        image, original = torso_images(number)
+        image += "?v=level1" if number == 17 else "?v=soft1"
+        # Keep the supplied photo intact inside the same square frame as steps 06 and 08.
+        if number == 7:
+            width, height = 1114, 1150
+            frame = ' style="aspect-ratio:1;object-fit:contain"'
+        anchor = {4: 'hub-installation', 7: 'switch-board', 8: 'imu-wiring'}.get(number, f'torso-{number:02d}')
     return (
         f'<article class="head-step" id="{anchor}">'
         f'<a class="head-step__photo" href="../{image}" target="_blank" rel="noopener">'
@@ -96,22 +159,22 @@ def torso_card(number, width, height):
     )
 
 
-def render_torso():
-    parts = ['<div class="torso-guide">']
-    for anchor, zh, en, rows in PHASES:
+def render_phases(phases, intro, *, leg=False):
+    parts = []
+    for anchor, zh, en, rows in phases:
         first, last = rows[0][0], rows[-1][1]
         parts.append(
             f'<section class="head-photos body-photos" id="{anchor}" aria-labelledby="{anchor}-title">'
             f'<div class="head-photos__heading"><h3 id="{anchor}-title">{bilingual(zh, en)}</h3>'
             f'<span class="badge">{first:02d} – {last:02d}</span></div>'
         )
-        if first == 1:
-            parts.append(f'<p class="head-photos__intro">{bilingual(*INTRO)}</p>')
+        if anchor == phases[0][0]:
+            parts.append(f'<p class="head-photos__intro">{bilingual(*intro)}</p>')
         for start, end, width, height in rows:
             parts.append(f'<div class="head-photo-grid torso-row-{end - start + 1}">')
-            parts.extend(torso_card(i, width, height) for i in range(start, end + 1))
+            parts.extend(photo_card(i, width, height, leg=leg) for i in range(start, end + 1))
             parts.append('</div>')
-        if last == 8:
+        if anchor == "imu-installation":
             parts.append('<details id="banana-installation" class="torso-plain">'
                          f'<summary>{bilingual(*PLAIN)}</summary><div class="head-photo-grid">')
             for step in STEPS:
@@ -130,23 +193,41 @@ def render_torso():
                 )
             parts.append('</div></details>')
         parts.append('</section>')
-    parts.append('<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md" data-en="Full illustrated torso, leg and neck guide ↗">查看躯干、双腿与头颈完整图解 ↗</a></p></div>')
     return ''.join(parts)
 
 
-def torso_markdown(english):
-    lines = [INTRO[english], '']
-    for _, zh, en, rows in PHASES:
+def render_legs():
+    return (
+        '<div class="torso-guide">'
+        + render_phases(LEG_PHASES, LEG_INTRO, leg=True)
+        + '<div class="actions"><a target="_self" class="btn" href="#leg-join" '
+          'data-en="Torso ready? Join both legs · 14–16 ↓">已装好躯干？直接合装双腿 · 14–16 ↓</a></div></div>'
+    )
+
+
+def render_torso():
+    return (
+        '<div class="torso-guide">'
+        + render_phases(PHASES, INTRO)
+        + render_phases(JOIN_PHASES, JOIN_INTRO, leg=True)
+        + '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md" data-en="Full illustrated torso, leg and neck guide ↗">查看躯干、双腿与头颈完整图解 ↗</a></p></div>'
+    )
+
+
+def phase_markdown(english, phases, intro, *, leg=False):
+    lines = [intro[english], '']
+    steps, images = (LEG_STEPS, leg_images) if leg else (TORSO, torso_images)
+    for anchor, zh, en, rows in phases:
         lines += ['## ' + (en if english else zh), '']
         for first, last, w, h in rows:
             for i in range(first, last + 1):
-                title, body, note = TORSO[i - 1][english]
-                img, original = torso_images(i)
+                title, body, note = steps[i - 1][english]
+                img, original = images(i)
                 width = 600 if w >= h else 480
                 lines += [f'### {i:02d} · {title}', '', body, '',
                           f'<a href="{img}"><img src="{img}" width="{width}" alt="{escape(title)}" /></a>', '', note, '',
                           f'[{ORIGINAL[english]}]({original})', '']
-        if rows[-1][1] == 8:
+        if anchor == "imu-installation":
             lines += [f'<details><summary>{PLAIN[english]}</summary>', '']
             for step in STEPS:
                 if step['group'] != 'plain':
@@ -177,11 +258,6 @@ STEPS = [
         "en": ("Connect power and tuck cables along the backplate", "Plug the matching AMP2.0 power lead into HUB V3 CN1. Leave pin 1 open, connect VIN to pin 2 and GND to pin 3.", "Check polarity against the markings. Keep the cable clear of the battery latch and joints."),
     },
     {
-        "slug": "04-legs-body", "group": "legs", "landscape": True,
-        "zh": ("两条腿与躯干合装", "先对照全腿实拍检查连接件和脚掌朝向。10、20 号舵机随躯干金属板一起装，11、21 号等髋部支架固定后再接，具体顺序见躯干装配图解。", "左右以鸭子自身为准：右腿 10–14，左腿 20–24。跨关节的线束保留活动余量，不要拉紧或夹在连接件之间。"),
-        "en": ("Join both legs to the torso", "Check the brackets and feet against the assembled view. Fit servos 10 and 20 to the torso plate, then add 11 and 21 after the hip brackets as shown in the torso guide.", "Left and right refer to the robot itself: right leg 10–14, left leg 20–24. Leave slack across joints, with no cable trapped between brackets."),
-    },
-    {
         "slug": "05-head-neck", "group": "neck",
         "zh": ("连接头部与颈部，预留线束活动量", "将头壳与白色颈部支架连接，核对连接件、轴承和螺丝位置。黑色总线线束从支架侧面引出，给转头和俯仰保留自然弯曲的余量。", "不要把余线夹在头壳开口与支架之间。本图为头颈连接参考，颈部总成仍需继续与躯干连接。"),
         "en": ("Connect the head and neck, leaving cable slack", "Join the head shell to the white neck bracket, checking the bracket, bearing and fastener positions. Route the black bus harness along the side with a relaxed bend for head rotation and pitch movement.", "Do not trap spare cable between the head-shell opening and the bracket. This photo shows the head/neck connection; the neck assembly must still be joined to the torso."),
@@ -196,12 +272,13 @@ STEPS = [
 ]
 
 GROUPS = {
-    "legs": ("leg-photos", "双腿与躯干合装参考", "对照实拍看脚掌、连接件与躯干的相对位置，配合 3D 视角核对左右方向。", "HD1910 · 双腿 · 躯干"),
     "neck": ("neck-photos", "头颈连接与线束预留", "头部内部装好后，再核对颈部连接件和线束出口，让关节活动时线束有余量。", "头壳 · 颈部支架 · 理线"),
 }
 
 
 def render_photo_group(group):
+    if group == "legs":
+        return render_legs()
     if group == "body":
         return render_torso()
     identifier, title, intro, badge = GROUPS[group]
@@ -242,9 +319,11 @@ def render_markdown(language):
     lines = [
         '[简体中文](BODY-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md)', '',
         '# Torso, legs and head/neck connections · illustrated guide' if english else '# 躯干、双腿与头颈连接 · 装配图解', '',
-        ('[Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[在线查看对应装配章节](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
+        ('[Legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [Torso](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Join the legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[双腿装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [躯干装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [双腿合装](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [头部内部安装五步实拍](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]
-    lines += torso_markdown(english)
+    lines += phase_markdown(english, LEG_PHASES, LEG_INTRO, leg=True)
+    lines += phase_markdown(english, PHASES, INTRO)
+    lines += phase_markdown(english, JOIN_PHASES, JOIN_INTRO, leg=True)
     for step in STEPS:
         if step["group"] == "plain":
             continue
@@ -271,11 +350,12 @@ if __name__ == '__main__':
         (root / 'docs' / filename).write_text(render_markdown(language))
     page = root / 'docs/build/assembly.html'
     html = page.read_text()
-    start = '<!-- torso-guide:start -->'
-    end = '<!-- torso-guide:end -->'
-    if html.count(start) != 1 or html.count(end) != 1:
-        raise ValueError('Expected one torso guide in the assembly page')
-    prefix, rest = html.split(start)
-    _, suffix = rest.split(end)
-    page.write_text(prefix + start + render_torso() + end + suffix)
-    print('Rendered torso photos for the assembly page and both Markdown guides.')
+    for name, render in [('leg-guide', render_legs), ('torso-guide', render_torso)]:
+        start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
+        if html.count(start) != 1 or html.count(end) != 1:
+            raise ValueError(f'Expected one {name} in the assembly page')
+        prefix, rest = html.split(start)
+        _, suffix = rest.split(end)
+        html = prefix + start + render() + end + suffix
+    page.write_text(html)
+    print('Rendered leg and torso photos for the assembly page and both Markdown guides.')

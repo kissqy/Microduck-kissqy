@@ -2,7 +2,145 @@
 
 # Torso, legs and head/neck connections · illustrated guide
 
-[Web assembly guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)
+[Legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [Torso](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Join the legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)
+
+Use the robot’s own left and right. Set the IDs and centre the servos, then unplug power and remove the battery. Complete leg steps 01–13, build the torso, then join the legs. Select a retouched image to enlarge it. Check the original photo for holes, labels and wiring.
+
+## Leg assembly · brackets and servos
+
+### 01 · Mount two servos per plate
+
+Fit the hip pitch servo at the top of each L-shaped plate (right 12, left 22) and the knee at the bottom (right 13, left 23).
+
+<a href="assets/body-assembly/leg-01-studio.webp"><img src="assets/body-assembly/leg-01-studio.webp" width="600" alt="Mount two servos per plate" /></a>
+
+With horns up, mirror the plates. The lower horns sit on the outside and the narrow slots face in. Use four screws per plate.
+
+[View original photo ↗](assets/body-assembly/leg-01.webp)
+
+### 02 · Fit the short hip brackets
+
+Place the round end of each short white bracket over the upper horn. The bearing at the free end stands upright.
+
+<a href="assets/body-assembly/leg-02-studio.webp"><img src="assets/body-assembly/leg-02-studio.webp" width="600" alt="Fit the short hip brackets" /></a>
+
+Tighten the four screws on each side in a cross pattern. Check that the bracket sits flush on the horn.
+
+[View original photo ↗](assets/body-assembly/leg-02.webp)
+
+### 03 · Check the back of each bracket
+
+Turn both assemblies over and place them side by side. The two free ends should point toward each other.
+
+<a href="assets/body-assembly/leg-03-studio.webp"><img src="assets/body-assembly/leg-03-studio.webp" width="600" alt="Check the back of each bracket" /></a>
+
+Leave these holes open. They connect to torso servos 11 and 21 when the legs are fitted.
+
+[View original photo ↗](assets/body-assembly/leg-03.webp)
+
+### 04 · Attach the lower leg brackets
+
+Return to the horn side. Fit the wide end of each long bracket onto the knee horn with four screws. Point the narrow end toward the foot.
+
+<a href="assets/body-assembly/leg-04-studio.webp"><img src="assets/body-assembly/leg-04-studio.webp" width="600" alt="Attach the lower leg brackets" /></a>
+
+Leave the two small holes midway down each bracket open. Check the fit from the side next.
+
+[View original photo ↗](assets/body-assembly/leg-04.webp)
+
+### 05 · Check the side profile
+
+Look along the knee bearing. Each white bracket should sit flat against it, with the narrow end pointing down.
+
+<a href="assets/body-assembly/leg-05-studio.webp"><img src="assets/body-assembly/leg-05-studio.webp" width="600" alt="Check the side profile" /></a>
+
+The ankle servos are still absent. If using metal inserts, check for raised edges.
+
+[View original photo ↗](assets/body-assembly/leg-05.webp)
+
+### 06 · Fit the ankle servos
+
+Place servo 14 on the right and 24 on the left behind the long brackets. Fasten through the two small holes halfway down each bracket.
+
+<a href="assets/body-assembly/leg-06-studio.webp"><img src="assets/body-assembly/leg-06-studio.webp" width="600" alt="Fit the ankle servos" /></a>
+
+The output shafts sit near the feet. Keep the three-pin sockets accessible and mirror the two sides.
+
+[View original photo ↗](assets/body-assembly/leg-06.webp)
+
+## Feet and bearings
+
+### 07 · Seat the foot bearings
+
+Lay the two orange triangular side pieces flat. Centre a small bearing in each recess and press evenly around the outer ring.
+
+<a href="assets/body-assembly/leg-07-studio.webp"><img src="assets/body-assembly/leg-07-studio.webp" width="600" alt="Seat the foot bearings" /></a>
+
+Look across the rim. Each bearing should sit level all the way around.
+
+[View original photo ↗](assets/body-assembly/leg-07.webp)
+
+### 08 · Seat each side piece in its foot
+
+Line up the lower edge of the bearing support with the long groove in the foot. Seat the full length of the edge.
+
+<a href="assets/body-assembly/leg-08-studio.webp"><img src="assets/body-assembly/leg-08-studio.webp" width="600" alt="Seat each side piece in its foot" /></a>
+
+Check both ends from the side. Neither corner should sit on top of the groove.
+
+[View original photo ↗](assets/body-assembly/leg-08.webp)
+
+### 09 · Check the left and right feet
+
+Set both feet open side up. The bearings face each other and the sides with four mounting holes face out.
+
+<a href="assets/body-assembly/leg-09-studio.webp"><img src="assets/body-assembly/leg-09-studio.webp" width="600" alt="Check the left and right feet" /></a>
+
+Look inside each foot for the single retaining screw in the base.
+
+[View original photo ↗](assets/body-assembly/leg-09.webp)
+
+## Ankles and TPU soles
+
+### 10 · Align the white pivot
+
+Place the ankle servo between the two sides of the foot. Guide the white pivot at the end of the long bracket toward the bearing centre.
+
+<a href="assets/body-assembly/leg-10-studio.webp"><img src="assets/body-assembly/leg-10-studio.webp" width="600" alt="Align the white pivot" /></a>
+
+Here the pivot is still above the bearing. Leave the opposite side unfastened until the pivot is seated.
+
+[View original photo ↗](assets/body-assembly/leg-10.webp)
+
+### 11 · Check that both pivots are seated
+
+Seat each white pivot in its bearing. The white circular face and its small centre hole should be visible inside the metal ring.
+
+<a href="assets/body-assembly/leg-11-studio.webp"><img src="assets/body-assembly/leg-11-studio.webp" width="600" alt="Check that both pivots are seated" /></a>
+
+Compare both ankles. If the bearing still looks empty, realign the pivot before fastening.
+
+[View original photo ↗](assets/body-assembly/leg-11.webp)
+
+### 12 · Fasten the feet to the horns
+
+Turn to the ankle horn side. Align the four small holes in each orange side wall and fit four screws per foot.
+
+<a href="assets/body-assembly/leg-12-studio.webp"><img src="assets/body-assembly/leg-12-studio.webp" width="600" alt="Fasten the feet to the horns" /></a>
+
+Keep the centre opening clear. On the opposite side, check that the pivot is still seated.
+
+[View original photo ↗](assets/body-assembly/leg-12.webp)
+
+### 13 · Fit the white TPU soles
+
+Stretch a white TPU cover over each orange foot. Press around the edges and check that the lips are flat.
+
+<a href="assets/body-assembly/leg-13-studio.webp"><img src="assets/body-assembly/leg-13-studio.webp" width="600" alt="Fit the white TPU soles" /></a>
+
+With power off, wire right 12 → 13 → 14 and left 22 → 23 → 24. Reserve the upper sockets of 12 and 22 for the torso.
+
+[View original photo ↗](assets/body-assembly/leg-13.webp)
 
 After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select a retouched image to enlarge it. Use “View original photo” to check markings, mounting holes and cable routing.
 
@@ -224,13 +362,39 @@ Check that both horns clear the covers, the bearings turn smoothly and the cable
 
 [View original photo ↗](assets/body-assembly/torso-19.webp?v=studio2)
 
+Complete leg step 13 and torso step 19 first. Keep power disconnected. Locate the neck lead at the top and the two exposed horns below.
+
 ## Join both legs to the torso
 
-Check the brackets and feet against the assembled view. Fit servos 10 and 20 to the torso plate, then add 11 and 21 after the hip brackets as shown in the torso guide.
+### 14 · Attach both legs to the torso
 
-<a href="assets/body-assembly/04-legs-body.jpg"><img src="assets/body-assembly/04-legs-body.jpg" width="680" alt="Join both legs to the torso" /></a>
+Fit the free ends of the short brackets to the exposed hip horns. Attach the right leg to 11 and the left to 21 with four screws each.
 
-Left and right refer to the robot itself: right leg 10–14, left leg 20–24. Leave slack across joints, with no cable trapped between brackets.
+<a href="assets/body-assembly/leg-14-studio.webp"><img src="assets/body-assembly/leg-14-studio.webp" width="480" alt="Attach both legs to the torso" /></a>
+
+Connect the inner sockets of 11 and 21 to the upper sockets of 12 and 22 respectively. Bring the neck lead out at the top.
+
+[View original photo ↗](assets/body-assembly/leg-14.webp)
+
+### 15 · Inspect routing from the battery side
+
+Turn the battery cradle toward you. Follow each cable down the leg and leave a gentle loop across the hip, knee and ankle.
+
+<a href="assets/body-assembly/leg-15-studio.webp"><img src="assets/body-assembly/leg-15-studio.webp" width="480" alt="Inspect routing from the battery side" /></a>
+
+Avoid the battery rails, bearings and bracket gaps. Keep each leg on its own branch.
+
+[View original photo ↗](assets/body-assembly/leg-15.webp)
+
+### 16 · Check knee cover clearance
+
+The bent leg shows the white knee cover. The opposite side is uncovered for comparison. Route the cables clear of the edges before fitting the covers.
+
+<a href="assets/body-assembly/leg-16-studio.webp"><img src="assets/body-assembly/leg-16-studio.webp" width="480" alt="Check knee cover clearance" /></a>
+
+With power off, gently bend each knee. Check for cable tension and contact with the foot. The neck shown here is covered in the next chapter.
+
+[View original photo ↗](assets/body-assembly/leg-16.webp)
 
 ## Connect the head and neck, leaving cable slack
 

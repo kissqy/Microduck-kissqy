@@ -308,7 +308,8 @@ main{--health-columns:5;--health-gap:16px}
 @media(max-width:600px){.maintenance-streams{grid-template-columns:1fr}.maintenance-streams>div{min-height:100px}#diagnostics>.panel{height:720px}}
 
 /* Read-only installed model status; no selection or import controls. */
-#control-panel #management-model{display:contents}
+#control-panel #management-model,#control-panel #management-skills{display:contents}
+#control-panel #management-skills[hidden]{display:none}
 .service-console #motors th.model-limit,.service-console #motors th.saved-limit,.service-console #motors th.target-angle{color:#7c977e;font-weight:500}
 .service-console #motors td.model-limit,.service-console #motors td.saved-limit,.service-console #motors td.target-angle{color:#d8e8bd;font-weight:600}
 .service-console #motors tr.old-sample td.model-limit,.service-console #motors tr.old-sample td.target-angle{opacity:1}

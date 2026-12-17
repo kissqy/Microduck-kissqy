@@ -50,6 +50,13 @@ struct Config {
     name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pairing_pin: Option<String>,
+    /// Read by `robotd` and `duckvoice` at start, before either has a client to ask.
+    ///
+    /// **This key is a cross-service contract, not just this file's:** both daemons parse the
+    /// same JSON directly (`voice_startup_interactive`, absent means `true`). Changing the name
+    /// means changing them too.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    voice_startup_interactive: Option<bool>,
 }
 
 pub struct Store {
@@ -138,6 +145,25 @@ impl Store {
             is_default: pin == DEFAULT_PIN,
             pin,
         }
+    }
+
+    /// Whether a boot opens the interactive voice.
+    ///
+    /// Defaults to `true`: a robot with no stored preference comes up ready to talk, which is the
+    /// behaviour `duckvoice` had before this preference existed for an enabled engine.
+    pub fn voice_startup_interactive(&self) -> bool {
+        self.read()
+            .ok()
+            .and_then(|config| config.voice_startup_interactive)
+            .unwrap_or(true)
+    }
+
+    /// Store that preference. Returns what was stored, for the same reason `set_name` does.
+    pub fn set_voice_startup_interactive(&self, interactive: bool) -> std::io::Result<bool> {
+        let mut config = self.read().unwrap_or_default();
+        config.voice_startup_interactive = Some(interactive);
+        self.write(&config)?;
+        Ok(interactive)
     }
 
     fn read(&self) -> std::io::Result<Config> {
@@ -335,5 +361,24 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         store(dir.path()).set_name("Ducky").unwrap();
         assert!(!dir.path().join("config.tmp").exists());
+    }
+
+    /// An unprovisioned robot boots into the interactive voice.
+    #[test]
+    fn a_missing_voice_preference_is_interactive() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(store(dir.path()).voice_startup_interactive());
+    }
+
+    #[test]
+    fn a_voice_preference_survives_a_write_and_keeps_the_rest() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = store(dir.path());
+        store.set_name("Ducky").unwrap();
+        store.set_pairing_pin("424242").unwrap();
+        assert!(!store.set_voice_startup_interactive(false).unwrap());
+        assert!(!store.voice_startup_interactive());
+        assert_eq!(store.name(), "Ducky");
+        assert_eq!(store.pairing_pin(), "424242");
     }
 }

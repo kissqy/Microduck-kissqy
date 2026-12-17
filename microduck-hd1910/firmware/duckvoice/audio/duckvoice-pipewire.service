@@ -1,0 +1,19 @@
+[Unit]
+Description=duckvoice PipeWire instance (AEC)
+After=sound.target
+Before=duckvoice-wireplumber.service
+
+[Service]
+Type=simple
+User=duck
+Group=duck
+RuntimeDirectory=duckvoice-pipewire
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/duckvoice-pipewire
+Environment=PIPEWIRE_RUNTIME_DIR=/run/duckvoice-pipewire
+ExecStart=/usr/bin/pipewire
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

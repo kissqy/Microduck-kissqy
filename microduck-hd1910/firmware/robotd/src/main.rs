@@ -18,12 +18,14 @@
 //! publishes and never calls into the loop — a wedged loop reports itself unhealthy rather
 //! than hanging the caller.
 
+mod action;
 mod chorale;
 mod communication_stats;
 mod control;
 mod feetech_commissioning;
 mod feetech_read_only;
 mod home_start;
+mod input;
 mod intents;
 mod params;
 mod process_safety;
@@ -37,6 +39,7 @@ mod sound;
 mod telemetry_geometry;
 mod telemetry_system;
 mod theremin;
+mod volume;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -75,6 +78,56 @@ const MODEL_API: u32 = 2;
 const SOCKET_MODE: u32 = 0o660;
 
 const MAX_LINE: usize = 64 * 1024;
+
+/// `configd`'s preference file, read here because the greeting decision is made before any
+/// client exists. `duckvoice` parses the same key at its own start.
+const ROBOT_CONFIG: &str = "/var/lib/robot/config/config.json";
+
+/// Whether a boot should open the interactive voice instead of the greeting.
+///
+/// `true` means `duckvoice` will announce itself with its wake cue, so quacking here too would be
+/// two hellos; `false` keeps the older behaviour. Absent or unreadable means `true`, matching
+/// `configd`'s default — a robot with no stored preference comes up ready to talk.
+fn voice_startup_interactive_from(path: &Path) -> bool {
+    #[derive(serde::Deserialize)]
+    struct Preference {
+        #[serde(default)]
+        voice_startup_interactive: Option<bool>,
+    }
+
+    std::fs::read_to_string(path)
+        .ok()
+        .and_then(|text| serde_json::from_str::<Preference>(&text).ok())
+        .and_then(|preference| preference.voice_startup_interactive)
+        .unwrap_or(true)
+}
+
+fn voice_startup_interactive() -> bool {
+    voice_startup_interactive_from(Path::new(ROBOT_CONFIG))
+}
+
+#[cfg(test)]
+mod voice_startup_tests {
+    use super::voice_startup_interactive_from;
+
+    #[test]
+    fn an_unreadable_or_missing_file_means_interactive() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(voice_startup_interactive_from(&dir.path().join("missing.json")));
+        let corrupt = dir.path().join("corrupt.json");
+        std::fs::write(&corrupt, "{not json").unwrap();
+        assert!(voice_startup_interactive_from(&corrupt));
+    }
+
+    #[test]
+    fn a_stored_false_is_honoured() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("config.json");
+        std::fs::write(&path, r#"{"voice_startup_interactive":false}"#).unwrap();
+        assert!(!voice_startup_interactive_from(&path));
+    }
+}
+
 
 /// How often the loop logs a summary at `info`.
 ///
@@ -127,6 +180,12 @@ const HOME_RAMP: Duration = Duration::from_secs(2);
 /// reading swings while the pack is doing nothing unusual. Borrowed, with the figure, from
 /// `microduck_runtime`.
 const BATTERY_EMA_ALPHA: f64 = 0.1;
+
+/// Smoothing on the *rested* pack voltage that the percentage is derived from. Only updated
+/// while the joints are unpowered, so the samples are already close to open-circuit; the
+/// slower constant (~20 s at one sample per second) keeps a brief relax from jumping the
+/// number, while still following a pack that is genuinely draining between sessions.
+const BATTERY_REST_EMA_ALPHA: f64 = 0.05;
 
 /// How long the shutdown sit gets before torque is cut and the machine powers off, when no
 /// controller is there to say. The sitstand descent is a deliberate ~2 s glide; the prototype
@@ -618,6 +677,12 @@ struct RobotState {
     /// distinction that has to survive to the wire, since zero volts and unknown volts look
     /// nothing alike to whoever is deciding whether to charge the robot.
     battery_v: AtomicU64,
+    /// Last *rested* pack voltage, EMA-smoothed, as `f64::to_bits`: updated only while the
+    /// joints are unpowered (`gain() == None`), which is the closest this robot gets to an
+    /// open-circuit reading. The percentage is derived from this, not from [`Self::battery_v`],
+    /// so a step or a spell of walking cannot pull the number down and then let it climb back.
+    /// Zero means *not read yet*, same as the battery.
+    battery_rest_v: AtomicU64,
     /// Hottest servo of the last thermal sample: temperature as `f64::to_bits`, and which
     /// joint it was. Zero means *not read yet*, same as the battery.
     motor_max_c: AtomicU64,
@@ -752,6 +817,8 @@ struct RobotState {
     /// Not `busy`: a seated duck is parked, not travelling, which is the distinction
     /// [`control::Controller::busy`] already draws.
     sitting: AtomicBool,
+    /// The preset gesture slot: what the IPC side asks for, and what the loop is playing.
+    actions: action::Handle,
 
     period_us: u64,
     min_achieved_hz: f64,
@@ -788,6 +855,7 @@ impl RobotState {
             consecutive_errors: AtomicU32::new(0),
             startup_bus_failures: AtomicU32::new(0),
             battery_v: AtomicU64::new(0),
+            battery_rest_v: AtomicU64::new(0),
             motor_max_c: AtomicU64::new(0),
             motor_mean_c: AtomicU64::new(0),
             motor_hottest: AtomicU32::new(0),
@@ -821,6 +889,7 @@ impl RobotState {
             home_start: ArcSwapOption::empty(),
             enable_refusal: ArcSwapOption::empty(),
             sitting: AtomicBool::new(false),
+            actions: action::Handle::default(),
             period_us: params.period().as_micros() as u64,
             min_achieved_hz: params.update_gate.min_achieved_hz,
             stall_periods: params.update_gate.stall_periods,
@@ -991,9 +1060,13 @@ impl RobotState {
     /// than a second.
     fn battery(&self) -> Option<proto::Battery> {
         let volts = f64::from_bits(self.battery_v.load(Ordering::Relaxed));
+        // `volts` is the smoothed *loaded* reading, which is what a voltmeter on the rail
+        // shows. The percentage is taken from the last rested reading instead: that is the
+        // part of the measurement that says something about the pack rather than the step.
+        let rested = f64::from_bits(self.battery_rest_v.load(Ordering::Relaxed));
         (volts > 0.0).then(|| proto::Battery {
             volts,
-            percent: duck_control::battery_percent(volts),
+            percent: duck_control::battery_percent(if rested > 0.0 { rested } else { volts }),
         })
     }
 
@@ -2244,6 +2317,12 @@ async fn control_loop<T: RobotIo>(
     let limp_fall_max = Duration::from_millis(params.safety.limp_fall_max_ms);
     let limp_fall_pose = Duration::from_millis(params.safety.limp_fall_pose_ms);
     let mut limp_fall = LimpFall::Idle;
+    // The gate for preset gestures. `in_limp_fall` is computed too late in the tick to be the
+    // value the player uses for that same tick, so it carries over from the previous one — 20 ms
+    // of staleness in the direction of *allowing* one extra frame, never of starting during a
+    // fall that was already known.
+    let mut limp_fall_active = false;
+    let mut player = action::Player::default();
 
     // The voice, and the ear. Both optional equipment: a robot without a codec or a bank
     // walks identically — the player degrades to a debug line, and the mic worker is only
@@ -2327,10 +2406,17 @@ async fn control_loop<T: RobotIo>(
     // own switch, because the reason to want it gone (restarting the daemon all day) is
     // not a reason to give up the triggers and the mic that `audio.enabled = false` takes
     // with it.
+    //
+    // Skipped when this boot opens the interactive voice: `duckvoice` then plays its wake cue,
+    // and both would be two hellos one after the other.
     if let Some(voice) = voice.as_mut()
         && params.audio.greet
     {
-        voice.play("greet", false);
+        if voice_startup_interactive() {
+            tracing::info!("boot voice is interactive; skipping the greeting");
+        } else {
+            voice.play("greet", false);
+        }
     }
 
     // When the joints in `sensors` were actually read, `CLOCK_MONOTONIC` ns — the clock
@@ -2419,6 +2505,22 @@ async fn control_loop<T: RobotIo>(
 
         // As upstream: IMU readiness gates policy inference below; it does not
         // manufacture a robot.relax request. Failed observations coast then hold.
+        // Preset gestures, before the snapshot below reads the head and the mouth back — so a
+        // gesture's frame lands on this tick rather than the next. The gate is this tick's own
+        // safety and command, which is why it is computed here and not inside the player.
+        let pre = intents.snapshot();
+        let can_act = action::ready(
+            state.homed.load(Ordering::Relaxed),
+            pre.enabled,
+            safety.fallen(),
+            limp_fall_active,
+            sensors
+                .as_ref()
+                .map_or([0.0, 0.0, -1.0], |sensors| sensors.imu.gravity),
+            pre.command.twist,
+        );
+        player.tick(tick_start, &state.actions, &intents, can_act);
+
         let mut snapshot = intents.snapshot();
         let (gated, deadman) = safety.gate(snapshot.command, snapshot.twist_age);
         let mut limits: Vec<duck_control::safety::Limit> = deadman.into_iter().collect();
@@ -3218,6 +3320,7 @@ async fn control_loop<T: RobotIo>(
             }
         }
         let in_limp_fall = limp_fall != LimpFall::Idle;
+        limp_fall_active = in_limp_fall;
 
         // Smooth the command. The limp-fall sequence holds the twist at zero outright, so
         // the robot is not handed back mid-command; and leaving body-pose mode snaps the
@@ -4035,6 +4138,8 @@ async fn control_loop<T: RobotIo>(
                 } else {
                     Vec::new()
                 },
+                act: state.actions.current().map(str::to_owned),
+                act_idle: state.actions.idle(),
             });
             if official_subscribed {
                 let _ = state.state_tx.send(frame.clone());
@@ -4244,6 +4349,25 @@ fn publish_slow_sensors<T: RobotIo>(io: &mut Safety<T>, state: &RobotState) {
             };
             state.battery_v.store(smoothed.to_bits(), Ordering::Relaxed);
 
+            // The percentage is a claim about what is left in the pack, so it may only be
+            // refreshed when the pack is not being asked to deliver current. `gain() == None`
+            // is exactly that state: relaxed, or not yet armed. While the robot stands or
+            // walks the last rested value is held, instead of letting the sag pull the number
+            // down and the recovery push it back up on every step.
+            if io.gain().is_none() {
+                let previous_rest =
+                    f64::from_bits(state.battery_rest_v.load(Ordering::Relaxed));
+                let rested = if previous_rest > 0.0 {
+                    BATTERY_REST_EMA_ALPHA * smoothed
+                        + (1.0 - BATTERY_REST_EMA_ALPHA) * previous_rest
+                } else {
+                    smoothed
+                };
+                state
+                    .battery_rest_v
+                    .store(rested.to_bits(), Ordering::Relaxed);
+            }
+
             // Temperature is not smoothed: a servo's case is already a slow signal, and an
             // EMA would only delay the one reading anybody cares about — the joint climbing
             // towards its overheat shutdown.
@@ -4359,6 +4483,11 @@ async fn serve(
         "serving robot IPC"
     );
 
+    // One id per connection. The continuous streams (padd, the phone page, `btd`) each hold
+    // one connection, which is what lets the input arbiter tell their intents apart. `0` is
+    // reserved for the request-form helpers and tests.
+    let mut next_source = 1u64;
+
     loop {
         let (stream, _) = match listener.accept().await {
             Ok(pair) => pair,
@@ -4369,8 +4498,10 @@ async fn serve(
         };
         let state = Arc::clone(&state);
         let intents = Arc::clone(&intents);
+        let source = input::InputSource(next_source);
+        next_source += 1;
         tokio::spawn(async move {
-            if let Err(e) = handle(state, intents, stream).await {
+            if let Err(e) = handle(state, intents, stream, source).await {
                 tracing::debug!(error = %e, "connection ended");
             }
         });
@@ -4381,6 +4512,7 @@ async fn handle(
     state: Arc<RobotState>,
     intents: Arc<Intents>,
     stream: UnixStream,
+    source: input::InputSource,
 ) -> std::io::Result<()> {
     let peer = stream.peer_cred()?;
     let (read_half, mut write_half) = stream.into_split();
@@ -4394,6 +4526,9 @@ async fn handle(
     let mut beacons: Option<tokio::sync::broadcast::Receiver<proto::ChoraleAdvertise>> = None;
     let mut decimate = Duration::ZERO;
     let mut last_sent: Option<Instant> = None;
+    // Whether this subscriber asked for the compact frame. Set with the subscription and read on
+    // every frame, because the two shapes go out on the same `robot.state` method.
+    let mut phone_frames = false;
 
     loop {
         // Three things can happen: a request arrives, a state frame is due for a subscriber, or a
@@ -4452,7 +4587,7 @@ async fn handle(
                     }
                     received = rx.recv() => {
                         match received {
-                            Ok(state) => {
+                            Ok(frame) => {
                                 // Decimate per subscriber: a dashboard asking for 10 Hz
                                 // should not cost what a digital twin asking for 50 does.
                                 let due = last_sent
@@ -4460,8 +4595,35 @@ async fn handle(
                                     .unwrap_or(true);
                                 if due {
                                     last_sent = Some(Instant::now());
-                                    write_line(&mut write_half, &proto::Request::notify_state(&state))
+                                    if phone_frames {
+                                        // The compact frame a BLE link can carry. The same
+                                        // tick's state, with the three facts the full frame has
+                                        // never carried read from the intent and latch state.
+                                        let compact = proto::PhoneState {
+                                            t: frame.t,
+                                            movement: frame.movement.clone(),
+                                            head: frame.head,
+                                            policy: frame.policy.clone(),
+                                            safety: frame.safety,
+                                            control_loop: frame.control_loop,
+                                            enabled: intents.enabled(),
+                                            homed: state.homed.load(Ordering::Relaxed),
+                                            sitting: state.sitting.load(Ordering::Relaxed),
+                                            act: frame.act.clone(),
+                                            act_idle: frame.act_idle,
+                                        };
+                                        write_line(
+                                            &mut write_half,
+                                            &proto::Request::notify_phone_state(&compact),
+                                        )
                                         .await?;
+                                    } else {
+                                        write_line(
+                                            &mut write_half,
+                                            &proto::Request::notify_state(&frame),
+                                        )
+                                        .await?;
+                                    }
                                 }
                             }
                             // Lagged: the client fell behind and lost frames. That is the
@@ -4636,7 +4798,7 @@ async fn handle(
             if !state.read_only.load(Ordering::Relaxed)
                 && let Ok(call) = call
             {
-                apply_intent(&state, &intents, &call);
+                apply_intent_from(&state, &intents, &call, source);
             }
             continue;
         };
@@ -4653,13 +4815,16 @@ async fn handle(
                 .filter(|hz| *hz > 0)
                 .map(|hz| Duration::from_secs_f64(1.0 / hz as f64))
                 .unwrap_or(Duration::ZERO);
+            // Which shape this connection is subscribed to. A client may switch by subscribing
+            // again, which is why this is read from the latest request rather than latched.
+            phone_frames = params.profile == Some(proto::StateProfile::Phone);
             // Subscribing again replaces the rate rather than opening a second stream.
             states = Some(state.state_tx.subscribe());
             last_sent = None;
         }
 
         let response = match call {
-            Ok(call) => dispatch(&state, &intents, id, &call),
+            Ok(call) => dispatch_from(&state, &intents, id, &call, source),
             Err(e) => proto::Response::err(Some(id), e),
         };
         write_line(&mut write_half, &response).await?;
@@ -4683,13 +4848,62 @@ fn mouth_intent_ready(
     homed && !falling && sensors && imu_warm && !powered_off
 }
 
+#[cfg(test)]
 fn apply_intent(state: &RobotState, intents: &Intents, call: &proto::Call) -> bool {
+    apply_intent_from(state, intents, call, input::InputSource::LEGACY)
+}
+
+fn apply_intent_from(
+    state: &RobotState,
+    intents: &Intents,
+    call: &proto::Call,
+    source: input::InputSource,
+) -> bool {
+    // The notification half of the same rule `dispatch` applies: an intent the user sent stops a
+    // gesture, without writing anything back. `robot.sound` and `chorale.heard` deliberately do
+    // not — a gesture's own beats must not cancel it. Velocity and head are below instead: a
+    // frame that belongs to nobody must not cancel anything either.
+    if matches!(
+        call,
+        proto::Call::RobotLook(_)
+            | proto::Call::RobotPose(_)
+            | proto::Call::RobotMouth(_)
+            | proto::Call::RobotDo(_)
+    ) {
+        state.actions.stop();
+    }
+    if matches!(call, proto::Call::RobotDo(_)) {
+        // A skill owns the body while it runs; a stick still held from before must be released
+        // before it can drive through the gesture.
+        intents.input.clear();
+    }
     match call {
         proto::Call::RobotMove(p) => {
+            let active = p.vx != 0.0 || p.vy != 0.0 || p.vyaw != 0.0;
+            if !intents.input.motion(source, active) {
+                // Not this source's turn. An idle player's neutral heartbeat must not clear the
+                // owner's velocity or cancel its gesture.
+                if !active && intents.twist_is_zero() {
+                    // Nobody is driving, so this frame cannot erase anything — but letting the
+                    // twist go stale would make `robotd` report a deadman on a robot that is
+                    // simply standing still. The heartbeat is what it is for.
+                    intents.set_twist([0.0; 3]);
+                }
+                return true;
+            }
+            state.actions.stop();
             intents.set_twist([p.vx, p.vy, p.vyaw]);
             true
         }
         proto::Call::RobotHead(p) => {
+            let active = p.neck_pitch != 0.0
+                || p.head_pitch != 0.0
+                || p.head_yaw != 0.0
+                || p.head_roll != 0.0;
+            if !intents.input.head(source, active) {
+                return true;
+            }
+            state.actions.stop();
             intents.set_head([p.neck_pitch, p.head_pitch, p.head_yaw, p.head_roll]);
             true
         }
@@ -4723,6 +4937,27 @@ fn apply_intent(state: &RobotState, intents: &Intents, call: &proto::Call) -> bo
         // Same story for the wheee hold, which arrives per tick while the trigger is down.
         proto::Call::RobotSound(p) => {
             intents.request_sound(*p);
+            true
+        }
+        // A gesture sent as a notification: how the phone's director cancels one
+        // from a listener thread, where a request would wait on itself. A start
+        // still needs `robotd`'s gate, and the player applies it — a start that
+        // arrives while the gate is closed is dropped on the next tick rather
+        // than answered, because there is nobody waiting for an answer.
+        proto::Call::RobotAction(p) => {
+            if p.action.is_some() {
+                // A gesture owns the body while it runs, so whoever was holding a stick has to
+                // let go before driving again.
+                intents.input.clear();
+            }
+            match p.action.as_deref() {
+                None => state.actions.cancel(),
+                Some(name) => {
+                    if let Some(found) = action::Action::from_name(name) {
+                        state.actions.start(found, p.idle, p.sound);
+                    }
+                }
+            }
             true
         }
         _ => false,
@@ -5267,11 +5502,22 @@ fn startup_phase(phase: Option<&str>) -> bool {
     )
 }
 
+#[cfg(test)]
 fn dispatch(
     state: &RobotState,
     intents: &Intents,
     id: proto::Id,
     call: &proto::Call,
+) -> proto::Response {
+    dispatch_from(state, intents, id, call, input::InputSource::LEGACY)
+}
+
+fn dispatch_from(
+    state: &RobotState,
+    intents: &Intents,
+    id: proto::Id,
+    call: &proto::Call,
+    source: input::InputSource,
 ) -> proto::Response {
     if state.read_only.load(Ordering::Relaxed)
         && !matches!(
@@ -5291,12 +5537,44 @@ fn dispatch(
             ),
         );
     }
+    // A user intent outranks a gesture. Stop it, but write nothing back — the client just sent
+    // head or a velocity, and zeroing those here would collide with its own intent by a frame.
+    // Idempotent, because a held joystick sends this fifty times a second.
+    if matches!(
+        call,
+        proto::Call::RobotLook(_)
+            | proto::Call::RobotStop
+            | proto::Call::RobotEnable(_)
+            | proto::Call::RobotInit
+            | proto::Call::RobotRelax
+            | proto::Call::RobotRebootMotors(_)
+            | proto::Call::RobotDo(_)
+            | proto::Call::RobotPose(_)
+            | proto::Call::RobotMouth(_)
+            | proto::Call::RobotShutdown
+    ) {
+        state.actions.stop();
+    }
+    // These commands end whoever is driving: a held stick has to be released before it can move
+    // the robot again, so a stop or a gesture cannot be overridden by an input that predates it.
+    if matches!(
+        call,
+        proto::Call::RobotStop
+            | proto::Call::RobotEnable(_)
+            | proto::Call::RobotInit
+            | proto::Call::RobotRelax
+            | proto::Call::RobotRebootMotors(_)
+            | proto::Call::RobotDo(_)
+            | proto::Call::RobotShutdown
+    ) {
+        intents.input.clear();
+    }
     match call {
         proto::Call::RobotMove(_)
         | proto::Call::RobotHead(_)
         | proto::Call::RobotPose(_)
         | proto::Call::RobotMouth(_) => {
-            apply_intent(state, intents, call);
+            apply_intent_from(state, intents, call, source);
             proto::Response::ok(Some(id), &proto::IntentResult::accepted())
         }
 
@@ -5458,9 +5736,54 @@ fn dispatch(
             proto::Response::ok(Some(id), &result)
         }
 
-        // Sit, then power the machine off. Never refused for being inconvenient — a robot
-        // that cannot sit (no sitstand policy, not driving) cuts torque and powers off
-        // directly, which is still what was asked for.
+        // A gesture is queued for the loop's next tick, like a sound. Refused here only for
+        // what this side can already know: an unknown name, or a robot the loop's last tick
+        // said it would not gesture from. The gate is the loop's, because only the loop sees
+        // the fall verdict, the limp-fall sequence and the live twist together.
+        proto::Call::RobotAction(p) => {
+            let result = match p.action.as_deref() {
+                None => {
+                    state.actions.cancel();
+                    proto::ActionResult {
+                        accepted: true,
+                        reason: None,
+                        sound: state.has_voice,
+                    }
+                }
+                Some(name) => match action::Action::from_name(name) {
+                    None => proto::ActionResult {
+                        accepted: false,
+                        reason: Some(format!("未知动作：{name}")),
+                        sound: state.has_voice,
+                    },
+                    Some(_) if !state.actions.ready() => proto::ActionResult {
+                        accepted: false,
+                        reason: Some("机器人未站立或正在移动".into()),
+                        sound: state.has_voice,
+                    },
+                    Some(found) => {
+                        state.actions.start(found, p.idle, p.sound);
+                        proto::ActionResult {
+                            accepted: true,
+                            reason: None,
+                            sound: state.has_voice,
+                        }
+                    }
+                },
+            };
+            proto::Response::ok(Some(id), &result)
+        }
+
+        // The codec's level and mute. Synchronous like everything else here: two `amixer`
+        // invocations are milliseconds, and the control loop is a separate thread that this does
+        // not touch. The reply is the codec read back, so a slider can be drawn from it.
+        proto::Call::RobotVolume(p) => match volume::Mixer::system().apply(p) {
+            Ok(result) => proto::Response::ok(Some(id), &result),
+            Err(e) => proto::Response::err(
+                Some(id),
+                proto::Error::new(proto::code::INTERNAL_ERROR, e),
+            ),
+        },
         proto::Call::RobotShutdown => {
             intents.request_shutdown();
             proto::Response::ok(Some(id), &proto::IntentResult::accepted())
@@ -7105,11 +7428,73 @@ mod tests {
         )
     }
 
+    /// Two clients, one robot: an idle player's neutral frame is not an instruction. It must
+    /// not zero the operator's velocity — the operator's own zero still must.
+    #[test]
+    fn an_idle_player_cannot_erase_the_operator() {
+        let s = state();
+        let intents = Intents::new();
+        let operator = input::InputSource(1);
+        let idle = input::InputSource(2);
+        let drive = |vx: f64| {
+            proto::Call::RobotMove(proto::MoveParams {
+                vx,
+                vy: 0.0,
+                vyaw: 0.0,
+            })
+        };
+
+        assert!(apply_intent_from(&s, &intents, &drive(0.2), operator));
+        assert_eq!(intents.snapshot().command.twist[0], 0.2);
+
+        // Nobody is touching the gamepad, so it keeps sending zero — ten times a second.
+        assert!(apply_intent_from(&s, &intents, &drive(0.0), idle));
+        assert_eq!(
+            intents.snapshot().command.twist[0],
+            0.2,
+            "an idle heartbeat must not stop the operator"
+        );
+
+        // The operator lets go. That zero is theirs, so it lands.
+        assert!(apply_intent_from(&s, &intents, &drive(0.0), operator));
+        assert_eq!(intents.snapshot().command.twist[0], 0.0);
+    }
+
+    /// padd's heartbeat exists so a standing robot does not read as `deadman`. Dropping a
+    /// non-owner's frames must not lose that: while the robot is already standing still, an
+    /// idle frame may refresh the clock, since it has nothing to erase.
+    #[test]
+    fn an_idle_heartbeat_still_quiets_the_deadman_on_a_still_robot() {
+        let s = state();
+        let intents = Intents::new();
+        let idle = input::InputSource(2);
+        std::thread::sleep(Duration::from_millis(10));
+        let stale = intents.snapshot().twist_age;
+
+        assert!(apply_intent_from(
+            &s,
+            &intents,
+            &proto::Call::RobotMove(proto::MoveParams::default()),
+            idle
+        ));
+        let fresh = intents.snapshot().twist_age;
+
+        assert!(
+            fresh < stale,
+            "expected {fresh:?} to be younger than {stale:?}"
+        );
+    }
+
     fn ipc_pair(
         state: Arc<RobotState>,
     ) -> (UnixStream, tokio::task::JoinHandle<std::io::Result<()>>) {
         let (client, server) = UnixStream::pair().expect("IPC socket pair");
-        let task = tokio::spawn(handle(state, Arc::new(Intents::new()), server));
+        let task = tokio::spawn(handle(
+            state,
+            Arc::new(Intents::new()),
+            server,
+            input::InputSource(1),
+        ));
         (client, task)
     }
 
@@ -8128,7 +8513,10 @@ mod tests {
             &s,
             &Intents::new(),
             proto::Id::Number(1),
-            &proto::Call::RobotSubscribe(proto::SubscribeParams { hz: Some(10) }),
+            &proto::Call::RobotSubscribe(proto::SubscribeParams {
+                hz: Some(10),
+                profile: None,
+            }),
         )
         .result_as()
         .expect("robot.subscribe must deserialize as SubscribeResult");

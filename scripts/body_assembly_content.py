@@ -70,7 +70,7 @@ def bilingual(zh, en):
 def torso_card(number, width, height):
     zh, en = TORSO[number - 1]
     title, body, check = [bilingual(*pair) for pair in zip(zh, en)]
-    image = f'../assets/body-assembly/torso-{number:02d}.webp'
+    image = f'../assets/body-assembly/torso-{number:02d}.webp?v=studio2'
     anchor = {4: 'hub-installation', 7: 'switch-board', 8: 'imu-wiring'}.get(number, f'torso-{number:02d}')
     return (
         f'<article class="head-step" id="{anchor}">'

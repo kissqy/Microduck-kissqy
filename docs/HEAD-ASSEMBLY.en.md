@@ -42,6 +42,16 @@ Let the ribbon curve gently between the camera and the ZERO. With the 40-pin hea
 
 The ToF lead comes from behind the panel, passes below the USB-C port and stays connected to the HAT.
 
+## 03A · Side view · Check the camera ribbon
+
+Hold the ZERO in place and look from the side. Let the gold ribbon loop gently between the camera and the board. Check that the posts and board edges do not pinch it before you tighten the screws.
+
+<a href="assets/head-assembly/03-zero-clearance.jpg"><img src="assets/head-assembly/03-zero-clearance.jpg" width="480" alt="Check the camera ribbon" /></a>
+
+The coloured wires are for an older ToF module. For the ToF R2, follow step 02B.
+
+[Original photo](assets/head-assembly/originals/03-zero-clearance.jpg)
+
 ## 03B · Align and seat the HAT
 
 Turn the HAT 180° on the table so the solder rows are at the top and the white J13 socket is on the left. Check pin 1, align J4 underneath with both rows of pins on the ZERO and press evenly at both ends.

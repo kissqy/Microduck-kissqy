@@ -33,6 +33,11 @@ STEPS = [
                 "slug": "03a-zero-mount", "size": (1254, 1254),
                 "zh": ("把 ZERO 固定到鸭脸", "让排线自然弯回摄像头与 ZERO 之间。按图将 40 针排针放在上沿，USB-C 接口朝下，对准四根立柱并固定主板。", "四芯线从鸭脸内侧绕出，经过 USB-C 口下方，另一端仍接在 HAT 上。"),
                 "en": ("Fasten the ZERO to the panel", "Let the ribbon curve gently between the camera and the ZERO. With the 40-pin header at the top and the USB-C ports at the bottom, fasten the board to all four posts.", "The ToF lead comes from behind the panel, passes below the USB-C port and stays connected to the HAT."),
+                "side_view": {
+                    "slug": "03-zero-clearance", "original": True, "anchor": "zero-clearance", "size": (1086, 1448),
+                    "zh": ("检查摄像头排线", "扶住 ZERO，让金色排线在摄像头与主板之间自然弯回。拧紧螺丝前，从侧面确认排线没有被立柱或板边夹住。", "图中彩线属于旧版 ToF，ToF R2 的接法见 02B。"),
+                    "en": ("Check the camera ribbon", "Hold the ZERO in place and look from the side. Let the gold ribbon loop gently between the camera and the board. Check that the posts and board edges do not pinch it before you tighten the screws.", "The coloured wires are for an older ToF module. For the ToF R2, follow step 02B."),
+                },
             },
             {
                 "slug": "03b-hat-stack", "size": (1448, 1086),
@@ -99,21 +104,37 @@ def _label(tag, zh, en, css=""):
     return f'<{tag}{classes} data-en="{escape(en)}">{escape(zh)}</{tag}>'
 
 
-def _view(number, letter, info):
-    base = "../assets/head-assembly/" + info["slug"]
+def _photo_views(number, step):
+    views = step["views"]
+    for i, view in enumerate(views):
+        letter = chr(65 + i) if len(views) > 1 else ""
+        code = f"{number:02d}{letter}"
+        yield (code, code), view, view["slug"] + "-white.webp"
+        # Keep a side view with its mounting step without renumbering the next view.
+        if "side_view" in view:
+            side = view["side_view"]
+            yield (code + " · 侧视", code + " · Side view"), side, side["slug"] + ".jpg"
+
+
+def _view(labels, info, filename):
+    image = "../assets/head-assembly/" + filename
     title, body, detail = info["zh"]
     en_title, en_body, en_detail = info["en"]
     width, height = info["size"]
     anchor = f' id="{escape(info["anchor"], quote=True)}"' if "anchor" in info else ""
     return (
         f'<figure{anchor} class="head-view">'
-        f'<a class="head-step__photo" href="{base}-white.webp" target="_blank" rel="noopener">'
-        f'<img src="{base}-white.webp" alt="{escape(title)}" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
+        f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener">'
+        f'<img src="{image}" alt="{escape(title)}" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
         '<figcaption class="head-step__copy">'
-        f'<span class="head-step__number">{number:02d}{letter}</span>'
+        + (_label('span', *labels, 'head-step__number') if labels[0] != labels[1]
+           else f'<span class="head-step__number">{labels[0]}</span>')
         + _label('h4', title, en_title)
         + _label('p', body, en_body)
         + _label('p', detail, en_detail, 'head-step__detail')
+        + (f'<a class="head-step__original" href="../assets/head-assembly/originals/{filename}" '
+           'target="_blank" rel="noopener" data-en="Original photo ↗">对照实拍 ↗</a>'
+           if info.get("original") else "")
         + '</figcaption></figure>'
     )
 
@@ -122,11 +143,7 @@ def render_gallery():
     cards = []
     for number, step in enumerate(STEPS, 1):
         if "views" in step:
-            views = step["views"]
-            frames = "".join(
-                _view(number, chr(65 + i) if len(views) > 1 else "", view)
-                for i, view in enumerate(views)
-            )
+            frames = "".join(_view(*entry) for entry in _photo_views(number, step))
             cards.append(f'<article class="head-step head-series head-series--{number}">{frames}</article>')
             continue
         title, body, detail = step["zh"]
@@ -227,15 +244,18 @@ def render_markdown(language):
     lines += ['[Six-step M4 integrated face board installation](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)' if english else '[含集成脸板安装教程 · 六步实拍](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install)', '']
     for number, step in enumerate(STEPS, 1):
         if "views" in step:
-            for i, view in enumerate(step["views"]):
-                letter = chr(65 + i) if len(step["views"]) > 1 else ""
+            for labels, view, filename in _photo_views(number, step):
+                label = labels[1 if english else 0]
                 title, body, detail = view[language]
-                base = 'assets/head-assembly/' + view["slug"]
+                image = 'assets/head-assembly/' + filename
                 lines += [
-                    f'## {number:02d}{letter} · {title}', '', body, '',
-                    f'<a href="{base}-white.webp"><img src="{base}-white.webp" width="480" alt="{escape(title, quote=True)}" /></a>',
+                    f'## {label} · {title}', '', body, '',
+                    f'<a href="{image}"><img src="{image}" width="480" alt="{escape(title, quote=True)}" /></a>',
                     '', detail, ''
                 ]
+                if view.get("original"):
+                    link = "Original photo" if english else "查看原始实拍"
+                    lines += [f'[{link}](assets/head-assembly/originals/{filename})', '']
             continue
         title, body, detail = step[language]
         image = 'assets/head-assembly/' + step['slug'] + '.jpg'

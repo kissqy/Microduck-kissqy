@@ -42,6 +42,16 @@
 
 四芯线从鸭脸内侧绕出，经过 USB-C 口下方，另一端仍接在 HAT 上。
 
+## 03A · 侧视 · 检查摄像头排线
+
+扶住 ZERO，让金色排线在摄像头与主板之间自然弯回。拧紧螺丝前，从侧面确认排线没有被立柱或板边夹住。
+
+<a href="assets/head-assembly/03-zero-clearance.jpg"><img src="assets/head-assembly/03-zero-clearance.jpg" width="480" alt="检查摄像头排线" /></a>
+
+图中彩线属于旧版 ToF，ToF R2 的接法见 02B。
+
+[查看原始实拍](assets/head-assembly/originals/03-zero-clearance.jpg)
+
 ## 03B · 对齐排针，叠装 HAT
 
 将 HAT 在桌面上旋转 180°，让双排焊点朝上沿，白色 J13 插座在左。核对 1 脚，把背面的 J4 排母对准 ZERO 的两排针脚，两端均匀按下。

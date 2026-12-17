@@ -197,7 +197,7 @@ def render_face_m4_gallery():
     cards = []
     for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
         version, width, height = {
-            "01-lens": ("source5", 1200, 800),
+            "01-lens": ("0c2822af", 1620, 1080),
             "02-board": ("a33c627d", 1254, 1254),
         }.get(slug, ("studio4", 1200, 800))
         photo = f"../assets/face-m4/install/{slug}.webp?v={version}"

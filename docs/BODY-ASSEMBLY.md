@@ -326,6 +326,30 @@ CN2–CN5 共用总线，按走线选择端口。另一面的 CN1 只接电源�
 
 断电轻弯两侧膝关节，确认线束不绷紧、盖板不蹭脚掌。图中的颈部在下一章安装。
 
+## 把舵机组件放入头盖下壳
+
+将橙色下壳的圆弧端朝上、散热槽朝下。把舵机组件放入壳内，白色转轴在左，黑色舵机轴在右。
+
+<a href="assets/body-assembly/head-lower-shell-studio.webp"><img src="assets/body-assembly/head-lower-shell-studio.webp" width="480" alt="把舵机组件放入头盖下壳" /></a>
+
+对齐白色支架的固定孔，先把三个插头引到壳外，别让线束压在支架下面。
+
+## 给鸭嘴装上轴承
+
+将鸭嘴内侧朝向自己，U 形开口朝上。对准左侧耳片内侧的圆槽，将轴承压平。
+
+<a href="assets/body-assembly/beak-bearing-studio.webp"><img src="assets/body-assembly/beak-bearing-studio.webp" width="480" alt="给鸭嘴装上轴承" /></a>
+
+检查轴承是否贴合槽底。右侧耳片留给舵机轴，不装轴承。
+
+## 装上鸭嘴，检查开合
+
+把左侧轴承对准白色转轴，右侧耳片对准黑色舵机轴。装好鸭嘴后，固定白色支架，将下方的线从壳边引出。
+
+<a href="assets/body-assembly/beak-installed-studio.webp"><img src="assets/body-assembly/beak-installed-studio.webp" width="480" alt="装上鸭嘴，检查开合" /></a>
+
+保持断电，轻轻开合鸭嘴，确认两侧转动顺畅，线束没有夹在转轴或壳边。
+
 ## 连接头部与颈部，预留线束活动量
 
 将头壳与白色颈部支架连接，核对连接件、轴承和螺丝位置。黑色总线线束从支架侧面引出，给转头和俯仰保留自然弯曲的余量。

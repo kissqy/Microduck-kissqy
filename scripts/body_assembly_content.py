@@ -249,6 +249,24 @@ STEPS = [
         "en": ("Connect power and tuck cables along the backplate", "Plug the matching AMP2.0 power lead into HUB V3 CN1. Leave pin 1 open, connect VIN to pin 2 and GND to pin 3.", "Check polarity against the markings. Keep the cable clear of the battery latch and joints."),
     },
     {
+        "slug": "head-lower-shell", "anchor": "head-lower-shell", "group": "neck",
+        "image": "../assets/body-assembly/head-lower-shell-studio.webp", "size": (1086, 1448),
+        "zh": ("把舵机组件放入头盖下壳", "将橙色下壳的圆弧端朝上、散热槽朝下。把舵机组件放入壳内，白色转轴在左，黑色舵机轴在右。", "对齐白色支架的固定孔，先把三个插头引到壳外，别让线束压在支架下面。"),
+        "en": ("Seat the servos in the lower head shell", "Orient the orange shell with its rounded end at the top and the vents at the bottom. Seat the assembly with the white pivot on the left and the black servo shaft on the right.", "Line up the mounting holes in the white bracket. Keep all three plugs outside the shell and the wires clear of the bracket base."),
+    },
+    {
+        "slug": "beak-bearing", "anchor": "beak-bearing", "group": "neck",
+        "image": "../assets/body-assembly/beak-bearing-studio.webp", "size": (1254, 1254),
+        "zh": ("给鸭嘴装上轴承", "将鸭嘴内侧朝向自己，U 形开口朝上。对准左侧耳片内侧的圆槽，将轴承压平。", "检查轴承是否贴合槽底。右侧耳片留给舵机轴，不装轴承。"),
+        "en": ("Fit the beak bearing", "Face the inside of the beak towards you with the U-shaped opening at the top. Press one bearing squarely into the recess on the inside of the left tab.", "Check that the bearing sits flat in its recess. Leave the right tab free for the servo shaft."),
+    },
+    {
+        "slug": "beak-installed", "anchor": "beak-installed", "group": "neck",
+        "image": "../assets/body-assembly/beak-installed-studio.webp", "size": (1086, 1448),
+        "zh": ("装上鸭嘴，检查开合", "把左侧轴承对准白色转轴，右侧耳片对准黑色舵机轴。装好鸭嘴后，固定白色支架，将下方的线从壳边引出。", "保持断电，轻轻开合鸭嘴，确认两侧转动顺畅，线束没有夹在转轴或壳边。"),
+        "en": ("Attach the beak and check its travel", "Align the left bearing with the white pivot and the right tab with the black servo shaft. Fit the beak, secure the white bracket and bring the lower lead out past the shell edge.", "With power off, gently open and close the beak. Check that both sides move freely and that neither pivot nor the shell edge pinches a wire."),
+    },
+    {
         "slug": "05-head-neck", "group": "neck",
         "zh": ("连接头部与颈部，预留线束活动量", "将头壳与白色颈部支架连接，核对连接件、轴承和螺丝位置。黑色总线线束从支架侧面引出，给转头和俯仰保留自然弯曲的余量。", "不要把余线夹在头壳开口与支架之间。本图为头颈连接参考，颈部总成仍需继续与躯干连接。"),
         "en": ("Connect the head and neck, leaving cable slack", "Join the head shell to the white neck bracket, checking the bracket, bearing and fastener positions. Route the black bus harness along the side with a relaxed bend for head rotation and pitch movement.", "Do not trap spare cable between the head-shell opening and the bracket. This photo shows the head/neck connection; the neck assembly must still be joined to the torso."),
@@ -263,7 +281,12 @@ STEPS = [
 ]
 
 GROUPS = {
-    "neck": ("neck-photos", "头颈连接与线束预留", "头部内部装好后，再核对颈部连接件和线束出口，让关节活动时线束有余量。", "头壳 · 颈部支架 · 理线"),
+    "neck": (
+        "neck-photos",
+        bilingual("头颈连接与线束预留", "Head and neck assembly and cable routing"),
+        bilingual("先断电。装好头部舵机和鸭嘴，再连接颈部。前 3 步的左右方向以图为准。", "Disconnect power. Fit the servos and beak to the lower shell before connecting the neck. In steps 1–3, left and right refer to the views shown."),
+        bilingual("头盖下壳 · 鸭嘴 · 颈部", "Lower shell · Beak · Neck"),
+    ),
 }
 
 
@@ -272,11 +295,18 @@ def render_photo_group(group):
         return render_legs()
     if group == "body":
         return render_torso()
-    identifier, title, intro, badge = GROUPS[group]
-    selected = [s for s in STEPS if s["group"] == group]
+    if group == "neck":
+        return "<!-- neck-guide:start -->" + render_neck() + "<!-- neck-guide:end -->"
+    raise KeyError(group)
+
+
+def render_neck():
+    identifier, title, intro, badge = GROUPS["neck"]
+    selected = [s for s in STEPS if s["group"] == "neck"]
     cards = []
     for number, step in enumerate(selected, 1):
-        heading, body, detail = map(escape, step["zh"])
+        alt = escape(step["zh"][0], quote=True)
+        heading, body, detail = [bilingual(*pair) for pair in zip(step["zh"], step["en"])]
         if step.get("project_url"):
             url = escape(step["project_url"], quote=True)
             detail += f' <a href="{url}" data-en="EasyEDA Pro project">嘉立创 EDA 工程</a>'
@@ -284,24 +314,30 @@ def render_photo_group(group):
             url = escape(step["personal_use_license_url"], quote=True)
             detail += f' · <a href="{url}" data-en="Personal non-commercial use">个人非商业复刻许可</a>'
         image = step.get("image", "../assets/body-assembly/" + step["slug"] + ".jpg")
-        overview = " head-step--overview" if number == len(selected) and number % 2 == 1 else ""
+        frame = ' style="aspect-ratio:3/4"' if step["slug"] == "beak-bearing" else ""
         landscape = " body-step--landscape" if step.get("landscape") else ""
         width, height = step.get("size", (1448, 1086) if step.get("landscape") else (1086, 1448))
         anchor = f' id="{escape(step["anchor"], quote=True)}"' if "anchor" in step else ""
         cards.append(
-            f'<article{anchor} class="head-step{overview}{landscape}">'
-            f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener" aria-label="放大查看：{heading}">'
-            f'<img src="{image}" alt="{heading}" width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
-            f'<div class="head-step__copy"><span class="head-step__number">{number:02d}</span><h4>{heading}</h4>'
+            f'<article{anchor} class="head-step{landscape}">'
+            f'<a class="head-step__photo" href="{image}" target="_blank" rel="noopener" aria-label="放大查看：{alt}">'
+            f'<img src="{image}" alt="{alt}" width="{width}" height="{height}"{frame} loading="lazy" decoding="async"></a>'
+            f'<div class="head-step__copy"><h4><span class="head-step__number">{number:02d}</span>{heading}</h4>'
             f'<p>{body}</p><p class="head-step__detail">{detail}</p>'
             '</div></article>'
         )
+    # Keep the three beak views together, followed by the two neck references.
+    rows = ''.join(
+        f'<div class="head-photo-grid torso-row-{len(row)}">{"".join(row)}</div>'
+        for row in (cards[:3], cards[3:]) if row
+    )
     return (
+        '<div class="torso-guide">'
         f'<section class="head-photos body-photos" id="{identifier}" aria-labelledby="{identifier}-title">'
         '<div class="head-photos__heading"><div><p class="eyebrow">ASSEMBLY / PHOTO REFERENCE</p>'
         f'<h3 id="{identifier}-title">{title}</h3></div><span class="badge">{badge}</span></div>'
-        f'<p class="head-photos__intro">{intro}</p><div class="head-photo-grid">' + ''.join(cards) + '</div>'
-        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md">查看躯干、双腿与头颈完整图解 ↗</a></p></section>'
+        f'<p class="head-photos__intro">{intro}</p>{rows}'
+        '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/BODY-ASSEMBLY.md" data-en="Full illustrated torso, leg and neck guide ↗">查看躯干、双腿与头颈完整图解 ↗</a></p></section></div>'
     )
 
 
@@ -341,7 +377,8 @@ if __name__ == '__main__':
         (root / 'docs' / filename).write_text(render_markdown(language))
     page = root / 'docs/build/assembly.html'
     html = page.read_text()
-    for name, render in [('leg-guide', render_legs), ('torso-guide', render_torso)]:
+    for name, render in [('leg-guide', render_legs), ('torso-guide', render_torso),
+                         ('neck-guide', render_neck)]:
         start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
         if html.count(start) != 1 or html.count(end) != 1:
             raise ValueError(f'Expected one {name} in the assembly page')
@@ -349,4 +386,4 @@ if __name__ == '__main__':
         _, suffix = rest.split(end)
         html = prefix + start + render() + end + suffix
     page.write_text(html)
-    print('Rendered leg and torso photos for the assembly page and both Markdown guides.')
+    print('Rendered leg, torso and head/neck photos for the assembly page and both Markdown guides.')

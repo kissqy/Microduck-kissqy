@@ -326,6 +326,30 @@ The bent leg shows the white knee cover. The opposite side is uncovered for comp
 
 With power off, gently bend each knee. Check for cable tension and contact with the foot. The neck shown here is covered in the next chapter.
 
+## Seat the servos in the lower head shell
+
+Orient the orange shell with its rounded end at the top and the vents at the bottom. Seat the assembly with the white pivot on the left and the black servo shaft on the right.
+
+<a href="assets/body-assembly/head-lower-shell-studio.webp"><img src="assets/body-assembly/head-lower-shell-studio.webp" width="480" alt="Seat the servos in the lower head shell" /></a>
+
+Line up the mounting holes in the white bracket. Keep all three plugs outside the shell and the wires clear of the bracket base.
+
+## Fit the beak bearing
+
+Face the inside of the beak towards you with the U-shaped opening at the top. Press one bearing squarely into the recess on the inside of the left tab.
+
+<a href="assets/body-assembly/beak-bearing-studio.webp"><img src="assets/body-assembly/beak-bearing-studio.webp" width="480" alt="Fit the beak bearing" /></a>
+
+Check that the bearing sits flat in its recess. Leave the right tab free for the servo shaft.
+
+## Attach the beak and check its travel
+
+Align the left bearing with the white pivot and the right tab with the black servo shaft. Fit the beak, secure the white bracket and bring the lower lead out past the shell edge.
+
+<a href="assets/body-assembly/beak-installed-studio.webp"><img src="assets/body-assembly/beak-installed-studio.webp" width="480" alt="Attach the beak and check its travel" /></a>
+
+With power off, gently open and close the beak. Check that both sides move freely and that neither pivot nor the shell edge pinches a wire.
+
 ## Connect the head and neck, leaving cable slack
 
 Join the head shell to the white neck bracket, checking the bracket, bearing and fastener positions. Route the black bus harness along the side with a relaxed bend for head rotation and pitch movement.

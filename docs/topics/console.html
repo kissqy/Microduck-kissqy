@@ -33,7 +33,8 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../reference.css?v=20261220-assembly">
+<link rel="stylesheet" href="../reference.css?v=20261220-cards">
+<link rel="stylesheet" href="../project-notice.css?v=20261220-cards">
 </head>
 <body id="top">
 <header><div class="bar">
@@ -41,11 +42,34 @@
 <nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a><a href="../build/model.html">3D 爆炸模型</a><a href="../build/wiring.html">测试接线</a><a href="../build/assembly.html">安装图文教程</a></nav>
 </div></header>
 <main id="main-content">
+<!-- project-cards:start -->
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg><span data-en="BILIBILI · BY KISSQY">BILIBILI · 作者亲授</span></small>
+      <strong data-en="Build a Microduck with kissqy">鸭王亲手教你做鸭 · 视频教程</strong>
+      <p data-en="Follow the build from parts and assembly through flashing and calibration.">跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p>
+    </div>
+    <span class="duck-king-video-status" data-en="Watch ↗">观看视频 ↗</span>
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title"><span data-en="Hardware and licensing">硬件与授权</span></h2>
+    </div>
+    <p><span data-en="This guide supports only this repository’s open-source ">仅适配本仓库开源版本的 </span><strong data-en="HAT, IMU and HUB">HAT、IMU、HUB</strong><span data-en=" boards. No commercial organization has been authorized.">。本仓库未授权任何商业组织。</span></p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer"><span data-en="Contact the author">商业授权请联系作者</span></a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span data-en="View licenses">查看分项许可</span></a>
+    </div>
+  </aside>
+</div>
+<!-- project-cards:end -->
 <p class="kicker">MICRODUCK · REFERENCE</p>
 <h1>Microduck 手机中控配网与中文 AI</h1>
 <p class="lead">手机能看到鸭子的蓝牙名称，却打不开中控，先确认正在访问哪个地址。首次配网、电脑中控和手机中控各有自己的入口。只要手机中控已安装在 Radxa ZERO 3W 上，日常遥控和中文 AI 对话就可以离开电脑使用。</p>
 <div class="reading">
-<nav aria-label="本页目录"><strong>本页目录</strong><a href="#addresses">8088、8090、8091 分别在哪用？</a><a href="#first-connection">刚刷完 R3，怎样第一次打开手机中控？</a><a href="#ai-check">能遥控，为什么 AI 还连不上？</a></nav>
+<nav aria-label="本页目录"><strong>本页目录</strong><a class="index-model" href="../build/model.html#assembly-3d" target="_self"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a><a href="#addresses">8088、8090、8091 分别在哪用？</a><a href="#first-connection">刚刷完 R3，怎样第一次打开手机中控？</a><a href="#ai-check">能遥控，为什么 AI 还连不上？</a></nav>
 <article>
 <section id="addresses">
   <h2>8088、8090、8091 分别在哪用？</h2>

@@ -7,7 +7,7 @@ main.wrap #assembly-3d {scroll-margin-top: 0}
   position: fixed;
   z-index: 30;
   top: var(--site-anchor-offset, 128px);
-  right: max(16px, 50vw - 1150px);
+  left: max(16px, 50vw - 1150px);
   width: var(--index-width);
   margin: 0;
   padding: 0;
@@ -43,12 +43,12 @@ main.wrap #assembly-3d {scroll-margin-top: 0}
   padding: 6px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  max-height: calc(var(--index-space) - 47px);
+  max-height: calc(var(--index-space) - 101px);
   scrollbar-width: thin;
   scrollbar-color: #506456 transparent;
 }
 .assembly-index a {
-  min-height: clamp(25.5px, calc((var(--index-space) - 90px) / 19), 36px);
+  min-height: clamp(25.5px, calc((var(--index-space) - 142px) / 19), 36px);
   border-radius: 6px;
   padding: 3px 8px;
   color: #c6d3cf;
@@ -81,22 +81,23 @@ main.wrap #assembly-3d {scroll-margin-top: 0}
 .assembly-index a[aria-current] :is(svg,b) {color: inherit}
 .assembly-index a.index-part[aria-current]::before {background: currentColor; box-shadow: 1px 0 currentColor}
 .assembly-index :is(a,summary):focus-visible {outline-offset: -2px}
-.assembly-index:not([open]) {width: auto; border-radius: 24px; background: var(--green)}
+.assembly-index a.index-model {margin: 8px 8px 0}
+.assembly-index:not([open]) {top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); width: auto; border-radius: 24px; background: var(--green)}
 .assembly-index:not([open]) summary {color: #192510; border: 0; gap: 6px}
 .assembly-index:not([open]) summary svg:first-child {color: inherit}
 .assembly-index:not([open]) summary svg:last-child {display: none}
 
 /* Use the existing outer margin first, then reserve only the missing space. */
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1080px) {
   .assembly-index[open] ~ main.wrap {
-    padding-right: max(28px, calc(226px - max(5%, 50% - 960px)));
+    padding-left: max(28px, calc(226px - max(5%, 50% - 960px)));
   }
 }
-@media (max-width: 1199px) {
+@media (max-width: 1079px) {
   .assembly-index {
     top: auto;
     bottom: calc(14px + env(safe-area-inset-bottom));
-    right: calc(12px + env(safe-area-inset-right));
+    left: calc(12px + env(safe-area-inset-left));
     width: min(246px, 92vw);
     box-shadow: 0 8px 34px #0007;
     --index-space: calc(100dvh - var(--site-anchor-offset, 128px) - 20px - env(safe-area-inset-bottom));

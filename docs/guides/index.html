@@ -36,7 +36,8 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../reference.css?v=20261220-assembly">
+<link rel="stylesheet" href="../reference.css?v=20261220-cards">
+<link rel="stylesheet" href="../project-notice.css?v=20261220-cards">
 </head>
 <body id="top">
 <header><div class="bar">
@@ -44,16 +45,39 @@
 <nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/" aria-current="page">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a><a href="../build/model.html">3D 爆炸模型</a><a href="../build/wiring.html">测试接线</a><a href="../build/assembly.html">安装图文教程</a></nav>
 </div></header>
 <main id="main-content">
+<!-- project-cards:start -->
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg><span data-en="BILIBILI · BY KISSQY">BILIBILI · 作者亲授</span></small>
+      <strong data-en="Build a Microduck with kissqy">鸭王亲手教你做鸭 · 视频教程</strong>
+      <p data-en="Follow the build from parts and assembly through flashing and calibration.">跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p>
+    </div>
+    <span class="duck-king-video-status" data-en="Watch ↗">观看视频 ↗</span>
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title"><span data-en="Hardware and licensing">硬件与授权</span></h2>
+    </div>
+    <p><span data-en="This guide supports only this repository’s open-source ">仅适配本仓库开源版本的 </span><strong data-en="HAT, IMU and HUB">HAT、IMU、HUB</strong><span data-en=" boards. No commercial organization has been authorized.">。本仓库未授权任何商业组织。</span></p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer"><span data-en="Contact the author">商业授权请联系作者</span></a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span data-en="View licenses">查看分项许可</span></a>
+    </div>
+  </aside>
+</div>
+<!-- project-cards:end -->
 <p class="kicker">MICRODUCK · BUILD GUIDE</p>
 <h1>Microduck 飞特版复刻指南</h1>
 <p class="lead">第一次做 Microduck，先选对鸭脸和板卡，再给 15 只飞特 HD1910 编号。装好后，用配套动作模型就能完成第一次行走，无需先训练。</p>
 <div class="reading">
-<nav aria-label="本页目录"><strong>本页目录</strong><a href="#project-overview">这套教程适合哪种鸭子？</a><a href="#build">买料和打印前，先定下三个选择</a><a href="#downloads">R3 镜像、机器人中控和训练中控怎么选？</a><a href="#console">配网后，电脑和手机分别填什么地址？</a><a href="#gamepad-pairing">第一次按 Start 时，应该看到什么？</a><a href="#faq">装机时常见的几个问题</a></nav>
+<nav aria-label="本页目录"><strong>本页目录</strong><a class="index-model" href="../build/model.html#assembly-3d" target="_self"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a><a href="#project-overview">这套教程适合哪种鸭子？</a><a href="#build">买料和打印前，先定下三个选择</a><a href="#downloads">R3 镜像、机器人中控和训练中控怎么选？</a><a href="#console">配网后，电脑和手机分别填什么地址？</a><a href="#gamepad-pairing">第一次按 Start 时，应该看到什么？</a><a href="#faq">装机时常见的几个问题</a></nav>
 <article>
 <section id="project-overview">
 <h2>这套教程适合哪种鸭子？</h2>
 <p>kissqy 的飞特版基于 Pollen Robotics Microduck 0.15.1，使用 Radxa ZERO 3W、IMX219 摄像头和独立躯干 IMU。手里已有零件的话，先对照<a href="../build/shopping.html#electronics">主控与舵机型号</a>，再选打印件。</p>
-<p id="project-notice-title">本教程按本仓库的 HAT、IMU 和 HUB 编写。不同批次的接口和安装位置请对照<a href="../#robot-boards">板卡实拍</a>。复刻和分发前，请阅读网站页脚列出的分项许可。</p>
+<p>本教程按本仓库的 HAT、IMU 和 HUB 编写。不同批次的接口和安装位置请对照<a href="../#robot-boards">板卡实拍</a>。复刻和分发前，请阅读网站页脚列出的分项许可。</p>
 </section>
 <section id="build">
 <h2>买料和打印前，先定下三个选择</h2>

@@ -3,7 +3,7 @@
   const menu = document.querySelector('.assembly-index');
   const toggle = menu.querySelector('summary');
   const list = menu.querySelector('nav');
-  const desktop = matchMedia('(min-width: 1200px)');
+  const desktop = matchMedia('(min-width: 1080px)');
   const entries = Array.from(list.querySelectorAll('a:not(.index-top)'), link => ({
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(entry => entry.section);

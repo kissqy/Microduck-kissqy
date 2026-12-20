@@ -1,6 +1,3 @@
-.face-guide .duck-king-video{padding:13px 19px;gap:14px;margin-bottom:24px;border-radius:8px}
-.face-guide .duck-king-video strong{display:inline;margin:0;font-size:16px}
-.face-guide .duck-king-video .duck-king-video-status{font-size:12px;padding:6px 13px}
 .face-hero{display:grid;grid-template-columns:minmax(270px,.72fr) minmax(0,1.35fr);gap:clamp(20px,3vw,55px);align-items:center;margin-bottom:23px}
 .face-hero .page-head{padding:20px 0}
 .face-hero p.eyebrow{letter-spacing:.13em}
@@ -107,9 +104,6 @@
  .face-hero h1{margin-bottom:7px}
  .face-hero .actions{margin-top:12px}
  .face-hero:has(.translated-summary:not([hidden])) .face-hero-art{grid-column:1;grid-row:auto}
- .face-guide .duck-king-video{padding:9px 12px;margin-bottom:15px;gap:6px}
- .face-guide .duck-king-video strong{font-size:14px}
- .face-guide .duck-king-video .duck-king-video-status{font-size:11px;padding:3px 8px}
  .face-board-layout,.face-sensor-grid,.face-led-grid{gap:12px}
  .face-sensor-grid article{padding:10px;gap:10px}
  .face-led-card{padding:12px}

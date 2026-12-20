@@ -29,13 +29,13 @@
   ]
 }</script>
 <link rel="stylesheet" href="build.css?v=20261206-five-pages">
-<link rel="stylesheet" href="../project-notice.css?v=20261028">
 <link rel="stylesheet" href="../assembly.css?v=20261220-assembly">
-<link rel="stylesheet" href="../site-layout.css?v=20261220-assembly">
-<link rel="stylesheet" href="../site-responsive.css?v=20261220-assembly">
+<link rel="stylesheet" href="../site-layout.css?v=20261220-cards">
+<link rel="stylesheet" href="../site-responsive.css?v=20261220-cards">
 <script type="importmap">
 {"imports":{"../vendor/three.module.min.js?demo=20261013":"../vendor/three.module.min.js","../calibration-reference.js?demo=20261013":"../calibration-reference.js?v=v260-20261113","../joint-reference.js?demo=20261013":"../joint-reference.js?v=v260-20261113"}}
 </script>
+<link rel="stylesheet" href="../project-notice.css?v=20261220-cards">
 </head><body data-site-page="2" data-build-guide="model"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/latest" data-en="Latest console ↗">最新版中控 ↗</a><button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">English</button></div></div><nav class="route-nav" aria-label="主导航">
   <a href="../index.html"><span data-en="Home">首页</span></a>
   <a href="shopping.html"><span class="route-number">01 </span><span data-en="Shopping">采购清单</span></a>
@@ -49,17 +49,34 @@
 
 
 <main class="wrap" id="main-content">
+<!-- project-cards:start -->
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg><span data-en="BILIBILI · BY KISSQY">BILIBILI · 作者亲授</span></small>
+      <strong data-en="Build a Microduck with kissqy">鸭王亲手教你做鸭 · 视频教程</strong>
+      <p data-en="Follow the build from parts and assembly through flashing and calibration.">跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p>
+    </div>
+    <span class="duck-king-video-status" data-en="Watch ↗">观看视频 ↗</span>
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title"><span data-en="Hardware and licensing">硬件与授权</span></h2>
+    </div>
+    <p><span data-en="This guide supports only this repository’s open-source ">仅适配本仓库开源版本的 </span><strong data-en="HAT, IMU and HUB">HAT、IMU、HUB</strong><span data-en=" boards. No commercial organization has been authorized.">。本仓库未授权任何商业组织。</span></p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer"><span data-en="Contact the author">商业授权请联系作者</span></a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span data-en="View licenses">查看分项许可</span></a>
+    </div>
+  </aside>
+</div>
+<!-- project-cards:end -->
 <section class="page-head">
   <div><p class="eyebrow">MICRODUCK · 02A / 3D MODEL</p><h1 id="assembly-3d-title" data-en="3D exploded view">3D 爆炸模型</h1>
   <p class="lead" data-en="Drag to rotate, scroll or pinch to zoom. Select the orange button to separate the printed parts.">拖动旋转，滚轮或双指缩放。点击「爆炸展开」查看每个打印件的位置。</p></div>
   <div class="actions"><a target="_self" href="wiring.html" class="btn" data-en="Wiring &amp; tests →">测试接线 →</a><a target="_self" href="assembly.html" class="btn" data-en="Assembly guide →">安装图文教程 →</a></div>
 </section>
-<aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
-<div class="project-notice__heading"><svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h2 class="project-notice__title" id="project-notice-title">硬件与授权</h2></div>
-<p>仅适配本仓库开源版本的 <strong>HAT、IMU、HUB</strong>。本仓库未授权任何商业组织。</p>
-<div class="project-notice__footer"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg">商业授权请联系作者</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">查看分项许可</a></div>
-</aside>
-
 <section id="assembly-3d" class="assembly-3d" aria-labelledby="assembly-3d-title">
     <div class="workspace">
       <section class="viewer-card" aria-label="3D 装配模型">
@@ -136,8 +153,6 @@
     <footer><p>沿用中控的官方结构模型；新增板卡、电池与线束是装配示意，飞特改件、走线和螺丝规格以打印件与硬件说明为准。34 号嘴部为固定外观。断电后接线，按接口编号与信号名核对，不按线色猜脚序。</p><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/duck-visual.json">模型来源与版本 ↗</a></footer>
 
 </section>
-<a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer" aria-label="在哔哩哔哩观看：鸭王亲手教你做鸭视频教程（新窗口）"><div><small>▶ BILIBILI · 作者亲授</small><strong>鸭王亲手教你做鸭 · 视频教程</strong><p>跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p></div><span class="duck-king-video-status">▶ 点击观看视频教程</span></a>
-
 <section class="page-next"><div><small data-en="Next">接下来</small><strong data-en="02B Wiring and tests">02B 测试接线</strong></div><a target="_self" href="wiring.html" class="btn primary" data-en="Continue →">继续 →</a></section>
 <footer class="site-footer"><div><strong>Microduck · kissqy</strong><br><span data-en="Build, control and train your duck.">从采购、装配到操控与训练。</span></div><div><a href="https://github.com/kissqy/Microduck-kissqy">GitHub ↗</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" data-en="Licenses">分项许可</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" data-en="Contact">联系作者</a></div></footer></main>
 <dialog id="viewer-dialog" class="viewer-dialog" aria-labelledby="viewer-title"></dialog>

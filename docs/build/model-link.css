@@ -1,0 +1,64 @@
+/* A still from the real exploded assembly. The interactive viewer stays on model.html. */
+main .assembly-welcome, body[data-build-guide] .page-head.assembly-welcome {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center;
+  gap: clamp(12px,1.2vw,20px);
+  padding: 0 0 24px;
+}
+.assembly-welcome .lead {margin-bottom: 0; text-wrap: pretty}
+body[data-build-guide] .assembly-welcome .actions {margin-top: 14px}
+.assembly-welcome .model-preview {
+  display: flex;
+  position: relative;
+  align-self: stretch;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(184px,13vw,238px);
+  padding: 20px 41% 20px clamp(18px,2vw,36px);
+  border: 1px solid #78a88d;
+  border-radius: 15px;
+  color: #d6e9e7;
+  text-decoration: none;
+  background:
+    linear-gradient(90deg,#112729 5%,transparent 90%),
+    linear-gradient(#9be3d210 1px,transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg,#9be3d210 1px,transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse at 78% 60%,#22535b,#0c222b 80%);
+}
+.model-preview::after {
+  content: "";
+  position: absolute;
+  inset: 4px 1.5% 4px 59%;
+  background: url("../assets/duck-exploded.webp?v=20261220") center / contain no-repeat;
+  pointer-events: none;
+}
+.model-preview .model-copy {display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.6}
+.model-preview .model-copy strong {font-size: clamp(24px,2.25vw,40px); font-weight: 800; line-height: 1.25; color: #f1ffe5; letter-spacing: -.025em}
+.model-preview .model-open {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 9px 18px;
+  border-radius: 24px;
+  color: #172809;
+  background: #c1f577;
+  font-weight: 750;
+}
+.model-preview:is(:hover,:focus-visible) {border-color: #c1f577}
+.model-preview:is(:hover,:focus-visible) .model-open {background: #ddffad}
+@media (max-width: 850px) {
+  main .assembly-welcome, body[data-build-guide] .page-head.assembly-welcome {grid-template-columns: 1fr; gap: 16px; padding-bottom: 18px}
+  .assembly-welcome .model-preview {min-height: 158px; padding-block: 15px}
+  .model-preview .model-copy {font-size: 13px; gap: 5px}
+  .model-preview .model-open {margin-top: 5px; padding: 8px 15px}
+}
+@media (max-width: 360px) {
+  .assembly-welcome .model-preview {padding-left: 12px}
+  .model-preview .model-copy strong {font-size: 21px}
+}
+@media print {
+  main .assembly-welcome, body[data-build-guide] .page-head.assembly-welcome {display: block}
+  .assembly-welcome .model-preview {display: none}
+}

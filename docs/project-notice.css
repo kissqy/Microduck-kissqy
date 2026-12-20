@@ -1,85 +1,136 @@
-/* Shared hardware compatibility and authorization notice for public pages. */
-.project-notice {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: 0 0 26px;
-  padding: 18px 22px;
-  border: 1px solid #8f632f;
-  border-left: 4px solid #ffbc69;
-  border-radius: 14px;
-  background: #241d15;
-  color: #f4e9d9;
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 1.75;
+/* Shared by every published content page. Size to the actual column beside the index. */
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.2vw, 20px);
+  margin: 0 0 24px;
+  container: project / inline-size;
+  font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
   text-align: left;
+}
+.project-cards > * {
+  box-sizing: border-box;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 18px clamp(18px, 1.55vw, 28px);
+  margin: 0;
+  border-radius: 14px;
   overflow-wrap: anywhere;
 }
-.project-notice .project-notice__heading {
+.project-cards .duck-king-video {
+  background: linear-gradient(115deg,#ffefcf,#ffd39a);
+  border: 1px solid #ffac52;
+  text-decoration: none;
+  color: #402008;
+}
+.project-cards .video-copy {min-width: 0}
+.project-cards .video-copy small {
   display: flex;
+  gap: 6px;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+  color: #914008;
 }
-.project-notice .project-notice__icon {
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  color: #ffbc69;
+.project-cards .video-copy svg {width: 12px; height: 12px}
+.project-cards .video-copy strong {
+  display: block;
+  color: #402008;
+  margin: 5px 0 6px;
+  font-size: clamp(20px,1.6vw,27px);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -.02em;
 }
-.project-notice .project-notice__title {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: #ffe0b1;
-  font-size: 16px;
-  font-weight: 750;
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-.project-notice p {
-  margin: 6px 0 0;
-  color: #f4e9d9;
+.project-cards p {font-size: 14px; line-height: 1.65; margin: 0; text-wrap: balance}
+.project-cards .video-copy p {color: #693a1a}
+.project-cards .duck-king-video-status {
+  flex: none;
+  color: #fff3df;
+  background: #402008;
   font-size: 14px;
-  line-height: 1.75;
+  font-weight: 750;
+  line-height: 1.4;
+  padding: 11px 17px;
+  border-radius: 30px;
+  white-space: nowrap;
 }
-.project-notice strong {
-  color: #fff1dc;
-  font-weight: 700;
+.project-cards .duck-king-video:hover {border-color: #fff4dd}
+.project-cards .duck-king-video:hover .duck-king-video-status {background: #793608}
+.project-cards .project-notice {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  background: #241d15;
+  border: 1px solid #8f632f;
+  border-left: 4px solid #ffbc69;
+  color: #f4e9d9;
 }
-.project-notice .project-notice__footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 18px;
-  margin-top: 11px;
-  color: #cdbca7;
-  font-size: 12px;
-  line-height: 1.6;
+.project-cards .project-notice__heading {display: flex; align-items: center; gap: 9px}
+.project-cards .project-notice__icon {flex: none; width: 21px; height: 21px; color: #ffbc69}
+.project-cards .project-notice__title {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: #ffe0b1;
+  font: 750 18px/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
 }
-.project-notice a {
+.project-cards .project-notice p {color: #f4e9d9}
+.project-cards .project-notice strong {color: #fff1dc}
+.project-cards .project-notice__footer {display: flex; gap: 4px 20px; flex-wrap: wrap}
+.project-cards .project-notice a {
   color: #ffd29a;
-  font-size: inherit;
+  font-size: 13px;
   font-weight: 650;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: #b08250;
+  text-underline-offset: 4px;
 }
-.project-notice a:hover { color: #fff1dc; }
-.project-notice a:focus-visible {
-  outline: 2px solid #ffbc69;
-  outline-offset: 4px;
+.project-cards .project-notice a:hover {color: white}
+.project-cards a:focus-visible {outline: 3px solid #c1f577; outline-offset: 3px}
+/* Move the play action to the top line when the video card has less room. */
+@container project (max-width: 1110px) {
+  .project-cards > * {padding: 15px 18px; gap: 7px}
+  .project-cards .duck-king-video {position: relative}
+  .project-cards .video-copy small {padding-right: 98px; min-height: 24px}
+  .project-cards .video-copy strong {font-size: 19px}
+  .project-cards .duck-king-video-status {position: absolute; top: 12px; right: 15px; font-size: 12px; padding: 6px 12px}
+  .project-cards p {font-size: 13px}
+  .project-cards .project-notice__title {font-size: 17px}
 }
-.project-notice-shell {
-  box-sizing: border-box;
-  max-width: 1240px;
-  margin: 16px auto 0;
-  padding: 0 5vw;
+@media (max-width: 760px) {
+  .project-cards {grid-template-columns: 1fr; gap: 10px; margin-bottom: 18px}
+  .project-cards > * {padding: 12px 15px; border-radius: 11px}
+  .project-cards .project-notice {gap: 5px}
+  .project-cards .project-notice__title {font-size: 16px}
+  .project-cards .video-copy strong {font-size: 18px; margin: 4px 0}
+  .project-cards .duck-king-video-status {top: 10px; right: 12px}
+  .project-cards .project-notice a {padding-block: 3px}
 }
-.project-notice-shell .project-notice { margin-bottom: 0; }
-@media (max-width: 600px) {
-  .project-notice { margin-bottom: 20px; padding: 15px 16px; border-radius: 11px; }
-  .project-notice .project-notice__title { font-size: 15px; }
-  .project-notice-shell { margin-top: 14px; padding: 0 16px; }
+@media print {.project-cards {display: none}}
+
+/* Keep the cross-page shortcut distinct from the active chapter. */
+:is(.reading nav,.assembly-index) a.index-model {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  min-height: 44px;
+  border-radius: 7px;
+  color: #14230b;
+  background: #c1f577;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-decoration: none;
 }
+:is(.reading nav,.assembly-index) a.index-model:hover {background: #ddffad; color: #0d1804}
+:is(.reading nav,.assembly-index) a.index-model svg {width: 21px; height: 21px; color: inherit; flex: none}
+.reading nav .index-model {margin: 12px 0}

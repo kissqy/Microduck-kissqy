@@ -29,12 +29,12 @@
   ]
 }</script>
 <link rel="stylesheet" href="build.css?v=20261206-five-pages">
-<link rel="stylesheet" href="../project-notice.css?v=20261028">
 <link rel="stylesheet" href="head-assembly.css?v=20261217-zero">
-<link rel="stylesheet" href="assembly-index.css?v=20261214">
-<link rel="stylesheet" href="../wiring-reference.css?v=20261220-assembly">
-<link rel="stylesheet" href="../site-layout.css?v=20261220-assembly">
-<link rel="stylesheet" href="../site-responsive.css?v=20261220-assembly">
+<link rel="stylesheet" href="assembly-index.css?v=20261220-cards">
+<link rel="stylesheet" href="../wiring-reference.css?v=20261220-cards">
+<link rel="stylesheet" href="../site-layout.css?v=20261220-cards">
+<link rel="stylesheet" href="../site-responsive.css?v=20261220-cards">
+<link rel="stylesheet" href="../project-notice.css?v=20261220-cards">
 </head><body data-site-page="2" data-build-guide="wiring"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/latest" data-en="Latest console ↗">最新版中控 ↗</a><button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">English</button></div></div><nav class="route-nav" aria-label="主导航">
   <a href="../index.html"><span data-en="Home">首页</span></a>
   <a href="shopping.html"><span class="route-number">01 </span><span data-en="Shopping">采购清单</span></a>
@@ -48,6 +48,7 @@
 
 <details class="assembly-index">
   <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span id="assembly-index-title" data-en="Contents">接线目录</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
+  <a class="index-model" href="model.html#assembly-3d" target="_self"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a>
   <nav aria-labelledby="assembly-index-title">
     <a target="_self" href="#first-connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0m-9.5 4a5.5 5.5 0 0 1 6 0m-3 4h.01"/></svg><span data-en="First connection">首次连接</span></a>
     <a target="_self" href="#servo-numbering-photo" class="index-step"><b>01</b><span data-en="Servo wiring">舵机编号接线</span></a>
@@ -59,17 +60,34 @@
 </details>
 
 <main class="wrap" id="main-content">
+<!-- project-cards:start -->
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg><span data-en="BILIBILI · BY KISSQY">BILIBILI · 作者亲授</span></small>
+      <strong data-en="Build a Microduck with kissqy">鸭王亲手教你做鸭 · 视频教程</strong>
+      <p data-en="Follow the build from parts and assembly through flashing and calibration.">跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p>
+    </div>
+    <span class="duck-king-video-status" data-en="Watch ↗">观看视频 ↗</span>
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title"><span data-en="Hardware and licensing">硬件与授权</span></h2>
+    </div>
+    <p><span data-en="This guide supports only this repository’s open-source ">仅适配本仓库开源版本的 </span><strong data-en="HAT, IMU and HUB">HAT、IMU、HUB</strong><span data-en=" boards. No commercial organization has been authorized.">。本仓库未授权任何商业组织。</span></p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer"><span data-en="Contact the author">商业授权请联系作者</span></a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span data-en="View licenses">查看分项许可</span></a>
+    </div>
+  </aside>
+</div>
+<!-- project-cards:end -->
 <section class="page-head">
   <div><p class="eyebrow">MICRODUCK · 02B / WIRING</p><h1 data-en="Wiring and tests">测试接线</h1>
   <p class="lead" data-en="Power off first. Check pin numbers and signal names. Use the diagram for the test you are running.">先断电，按实板针号和信号名核对线序。舵机编号和硬件测试各有一套接线图。</p></div>
   <div class="actions"><a target="_self" href="model.html" class="btn" data-en="3D model">3D 爆炸模型</a><a target="_self" href="assembly.html" class="btn" data-en="Assembly guide →">安装图文教程 →</a></div>
 </section>
-<aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
-<div class="project-notice__heading"><svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h2 class="project-notice__title" id="project-notice-title">硬件与授权</h2></div>
-<p>仅适配本仓库开源版本的 <strong>HAT、IMU、HUB</strong>。本仓库未授权任何商业组织。</p>
-<div class="project-notice__footer"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg">商业授权请联系作者</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">查看分项许可</a></div>
-</aside>
-
 <nav class="toc" aria-label="接线图快捷入口"><a target="_self" href="#servo-numbering-photo" data-en="Servo IDs">舵机编号</a><a target="_self" href="#wiring" data-en="Hardware tests">硬件测试</a><a target="_self" href="#wiring-guide" data-en="Bus map">接线总图</a><a target="_self" href="#hat-wiring" data-en="HAT / ToF">HAT 与 ToF 线序</a></nav>
 <!-- shared-first-connection:start --><details class="content-foldout" id="first-connect"><summary data-en="First connection · system card, Wi-Fi and SSH">首次连接准备：系统卡、配网与 SSH</summary><div class="foldout-content"><ol><li>将 R3 系统镜像刷入 TF 卡并装入 ZERO，首次启动等待初始化。</li><li>按<a href="start.html#network">配网说明</a>连接鸭子的热点，在配网页选择家庭 5 GHz Wi-Fi，并设置自己的系统登录密码。</li><li>电脑与鸭子连同一网络。在路由器设备列表找鸭子的 IP；已安装新版中控服务后，也可从蓝牙名称 <code>kissqy 当前IP</code> 读取，无需蓝牙配对。</li><li>下载并完整解压最新版中控，Windows 运行 <code>start.cmd</code>，macOS 运行 <code>start.command</code>；填写鸭子的地址、自己的系统账号和密码，再点击连接。</li></ol><p>连接后，按<a target="_self" href="#servo-numbering-photo">舵机编号</a>和<a target="_self" href="#wiring">硬件测试</a>图解操作。整机装好后，再完成关节标定、IMU 核对与首次行走。</p><div class="actions"><a class="btn primary" href="https://github.com/kissqy/Microduck-kissqy/releases/latest">下载最新版中控 ↗</a><a class="btn" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz">下载 R3 系统镜像</a><a class="btn" href="start.html#network">完整配网与连接说明</a></div></div></details><!-- shared-first-connection:end -->
 <section class="chapter" id="servo-numbering-photo"><div class="chapter-head"><span class="number">01</span><h2 data-en="Servo IDs and centring">舵机编号与回中</h2></div>
@@ -119,12 +137,10 @@
 <figcaption class="small" data-en="HAT J5 and ToF R2 wiring diagram. Check the pin numbers regardless of wire color. Select to enlarge.">接线示意图（点图放大） · 按针号核对，勿按线色判断。</figcaption>
 </figure>
 </div></div><div class="actions"><a target="_self" href="assembly.html#head-photos" class="btn" data-en="Non-LED face →">无灯鸭脸安装 →</a><a target="_self" href="assembly.html#face-m4-install" class="btn" data-en="M4 face →">M4 鸭脸安装 →</a></div></section>
-<a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer" aria-label="在哔哩哔哩观看：鸭王亲手教你做鸭视频教程（新窗口）"><div><small>▶ BILIBILI · 作者亲授</small><strong>鸭王亲手教你做鸭 · 视频教程</strong><p>跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p></div><span class="duck-king-video-status">▶ 点击观看视频教程</span></a>
-
 <section class="page-next"><div><small data-en="Next">接下来</small><strong data-en="02C Assembly guide">02C 安装图文教程</strong></div><a target="_self" href="assembly.html" class="btn primary" data-en="Continue →">继续 →</a></section>
 <footer class="site-footer"><div><strong>Microduck · kissqy</strong><br><span data-en="Build, control and train your duck.">从采购、装配到操控与训练。</span></div><div><a href="https://github.com/kissqy/Microduck-kissqy">GitHub ↗</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" data-en="Licenses">分项许可</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" data-en="Contact">联系作者</a></div></footer></main>
 
 <script defer src="../site.js?v=20261220-assembly"></script>
-<script defer src="assembly-index.js?v=20261214"></script>
+<script defer src="assembly-index.js?v=20261220-cards"></script>
 <script type="module" src="wiring.js?v=20261220-assembly"></script>
 </body></html>

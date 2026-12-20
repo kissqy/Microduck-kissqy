@@ -8,11 +8,13 @@ from pathlib import Path
 from html import escape as E
 from shopping_details_content import render_self_solder_fragment
 from first_connection_content import sync_first_connection
+from project_cards import END as CARDS_END, sync_cards
 import json
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/build'
+sync_cards(ROOT)
 D=json.loads((OUT/'data.json').read_text())
 REPO='https://github.com/kissqy/Microduck-kissqy'
 FILE=REPO+'/blob/main/'
@@ -91,7 +93,6 @@ def next_page(index):
  f,_,title,desc=ROUTES[index+1]
  return '<section class="page-next"><div><small>下一步 · '+str(index+2).zfill(2)+'</small><strong>'+title+'</strong><p>'+desc+'</p></div>'+link(f,'继续下一步 →','btn primary')+'</section>'
 
-PROJECT_NOTICE = "<aside class=\"project-notice\" role=\"note\" aria-labelledby=\"project-notice-title\" data-project-notice>\n<div class=\"project-notice__heading\"><svg class=\"project-notice__icon\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 3 2 21h20L12 3Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><path d=\"M12 9v5m0 3v.1\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><h2 class=\"project-notice__title\" id=\"project-notice-title\">硬件与授权</h2></div>\n<p>仅适配本仓库开源版本的 <strong>HAT、IMU、HUB</strong>。本仓库未授权任何商业组织。</p>\n<div class=\"project-notice__footer\"><a href=\"https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg\">商业授权请联系作者</a><a href=\"https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE\">查看分项许可</a></div>\n</aside>"
 
 CONSOLE_RELEASE_NOTE=f'<aside class="console-release-note" role="note"><strong>V340 中控 · 手机操控、共享 AI、蓝牙查 IP</strong><p>手机浏览器可直接操控鸭鸭、看视频，与电脑共用 Zero 上的 AI。鸭鸭联网后，手机或电脑的蓝牙设备列表会显示 <code>kissqy 当前IP</code>。已有 R3 在中控「系统维护」升级即可。</p><a href="{CONSOLE}">下载 V340 中控 ↓</a> · <a href="{CONSOLE_RELEASE}">V340 更新与手机连接教程 ↗</a></aside>'
 
@@ -100,10 +101,10 @@ def shell(filename,title,description,content,index=-1):
  existing=OUT/filename
  if existing.exists():
   published=existing.read_text()
-  if PROJECT_NOTICE in published and '<footer class="site-footer">' in published:
-   prefix=published.split(PROJECT_NOTICE,1)[0]+PROJECT_NOTICE
+  if CARDS_END in published and '<footer class="site-footer">' in published:
+   prefix=published.split(CARDS_END,1)[0]+CARDS_END
    footer='<footer class="site-footer">'+published.split('<footer class="site-footer">',1)[1]
-   old_content=published.split(PROJECT_NOTICE,1)[1].split('<footer class="site-footer">',1)[0]
+   old_content=published.split(CARDS_END,1)[1].split('<footer class="site-footer">',1)[0]
    if filename != 'shopping.html':
     content=old_content
    else:

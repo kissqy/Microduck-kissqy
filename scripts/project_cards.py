@@ -1,0 +1,68 @@
+"""Render the shared video and licensing cards into the public HTML, including the no-JS guides."""
+from html import escape
+from pathlib import Path
+import re
+
+START = '<!-- project-cards:start -->'
+END = '<!-- project-cards:end -->'
+
+
+def render_cards(english=False):
+    def label(zh, en, tag='span', cls=''):
+        klass = f' class="{cls}"' if cls else ''
+        text = escape(en if english else zh)
+        translation = '' if english else f' data-en="{escape(en)}"'
+        return f'<{tag}{klass}{translation}>{text}</{tag}>'
+
+    return f'''{START}
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>{label('BILIBILI · 作者亲授','BILIBILI · BY KISSQY')}</small>
+      {label('鸭王亲手教你做鸭 · 视频教程','Build a Microduck with kissqy','strong')}
+      {label('跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。','Follow the build from parts and assembly through flashing and calibration.','p')}
+    </div>
+    {label('观看视频 ↗','Watch ↗','span','duck-king-video-status')}
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title">{label('硬件与授权','Hardware and licensing')}</h2>
+    </div>
+    <p>{label('仅适配本仓库开源版本的 ','This guide supports only this repository’s open-source ')}{label('HAT、IMU、HUB','HAT, IMU and HUB','strong')}{label('。本仓库未授权任何商业组织。',' boards. No commercial organization has been authorized.')}</p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer">{label('商业授权请联系作者','Contact the author')}</a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{label('查看分项许可','View licenses')}</a>
+    </div>
+  </aside>
+</div>
+{END}'''
+
+
+def sync_cards(root, check=False):
+    pages = 0
+    for path in sorted((Path(root) / 'docs').rglob('*.html')):
+        source = path.read_text(encoding='utf-8')
+        if '<main ' not in source or 'id="main-content"' not in source:
+            continue
+        if source.count(START) != 1 or source.count(END) != 1:
+            raise ValueError(f'Expected a single card group in {path}')
+        before, rest = source.split(START)
+        _, after = rest.split(END)
+        if not re.search(r'<main [^>]*>\s*$', before):
+            raise ValueError(f'Cards must come first in {path}')
+        updated = before + render_cards('<html lang="en">' in source) + after
+        if updated != source:
+            if check:
+                raise ValueError(f'Stale cards in {path}')
+            path.write_text(updated, encoding='utf-8')
+        pages += 1
+    return pages
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    count = sync_cards(Path(__file__).resolve().parents[1], parser.parse_args().check)
+    print(f'Checked shared cards on {count} pages.')

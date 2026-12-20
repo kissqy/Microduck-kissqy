@@ -25,7 +25,7 @@ header,footer {border-color:var(--line);border-style:solid;border-width:0 0 1px}
 .bar .brand {display:inline-flex;gap:10px;align-items:center;font-size:1.18rem;font-weight:750;color:var(--ink)}
 .brand svg {width:32px;height:32px}
 .brand span {font-size:.84rem;font-weight:600}
-main {padding-block:clamp(32px,5vw,72px)}
+main {padding-block:30px clamp(32px,5vw,72px)}
 .kicker {font-size:.8rem;letter-spacing:.12em;font-weight:700;margin:0 0 12px}
 h1,h2,h3,strong,th {color:var(--ink)}
 h1,h2,h3 {line-height:1.35;text-wrap:balance}
@@ -33,8 +33,8 @@ h1 {font-size:clamp(1.75rem,4vw,2.9rem);letter-spacing:-.025em;margin:0 0 16px;m
 h2 {margin:0 0 18px;font-size:clamp(1.32rem,2.4vw,1.7rem)}
 h3 {font-size:1.1rem;margin:24px 0 0}
 .lead {max-width:50em;font-size:1.12rem;margin:0 0 32px}
-.reading {display:grid;grid-template-columns:minmax(0,1fr) min(27%,290px);gap:5%}
-.reading nav {align-self:start;grid-column:2;grid-row:1;position:sticky;top:1.5rem;border-left:2px solid var(--line);padding-left:20px;max-height:90vh;overflow:auto}
+.reading {display:grid;grid-template-columns:min(27%,290px) minmax(0,1fr);gap:5%}
+.reading nav {align-self:start;grid-column:1;grid-row:1;position:sticky;top:1.5rem;border-left:2px solid var(--line);padding-left:20px;max-height:90vh;overflow:auto}
 .reading nav a {display:block;font-size:.9rem;color:var(--muted);line-height:1.5;text-decoration:none;padding:7px 0}
 .reading nav a:hover {color:var(--green)}
 section {border-top:1px solid var(--line);padding:30px 0;scroll-margin-top:20px}

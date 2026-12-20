@@ -36,7 +36,8 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../reference.css?v=20261220-assembly">
+<link rel="stylesheet" href="../reference.css?v=20261220-cards">
+<link rel="stylesheet" href="../project-notice.css?v=20261220-cards">
 </head>
 <body id="top">
 <header><div class="bar">
@@ -44,16 +45,39 @@
 <nav aria-label="Project navigation"><a href="../?lang=en">Home</a><a href="../guides/en.html" aria-current="page">Build guide</a><a href="../build/shopping.html?lang=en">Parts list</a><a href="../gallery/">Gallery</a><a href="../guides/">中文</a><a href="../build/model.html?lang=en">3D model</a><a href="../build/wiring.html?lang=en">Wiring</a><a href="../build/assembly.html?lang=en">Assembly</a></nav>
 </div></header>
 <main id="main-content">
+<!-- project-cards:start -->
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg><span>BILIBILI · BY KISSQY</span></small>
+      <strong>Build a Microduck with kissqy</strong>
+      <p>Follow the build from parts and assembly through flashing and calibration.</p>
+    </div>
+    <span class="duck-king-video-status">Watch ↗</span>
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title"><span>Hardware and licensing</span></h2>
+    </div>
+    <p><span>This guide supports only this repository’s open-source </span><strong>HAT, IMU and HUB</strong><span> boards. No commercial organization has been authorized.</span></p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer"><span>Contact the author</span></a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span>View licenses</span></a>
+    </div>
+  </aside>
+</div>
+<!-- project-cards:end -->
 <p class="kicker">MICRODUCK · BUILD GUIDE</p>
 <h1>Build a Microduck with Feetech HD1910 servos</h1>
 <p class="lead">Build a walking Microduck with a Radxa ZERO 3W, 15 Feetech HD1910 servos and the motion models supplied by kissqy. Start with the part numbers below, then work through the first boot, calibration and a short walking test.</p>
 <div class="reading">
-<nav aria-label="On this page"><strong>On this page</strong><a href="#project-overview">Check the hardware before you print</a><a href="#build">Choose a face and match the print plates</a><a href="#downloads">Install the system image and desktop console</a><a href="#assembly">Label the servos before installing the horns</a><a href="#gamepad-pairing">Calibrate, pair the controller and take the first steps</a><a href="#mobile">Open the phone controls</a><a href="#faq">First-build questions</a></nav>
+<nav aria-label="On this page"><strong>On this page</strong><a class="index-model" href="../build/model.html#assembly-3d" target="_self"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>3D model</a><a href="#project-overview">Check the hardware before you print</a><a href="#build">Choose a face and match the print plates</a><a href="#downloads">Install the system image and desktop console</a><a href="#assembly">Label the servos before installing the horns</a><a href="#gamepad-pairing">Calibrate, pair the controller and take the first steps</a><a href="#mobile">Open the phone controls</a><a href="#faq">First-build questions</a></nav>
 <article>
 <section id="project-overview">
 <h2>Check the hardware before you print</h2>
 <p>This build adapts Pollen Robotics Microduck 0.15.1 to the Feetech HD-1910-C001. The <a href="../build/shopping.html?lang=en#electronics">parts list</a> specifies a ZERO 3W with 1 GB of RAM, a fitted header and no eMMC, a 32 GB microSD card and an IMX219 camera. Allow a separate budget for printing.</p>
-<p id="project-notice-title">Use the matching <a href="../build/shopping.html?lang=en#boards">HAT, torso IMU and HUB V3</a>. Check the project licenses in the footer before distributing the designs or software. The illustrated chapters include English labels and summaries. Some instructions and screenshots are in Chinese.</p>
+<p>Use the matching <a href="../build/shopping.html?lang=en#boards">HAT, torso IMU and HUB V3</a>. Check the project licenses in the footer before distributing the designs or software. The illustrated chapters include English labels and summaries. Some instructions and screenshots are in Chinese.</p>
 </section>
 <section id="build">
 <h2>Choose a face and match the print plates</h2>

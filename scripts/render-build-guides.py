@@ -69,7 +69,7 @@ def actions(*buttons):return '<div class="actions">'+''.join(buttons)+'</div>'
 def keep_section_links_local(path):
     # The page's <base target="_blank"> opens references separately. Chapter links stay here.
     fragment = r'#[^"]*'
-    local_href = rf'\shref="(?:{fragment}|{re.escape(path.name)}(?:{fragment})?)"'
+    local_href = rf'\shref="(?:{re.escape(path.name)})?{fragment}"'
     local_anchor = rf'<a\b(?=[^>]*{local_href})(?![^>]*\starget=)'
     page = path.read_text()
     path.write_text(re.sub(local_anchor, '<a target="_self"', page))

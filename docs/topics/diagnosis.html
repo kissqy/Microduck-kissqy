@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<base target="_blank">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1113">
 <title>Microduck 故障排查，从配网到首次行走 | kissqy</title>
@@ -69,26 +70,26 @@
 <h1>Microduck 故障排查，从配网到首次行走</h1>
 <p class="lead">遇到 Microduck 连不上、动作异常或突然断开，先记下最后一个正常的步骤。按下面最接近的现象开始，每次只改一项，回到相同步骤复测。</p>
 <div class="reading">
-<nav aria-label="本页目录"><strong>本页目录</strong><a class="index-model" href="../build/model.html#assembly-3d" target="_self"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a><a href="#quick-check">先看哪一步出了问题？</a><a href="#network">新刷的卡找不到热点，或配网后找不到鸭子</a><a href="#ssh">电脑中控打不开实机，SSH 验证失败</a><a href="#mobile">电脑能连接，手机却打不开 8091</a><a href="#disconnect">接手柄或大动作时断线，先分清断网和重启</a><a href="#feedback">关节或 IMU 反馈和实物不一致</a><a href="#walk">已经站起来，为什么推网页摇杆不走？</a><a href="#report">仍有问题，如何让别人复现？</a></nav>
+<nav aria-label="本页目录"><strong>本页目录</strong><a class="index-model" href="../build/model.html#assembly-3d"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a><a target="_self" href="#quick-check">先看哪一步出了问题？</a><a target="_self" href="#network">新刷的卡找不到热点，或配网后找不到鸭子</a><a target="_self" href="#ssh">电脑中控打不开实机，SSH 验证失败</a><a target="_self" href="#mobile">电脑能连接，手机却打不开 8091</a><a target="_self" href="#disconnect">接手柄或大动作时断线，先分清断网和重启</a><a target="_self" href="#feedback">关节或 IMU 反馈和实物不一致</a><a target="_self" href="#walk">已经站起来，为什么推网页摇杆不走？</a><a target="_self" href="#report">仍有问题，如何让别人复现？</a></nav>
 <article>
 <section id="quick-check">
 <h2>先看哪一步出了问题？</h2>
 <table>
 <thead><tr><th scope="col">看到的现象</th><th scope="col">先确认一件事</th></tr></thead>
 <tbody>
-<tr><td>刚刷 R3，手机找不到热点</td><td><a href="#network">ZERO 是否已经自动连上保存的网络？</a></td></tr>
-<tr><td>能打开电脑中控，SSH 一直失败</td><td><a href="#ssh">连接栏用的是鸭子当前的 IP 吗？</a></td></tr>
-<tr><td>电脑能连，手机中控打不开</td><td><a href="#mobile">手机服务是否已经装到 ZERO？</a></td></tr>
-<tr><td>接入手柄或开始行走就断线</td><td><a href="#disconnect">ZERO 是否重新启动了？</a></td></tr>
-<tr><td>屏幕姿态与实物不一致</td><td><a href="#feedback">正在看实测数据还是参考姿态？</a></td></tr>
-<tr><td>鸭子能站，网页摇杆没有响应</td><td><a href="#walk">实体手柄是否已接管输入？</a></td></tr>
+<tr><td>刚刷 R3，手机找不到热点</td><td><a target="_self" href="#network">ZERO 是否已经自动连上保存的网络？</a></td></tr>
+<tr><td>能打开电脑中控，SSH 一直失败</td><td><a target="_self" href="#ssh">连接栏用的是鸭子当前的 IP 吗？</a></td></tr>
+<tr><td>电脑能连，手机中控打不开</td><td><a target="_self" href="#mobile">手机服务是否已经装到 ZERO？</a></td></tr>
+<tr><td>接入手柄或开始行走就断线</td><td><a target="_self" href="#disconnect">ZERO 是否重新启动了？</a></td></tr>
+<tr><td>屏幕姿态与实物不一致</td><td><a target="_self" href="#feedback">正在看实测数据还是参考姿态？</a></td></tr>
+<tr><td>鸭子能站，网页摇杆没有响应</td><td><a target="_self" href="#walk">实体手柄是否已接管输入？</a></td></tr>
 </tbody>
 </table>
 </section>
 <section id="network">
 <h2>新刷的卡找不到热点，或配网后找不到鸭子</h2>
 <ol>
-<li>首次开机等网络服务启动。R3 会先尝试已保存的 Wi-Fi。若路由器的在线设备里已有这台 ZERO，记下它的 IPv4 地址，直接进入<a href="#ssh">中控连接检查</a>。</li>
+<li>首次开机等网络服务启动。R3 会先尝试已保存的 Wi-Fi。若路由器的在线设备里已有这台 ZERO，记下它的 IPv4 地址，直接进入<a target="_self" href="#ssh">中控连接检查</a>。</li>
 <li>没有连上已保存网络时，手机寻找 <code>Microduck-kissqy</code>。出现「此网络无法上网」提示时保持连接，浏览器打开 <code>http://10.42.0.1:8088</code>，按<a href="../build/start.html#wifi-setup">配网说明</a>填写家庭网络和系统登录密码。</li>
 <li>提交后，把手机接回家庭 Wi-Fi，在路由器里刷新设备列表。多台鸭子一起配网时，先只给其中一台上电，结合上线时间或设备 MAC 确认地址。热点消失后仍要核实这一步。</li>
 </ol>
@@ -137,6 +138,6 @@
 </article>
 </div>
 </main>
-<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a href="#top">返回顶部 ↑</a></div></footer>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">分项许可</a><a target="_self" href="#top">返回顶部 ↑</a></div></footer>
 </body>
 </html>

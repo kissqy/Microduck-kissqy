@@ -170,7 +170,7 @@ def render_gallery():
         '<p class="head-photos__intro" data-en="Use the non-LED face panel from plate 3 with a separate ToF R2 board. Disconnect power first. Select an image to enlarge it. Check the connector markings against the diagram on the wiring page.">选第 3 盘的无 LED 鸭脸，搭配独立 ToF R2 小板。先断电再装配。点击图片可放大，接口和线序请对照实板丝印与「测试接线」页的线序图。</p>'
         '<div class="head-photo-grid">' + ''.join(cards) + '</div>'
         '<p class="head-photos__more"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/HEAD-ASSEMBLY.md" data-en="Full illustrated guide ↗">查看完整图文说明 ↗</a> · '
-        '<a target="_self" href="wiring.html#hat-wiring" data-en="HAT connectors and ToF pinout →">查看 HAT 接口与 ToF 线序图 →</a></p></section>'
+        '<a href="wiring.html#hat-wiring" data-en="HAT connectors and ToF pinout →">查看 HAT 接口与 ToF 线序图 →</a></p></section>'
     )
 
 

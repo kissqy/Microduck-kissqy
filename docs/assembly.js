@@ -1,10 +1,10 @@
-import * as T from './vendor/three.module.min.js?demo=20261013';
+import * as T from './vendor/three.module.min.js';
 import {prepareAssemblyAppearance,applyAssemblyAppearance} from './assembly-appearance.js?v=20261121-orange-white';
 import {DuckView} from './duck.js?v=20261126-relative-assets';
 import {REFERENCE_IDS,REFERENCE_LABELS} from './calibration-reference.js?demo=20261013';
 import {officialStandingDegrees,referenceAngle} from './joint-reference.js?demo=20261013';
 import {attachElectronics} from './assembly-electronics.js?v=20261211-leg-sockets';
-import {COMPONENTS,CONNECTIONS,WIRING_NOTE} from './assembly-components.js?v=20261130-zero1g';
+import {COMPONENTS,CONNECTIONS} from './assembly-components.js?v=20261130-zero1g';
 
 const groups={
   all:{title:'整只小鸭',description:'先看整体连接关系，再选择腿部或头颈放大查看。',indexes:REFERENCE_IDS.map((_,i)=>i)},
@@ -13,7 +13,7 @@ const groups={
   head:{title:'头颈 · 30–34',description:'颈部俯仰、头部俯仰、转向、侧摆与嘴部。转到侧面查看各层关节的连接关系。',indexes:[5,6,7,8,9]},
 };
 const $=id=>document.getElementById(id);
-let scope='all',selected=null,pose='zero',view,electronics,componentId='hat',activeComponent=null,exploded=false,pendingFocus=null;
+let scope='all',selected=null,pose='zero',view,electronics,componentId='hat',activeComponent=null,exploded=false;
 
 class AssemblyView extends DuckView{
   async init(container,onSelect){
@@ -165,31 +165,8 @@ $('toggle-explosion').addEventListener('click',()=>{
   $('toggle-explosion').querySelector('[data-explosion-hint]').textContent=exploded?'返回完整装配':'逐件查看打印件';
   $('explosion-status').textContent=exploded?'打印件已逐件展开，舵机和轴承保持原位；再点“收起复原”返回装配状态。':'已收起复原，可继续查看端子与接线。';
 });
-$('wiring-note').textContent=WIRING_NOTE;
-$('connection-list').replaceChildren(...CONNECTIONS.map(item=>{
-  const card=document.createElement('article');card.className='connection-card';
-  const title=document.createElement('h3');title.textContent=item.label;
-  card.append(title);
-  if(item.signals){
-    const table=document.createElement('table');table.className='signal-table';
-    const caption=document.createElement('caption');caption.textContent='按信号名对应，不按线色猜';table.append(caption);
-    const head=document.createElement('tr');
-    [COMPONENTS[item.from]?.shortLabel||'电池',COMPONENTS[item.to]?.shortLabel||item.to].forEach(label=>{const cell=document.createElement('th');cell.scope='col';cell.textContent=label;head.append(cell);});
-    const thead=document.createElement('thead');thead.append(head);table.append(thead);
-    const tbody=document.createElement('tbody');item.signals.forEach(pair=>{const row=document.createElement('tr');pair.forEach(signal=>{const cell=document.createElement('td');cell.textContent=signal;row.append(cell);});tbody.append(row);});table.append(tbody);card.append(table);
-  }
-  const detail=document.createElement('p');detail.textContent=item.detail;
-  const link=document.createElement('a');link.href=item.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='核对接口说明 ↗';
-  card.append(detail,link);
-  if(item.sourceNote){const note=document.createElement('p');note.className='source-note';note.textContent=item.sourceNote;card.append(note);}return card;
-}));
 drawComponent();
 drawInspector();
-document.querySelectorAll('[data-assembly-part],[data-assembly-component]').forEach(link=>link.addEventListener('click',()=>{
-  const request={part:link.dataset.assemblyPart,component:link.dataset.assemblyComponent};
-  if(!view){pendingFocus=request;return;}
-  if(request.component)selectComponent(request.component);else if(request.part)setScope(request.part);
-}));
 const modelControls='[data-group],[data-view],[data-pose],#reset-view,#fade-others,#open-cover,#show-components,#show-wires,#show-battery,#show-battery-pack,#focus-battery,#show-servo-ids,#toggle-explosion';
 document.querySelectorAll(modelControls).forEach(button=>button.disabled=true);
 try{
@@ -199,10 +176,10 @@ try{
   document.querySelectorAll(modelControls).forEach(button=>button.disabled=false);
   view.update({});drawInspector();
   const requested=new URLSearchParams(location.search);
-  const component=pendingFocus?.component||requested.get('component'),part=pendingFocus?.part||requested.get('part');
-  if(COMPONENTS[component])selectComponent(component);
-  else if(groups[part])setScope(part);
+  const component=requested.get('component'),part=requested.get('part');
+  if(Object.hasOwn(COMPONENTS,component))selectComponent(component);
+  else if(Object.hasOwn(groups,part))setScope(part);
 }catch(error){
   $('loading').hidden=true;$('model-error').hidden=false;
-  $('error-detail').textContent='3D 需要支持 WebGL 的浏览器；下方仍可查看接线说明和板卡购买入口。'+(error?.message?'（'+error.message+'）':'');
+  $('error-detail').textContent='3D 需要支持 WebGL 的浏览器；可从顶部导航打开「测试接线」或「安装图文教程」。'+(error?.message?'（'+error.message+'）':'');
 }

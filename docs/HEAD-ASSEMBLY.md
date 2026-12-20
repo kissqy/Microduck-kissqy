@@ -4,7 +4,7 @@
 
 适用于第 3 盘的无 LED 鸭脸、IMX219 摄像头和独立 ToF R2 小板。请先断电再装配。接口和线序请对照实板丝印与下方接线图。
 
-[在线查看五步图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?part=head#assembly-3d)
+[在线查看五步图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) · [打开头颈 3D 参考](https://kissqy.github.io/Microduck-kissqy/build/model.html?part=head#assembly-3d)
 
 [打印包选件 · 无 LED 鸭脸选第 3 盘，M4 头部件选第 1、2、8 盘](../hardware/3d-print-frankenduck/README.md)
 

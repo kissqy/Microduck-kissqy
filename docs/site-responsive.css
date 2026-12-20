@@ -31,3 +31,33 @@
   .guide-content{font:inherit}
   .site-footer{font-size:11px;padding:20px 0 25px}
 }
+
+/* All eight destinations stay in view. On narrow screens use two rows. */
+.site-header .route-nav a {justify-content:center;gap:5px;padding-inline:3px;line-height:1.4;white-space:nowrap}
+.route-number {font-variant-numeric:tabular-nums;opacity:.82}
+@media (max-width:1130px) {
+  .site-header .route-nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
+}
+@media (max-width:560px) {
+  .site-header .route-nav {padding-inline:8px;gap:0}
+  .site-header .route-nav .route-number {display:none}
+  .site-header .route-nav a {min-height:38px;font-size:clamp(11px,3.15vw,13px);padding:7px 0}
+}
+@media (max-width:360px) {
+  .site-header .route-nav a {font-size:10.5px}
+}
+body[data-build-guide] .page-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:0 0 22px}
+body[data-build-guide] .page-head .eyebrow {margin-bottom:6px}
+body[data-build-guide] .page-head .actions {margin:0}
+body[data-build-guide] .duck-king-video {margin:26px 0 0}
+body[data-build-guide] .project-notice {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px 16px;margin-bottom:21px}
+body[data-build-guide] .project-notice :is(.project-notice__heading,p,.project-notice__footer) {margin:0}
+body[data-build-guide] .project-notice .project-notice__title {font-size:14px}
+body[data-build-guide] .project-notice p {font-size:13px}
+body[data-build-guide] .project-notice__footer {margin-left:auto}
+@media (max-width:760px) {
+  body[data-build-guide] .project-notice {padding:10px 12px}
+  body[data-build-guide] .project-notice p {font-size:12px}
+  body[data-build-guide] .page-head .btn {padding-inline:12px}
+}
+@media print {body[data-build-guide] .project-notice {display:none}}

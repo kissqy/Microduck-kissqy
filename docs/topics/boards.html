@@ -33,12 +33,12 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../reference.css">
+<link rel="stylesheet" href="../reference.css?v=20261220-assembly">
 </head>
 <body id="top">
 <header><div class="bar">
 <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
-<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a><a href="../build/model.html">3D 爆炸模型</a><a href="../build/wiring.html">测试接线</a><a href="../build/assembly.html">安装图文教程</a></nav>
 </div></header>
 <main id="main-content">
 <p class="kicker">MICRODUCK · REFERENCE</p>
@@ -69,20 +69,20 @@
     <a href="../assets/body-assembly/torso-04-studio.webp?v=soft1"><img src="../assets/body-assembly/torso-04-studio.webp?v=soft1" width="1280" height="1280" loading="lazy" decoding="async" alt="Microduck 躯干 HUB 分线板预接四组三芯线束的示意图"></a>
     <figcaption>两只舵机的外侧线接 HUB，内侧线从金属板长孔穿出。<a href="../build/assembly.html#body-photos">查看躯干装配 19 步</a>。</figcaption>
   </figure>
-  <p>线束经过舵机和轴承的位置要留活动余量。用<a href="../build/assembly.html#wiring-guide">总线连接图</a>核对两端，再看<a href="../build/assembly.html#body-photos">躯干合装图解</a>确认余线没有挡住电池卡扣。</p>
+  <p>线束经过舵机和轴承的位置要留活动余量。用<a href="../build/wiring.html#wiring-guide">总线连接图</a>核对两端，再看<a href="../build/assembly.html#body-photos">躯干合装图解</a>确认余线没有挡住电池卡扣。</p>
 </section>
 <section id="head">
   <h2>鸭头里的 J1 和 J5 怎么区分？</h2>
   <p>先看接插件属于哪块板。<strong>鸭脸板 J1</strong> 是连到 HAT J5 的四芯接口，<strong>HAT J1</strong> 接喇叭。独立 ToF 模块和 M4 鸭脸板都用 HAT J5，按自己选用的鸭脸版本查看对应接法。</p>
   <ul>
-    <li><a href="../build/assembly.html#hat-wiring">普通鸭脸与独立 ToF 的针脚对照图</a>，可逐根核对 SCL、SDA、3.3 V 和 GND。</li>
+    <li><a href="../build/wiring.html#hat-wiring">普通鸭脸与独立 ToF 的针脚对照图</a>，可逐根核对 SCL、SDA、3.3 V 和 GND。</li>
     <li><a href="../build/face.html#wiring">M4 脸板与 HAT 连接图解</a>，可核对四芯线和随板配件。</li>
     <li><a href="../build/face.html#status">M4 状态灯说明</a>，可分别查看电量、视频、主控和网络状态。</li>
   </ul>
 </section>
 <section id="board-test">
   <h2>装了 M4，还需要躯干 IMU 吗？</h2>
-  <p>需要。头部 IMU 会随转头和低头一起变化，躯干 IMU 才是本套装配方案中机身姿态的反馈来源。把躯干 IMU 固定好，再进入<a href="../build/assembly.html#hardware-tests">中控硬件测试</a>，依次观察姿态、麦克风电平和扬声器发声。装好整机后，再做<a href="../build/start.html#imu">倾斜方向核对</a>。</p>
+  <p>需要。头部 IMU 会随转头和低头一起变化，躯干 IMU 才是本套装配方案中机身姿态的反馈来源。把躯干 IMU 固定好，再进入<a href="../build/wiring.html#hardware-tests">中控硬件测试</a>，依次观察姿态、麦克风电平和扬声器发声。装好整机后，再做<a href="../build/start.html#imu">倾斜方向核对</a>。</p>
 </section>
 </article>
 </div>

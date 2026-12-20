@@ -84,3 +84,10 @@ footer .bar {padding-block:25px}
   main {width:100%;padding:0}
   tr,figure {break-inside:avoid}
 }
+
+/* Keep the three build references visible in the companion navigation. */
+header .bar nav {gap:8px 18px}
+@media (max-width: 1020px) {
+  header .bar nav {width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 8px}
+  header .bar nav a {display:flex;align-items:center;justify-content:center;min-height:36px;text-align:center;line-height:1.3}
+}

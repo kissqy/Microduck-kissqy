@@ -2,23 +2,6 @@
 (()=>{'use strict';
  const tutorial=new URLSearchParams(location.search).get('tutorial');
  if(document.body.dataset.sitePage==='0'&&['connect','overview','calibration','imu','control','camera','firmware'].includes(tutorial)){location.replace('build/start.html#'+tutorial);return;}
- // Add the face guide to pages served by both the current and earlier guide templates.
- const buildLink = document.querySelector('.route-nav a[href$="advanced.html"]');
- if (buildLink) {
-  const facePath = buildLink.getAttribute('href').replace(/advanced\.html$/, 'face.html');
-  const makeFaceLink = (suffix, label, english) => {
-   const link = document.createElement('a');
-   link.href = facePath + suffix;
-   link.textContent = label;
-   link.dataset.en = english;
-   return link;
-  };
-  const nav = buildLink.closest('nav');
-  if (!nav.querySelector('a[href$="face.html"]')) {
-   nav.setAttribute('aria-label', '主导航');
-   buildLink.after(makeFaceLink('', '05 鸭脸集成板', '05 Face board'));
-  }
- }
  const pageNumber = document.body.dataset.sitePage;
  const homeLink = pageNumber === '0' ? './' : '../';
  const addLink = (parent, href, label, english, after) => {
@@ -55,7 +38,7 @@
  const summaries=[
   'Follow the four chapters: buy the parts, assemble and wire the robot, flash and calibrate it, then optionally train new movements. The printing pack, real robot gallery and community are all on this homepage.',
   'The main checklist includes HAT, IMU, HUB and the battery adapter, plus the remaining robot parts. Prices and checkboxes use the existing shared price data. Open “Hand soldering” beside the boards for the full PCB, component and tool list.',
-  'Use the 3D viewer first. Number unknown servos one at a time, centre them before attaching the frame, then assemble the legs, body and head. Both external-supply and battery wiring photos are included for numbering and hardware tests. Left and right refer to the robot itself.',
+  'Set servo IDs and centre each servo before fitting brackets. Follow the photos for the legs, torso, battery cradle, head and neck. Use the 3D model for orientation and the wiring guide to check connectors.',
   'Download the latest released console, flash the R3 image if needed, join the setup hotspot, set Wi-Fi and your radxa system password, then connect over SSH. Check each servo and the IMU before HOME and walking. Gamepad pairing, phone access, AI, camera, updates and troubleshooting follow on this page.',
   'Real training uses the local training studio with a compatible NVIDIA GPU and Linux or WSL2. Prepare the environment, select a course, inspect metrics and logs, evaluate in simulation, then export and validate on the robot. The embedded preview uses simulated data only.',
   'Choose the four M4 head parts from plates 1, 2 and 8 in the complete print set, then follow the board installation and wiring guide.'
@@ -65,7 +48,13 @@
  let language='zh';try{language=new URLSearchParams(location.search).get('lang')||localStorage.getItem('microduck-site-language')||'zh';}catch{}
  const summary=document.createElement('aside');summary.className='translated-summary';summary.hidden=true;
  const summaryTitle=document.createElement('h2');summaryTitle.textContent='Quick guide';
- const summaryText=document.createElement('p');summaryText.textContent=summaries[Number(document.body.dataset.sitePage)||0];summary.append(summaryTitle,summaryText);
+ const guideSummaries = {
+  model: 'Rotate the model or use the orange button to separate the printed parts. Select a joint or board to inspect its position. No robot connection is required.',
+  wiring: 'Choose the single-servo diagram for numbering. Use the hardware test diagram to check the boards and audio. Disconnect power before changing connections and verify pin labels at both ends.'
+ };
+ const summaryText=document.createElement('p');
+ summaryText.textContent=guideSummaries[document.body.dataset.buildGuide] || summaries[Number(pageNumber)||0];
+ summary.append(summaryTitle,summaryText);
  document.querySelector('.page-head')?.after(summary);
  function applyLanguage(next){
   language=next==='en'?'en':'zh';document.documentElement.lang=language==='en'?'en':'zh-CN';

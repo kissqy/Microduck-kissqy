@@ -42,7 +42,7 @@
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/</loc>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-08-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-08-studio.webp?v=soft1</image:loc>
     </image:image>
   </url>
   <url>
@@ -50,15 +50,6 @@
   </url>
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/assembly.html</loc>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/build-robot.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-power-wiring-white-20261206.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-battery-wiring-white-20261206.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-01-studio.webp</image:loc>
     </image:image>
@@ -99,61 +90,67 @@
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-13-studio.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-01-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-01-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-02-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-02-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-03-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-03-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-04-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-04-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-05-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-05-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-06-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-06-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-07-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-07-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-08-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-08-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-09-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-battery-front-white.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-10-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-battery-rear-white.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-11-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-09-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-12-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-10-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-13-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-11-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-14-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-12-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-15-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-13-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-16-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-14-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-17-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-15-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-18-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-16-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-19-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-17-studio.webp?v=level1</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-18-studio.webp?v=soft1</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-19-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-14-studio.webp</image:loc>
@@ -163,12 +160,6 @@
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-16-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-battery-front-white.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/banana-battery-rear-white.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/01-tof-r2-white.webp</image:loc>
@@ -193,9 +184,6 @@
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/head-assembly/05-head-overview-white.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/hat-reva-amp20-tof-pinout.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/face-m4/install/01-lens.webp?v=0c2822af</image:loc>
@@ -229,12 +217,6 @@
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/neck-integrated-white-20261207.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/hardware-power-wiring-white-20261206.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -289,6 +271,9 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kissqy.github.io/Microduck-kissqy/build/model.html</loc>
+  </url>
+  <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/shopping.html</loc>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/microduck-3d-printed-parts.webp</image:loc>
@@ -316,6 +301,27 @@
     </image:image>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/ai-ark-model-id-seed21-lite.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kissqy.github.io/Microduck-kissqy/build/wiring.html</loc>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-power-wiring-white-20261206.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-battery-wiring-white-20261206.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/hardware-power-wiring-white-20261206.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/hat-reva-amp20-tof-pinout.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/hat-tof-r2-j5.webp?v=20261215-hd</image:loc>
     </image:image>
   </url>
   <url>
@@ -444,7 +450,7 @@
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/topics/boards.html</loc>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-04-studio.webp</image:loc>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-04-studio.webp?v=soft1</image:loc>
     </image:image>
   </url>
   <url>

@@ -48,7 +48,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 已经完成的步骤可以直接跳过。**前三步完成正常复刻，第 4 步为可选进阶。**
 
-[网站首页](https://kissqy.github.io/Microduck-kissqy/) · [采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) · [装配接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) · [让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [训练新动作](https://kissqy.github.io/Microduck-kissqy/build/advanced.html)
+[网站首页](https://kissqy.github.io/Microduck-kissqy/) · [采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) · [3D 爆炸模型](https://kissqy.github.io/Microduck-kissqy/build/model.html) · [测试接线](https://kissqy.github.io/Microduck-kissqy/build/wiring.html) · [安装图文教程](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) · [让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [训练新动作](https://kissqy.github.io/Microduck-kissqy/build/advanced.html)
 
 
 ---
@@ -210,7 +210,7 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 
 | 板卡 | 作用与配置 |
 | --- | --- |
-| **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信和音频接口。 [接口与线序](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hat-wiring) |
+| **HAT** | 连接 ZERO 3W 与舵机总线，提供供电、通信和音频接口。 [接口与线序](https://kissqy.github.io/Microduck-kissqy/build/wiring.html#hat-wiring) |
 | **HUB V3** | 通过 AMP2.0 接口分接电池供电和舵机总线，板载 1000 µF 电容，缓冲舵机启动时的电压波动。 |
 | **躯干 IMU** | 独立测量躯干姿态。成品已烧录 FT6，装在仓库配套的打印电池仓上可沿用作者标定。 |
 | **香蕉取电板** | 双香蕉插针从 NP-F550 电池取电，配套线从 AMP2.0 接口直插 HUB V3，免焊。<br>[安装与接线](hardware/BANANA-POWER.md) · [原理图与 PCB](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) |

@@ -20,7 +20,7 @@
     if (id === 'print-guide') target.hash = 'help';
   } else if (/^console-(bate|v302|v313|v315)\//.test(path)) {
     if (id === 'hardware-power-modes' || id === 'numbering-power-modes') {
-      target.pathname = base.pathname + 'build/assembly.html';
+      target.pathname = base.pathname + 'build/wiring.html';
       target.hash = id;
     } else if (id === 'modes') target.hash = 'overview';
     else if (id === 'updates') target.hash = 'firmware';

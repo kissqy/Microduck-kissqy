@@ -116,7 +116,6 @@
  .face-guide .actions .btn{width:auto}
 }
 
-@media(min-width:761px){body[data-site-page="5"] .site-header .route-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 .face-status-layout {
   display: grid;

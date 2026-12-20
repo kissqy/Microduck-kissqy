@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1113"><title>Microduck 3D 爆炸模型 | HD1910 舵机与板卡位置 · kissqy</title><meta name="description" content="旋转、开盖或展开 Microduck 交互模型，查看打印件、双腿、头颈、15 颗舵机、HAT、HUB 和 IMU 的安装位置。"><link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/build/model.html">
+<link rel="help" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<link rel="contents" href="https://kissqy.github.io/Microduck-kissqy/topics/">
+<meta property="og:title" content="Microduck 3D 爆炸模型 | HD1910 舵机与板卡位置 · kissqy">
+<meta property="og:description" content="旋转、开盖或展开 Microduck 交互模型，查看打印件、双腿、头颈、15 颗舵机、HAT、HUB 和 IMU 的安装位置。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/build/model.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/build-robot.jpg">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/build/model.html#page",
+      "name": "Microduck 3D 爆炸模型 | HD1910 舵机与板卡位置 · kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/build/model.html",
+      "description": "旋转、开盖或展开 Microduck 交互模型，查看打印件、双腿、头颈、15 颗舵机、HAT、HUB 和 IMU 的安装位置。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/build-robot.jpg",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="build.css?v=20261206-five-pages">
+<link rel="stylesheet" href="../project-notice.css?v=20261028">
+<link rel="stylesheet" href="../assembly.css?v=20261220-assembly">
+<link rel="stylesheet" href="../site-layout.css?v=20261220-assembly">
+<link rel="stylesheet" href="../site-responsive.css?v=20261220-assembly">
+<script type="importmap">
+{"imports":{"../vendor/three.module.min.js?demo=20261013":"../vendor/three.module.min.js","../calibration-reference.js?demo=20261013":"../calibration-reference.js?v=v260-20261113","../joint-reference.js?demo=20261013":"../joint-reference.js?v=v260-20261113"}}
+</script>
+</head><body data-site-page="2" data-build-guide="model"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/latest" data-en="Latest console ↗">最新版中控 ↗</a><button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">English</button></div></div><nav class="route-nav" aria-label="主导航">
+  <a href="../index.html"><span data-en="Home">首页</span></a>
+  <a href="shopping.html"><span class="route-number">01 </span><span data-en="Shopping">采购清单</span></a>
+  <a target="_self" href="model.html" aria-current="page"><span class="route-number">02A </span><span data-en="3D model">3D 爆炸模型</span></a>
+  <a target="_self" href="wiring.html"><span class="route-number">02B </span><span data-en="Wiring">测试接线</span></a>
+  <a target="_self" href="assembly.html"><span class="route-number">02C </span><span data-en="Assembly">安装图文教程</span></a>
+  <a href="start.html"><span class="route-number">03 </span><span data-en="First steps">让鸭子走起来</span></a>
+  <a href="advanced.html"><span class="route-number">04 </span><span data-en="Training">训练新动作</span></a>
+  <a href="face.html"><span class="route-number">05 </span><span data-en="Face board">鸭脸集成板</span></a>
+</nav></header>
+
+
+<main class="wrap" id="main-content">
+<section class="page-head">
+  <div><p class="eyebrow">MICRODUCK · 02A / 3D MODEL</p><h1 id="assembly-3d-title" data-en="3D exploded view">3D 爆炸模型</h1>
+  <p class="lead" data-en="Drag to rotate, scroll or pinch to zoom. Select the orange button to separate the printed parts.">拖动旋转，滚轮或双指缩放。点击「爆炸展开」查看每个打印件的位置。</p></div>
+  <div class="actions"><a target="_self" href="wiring.html" class="btn" data-en="Wiring &amp; tests →">测试接线 →</a><a target="_self" href="assembly.html" class="btn" data-en="Assembly guide →">安装图文教程 →</a></div>
+</section>
+<aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+<div class="project-notice__heading"><svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h2 class="project-notice__title" id="project-notice-title">硬件与授权</h2></div>
+<p>仅适配本仓库开源版本的 <strong>HAT、IMU、HUB</strong>。本仓库未授权任何商业组织。</p>
+<div class="project-notice__footer"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg">商业授权请联系作者</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">查看分项许可</a></div>
+</aside>
+
+<section id="assembly-3d" class="assembly-3d" aria-labelledby="assembly-3d-title">
+    <div class="workspace">
+      <section class="viewer-card" aria-label="3D 装配模型">
+        <div class="viewer-topline"><span class="viewer-title" id="viewer-title">3D 装配参考</span><div class="stage-actions"><span id="pose-label">模型零位 · 0°</span><button type="button" id="toggle-explosion" class="explosion-primary" aria-pressed="false" aria-describedby="explosion-status" title="逐件展开模型中的打印件，或收起复原"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m16 3 11 6-11 6L5 9 16 3Zm-11 12 11 6 11-6M5 21l11 6 11-6M5 9v3m22-3v3M5 15v3m22-3v3M5 21v3m22-3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong data-explosion-label>爆炸展开</strong><small data-explosion-hint>逐件查看打印件</small></span></button><button type="button" data-expand-viewer aria-haspopup="dialog" aria-controls="viewer-dialog">全屏查看</button></div></div>
+        <details class="viewer-options" open><summary>部位、板卡与显示设置 <span aria-hidden="true">⌄</span></summary>
+        <div class="group-tabs" role="group" aria-label="选择要查看的部位">
+          <button type="button" data-group="all" aria-pressed="true">整只小鸭</button>
+          <button type="button" data-group="left" aria-pressed="false">左腿 <small>20–24</small></button>
+          <button type="button" data-group="right" aria-pressed="false">右腿 <small>10–14</small></button>
+          <button type="button" data-group="head" aria-pressed="false">头颈 <small>30–34</small></button>
+        </div>
+        <div class="electronics-tools" aria-label="内部结构显示">
+          <label><input id="open-cover" type="checkbox"> 打开头盖</label>
+          <label><input id="show-battery" type="checkbox" checked> 显示电池仓</label>
+        <label><input type="checkbox" id="show-battery-pack" checked disabled> 显示电池</label>
+          <label><input id="show-components" type="checkbox" checked> 显示板卡</label>
+          <label><input id="show-wires" type="checkbox" checked> 显示接线</label>
+          <label><input id="show-servo-ids" type="checkbox" checked> 舵机编号</label>
+          <a target="_self" href="wiring.html#wiring-guide">接口与线序 →</a>
+        </div>
+        <div class="board-shortcuts" role="group" aria-label="查看内部板卡">
+          <button type="button" data-component="zero">ZERO 3W</button><button type="button" data-component="hat">HAT</button><button type="button" data-component="imu">IMU</button><button type="button" data-component="hub">HUB</button><button type="button" id="focus-battery">电池仓</button>
+        </div>
+        </details>
+        <p id="explosion-status" class="explosion-status" role="status" aria-live="polite">可点“爆炸展开”查看每个打印件；舵机与轴承保留原位。</p>
+        <div class="stage">
+          <div id="assembly-canvas" aria-label="可旋转的 Microduck 三维模型"></div>
+          <div id="component-quick" class="component-quick" hidden><strong id="component-quick-name"></strong><a id="component-quick-buy" target="_blank" rel="noopener noreferrer">购买 ↗</a></div>
+          <div id="loading" class="loading" role="status"><span class="loading-dot" aria-hidden="true"></span><strong>正在展开小鸭的 3D 结构…</strong><span>首次需加载约 12 MB 模型，请稍候。</span></div>
+          <div id="model-error" class="model-error" role="alert" hidden><strong>3D 模型暂未打开</strong><p id="error-detail"></p><button type="button" id="retry">重新加载</button><a href="https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck">先看打印件与结构说明 ↗</a></div>
+          <span class="stage-hint">拖动旋转 · 双指缩放 · 点选舵机或板卡</span>
+        </div>
+        <div class="view-toolbar" role="group" aria-label="模型观察方向">
+          <button type="button" data-view="front">正面</button><button type="button" data-view="back">背面</button><button type="button" data-view="left">左侧</button><button type="button" data-view="side">右侧</button><button type="button" data-view="top">俯视</button><button type="button" id="reset-view">↺ 恢复全景</button>
+        </div>
+        <p class="side-note">左右以鸭子自身为准：左腿 20–24，右腿 10–14。正面看时与屏幕左右相反。选中部位时淡化无关线束，恢复全景查看全部。</p>
+        <p class="layout-note"><strong>HUB V3 全部接口统一为 AMP2.0，使用配套成品线束插接。新版香蕉取电板 ¥39／块，采用 AMP2.0 卧式接口；配齐成品板、线束与香蕉板后，可全插接免焊装配。</strong> <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.md">查看 HUB V3 接口与供电说明 ↗</a></p>
+        <p class="layout-note">HUB V3 装配示意：HUB 平放在 10 / 20 舵机上方，四个直插口与电容朝下、长边沿机身前后方向；IMU 贴合电池仓背板、总线端子朝上；HAT / ZERO 在鸭脸内部。线束接入模型端子，路径与外形为装配参考。</p>
+        <div class="wire-legend" aria-label="示意线颜色"><span><i class="wire-ground"></i>GND</span><span><i class="wire-power"></i>电源</span><span><i class="wire-data"></i>DATA</span><small>三芯线按信号名对应；图示颜色不替代实物针序。</small></div>
+      </section>
+      <aside class="inspector" aria-labelledby="part-title">
+        <div class="inspector-tabs" role="group" aria-label="选择说明内容"><button type="button" data-inspect="joints" aria-pressed="true">关节结构</button><button type="button" data-inspect="electronics" aria-pressed="false">板卡与接线</button></div>
+        <div id="joints-panel">
+        <div class="inspector-heading"><span class="eyebrow">看哪里，就选哪里</span><h2 id="part-title">整只小鸭</h2><p id="part-description">先看整体连接关系，再选择腿部或头颈放大查看。</p></div>
+        <label class="fade-option"><input type="checkbox" id="fade-others" checked> 淡化其他部位与线束</label>
+        <div id="joint-list" class="joint-list" role="group" aria-label="关节位置"></div>
+        <div id="joint-detail" class="joint-detail" aria-live="polite"><span>点选舵机外壳或上方关节，查看对应 ID。</span></div>
+        <div class="reference-section">
+          <h3>参考姿态</h3>
+          <div class="pose-buttons" role="group" aria-label="模型参考姿态"><button type="button" data-pose="zero" aria-pressed="true">零位 0°</button><button type="button" data-pose="home" aria-pressed="false">HOME 站姿</button></div>
+          <p>只改变页面中的模型；实际零位与方向请在中控逐轴标定。</p>
+        </div>
+        <div class="guide-link"><span aria-hidden="true">↗</span><div><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/3d-print-frankenduck/README.md">飞特版打印件与装配说明</a><p>查改件、结构版本和打印文件。</p></div></div>
+        <div class="guide-link"><span aria-hidden="true">↗</span><div><a href="https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck">全新缝合怪打印包</a><p>查看 11 盘选件、切片图和装配说明。</p></div></div>
+        <div class="guide-link"><span aria-hidden="true">↗</span><div><a target="_self" href="assembly.html#head-photos">头部安装与接线 · 五步图解</a><p>看 ToF、摄像头排线、ZERO／HAT 叠装和头壳内走线。</p></div></div>
+        <div class="guide-link"><span aria-hidden="true">↗</span><div><a target="_self" href="assembly.html#body-photos">躯干装配图解 · 19 步</a><p>从金属板穿线、HUB 和 IMU 固定，到键帽合壳与髋部装配。</p></div></div>
+        </div>
+        <div id="electronics-panel" hidden>
+          <div class="inspector-heading"><span class="eyebrow">选中板卡，看清接法</span><h2 id="component-title">HAT</h2><p id="component-description"></p></div>
+          <p id="component-location" class="component-location"></p>
+          <ul id="component-facts" class="component-facts"></ul>
+          <div id="component-wires" class="component-wires"></div>
+          <div class="component-actions"><a id="component-purchase" class="purchase-link" target="_blank" rel="noopener noreferrer"></a><a id="component-source" class="source-link" target="_blank" rel="noopener noreferrer">接线与工程说明 ↗</a></div>
+          <div id="component-sources" class="component-sources"></div>
+          <p class="purchase-note">按商品页选择对应板卡与接口版本；价格以店铺当前标价为准。</p>
+        </div>
+      </aside>
+    </div>
+    <section class="build-notes" aria-label="动手前的参考入口">
+      <a class="note-card" href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/MICRODUCK-BUILD-GUIDE.md"><span class="note-number">01</span><div><h2>从零复刻流程</h2><p>材料、打印、机械、电路、刷机与标定。</p></div><span aria-hidden="true">↗</span></a>
+      <a class="note-card" href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/ASSEMBLY-NOTES.md"><span class="note-number">02</span><div><h2>装机注意事项</h2><p>总电源缓冲电容与 5 GHz Wi-Fi 配置。</p></div><span aria-hidden="true">↗</span></a>
+      <a class="note-card" href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/README.md"><span class="note-number">03</span><div><h2>HAT 与 IMU 硬件</h2><p>核对电路、接口、供电与 IMU 固件。</p></div><span aria-hidden="true">↗</span></a>
+    </section>
+    <footer><p>沿用中控的官方结构模型；新增板卡、电池与线束是装配示意，飞特改件、走线和螺丝规格以打印件与硬件说明为准。34 号嘴部为固定外观。断电后接线，按接口编号与信号名核对，不按线色猜脚序。</p><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/duck-visual.json">模型来源与版本 ↗</a></footer>
+
+</section>
+<a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer" aria-label="在哔哩哔哩观看：鸭王亲手教你做鸭视频教程（新窗口）"><div><small>▶ BILIBILI · 作者亲授</small><strong>鸭王亲手教你做鸭 · 视频教程</strong><p>跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p></div><span class="duck-king-video-status">▶ 点击观看视频教程</span></a>
+
+<section class="page-next"><div><small data-en="Next">接下来</small><strong data-en="02B Wiring and tests">02B 测试接线</strong></div><a target="_self" href="wiring.html" class="btn primary" data-en="Continue →">继续 →</a></section>
+<footer class="site-footer"><div><strong>Microduck · kissqy</strong><br><span data-en="Build, control and train your duck.">从采购、装配到操控与训练。</span></div><div><a href="https://github.com/kissqy/Microduck-kissqy">GitHub ↗</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" data-en="Licenses">分项许可</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" data-en="Contact">联系作者</a></div></footer></main>
+<dialog id="viewer-dialog" class="viewer-dialog" aria-labelledby="viewer-title"></dialog>
+<script defer src="../site.js?v=20261220-assembly"></script>
+<script type="module" src="../assembly-layout.js?v=20261030-screen"></script>
+<script type="module" src="../assembly.js?v=20261220-assembly"></script>
+</body></html>

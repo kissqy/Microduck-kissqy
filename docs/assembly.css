@@ -96,26 +96,6 @@
 :where(#assembly-3d,#viewer-dialog) .purchase-link{background:var(--green);color:#23311b;border:1px solid var(--green);border-radius:6px;padding:9px 12px;font-size:12px;font-weight:650}
 :where(#assembly-3d,#viewer-dialog) .source-link{font-size:11px;color:#a4b998;text-decoration:underline;text-underline-offset:4px}
 :where(#assembly-3d,#viewer-dialog) .purchase-note{font-size:10px;line-height:1.8;color:var(--muted);margin:11px 0 0}
-:where(#assembly-3d,#viewer-dialog) .wiring-guide{margin-top:20px;border:1px solid var(--line);border-radius:9px;padding:21px;background:var(--panel)}
-:where(#assembly-3d,#viewer-dialog) .wiring-heading{display:flex;gap:25px;justify-content:space-between;align-items:center}
-:where(#assembly-3d,#viewer-dialog) .wiring-heading h2{font-size:21px;font-weight:550;line-height:1.5;margin:0;letter-spacing:-.3px}
-:where(#assembly-3d,#viewer-dialog) .wiring-heading>p{max-width:470px;color:var(--muted);font-size:11px;line-height:1.8;margin:0}
-:where(#assembly-3d,#viewer-dialog) .connection-map{display:flex;align-items:center;gap:12px;background:#101719;border:1px solid #28362e;padding:20px;border-radius:7px;margin-top:21px}
-:where(#assembly-3d,#viewer-dialog) .connection-map button{min-width:0;flex:1;display:flex;flex-direction:column;align-items:start;gap:5px;padding:14px;border:1px solid #334139;border-radius:6px;background:#1a2422;text-align:left;color:#c5d8ba}
-:where(#assembly-3d,#viewer-dialog) .connection-map button:hover{border-color:#597047}
-:where(#assembly-3d,#viewer-dialog) .connection-map strong{font-size:18px;font-weight:550}
-:where(#assembly-3d,#viewer-dialog) .map-chip,:where(#assembly-3d,#viewer-dialog) .connection-map small{font-size:10px;color:#81958a}
-:where(#assembly-3d,#viewer-dialog) .map-link{font-size:11px;white-space:nowrap;color:#cbb380}
-:where(#assembly-3d,#viewer-dialog) .map-link.bus{color:#83b5c8}
-:where(#assembly-3d,#viewer-dialog) .map-caption{font-size:11px;line-height:1.8;color:var(--muted);margin:12px 0 18px}
-:where(#assembly-3d,#viewer-dialog) .connection-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-:where(#assembly-3d,#viewer-dialog) .connection-card{border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0;background:#131b1d}
-:where(#assembly-3d,#viewer-dialog) .connection-card h3{font-size:13px;font-weight:550;margin:0 0 10px;color:#c7dcb9}
-:where(#assembly-3d,#viewer-dialog) .connection-card p{font-size:11px;line-height:1.9;margin:0;color:#8fa68e;white-space:pre-line;overflow-wrap:anywhere}
-:where(#assembly-3d,#viewer-dialog) .connection-card a{display:inline-block;margin-top:11px;font-size:10px;color:#b8d899;text-decoration:underline;text-underline-offset:3px}
-:where(#assembly-3d,#viewer-dialog) .hub-note{display:flex;gap:18px;align-items:center;background:#29271c;border:1px solid #5e5638;border-radius:6px;padding:14px 16px;margin-top:15px}
-:where(#assembly-3d,#viewer-dialog) .hub-note button{flex-shrink:0;background:none;color:#d1c48e;border:0;font:600 12px/1.6 Inter,system-ui,sans-serif;cursor:pointer}
-:where(#assembly-3d,#viewer-dialog) .hub-note p{font-size:11px;line-height:1.8;color:#ac9e76;margin:0}
 :where(#assembly-3d,#viewer-dialog) .build-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:20px}
 :where(#assembly-3d,#viewer-dialog) .note-card{display:flex;align-items:center;gap:13px;border:1px solid var(--line);background:var(--panel);padding:17px;border-radius:7px}
 :where(#assembly-3d,#viewer-dialog) .note-number{font:11px ui-monospace,monospace;color:#648053}
@@ -162,50 +142,15 @@
 :where(#assembly-3d,#viewer-dialog) .inspector-tabs{margin-bottom:17px}
 :where(#assembly-3d,#viewer-dialog) .joint-button{font-size:11px;padding:7px 9px}
 :where(#assembly-3d,#viewer-dialog) .component-quick{font-size:10px;padding:7px 9px}
-:where(#assembly-3d,#viewer-dialog) .wiring-guide{padding:17px 14px;margin-top:16px}
-:where(#assembly-3d,#viewer-dialog) .wiring-heading{display:block}
-:where(#assembly-3d,#viewer-dialog) .wiring-heading h2{font-size:20px}
-:where(#assembly-3d,#viewer-dialog) .wiring-heading>p{margin-top:11px}
-:where(#assembly-3d,#viewer-dialog) .connection-map{gap:6px;padding:11px 7px}
-:where(#assembly-3d,#viewer-dialog) .connection-map button{padding:11px 6px;gap:5px}
-:where(#assembly-3d,#viewer-dialog) .connection-map strong{font-size:13px}
-:where(#assembly-3d,#viewer-dialog) .connection-map small,:where(#assembly-3d,#viewer-dialog) .map-chip{font-size:9px}
-:where(#assembly-3d,#viewer-dialog) .map-link{font-size:9px;white-space:normal;max-width:25px;text-align:center}
-:where(#assembly-3d,#viewer-dialog) .connection-list{grid-template-columns:minmax(0,1fr);gap:10px}
-:where(#assembly-3d,#viewer-dialog) .hub-note{display:block}
-:where(#assembly-3d,#viewer-dialog) .hub-note p{margin-top:8px}
 :where(#assembly-3d,#viewer-dialog) .build-notes{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:15px}
 :where(#assembly-3d,#viewer-dialog) .note-card{padding:14px 16px}
 :where(#assembly-3d,#viewer-dialog) footer{display:block;margin-top:20px}
 :where(#assembly-3d,#viewer-dialog) footer a{display:inline-block;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){:where(#assembly-3d,#viewer-dialog) .loading-dot{animation:none}}
-:where(#assembly-3d,#viewer-dialog) .connection-map{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#53634d #172123;scrollbar-width:thin}
-:where(#assembly-3d,#viewer-dialog) .connection-map button{min-width:125px}
 :where(#assembly-3d,#viewer-dialog) .header-caption{font-size:11px!important}
-@media(max-width:760px){:where(#assembly-3d,#viewer-dialog) .connection-map button{min-width:105px;flex:0 0 105px}
-:where(#assembly-3d,#viewer-dialog) .connection-map .map-link{flex:0 0 24px}
-:where(#assembly-3d,#viewer-dialog) .connection-map{scroll-snap-type:x proximity}
-:where(#assembly-3d,#viewer-dialog) .connection-map button{scroll-snap-align:start}}
 :where(#assembly-3d,#viewer-dialog) .component-sources{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:#8fa98b}
 :where(#assembly-3d,#viewer-dialog) .component-sources a{text-decoration:underline;text-underline-offset:3px}
 :where(#assembly-3d,#viewer-dialog) .component-sources p{margin:0;color:#6e8977;line-height:1.8}
-:where(#assembly-3d,#viewer-dialog) .signal-table{width:100%;border-collapse:collapse;font:11px ui-monospace,Consolas,monospace;margin:0 0 13px}
-:where(#assembly-3d,#viewer-dialog) .signal-table caption{text-align:left;font:10px/1.7 Inter,system-ui,sans-serif;color:#789172;margin:0 0 7px}
-:where(#assembly-3d,#viewer-dialog) .signal-table th{background:#192421;color:#a9c191;font-weight:500}
-:where(#assembly-3d,#viewer-dialog) .signal-table th,:where(#assembly-3d,#viewer-dialog) .signal-table td{text-align:left;padding:7px 10px;border:1px solid #30402f}
-:where(#assembly-3d,#viewer-dialog) .signal-table td{color:#c7d9b9}
-:where(#assembly-3d,#viewer-dialog) .connection-card p.source-note{font-size:10px;color:#647e6d;margin-top:9px}
-:where(#assembly-3d,#viewer-dialog) .chain-map{padding:17px 18px;margin:0 0 20px;border:1px solid #35423a;border-radius:6px;background:#101719;overflow-x:auto;scrollbar-color:#53634d #172123;scrollbar-width:thin}
-:where(#assembly-3d,#viewer-dialog) .chain-row{display:flex;align-items:center;gap:9px;min-width:620px;padding:7px 0;font-size:11px;white-space:nowrap}
-:where(#assembly-3d,#viewer-dialog) .chain-label{width:142px;flex-shrink:0;color:#81958a}
-:where(#assembly-3d,#viewer-dialog) .chain-row b{font:11px ui-monospace,monospace;border:1px solid #354b35;border-radius:4px;background:#1c2a21;color:#c8deb7;padding:5px 9px;min-width:35px;text-align:center}
-:where(#assembly-3d,#viewer-dialog) .chain-row i{font-style:normal;color:#5c8060}
-:where(#assembly-3d,#viewer-dialog) .chain-row .chain-branch{border-color:#829b4f;color:#c1f577}
-:where(#assembly-3d,#viewer-dialog) .chain-extra{font-size:10px;color:#6b8475;margin-left:7px}
-@media(max-width:760px){:where(#assembly-3d,#viewer-dialog) .chain-map{padding:10px 12px}
-:where(#assembly-3d,#viewer-dialog) .chain-row{gap:6px}
-:where(#assembly-3d,#viewer-dialog) .chain-label{width:125px}
-:where(#assembly-3d,#viewer-dialog) .chain-row b{padding:5px 7px}}
 :where(#assembly-3d,#viewer-dialog) .electronics-scene-note{position:absolute;z-index:2;pointer-events:none;padding:5px 8px;font:600 10px/1.6 Inter,system-ui,sans-serif}
 :where(#assembly-3d,#viewer-dialog) .stage-actions{display:flex;align-items:center;gap:10px}
 :where(#assembly-3d,#viewer-dialog) .stage-actions button{font:600 11px Inter,system-ui,sans-serif;background:#263722;border:1px solid #647f48;color:#d3edb8;padding:6px 10px;border-radius:5px;white-space:nowrap}
@@ -283,7 +228,7 @@ body.viewer-expanded{overflow:hidden}
 :where(#assembly-3d,#viewer-dialog) .stage-actions button{padding-inline:7px}}
 /* Native viewer inside the assembly guide; the tutorial below keeps build.css. */
 :where(#assembly-3d,#viewer-dialog){--ink:#e2e8e8;--muted:#91a39b;--green:#ffad70;--orange:#ffad70;--paper:#0d1113;--panel:#151c1f;--line:#2b373a;--blue:#86b8df;color:var(--ink);font:16px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
-#assembly-3d{margin:10px 0 36px;scroll-margin-top:150px}
+#assembly-3d{margin:10px 0 36px;scroll-margin-top:0}
 #assembly-3d .page-heading h2{font-size:clamp(24px,2.4vw,32px);line-height:1.35;margin:0;font-weight:650}
 #assembly-3d .page-heading .intro{font-size:14px;color:#a9b6ae}
 #assembly-3d .viewer-title,#viewer-dialog .viewer-title{font-size:17px}
@@ -298,4 +243,4 @@ body.viewer-expanded{overflow:hidden}
 :where(#assembly-3d,#viewer-dialog) .explosion-status{font-size:14px;padding:12px 18px;color:#becabf}
 :where(#assembly-3d,#viewer-dialog) .inspector{top:150px;max-height:calc(100svh - 166px)}
 #viewer-dialog .inspector{top:auto;max-height:none}
-@media(max-width:760px){#assembly-3d{scroll-margin-top:135px}#assembly-3d .page-heading{display:block}#assembly-3d .page-heading .intro{margin-top:10px}:where(#assembly-3d,#viewer-dialog) .viewer-topline{align-items:stretch;flex-direction:column}:where(#assembly-3d,#viewer-dialog) .stage-actions{width:100%;margin-left:0;justify-content:stretch}:where(#assembly-3d,#viewer-dialog) .stage-actions #toggle-explosion{flex:1;min-width:0;padding:11px 14px;min-height:60px}:where(#assembly-3d,#viewer-dialog) #toggle-explosion strong{font-size:18px}:where(#assembly-3d,#viewer-dialog) #toggle-explosion small{font-size:13px}:where(#assembly-3d,#viewer-dialog) #toggle-explosion svg{width:26px;height:26px}:where(#assembly-3d,#viewer-dialog) .explosion-status{font-size:13px}:where(#assembly-3d,#viewer-dialog) .inspector{position:static;max-height:none}}
+@media(max-width:760px){#assembly-3d{scroll-margin-top:0}#assembly-3d .page-heading{display:block}#assembly-3d .page-heading .intro{margin-top:10px}:where(#assembly-3d,#viewer-dialog) .viewer-topline{align-items:stretch;flex-direction:column}:where(#assembly-3d,#viewer-dialog) .stage-actions{width:100%;margin-left:0;justify-content:stretch}:where(#assembly-3d,#viewer-dialog) .stage-actions #toggle-explosion{flex:1;min-width:0;padding:11px 14px;min-height:60px}:where(#assembly-3d,#viewer-dialog) #toggle-explosion strong{font-size:18px}:where(#assembly-3d,#viewer-dialog) #toggle-explosion small{font-size:13px}:where(#assembly-3d,#viewer-dialog) #toggle-explosion svg{width:26px;height:26px}:where(#assembly-3d,#viewer-dialog) .explosion-status{font-size:13px}:where(#assembly-3d,#viewer-dialog) .inspector{position:static;max-height:none}}

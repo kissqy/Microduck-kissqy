@@ -33,12 +33,12 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../reference.css">
+<link rel="stylesheet" href="../reference.css?v=20261220-assembly">
 </head>
 <body id="top">
 <header><div class="bar">
 <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
-<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a><a href="../build/model.html">3D 爆炸模型</a><a href="../build/wiring.html">测试接线</a><a href="../build/assembly.html">安装图文教程</a></nav>
 </div></header>
 <main id="main-content">
 <p class="kicker">MICRODUCK · REFERENCE</p>
@@ -58,12 +58,12 @@
       <tr><th scope="row">头颈</th><td>HAT → 34 → 33 → 32 → 31 → 30 → HUB</td></tr>
     </tbody>
   </table>
-  <p>在<a href="../build/assembly.html#assembly-3d">装配模型</a>打开「舵机编号」，点选关节就能对照实物。总线上还会有 ID 200 的躯干 IMU，它单独反馈姿态，计数时只看上面三组关节。</p>
+  <p>在<a href="../build/model.html#assembly-3d">装配模型</a>打开「舵机编号」，点选关节就能对照实物。总线上还会有 ID 200 的躯干 IMU，它单独反馈姿态，计数时只看上面三组关节。</p>
 </section>
 <section id="single-servo">
   <h2>新舵机先逐颗编号，再安装连接件</h2>
   <ol>
-    <li>断电后只接一只待编号舵机。按供电方式对照<a href="../build/assembly.html#servo-numbering-photo">电源或电池接线图</a>。</li>
+    <li>断电后只接一只待编号舵机。按供电方式对照<a href="../build/wiring.html#servo-numbering-photo">电源或电池接线图</a>。</li>
     <li>上电连接中控，在「舵机编号」中扫描。选中发现的舵机，确认反馈对应手上这一只，再写入目标 ID。</li>
     <li>确认保存后显示新 ID。舵机还未装上骨架且周围无遮挡时，执行中位操作，再按参考位置安装连接件。</li>
     <li>记录舵机位置和 ID，断电后再换下一只。确认各只 ID 不重复后，再串接同一支路。</li>

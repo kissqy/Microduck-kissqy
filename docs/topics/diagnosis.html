@@ -33,12 +33,12 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="../reference.css">
+<link rel="stylesheet" href="../reference.css?v=20261220-assembly">
 </head>
 <body id="top">
 <header><div class="bar">
 <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
-<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a></nav>
+<nav aria-label="项目导航"><a href="../">首页</a><a href="../guides/">复刻指南</a><a href="../build/">装配核对单</a><a href="../topics/">专题</a><a href="../gallery/">实拍</a><a href="../guides/en.html">English</a><a href="../build/model.html">3D 爆炸模型</a><a href="../build/wiring.html">测试接线</a><a href="../build/assembly.html">安装图文教程</a></nav>
 </div></header>
 <main id="main-content">
 <p class="kicker">MICRODUCK · REFERENCE</p>
@@ -89,7 +89,7 @@
 <p>SSH 超时只说明会话中断。先记录中断前的动作、路由器在线状态和 ZERO 是否重新经历了开机过程，再按观察结果排查。</p>
 <ul>
 <li><strong>ZERO 仍在运行，接手柄后开始掉线</strong>　到路由器里核对 ZERO 实际连接的频段。若是 2.4 GHz，按项目建议改连 5 GHz，再保持其他条件相同复测。仅凭网络名称无法确认频段。</li>
-<li><strong>ZERO 随负载增大而重启</strong>　停止动作，断电后按<a href="../build/assembly.html#wiring">供电与接线图</a>检查电池、线束、接头和极性。当前 HUB V3 已带 1000 µF 缓冲电容，仍需检查供电能力和负载压降。</li>
+<li><strong>ZERO 随负载增大而重启</strong>　停止动作，断电后按<a href="../build/wiring.html#wiring">供电与接线图</a>检查电池、线束、接头和极性。当前 HUB V3 已带 1000 µF 缓冲电容，仍需检查供电能力和负载压降。</li>
 <li><strong>还不能确认是否重启</strong>　保留中断时间和中控日志，重新连接后先导出诊断，暂缓重复大负载动作。</li>
 </ul>
 </section>
@@ -97,7 +97,7 @@
 <h2>关节或 IMU 反馈和实物不一致</h2>
 <p>先保持策略关闭。切到「实测」视图，单独核对出现异常的关节。屏幕上的零位、HOME 和正向参考只改变模型显示。</p>
 <ol>
-<li>以鸭子自身为准，右腿为 10–14，左腿为 20–24，颈头为 30–34。实物与选中的 ID 不一致时，先查<a href="../build/assembly.html#numbering">编号</a>。</li>
+<li>以鸭子自身为准，右腿为 10–14，左腿为 20–24，颈头为 30–34。实物与选中的 ID 不一致时，先查<a href="../build/wiring.html#numbering">编号</a>。</li>
 <li>若只有一个关节方向相反，对照<a href="../build/start.html#calibration">正向参考和计数变化</a>，核对本机的方向、零位和机械限位。</li>
 <li>若机身整体倾斜方向不对，检查 IMU 固定方向，缓慢前后、左右倾斜并对照<a href="../build/start.html#imu">实测姿态</a>。自焊新 IMU 还需核对板上固件，刷写 ZERO 的 TF 卡不会给 IMU 烧录固件。</li>
 </ol>

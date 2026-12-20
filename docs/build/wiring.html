@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1113"><title>Microduck 测试接线 | 舵机编号、硬件测试与针脚图 · kissqy</title><meta name="description" content="查看 HD1910 单颗舵机编号、回中、IMU、HAT、HUB 和音频测试的电源与电池接线图，核对整机总线与 ToF 针脚。"><link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/build/wiring.html">
+<link rel="help" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<link rel="contents" href="https://kissqy.github.io/Microduck-kissqy/topics/">
+<meta property="og:title" content="Microduck 测试接线 | 舵机编号、硬件测试与针脚图 · kissqy">
+<meta property="og:description" content="查看 HD1910 单颗舵机编号、回中、IMU、HAT、HUB 和音频测试的电源与电池接线图，核对整机总线与 ToF 针脚。">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/build/wiring.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/tutorials/hardware-power-wiring-white-20261206.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/build/wiring.html#page",
+      "name": "Microduck 测试接线 | 舵机编号、硬件测试与针脚图 · kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/build/wiring.html",
+      "description": "查看 HD1910 单颗舵机编号、回中、IMU、HAT、HUB 和音频测试的电源与电池接线图，核对整机总线与 ToF 针脚。",
+      "inLanguage": "zh-CN",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/tutorials/hardware-power-wiring-white-20261206.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="build.css?v=20261206-five-pages">
+<link rel="stylesheet" href="../project-notice.css?v=20261028">
+<link rel="stylesheet" href="head-assembly.css?v=20261217-zero">
+<link rel="stylesheet" href="assembly-index.css?v=20261214">
+<link rel="stylesheet" href="../wiring-reference.css?v=20261220-assembly">
+<link rel="stylesheet" href="../site-layout.css?v=20261220-assembly">
+<link rel="stylesheet" href="../site-responsive.css?v=20261220-assembly">
+</head><body data-site-page="2" data-build-guide="wiring"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/latest" data-en="Latest console ↗">最新版中控 ↗</a><button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">English</button></div></div><nav class="route-nav" aria-label="主导航">
+  <a href="../index.html"><span data-en="Home">首页</span></a>
+  <a href="shopping.html"><span class="route-number">01 </span><span data-en="Shopping">采购清单</span></a>
+  <a target="_self" href="model.html"><span class="route-number">02A </span><span data-en="3D model">3D 爆炸模型</span></a>
+  <a target="_self" href="wiring.html" aria-current="page"><span class="route-number">02B </span><span data-en="Wiring">测试接线</span></a>
+  <a target="_self" href="assembly.html"><span class="route-number">02C </span><span data-en="Assembly">安装图文教程</span></a>
+  <a href="start.html"><span class="route-number">03 </span><span data-en="First steps">让鸭子走起来</span></a>
+  <a href="advanced.html"><span class="route-number">04 </span><span data-en="Training">训练新动作</span></a>
+  <a href="face.html"><span class="route-number">05 </span><span data-en="Face board">鸭脸集成板</span></a>
+</nav></header>
+
+<details class="assembly-index">
+  <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg><span id="assembly-index-title" data-en="Contents">接线目录</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></summary>
+  <nav aria-labelledby="assembly-index-title">
+    <a target="_self" href="#first-connect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0m-9.5 4a5.5 5.5 0 0 1 6 0m-3 4h.01"/></svg><span data-en="First connection">首次连接</span></a>
+    <a target="_self" href="#servo-numbering-photo" class="index-step"><b>01</b><span data-en="Servo wiring">舵机编号接线</span></a>
+    <a target="_self" href="#wiring" class="index-step"><b>02</b><span data-en="Test wiring">硬件测试接线</span></a>
+    <a target="_self" href="#wiring-guide" class="index-step"><b>03</b><span data-en="Bus and pinouts">总线与接口</span></a>
+    <a target="_self" href="#hat-wiring" class="index-step"><b>04</b><span data-en="HAT / ToF pinout">HAT 与 ToF 线序</span></a>
+    <a target="_self" href="#main-content" class="index-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span data-en="Back to top">回到顶部</span></a>
+  </nav>
+</details>
+
+<main class="wrap" id="main-content">
+<section class="page-head">
+  <div><p class="eyebrow">MICRODUCK · 02B / WIRING</p><h1 data-en="Wiring and tests">测试接线</h1>
+  <p class="lead" data-en="Power off first. Check pin numbers and signal names. Use the diagram for the test you are running.">先断电，按实板针号和信号名核对线序。舵机编号和硬件测试各有一套接线图。</p></div>
+  <div class="actions"><a target="_self" href="model.html" class="btn" data-en="3D model">3D 爆炸模型</a><a target="_self" href="assembly.html" class="btn" data-en="Assembly guide →">安装图文教程 →</a></div>
+</section>
+<aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+<div class="project-notice__heading"><svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><h2 class="project-notice__title" id="project-notice-title">硬件与授权</h2></div>
+<p>仅适配本仓库开源版本的 <strong>HAT、IMU、HUB</strong>。本仓库未授权任何商业组织。</p>
+<div class="project-notice__footer"><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg">商业授权请联系作者</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">查看分项许可</a></div>
+</aside>
+
+<nav class="toc" aria-label="接线图快捷入口"><a target="_self" href="#servo-numbering-photo" data-en="Servo IDs">舵机编号</a><a target="_self" href="#wiring" data-en="Hardware tests">硬件测试</a><a target="_self" href="#wiring-guide" data-en="Bus map">接线总图</a><a target="_self" href="#hat-wiring" data-en="HAT / ToF">HAT 与 ToF 线序</a></nav>
+<!-- shared-first-connection:start --><details class="content-foldout" id="first-connect"><summary data-en="First connection · system card, Wi-Fi and SSH">首次连接准备：系统卡、配网与 SSH</summary><div class="foldout-content"><ol><li>将 R3 系统镜像刷入 TF 卡并装入 ZERO，首次启动等待初始化。</li><li>按<a href="start.html#network">配网说明</a>连接鸭子的热点，在配网页选择家庭 5 GHz Wi-Fi，并设置自己的系统登录密码。</li><li>电脑与鸭子连同一网络。在路由器设备列表找鸭子的 IP；已安装新版中控服务后，也可从蓝牙名称 <code>kissqy 当前IP</code> 读取，无需蓝牙配对。</li><li>下载并完整解压最新版中控，Windows 运行 <code>start.cmd</code>，macOS 运行 <code>start.command</code>；填写鸭子的地址、自己的系统账号和密码，再点击连接。</li></ol><p>连接后，按<a target="_self" href="#servo-numbering-photo">舵机编号</a>和<a target="_self" href="#wiring">硬件测试</a>图解操作。整机装好后，再完成关节标定、IMU 核对与首次行走。</p><div class="actions"><a class="btn primary" href="https://github.com/kissqy/Microduck-kissqy/releases/latest">下载最新版中控 ↗</a><a class="btn" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz">下载 R3 系统镜像</a><a class="btn" href="start.html#network">完整配网与连接说明</a></div></div></details><!-- shared-first-connection:end -->
+<section class="chapter" id="servo-numbering-photo"><div class="chapter-head"><span class="number">01</span><h2 data-en="Servo IDs and centring">舵机编号与回中</h2></div>
+<p class="needed" data-en="For an unknown or duplicate ID, connect one servo at a time. Choose one power source.">舵机还没编号或可能重号时，一次只接一颗。以下两种供电方式任选一种。</p><div class="wiring-power-modes" id="numbering-power-modes" role="group" aria-label="编号模式：电源模式与电池模式接线"><figure class="wiring-photo wiring-photo--power-mode"><figcaption><strong>电源模式</strong>外部电源经 HUB 供电；图中的鳄鱼夹为电源引线，电源主体未入镜。</figcaption><a href="../assets/tutorials/numbering-power-wiring-white-20261206.webp" target="_blank" rel="noopener" aria-label="查看大图：编号模式 · 电源模式白底接线参考"><img src="../assets/tutorials/numbering-power-wiring-white-20261206.webp" width="1448" height="1086" alt="编号模式 · 电源模式白底接线参考" loading="lazy" decoding="async"></a></figure><figure class="wiring-photo wiring-photo--power-mode"><figcaption><strong>电池模式</strong>电池经取电板、HUB 接入板卡与单颗舵机。</figcaption><a href="../assets/tutorials/numbering-battery-wiring-white-20261206.webp" target="_blank" rel="noopener" aria-label="查看大图：编号模式 · 电池模式白底接线参考"><img src="../assets/tutorials/numbering-battery-wiring-white-20261206.webp" width="1269" height="1239" alt="编号模式 · 电池模式白底接线参考" loading="lazy" decoding="async"></a></figure></div><div id="numbering" class="inline-steps"><h3>在中控里编号并回中</h3><ol><li>未编号或可能重号时，一次只接一颗舵机，使用上方任一种供电接线。</li><li>连接中控，进入「舵机编号」，开始扫描。选中已发现的舵机，确认实物与当前反馈对应。</li><li>按装配位置写入目标 ID：右腿 10–14，左腿 20–24，颈头 30–34。保存后确认新 ID，再换下一颗。</li><li>舵机尚未装上骨架时，按中控中位操作居中，再安装连接件。已装配机器人使用第三部的逐关节标定。</li></ol><p class="small">扫描发现重复 ID 时先分开设备处理；已确认 ID 不同后再串联。换号和中位操作以当前中控显示的结果为准。</p></div><a target="_self" href="#wiring" class="step-next" data-en="Check the boards and audio ↓">继续检查板卡与音频 ↓</a></section>
+<section class="chapter" id="wiring"><div class="chapter-head"><span class="number">02</span><h2 data-en="Hardware test wiring">硬件测试接线</h2></div><p class="needed">需要：与板卡版本匹配的三芯线束、电池供电线、HUB（已带缓冲电容）。</p><h3 id="hardware-test-photo" data-en="IMU, HAT, HUB and audio">IMU、HAT、HUB 与音频</h3><div class="wiring-power-modes" id="hardware-power-modes" role="group" aria-label="测试模式：电源模式与电池模式接线"><figure class="wiring-photo wiring-photo--power-mode"><figcaption><strong>电源模式</strong>外部电源经 HUB 供电；图中的鳄鱼夹为电源引线，电源主体未入镜。</figcaption><a href="../assets/tutorials/hardware-power-wiring-white-20261206.webp" target="_blank" rel="noopener" aria-label="查看大图：测试模式 · 电源模式白底接线参考"><img src="../assets/tutorials/hardware-power-wiring-white-20261206.webp" width="1086" height="1448" alt="测试模式 · 电源模式白底接线参考" loading="lazy" decoding="async"></a></figure><figure class="wiring-photo wiring-photo--power-mode"><figcaption><strong>电池模式</strong>电池经取电板、HUB 接入板卡与图示舵机、IMU、扬声器。</figcaption><a href="../assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" target="_blank" rel="noopener" aria-label="查看大图：测试模式 · 电池模式白底接线参考"><img src="../assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" width="1209" height="1300" alt="测试模式 · 电池模式白底接线参考" loading="lazy" decoding="async"></a></figure></div><div id="hardware-tests" class="inline-steps"><h3>硬件测试：先确认单项正常</h3><ol><li>断电核对极性与针序，按上方电源模式或电池模式接线后上电。</li><li>连接中控，进入「IMU / HAT / HUB 测试」。单独测试 IMU 时无需接舵机。</li><li>轻轻倾斜 IMU，观察姿态反馈；对麦克风说话，观察电平；播放鸭叫，确认扬声器发声。</li><li>逐项正常后再继续整机总线与装配检查。异常时先核对相应支路和连接，不要同时改动多项。</li></ol></div><a target="_self" href="#wiring-guide" class="step-next" data-en="Check bus connections ↓">核对总线与接口 ↓</a></section>
+<section id="wiring-guide" class="chapter wiring-guide" aria-labelledby="wiring-title">
+      <div class="chapter-head"><span class="number">03</span><h2 id="wiring-title" data-en="Servo bus and pinouts">整机总线与接口</h2></div><p id="wiring-note" class="needed"></p>
+      <div class="connection-map" aria-label="点击查看板卡接口">
+        <a target="_self" href="model.html?component=zero#assembly-3d"><span class="map-chip">主控</span><strong>ZERO 3W</strong><small>40 针排针</small></a>
+        <span class="map-link">·</span>
+        <a target="_self" href="model.html?component=hat#assembly-3d"><span class="map-chip">扩展板</span><strong>HAT</strong><small>舵机总线接口</small></a>
+        <span class="map-link">·</span>
+        <a target="_self" href="model.html?component=hub#assembly-3d"><span class="map-chip">分线与供电接入</span><strong>HUB</strong><small>CN1 接电池</small></a>
+        <span class="map-link">·</span>
+        <a target="_self" href="model.html?component=imu#assembly-3d"><span class="map-chip">姿态反馈</span><strong>IMU</strong><small>与舵机共用总线</small></a>
+      </div>
+      <p class="map-caption">点击板卡可在 3D 模型中查看接口与购买入口。HUB V3 的四个总线口与 CN1 电源口均为 AMP2.0，按 V3 实板接口与丝印核对。样机舵机菊链如下。</p>
+      <div class="chain-map" role="img" aria-label="接线参考：HAT 经 34、33、32、31、30 到 HUB，由 HUB 分到左右腿及电池仓背面 IMU；电池在 HUB 接入">
+        <div class="chain-row"><span class="chain-label">鸭脸 → 头颈 → 躯干</span><b>HAT</b><i>→</i><b>34</b><i>→</i><b>33</b><i>→</i><b>32</b><i>→</i><b>31</b><i>→</i><b>30</b><i>→</i><b class="chain-branch">HUB</b></div>
+        <div class="chain-row"><span class="chain-label">HUB → 左腿</span><b>20</b><i>→</i><b>21</b><i>→</i><b>22</b><i>→</i><b>23</b><i>→</i><b>24</b></div>
+        <div class="chain-row"><span class="chain-label">HUB → 右腿</span><b>10</b><i>→</i><b>11</b><i>→</i><b>12</b><i>→</i><b>13</b><i>→</i><b>14</b></div>
+        <div class="chain-row"><span class="chain-label">HUB → 电池仓背面</span><b>IMU · 200</b><span class="chain-extra">姿态反馈，共用三线总线</span></div>
+        <div class="chain-row"><span class="chain-label">供电接入</span><b>电池</b><i>→</i><b>HUB · CN1</b><i>→</i><b>舵机总线</b><span class="chain-extra">HUB 平放，长边沿机身前后方向</span></div>
+      </div>
+      <p class="map-caption">HUB 的四个三线口在电气上共网，此处不指定各支路必须使用哪个口。图中线束弯曲为装配参考，不表示舵机上有额外接口。</p>
+      <div id="connection-list" class="connection-list"></div>
+      <div class="hub-note"><a target="_self" href="model.html?component=hub#assembly-3d">查看 HUB 分线板 →</a><p>HUB V3 与 HAT / IMU 的工程针号方向可能不同。针号不代表照片左右或现成线束顺序，应按 GND、VIN、DATA 信号名及实板丝印核对，不因编号不同就交叉线束。</p></div>
+    <div class="table-wrap"><table><thead><tr><th>支路</th><th>连接顺序</th></tr></thead><tbody><tr><td>头颈到躯干</td><td>HAT → 34 → 33 → 32 → 31 → 30 → HUB</td></tr><tr><td>右腿</td><td>HUB → 10 → 11 → 12 → 13 → 14</td></tr><tr><td>左腿</td><td>HUB → 20 → 21 → 22 → 23 → 24</td></tr><tr><td>IMU</td><td>HUB → IMU 总线端子 J1</td></tr><tr><td>供电</td><td>电池 → AMP2.0 香蕉取电板（¥39）→ 匹配的成品线 → HUB V3；按实板丝印核对极性</td></tr></tbody></table></div><p>每条总线核对 <strong>GND、电源、DATA</strong>。颜色用于辨认示意，不替代实物针号与信号名；各板接口编号可能不同。</p><p>HUB 已带总电源缓冲电容，用于缓冲舵机瞬时负载，防止瞬时压降导致 ZERO 重启，无需单独采购；装配时核对供电极性。<strong>作者成品 IMU 已烧录 FT6，无需另行烧录；自焊新板、换芯片或维护升级时再使用烧录指南。</strong> 搭配本仓库电池仓并按<a target="_self" href="assembly.html#imu-installation">躯干图解</a>中的方向安装成品 IMU，可直接使用作者的 IMU 标定参数，减少误标定导致的行走问题。</p><div class="actions"><a target="_self" href="#hat-wiring" class="btn primary" data-en="HAT / ToF pinout ↓">HAT 与 ToF 线序 ↓</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/ASSEMBLY-NOTES.md" class="btn">供电与接线注意事项</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/IMU-FIRMWARE.md" class="btn">自焊 IMU 烧录</a></div><p class="done">完成标准：线束插入实际端子，供电极性与电容极性已核对，关节活动范围内不夹线。</p></section>
+<section id="hat-wiring" class="chapter head-pinout-section" aria-labelledby="hat-wiring-title">
+<div class="chapter-head"><span class="number">04</span><h2 id="hat-wiring-title" data-en="HAT connectors and ToF pinout">HAT 接口与 ToF 线序</h2></div>
+<p class="small" data-en="HAT Rev.A · AMP2.0. Look at the component side with the 40-pin header holes along the top. Read J5 from top to bottom, pins 4 to 1. Match the pin number and signal at both ends.">HAT Rev.A · AMP2.0。元件面朝上，40 针双排孔在上。J5 从上往下读 ④、③、②、①，接线时核对两端的针号与信号。</p>
+<div class="two-col hat-pinout-layout">
+<figure class="hat-pinout-figure">
+<a href="../assets/hat-reva-amp20-tof-pinout.webp" target="_blank" rel="noopener"><img src="../assets/hat-reva-amp20-tof-pinout.webp" width="1465" height="2048" alt="HAT Rev.A 接口位置和 J5 针号，元件面朝上，④ SCL、③ SDA、② 3.3 V、① GND" loading="lazy" decoding="async"></a>
+<figcaption class="small" data-en="Select the diagram to see it at full resolution.">点图放大查看</figcaption>
+</figure>
+<div>
+<h4 data-en="J5 · ToF (SH1.0, 4-pin)">J5 · ToF 测距（SH1.0 / 4P）</h4>
+<div class="table-wrap"><table aria-label="HAT J5 ToF"><thead><tr><th scope="col" data-en="J5 pin">J5 针号</th><th scope="col" data-en="HAT signal">HAT 信号</th><th scope="col" data-en="Soldered module pad">焊线版 ToF 焊孔</th></tr></thead><tbody><tr><td>4</td><td>SCL</td><td>SCL</td></tr><tr><td>3</td><td>SDA</td><td>SDA</td></tr><tr><td>2</td><td>3.3 V</td><td>VIN</td></tr><tr><td>1</td><td>GND</td><td>GND</td></tr></tbody></table></div>
+<p class="small" data-en="The ToF R2 in step 01 plugs straight into J5 with its four-wire cable. J5 also accepts the M4 face board. The pad names above apply only to a soldered module. Leave INT and LPn open on that version.">第 01 步的 ToF R2 用配套四芯线直插 HAT J5，免焊。J5 也可接 M4 鸭脸集成板。仅焊线版模块需要按表中焊孔名接线，INT、LPn 留空。</p>
+<h4 data-en="J1 · Speaker (HP1.25, 2-pin)">J1 · 喇叭（HP1.25 / 2P）</h4>
+<p class="small" data-en="Pin 1 is SPK_R_P (+). Pin 2 is SPK_R_N (−), the differential speaker output. Keep pin 2 isolated from ground.">① SPK_R_P（＋），② SPK_R_N（−）。② 是喇叭差分输出，勿接 GND。</p>
+<p class="small" data-en="J2 is the left microphone and J9 is the right microphone. J13 is the fitted servo bus connector in the diagram. J14 is unpopulated.">J2 接左麦克风，J9 接右麦克风。图中舵机总线使用已装座的 J13，J14 为空焊位。</p>
+<a class="btn" href="https://github.com/kissqy/Microduck-kissqy/blob/main/hardware/AMP2.0-VERSION.md#tof-与喇叭接线图解" data-en="Board pinouts and wiring guide ↗">板卡接口与接线图 ↗</a>
+<figure class="hat-pinout-figure hat-tof-link">
+<a href="../assets/hat-tof-r2-j5.webp?v=20261215-hd" target="_blank" rel="noopener"><img src="../assets/hat-tof-r2-j5.webp?v=20261215-hd" width="1600" height="1390" alt="四芯线连接 HAT 的 J5 和 ToF R2 背面插座，HAT 的 40 针双排孔朝上" loading="lazy" decoding="async"></a>
+<figcaption class="small" data-en="HAT J5 and ToF R2 wiring diagram. Check the pin numbers regardless of wire color. Select to enlarge.">接线示意图（点图放大） · 按针号核对，勿按线色判断。</figcaption>
+</figure>
+</div></div><div class="actions"><a target="_self" href="assembly.html#head-photos" class="btn" data-en="Non-LED face →">无灯鸭脸安装 →</a><a target="_self" href="assembly.html#face-m4-install" class="btn" data-en="M4 face →">M4 鸭脸安装 →</a></div></section>
+<a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer" aria-label="在哔哩哔哩观看：鸭王亲手教你做鸭视频教程（新窗口）"><div><small>▶ BILIBILI · 作者亲授</small><strong>鸭王亲手教你做鸭 · 视频教程</strong><p>跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。</p></div><span class="duck-king-video-status">▶ 点击观看视频教程</span></a>
+
+<section class="page-next"><div><small data-en="Next">接下来</small><strong data-en="02C Assembly guide">02C 安装图文教程</strong></div><a target="_self" href="assembly.html" class="btn primary" data-en="Continue →">继续 →</a></section>
+<footer class="site-footer"><div><strong>Microduck · kissqy</strong><br><span data-en="Build, control and train your duck.">从采购、装配到操控与训练。</span></div><div><a href="https://github.com/kissqy/Microduck-kissqy">GitHub ↗</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" data-en="Licenses">分项许可</a> · <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" data-en="Contact">联系作者</a></div></footer></main>
+
+<script defer src="../site.js?v=20261220-assembly"></script>
+<script defer src="assembly-index.js?v=20261214"></script>
+<script type="module" src="wiring.js?v=20261220-assembly"></script>
+</body></html>

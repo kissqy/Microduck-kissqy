@@ -111,13 +111,13 @@
     <a href="assets/boards/banana-switch-white.webp" aria-labelledby="board-view-banana-switch"><img src="assets/boards/banana-switch-white.webp" alt="自锁开关香蕉板的按键、插座和双香蕉插针" loading="lazy" decoding="async"></a>
     <figcaption id="board-view-banana-switch" data-en="Latching-switch power board">自锁开关香蕉板</figcaption>
   </figure>
-  <figure>
-    <a href="assets/boards/face-m4-front-white.webp" aria-labelledby="board-view-face-front"><img src="assets/boards/face-m4-front-white.webp" alt="M4 鸭脸板正面的七色补光灯、状态灯和 ToF 测距窗口" loading="lazy" decoding="async"></a>
-    <figcaption id="board-view-face-front" data-en="LED face board (front)">LED 鸭脸板（正面）</figcaption>
+  <figure id="board-view-face-front">
+    <a id="board-view-face-back" href="assets/boards/face-m4-both-white.webp" aria-labelledby="board-view-face-m4"><img src="assets/boards/face-m4-both-white.webp" width="1440" height="1440" alt="M4 鸭脸板正反面，上图为补光灯和 ToF 测距窗口，下图为头部 IMU 和四芯接口" loading="lazy" decoding="async"></a>
+    <figcaption id="board-view-face-m4" data-en="M4 LED face board">LED 鸭脸板 M4</figcaption>
   </figure>
   <figure>
-    <a href="assets/boards/face-m4-back-white.webp" aria-labelledby="board-view-face-back"><img src="assets/boards/face-m4-back-white.webp" alt="M4 鸭脸板背面的头部 IMU 和 4P 接口" loading="lazy" decoding="async"></a>
-    <figcaption id="board-view-face-back" data-en="LED face board (back)">LED 鸭脸板（背面）</figcaption>
+    <a href="assets/boards/tof-r2-both-white.webp" aria-labelledby="board-view-tof-r2"><img src="assets/boards/tof-r2-both-white.webp" width="780" height="780" alt="独立 ToF R2 正反面，上图为 VL53L5CX 测距传感器，下图为四芯插座" loading="lazy" decoding="async"></a>
+    <figcaption id="board-view-tof-r2" data-en="Standalone ToF R2">独立 ToF R2</figcaption>
   </figure>
 </div>
 <div class="table-wrap board-features">
@@ -129,6 +129,7 @@
   <tr><th scope="row" data-en="Neck integration board">鸭脖集成板</th><td><span data-en="Mounts behind the two neck servos and routes the cables out to the side to keep them clear when the head turns or tilts.">固定在两只颈部舵机背面，线束集中从侧面引出，转头、抬头时不易夹线。</span> <a href="build/assembly.html#neck-board" data-en="Installation photos">装配图解</a> · <a href="https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2" data-en="R6 EDA project">R6 工程</a> · <a href="https://github.com/lxm/microduck-maker/tree/main/tools/neck-interconnect" data-en="Based on lxm’s neck servo interconnect">参考了 lxm 的颈部舵机连接板</a></td></tr>
   <tr><th scope="row"><a href="build/face.html#banana-switch-demo" data-en="Latching-switch power board">自锁开关香蕉板</a></th><td><span data-en="Switches robot power with the battery in place. Two banana pins draw power from the NP-F550. Press the latching button once for power and again to disconnect it.">电池留在仓内即可开关整机电源。双香蕉插针从 NP-F550 取电，按下按键接通供电，再按一次断电。</span> <a href="assets/showcase/banana-switch-demo.mp4" data-video-jump="banana-switch-demo" data-en="▶ Watch the switch demo">▶ 看开关实机演示</a></td></tr>
   <tr><th scope="row" data-en="M4 LED face board">LED 鸭脸板 M4</th><td><span data-en="The seven-color fill light has adjustable brightness. Status LEDs show battery level, connectivity, controller status and video transmission. The front ToF sensor measures distance ahead and the rear IMU senses head motion. One four-pin cable connects the board to the existing HAT.">七色补光可调亮度，状态灯显示电量、联网、主控和视频传输。正面 ToF 测前方距离，背面 IMU 感知头部姿态，一根 4P 线即可连接原有 HAT。</span> <a href="build/face.html#board" data-en="Face board guide and installation photos">鸭脸专题与安装图解</a></td></tr>
+  <tr><th scope="row" data-en="Standalone ToF R2">独立 ToF R2</th><td><span data-en="The VL53L5CX sensor measures distance in 64 zones (8×8) on the standard face without LEDs. The four-pin cable plugs directly into J5 on the HAT without soldering.">适用于无 LED 的普通鸭脸。VL53L5CX 可同时测量前方 8×8 个区域的距离，配套四芯线直插 HAT 的 J5 接口，免焊接。</span> <a href="build/assembly.html#head-photos" data-en="Installation photos">安装图解</a> · <a href="build/wiring.html#hat-wiring" data-en="J5 wiring">J5 接线图</a></td></tr>
 </tbody></table></div>
 <p><a href="build/shopping.html#boards" data-en="Board shopping list →">查看板卡采购清单 →</a></p>
 </section>

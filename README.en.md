@@ -177,7 +177,15 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 | Update an existing R3 card | [Upgrade instructions](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | Train new movements | [Part 4: training, preview and source](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
-The current release is V340. Its upgrade installs control.128 and the mobile apps on stock R3/control.127 while keeping calibration. A device already on control.128 updates only its apps and keeps models and calibration.
+**[V377 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 20 Dec 2026 · `control.141`**
+
+Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V377 into a new folder and start it there. The full ZIP exceeds the V360 import limit.
+
+[Technical guides](https://kissqy.github.io/Microduck-kissqy/topics/) · [Robot videos and photos](https://kissqy.github.io/Microduck-kissqy/gallery/)
+
+> **Archived V340 release notes**
+>
+> The current release is V340. Its upgrade installs control.128 and the mobile apps on stock R3/control.127 while keeping calibration. A device already on control.128 updates only its apps and keeps models and calibration.
 
 ## Hardware and printing
 
@@ -231,7 +239,7 @@ The Robot Console connects and calibrates the physical duck, displays feedback, 
 
 **Use the desktop console for calibration and upgrades.** After upgrading, open `http://<duck-IP>:8091` in a phone browser on the same network for controls, live video and AI. [Connection, networking, calibration and operation tutorial (中文)](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [Gamepad pairing and controls (V365, Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
 
-[Robot operation guide](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 release notes and illustrated phone guide](https://github.com/kissqy/Microduck-kissqy/releases/latest)
+[Robot operation guide](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 release notes and illustrated phone guide](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [Latest release notes](https://github.com/kissqy/Microduck-kissqy/releases/latest)
 
 <sub>The training preview uses simulated data. AI requires service credentials and connectivity from ZERO; it is not a local offline large language model.</sub>
 

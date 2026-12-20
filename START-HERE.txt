@@ -4,6 +4,14 @@ English: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.en.md
 kissqyduck 最新版中控快速开始
 适用 Radxa ZERO 3W / 飞特 HD1910。新卡沿用 R3 镜像，已有 R3 可直接在电脑中控升级。
 
+【V377 快速升级 · 2026-12-20 · control.141】
+中控包与发布说明　https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377
+1. 已有 R3 可用原卡升级。新卡先按下方配网步骤写入 R3 并连接 Wi-Fi。
+2. 将 V377 完整解压到新目录，关闭旧中控。Windows 双击 start.cmd，macOS 或 Linux 运行 bash start.command。完整包超过 V360 的导入上限。
+3. 放稳鸭鸭，停止步行、自主行为和 AI。用 V377 连接 ZERO，选择「系统维护 → 随包固件 → 升级」。
+4. 确认实际运行版本以 control.141 结尾，再刷新手机页面。
+
+【以下为 V340 历史说明，旧版升级步骤仅适用于 V340】
 【V322 → V340 更新要点】
 手机独立操控：同一网络下，用手机浏览器直接打开 ZERO，可控制行走、头部、动作和表情，查看视频和系统状态。电脑可以关机。
 共享 AI：手机和电脑使用 ZERO 上同一份 AI 配置和对话记录。已经保存在 ZERO 上的 Key 两端通用。

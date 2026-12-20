@@ -4,6 +4,17 @@
 
 **Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download the latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [V340 guide](versions/v340/README.en.md)
 
+## [V377 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 20 Dec 2026
+
+1. Keep your existing R3 card. For a new card, follow the R3 flashing and Wi-Fi instructions below first.
+2. Extract V377 into a new folder and close the old console. Start `start.cmd` on Windows or `bash start.command` on macOS/Linux. The full ZIP exceeds the V360 import limit.
+3. Steady the duck and stop walking, autonomous behaviors and AI. Connect to ZERO using V377. Select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled Firmware → Upgrade).
+4. Verify that the running version ends in `control.141` and refresh the mobile page.
+
+---
+
+**Archived V340 guide below. Its firmware upgrade steps apply only to V340.**
+
 ## What's new since V322
 
 - **Standalone mobile console.** Use a phone browser for walking, head control, actions, expressions, video and system status. Once installed, the desktop console can be closed.

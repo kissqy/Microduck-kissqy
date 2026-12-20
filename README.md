@@ -185,7 +185,15 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 | 已有 R3，升级原卡 | [中控升级与固件维护](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | 训练新动作 | [第四部：训练流程、预览与源码](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
-当前已发布中控为 V340。R3/control.127 可升级到 control.128 并安装手机端，保留标定；已经使用 control.128 时只更新设备应用，保留模型和标定。
+**[V377 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 2026-12-20 · `control.141`**
+
+已有 R3 可用原卡升级，新卡先刷 R3。请把 V377 完整解压到新目录，从新目录启动。完整包超过 V360 的导入上限。
+
+[技术专题](https://kissqy.github.io/Microduck-kissqy/topics/) · [实机视频与照片](https://kissqy.github.io/Microduck-kissqy/gallery/)
+
+> **V340 发布时的记录，仅供旧版对照**
+>
+> 当前已发布中控为 V340。R3/control.127 可升级到 control.128 并安装手机端，保留标定；已经使用 control.128 时只更新设备应用，保留模型和标定。
 
 ## 硬件与打印资料
 
@@ -239,7 +247,7 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 
 **实机标定与升级用电脑中控。** 升级后，手机浏览器在同一网络打开 `http://鸭鸭的IP:8091`，即可独立操控、查看视频和使用 AI。 [图文使用教程：配网、找 IP、标定与操作](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads) · [遥控器配对与操作图（V365）](https://kissqy.github.io/Microduck-kissqy/build/start.html#gamepad-pairing)
 
-[中控操作教程](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 更新说明与手机连接图解](https://github.com/kissqy/Microduck-kissqy/releases/latest)
+[中控操作教程](https://kissqy.github.io/Microduck-kissqy/build/start.html) · [V340 更新说明与手机连接图解](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) · [最新版中控发布说明](https://github.com/kissqy/Microduck-kissqy/releases/latest)
 
 <sub>训练预览使用模拟数据，不连接实机。中文 AI 需自行配置对应服务的凭据，并保持 ZERO 能够访问服务；不是本地离线大模型。</sub>
 

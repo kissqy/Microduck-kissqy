@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [Русский](README.ru.md)
+
 # Microduck 教程与技术文档
 
 复刻流程分为四步，M4 补光鸭脸的打印与装配单列专题。

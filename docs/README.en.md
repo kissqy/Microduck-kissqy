@@ -1,3 +1,5 @@
+[简体中文](README.md) | **English** | [Русский](README.ru.md)
+
 # Microduck documentation
 
 The site includes the four-part build guide and the M4 face board guide.

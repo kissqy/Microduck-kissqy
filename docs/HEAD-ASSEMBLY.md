@@ -1,4 +1,4 @@
-**简体中文** | [English](HEAD-ASSEMBLY.en.md)
+**简体中文** | [English](HEAD-ASSEMBLY.en.md) | [Русский](HEAD-ASSEMBLY.ru.md)
 
 # 头部安装与接线 · 五步图解
 

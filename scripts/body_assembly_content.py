@@ -344,7 +344,7 @@ def render_neck():
 def render_markdown(language):
     english = language == "en"
     lines = [
-        '[简体中文](BODY-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md)', '',
+        '[简体中文](BODY-ASSEMBLY.md) | **English** | [Русский](BODY-ASSEMBLY.ru.md)' if english else '**简体中文** | [English](BODY-ASSEMBLY.en.md) | [Русский](BODY-ASSEMBLY.ru.md)', '',
         '# Torso, legs and head/neck connections · illustrated guide' if english else '# 躯干、双腿与头颈连接 · 装配图解', '',
         ('[Legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [Torso](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Join the legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[双腿装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [躯干装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [双腿合装](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [头部内部安装五步图解](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]

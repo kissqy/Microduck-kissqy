@@ -1,4 +1,4 @@
-**简体中文** | [English](BODY-ASSEMBLY.en.md)
+**简体中文** | [English](BODY-ASSEMBLY.en.md) | [Русский](BODY-ASSEMBLY.ru.md)
 
 # 躯干、双腿与头颈连接 · 装配图解
 

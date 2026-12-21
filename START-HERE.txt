@@ -1,5 +1,6 @@
 中文：START-HERE.txt
 English: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.en.md
+Русский: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.ru.md
 
 kissqyduck 最新版中控快速开始
 适用 Radxa ZERO 3W / 飞特 HD1910。新卡沿用 R3 镜像，已有 R3 可直接在电脑中控升级。

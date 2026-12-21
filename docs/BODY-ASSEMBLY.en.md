@@ -1,4 +1,4 @@
-[简体中文](BODY-ASSEMBLY.md) | **English**
+[简体中文](BODY-ASSEMBLY.md) | **English** | [Русский](BODY-ASSEMBLY.ru.md)
 
 # Torso, legs and head/neck connections · illustrated guide
 

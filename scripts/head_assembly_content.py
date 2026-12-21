@@ -229,7 +229,7 @@ def render_face_m4_gallery():
 def render_markdown(language):
     english = language == "en"
     lines = [
-        '[简体中文](HEAD-ASSEMBLY.md) | **English**' if english else '**简体中文** | [English](HEAD-ASSEMBLY.en.md)',
+        '[简体中文](HEAD-ASSEMBLY.md) | **English** | [Русский](HEAD-ASSEMBLY.ru.md)' if english else '**简体中文** | [English](HEAD-ASSEMBLY.en.md) | [Русский](HEAD-ASSEMBLY.ru.md)',
         '',
         '# Head assembly and wiring · illustrated guide' if english else '# 头部安装与接线 · 五步图解',
         '',

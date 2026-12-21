@@ -1,17 +1,26 @@
 """Render the shared video and licensing cards into the public HTML, including the no-JS guides."""
 from html import escape
 from pathlib import Path
+import json
 import re
 
 START = '<!-- project-cards:start -->'
 END = '<!-- project-cards:end -->'
 
 
-def render_cards(english=False):
+def render_cards(english=False, russian=False):
+    if russian:
+        path = Path(__file__).resolve().parents[1] / "docs/i18n/ru/common.json"
+        words = json.loads(path.read_text(encoding="utf-8"))
+
     def label(zh, en, tag='span', cls=''):
         klass = f' class="{cls}"' if cls else ''
         text = escape(en if english else zh)
-        translation = '' if english else f' data-en="{escape(en)}"'
+        if russian:
+            text = escape(words[en.strip()])
+            if en.endswith(' '):
+                text += ' '
+        translation = '' if english or russian else f' data-en="{escape(en)}"'
         return f'<{tag}{klass}{translation}>{text}</{tag}>'
 
     return f'''{START}
@@ -51,7 +60,7 @@ def sync_cards(root, check=False):
         _, after = rest.split(END)
         if not re.search(r'<main [^>]*>\s*$', before):
             raise ValueError(f'Cards must come first in {path}')
-        updated = before + render_cards('<html lang="en">' in source) + after
+        updated = before + render_cards('<html lang="en">' in source, '<html lang="ru">' in source) + after
         if updated != source:
             if check:
                 raise ValueError(f'Stale cards in {path}')

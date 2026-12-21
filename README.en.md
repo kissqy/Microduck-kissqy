@@ -2,7 +2,7 @@
 <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/duck-king-video-banner.svg" width="1200" alt="Duck King teaches you to build a Microduck · Watch kissqy's video tutorial on Bilibili" /></a>
 <!-- duck-king-video:end -->
 
-[简体中文](README.md) | **English** · [Gitee repository](https://gitee.com/kissqy/microduck-kissqy)
+[简体中文](README.md) | **English** | [Русский](README.ru.md) · [Gitee repository](https://gitee.com/kissqy/microduck-kissqy)
 
 <div align="center">
 

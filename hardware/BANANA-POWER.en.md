@@ -1,3 +1,5 @@
+[简体中文](BANANA-POWER.md) | **English** | [Русский](BANANA-POWER.ru.md)
+
 # Banana battery power board · AMP2.0
 
 The unswitched banana power board is **¥39 each**, with a right-angle AMP2.0 connector and a matching premade cable to HUB V3 for solder-free assembly.

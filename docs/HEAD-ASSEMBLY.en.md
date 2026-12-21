@@ -1,4 +1,4 @@
-[简体中文](HEAD-ASSEMBLY.md) | **English**
+[简体中文](HEAD-ASSEMBLY.md) | **English** | [Русский](HEAD-ASSEMBLY.ru.md)
 
 # Head assembly and wiring · illustrated guide
 

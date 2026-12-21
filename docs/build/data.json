@@ -355,7 +355,16 @@
         "成品线直插免焊"
       ],
       "detailsUrl": "assembly.html#banana-installation",
-      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2"
+      "projectUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2",
+      "purchaseAlternative": {
+        "itemId": "banana-switch",
+        "zh": "普通款与自锁开关款二选一。",
+        "en": "Choose either the standard board or the latching-switch board.",
+        "standaloneZh": "安装与接线",
+        "standaloneEn": "Photos and wiring",
+        "replacedZh": "已替换",
+        "replacedEn": "Replaced"
+      }
     },
     {
       "id": "neck-integrated",
@@ -441,6 +450,28 @@
   "source": "https://github.com/kissqy/Microduck-kissqy/blob/main/DUCK-SHOPPING-LIST.md",
   "unpriced": [],
   "optional": [
+    {
+      "id": "banana-switch",
+      "includeWhenChecked": true,
+      "name": "kissqy自制 自锁开关香蕉板",
+      "nameEn": "kissqy-made banana power board with latching switch",
+      "spec": "电池留在仓内，按一下开机，再按一下断电。",
+      "specEn": "Press once to turn power on and again to turn it off without removing the battery.",
+      "note": "勾选后替换普通款，整机加 ¥40。左壳和键帽按键形选第 7 盘（方形）或第 10 盘（圆形）。",
+      "noteEn": "Checking this replaces the standard board and adds ¥40 to the total. Match the left shell and cap to the switch shape on plate 7 (square) or 10 (round).",
+      "quantity": 1,
+      "unit": "块",
+      "unitQuote": "79.00",
+      "subtotalCents": 7900,
+      "group": "boards",
+      "anchorId": "banana-switch",
+      "url": "https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6166031588750",
+      "detailsUrl": "assembly.html#switch-board",
+      "guideUrl": "face.html#banana-switch-demo",
+      "highlights": [
+        "电池留在仓内，按一下开机，再按一下断电。"
+      ]
+    },
     {
       "id": "face-m4",
       "includeWhenChecked": true,

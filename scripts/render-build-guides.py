@@ -162,7 +162,9 @@ def purchase_row(item,optional=False):
  if choice:
   buy_label=f'<span data-en="{E(choice["standaloneEn"],quote=True)}">{E(choice["standaloneZh"])}</span>'
   body+=f'<div class="spec purchase-alternative" data-en="{E(choice["en"],quote=True)}">{E(choice["zh"])}</div>'
-  amount=f'<span class="standalone-price">{amount}</span><span class="included-price" data-en="Included">已包含</span>'
+  status=E(choice.get('replacedZh','已包含'))
+  status_en=E(choice.get('replacedEn','Included'),quote=True)
+  amount=f'<span class="standalone-price">{amount}</span><span class="included-price" data-en="{status_en}">{status}</span>'
  row_id='optional' if optional and item['id']=='rollers' else item.get('anchorId')
  anchor=f' id="{E(row_id,quote=True)}"' if row_id else ''
  if item['group']=='boards':anchor+=f' data-board-id="{item["id"]}"'
@@ -181,7 +183,7 @@ def purchase_table(rows):
          '</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>')
 
 shop=head('01 / SHOPPING DETAILS','我要买什么？','下面就是成品板路线的采购清单：按型号、数量和购买入口准备。','完整参考配置 · 含备料')
-shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>已含 HUB ¥69 与香蕉取电板 ¥39，打印费用另计</small></div>'
+shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>默认含 HUB ¥69 和普通香蕉板 ¥39，换自锁开关款加 ¥40，打印费用另计</small></div>'
 shop+='<div class="shopping-actions">'+link('#boards','查看采购明细 ↓','btn')+'<button class="btn" id="print-list" type="button" data-en="Print checklist">打印这份清单</button></div></div>'
 shop+=f'<div class="check-status"><div class="shopping-progress"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><span><span data-en="Remaining priced items">未勾选的已列价项目合计</span> <strong id="remaining-total">{money(BASE)}</strong></span></div><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
 shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。舵机线按建议购买的根数列出。其他物料的参考采购量含整包备料，实际装机用量可按打印件与走线核对。</p>'
@@ -199,8 +201,15 @@ for group in D['groups']:
   heading+=link('#self-solder','手工焊','self-solder-link')+'</h2>'
   shop+='<div class="board-purchase-heading">'+heading+link(PARTS_PURCHASE,'整机零件购买 ↗','btn primary')+'</div>'
  else:shop+=heading+'</h2>'
- rows=[purchase_row(item) for item in D['boards']+D['items'] if item['group']==group['id']]
- rows.extend(purchase_row(item,True) for item in optional_items)
+ # Display each upgrade immediately after the part it replaces.
+ extras={item['id']:item for item in optional_items}
+ rows=[]
+ for item in D['boards']+D['items']:
+  if item['group']!=group['id']:continue
+  rows.append(purchase_row(item))
+  alternative=extras.pop(item.get('purchaseAlternative',{}).get('itemId'),None)
+  if alternative:rows.append(purchase_row(alternative,True))
+ rows.extend(purchase_row(item,True) for item in extras.values())
  shop+=purchase_table(rows)+'</section>'
 shop+=printing_panel('printing-kit',True)
 

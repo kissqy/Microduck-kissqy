@@ -148,9 +148,10 @@ The following amounts preserve the October 13 order-cost record. Current AMP2.0 
 | IMU (assembled: FT6 preflashed) | ¥20.38 | ¥24.38 | [¥99](https://item.taobao.com/item.htm?id=1095121548583) |
 | **HAT + IMU subtotal** | **¥37.11** | **¥45.11** | **¥218** |
 | Assembled HUB (buffer capacitor included) | — | — | [¥69](https://item.taobao.com/item.htm?id=1095121548583) |
-| Banana power board (AMP2.0) | — | — | [¥39](BANANA-POWER.en.md) |
+| Standard banana power board (AMP2.0) | — | — | [¥39](BANANA-POWER.en.md) |
+| Banana power board with latching switch | — | — | [¥79](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6166031588750) |
 | Neck integration board | — | — | [¥39](https://item.taobao.com/item.htm?id=1095121548583) |
-| **All five assembled boards** | — | — | **¥365** |
+| **Five assembled boards, choose one power board** | — | — | **¥365 standard / ¥405 with switch** |
 
 DIY amounts above cover parts fitted to the boards, excluding tools and labor. For the first purchase, use full-pack amounts below and add **¥800–1000** for [tools and consumables](../docs/BUILD-TOOLS.en.md#budgeting-for-tools-from-scratch); assembled boards are ready to use.
 

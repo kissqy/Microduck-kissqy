@@ -9,7 +9,9 @@
 
 [🏠 返回项目首页](README.md)
 
-**成品板路线已列价参考合计：¥3170.06**，已含 32GB TF 卡与读卡器；打印费用按实际报价或耗材预算另计。已含 HUB ¥69，已含香蕉取电板 ¥39，额外线束与运费另计。
+**成品板路线已列价参考合计：¥3170.06**，已含 32GB TF 卡与读卡器；打印费用按实际报价或耗材预算另计。已含 HUB ¥69 和普通香蕉取电板 ¥39，额外线束与运费另计。
+
+**香蕉板二选一。** 选用 ¥79 自锁开关香蕉板时，两种路线均加 ¥40，成品板路线合计 **¥3210.06**。
 
 **[打开可勾选的在线采购清单 →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [先看各方案预算与明细](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -52,6 +54,7 @@
 | kissqy自制 IMU姿态模块<br><sub><strong>AMP2.0 接口</strong>；姿态稳定<strong>不漂移</strong>；<strong>已预烧录 FT6</strong>，无需另行烧录。<br>配套仓库电池仓，贴合背部主安装板、J1 端子朝上固定，可<strong>直接使用作者 IMU 标定参数</strong>。</sub> | 1 块 | ¥99 | [选择 IMU 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#imu-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-11-13.epro2) |
 | kissqy自制 HUB V3 成品分线板（含缓冲电容）<br><sub>舵机总线与电池供电分线；板载 <strong>1000 µF 缓冲电容</strong>，<strong>防止瞬时压降导致 ZERO 重启</strong>。<br>安装在 10、20 舵机上方；V3 所有接口（含电源输入）均为 AMP2.0，按实板丝印核对接线和极性。</sub> | 1 块 | ¥69 | [选择 HUB 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#hub-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2) |
 | kissqy自制 AMP2.0 香蕉取电板 | 1 块 | ¥39 | [安装与接线](hardware/BANANA-POWER.md) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#banana-installation) · [EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_microduck_bnana_pcb_2026-12-10.epro2) |
+| kissqy自制 自锁开关香蕉板<br><sub>电池留在仓内，按一下开机，再按一下断电。与 ¥39 普通款二选一。</sub> | 1 块 | ¥79 | [淘宝购买](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6166031588750) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#switch-board) · [开关演示与左壳选件](https://kissqy.github.io/Microduck-kissqy/build/face.html#banana-switch-demo) |
 | kissqy自制 鸭脖集成板<br><sub>板卡固定在两只颈部舵机背面，线束从侧面集中引出，转头、抬头时不易夹线。</sub> | 1 块 | ¥39 | [选择鸭脖集成板款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#neck-board) · [R6 工程](hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2) |
 | kissqy自制 ToF · 8×8 激光测距模块<br><sub><strong>直插 HAT J5，免焊接，即插即用。</strong><br>采用 VL53L5CX，随附四芯连接线和光学镜头盖。M4 鸭脸集成板已含 ToF，无需另购。</sub> | 1 套 | ¥98.00 | [购买](https://item.taobao.com/item.htm?abbucket=0&id=1095121548583&skuId=6168755065356) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#head-photos) |
 | kissqy自制 LED 鸭脸集成板 M4<br><sub><strong>七色补光</strong>可调亮度，状态灯显示电量、联网、主控和视频传输。<br><strong>前向 ToF 测距</strong>与<strong>头部 IMU</strong>集成在同一块板上，随板 4P 线直连原有 HAT。</sub> | 1 块 | ¥198 | [选择 LED 鸭脸集成板 M4 款式](https://item.taobao.com/item.htm?id=1095121548583) · [装配图解](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#face-m4-install) · [板卡专题](https://kissqy.github.io/Microduck-kissqy/build/face.html#board) |
@@ -68,7 +71,7 @@
 
 ### 电池接入
 
-**HUB V3 的所有接口均为 AMP2.0，香蕉取电板也使用 AMP2.0。** 选择成品 HAT／IMU／HUB V3、配套成品线与香蕉取电板，板卡和取电线束可直接插接，免焊装配。新版香蕉取电板 ¥39／块，配套成品线直插免焊。 [HUB V3 原理图与 PCB](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2)。
+**HUB V3 的所有接口均为 AMP2.0，香蕉取电板也使用 AMP2.0。** 选择成品 HAT／IMU／HUB V3、配套成品线与香蕉取电板，板卡和取电线束可直接插接，免焊装配。无开关款香蕉取电板 ¥39／块，配套成品线直插免焊。 [HUB V3 原理图与 PCB](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2)。
 
 当前只提供 **HUB V3 全 AMP2.0 接口工程**。电池经香蕉取电板和匹配的 AMP2.0 成品线接入 CN1：**1 脚留空、2 脚 VIN（＋）、3 脚 GND（−）**。总线与电源分别使用对应配套线束，按实板丝印核对。[下载 HUB V3 原理图与 PCB](hardware/ProPrj_DXL_HUB_V3_2026-11-14.epro2)。
 

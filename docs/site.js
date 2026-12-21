@@ -1,7 +1,7 @@
 /* Shared navigation, same-page language choice and lazy training preview. */
 (()=>{'use strict';
  const tutorial=new URLSearchParams(location.search).get('tutorial');
- if(document.body.dataset.sitePage==='0'&&['connect','overview','calibration','imu','control','camera','firmware'].includes(tutorial)){location.replace('build/start.html#'+tutorial);return;}
+ if(document.body.dataset.sitePage==='0'&&['connect','overview','calibration','imu','control','camera','firmware'].includes(tutorial)){location.replace('build/start.html'+(new URLSearchParams(location.search).get('lang')==='ru'?'?lang=ru':'')+'#'+tutorial);return;}
  const pageNumber = document.body.dataset.sitePage;
  const homeLink = pageNumber === '0' ? './' : '../';
  const addLink = (parent, href, label, english, after) => {
@@ -55,15 +55,55 @@
  const summaryText=document.createElement('p');
  summaryText.textContent=guideSummaries[document.body.dataset.buildGuide] || summaries[Number(pageNumber)||0];
  summary.append(summaryTitle,summaryText);
- document.querySelector('.page-head')?.after(summary);
- function applyLanguage(next){
-  language=next==='en'?'en':'zh';document.documentElement.lang=language==='en'?'en':'zh-CN';
-  document.querySelectorAll('[data-en]').forEach(el=>{if(!originals.has(el))originals.set(el,el.textContent);el.textContent=language==='en'?el.dataset.en:originals.get(el);});
-  summary.hidden=language!=='en';
-  const button=document.querySelector('[data-language-toggle]');if(button){button.textContent=language==='en'?'中文':'English';button.setAttribute('aria-label',language==='en'?'切换中文':'Switch to English');}
+ document.querySelector('.face-hero, .page-head')?.after(summary);
+ const selector = document.querySelector('[data-language-toggle]');
+ const guide = document.createElement('a');
+ guide.href = homeLink+'guides/ru.html';
+ guide.textContent = 'Пошаговая инструкция на русском →';
+ const section = document.body.dataset.buildGuide || ['home','shopping','assembly','start','advanced','face'][Number(pageNumber)];
+ const englishSummary=summaryText.textContent;
+ let resetRussian, request=0;
+ async function applyLanguage(next,changeUrl=false) {
+  const id=++request;
+  next=['en','ru'].includes(next)?next:'zh';
+  selector.value=next;
+  let startRussian;
+  if(next==='ru'){
+   try{
+    const module=await import('./i18n/russian.js?v=20261222');
+    startRussian=await module.prepareRussian(section);
+   }catch(error){
+    if(id!==request)return;
+    console.warn('Unable to load Russian translation',error);
+    next='en';
+    selector.value=next;
+   }
+  }
+  if(id!==request)return;
+  resetRussian?.();
+  resetRussian=null;
+  language=next;
+  document.documentElement.lang=language==='zh'?'zh-CN':language;
+  for(const el of document.querySelectorAll('[data-en]')){
+   if(!originals.has(el))originals.set(el,[...el.childNodes]);
+   if(language==='en')el.textContent=el.dataset.en;
+   else if(el.childNodes[0]!==originals.get(el)[0])el.replaceChildren(...originals.get(el));
+  }
+  summary.hidden=language==='zh';
+  summaryTitle.textContent=language==='ru'?'Кратко о разделе':'Quick guide';
+  summaryText.textContent=englishSummary;
+  if(language==='ru'){
+   summary.append(guide);
+   resetRussian=startRussian();
+  }else guide.remove();
+  if(changeUrl){
+   const url=new URL(location.href);
+   url.searchParams.set('lang',language);
+   history.replaceState(history.state,'',url);
+  }
   try{localStorage.setItem('microduck-site-language',language);}catch{}
  }
- document.querySelector('[data-language-toggle]')?.addEventListener('click',()=>{applyLanguage(language==='en'?'zh':'en');const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);});
+ selector.addEventListener('change',()=>applyLanguage(selector.value,true));
  applyLanguage(language);
  const training=document.getElementById('training-console');
  function loadTraining(){const frame=document.getElementById('training-demo'),template=document.getElementById('training-demo-source');if(training?.open&&frame&&template&&!frame.hasAttribute('srcdoc'))frame.srcdoc=template.content.textContent;}

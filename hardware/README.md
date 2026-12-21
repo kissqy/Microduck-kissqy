@@ -1,4 +1,4 @@
-**简体中文** | [English](README.en.md)
+**简体中文** | [English](README.en.md) | [Русский](README.ru.md)
 
 # HAT、IMU、HUB、鸭脖集成板与香蕉取电板
 

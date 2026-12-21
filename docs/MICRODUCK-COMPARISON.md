@@ -1,4 +1,4 @@
-**简体中文** | [English](MICRODUCK-COMPARISON.en.md) · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/#why-us)
+**简体中文** | [English](MICRODUCK-COMPARISON.en.md) | [Русский](MICRODUCK-COMPARISON.ru.md) · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/#why-us)
 
 # 为什么选择 Microduck-kissqy：我们的优势与其他仓库的缺项
 

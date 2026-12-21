@@ -1,3 +1,5 @@
+**简体中文** | [English](BANANA-POWER.en.md) | [Русский](BANANA-POWER.ru.md)
+
 # 香蕉取电板 · AMP2.0
 
 无开关款香蕉取电板 **¥39／块**，AMP2.0 卧式接口，配套成品线直插 HUB V3，免焊装配。

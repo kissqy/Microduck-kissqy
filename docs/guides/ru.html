@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base target="_blank">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1113">
+<link rel="alternate" hreflang="zh-CN" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<link rel="alternate" hreflang="en" href="https://kissqy.github.io/Microduck-kissqy/guides/en.html">
+<link rel="alternate" hreflang="ru" href="https://kissqy.github.io/Microduck-kissqy/guides/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://kissqy.github.io/Microduck-kissqy/guides/">
+<title>Как собрать Microduck на сервоприводах Feetech HD1910 | kissqy</title>
+<meta name="description" content="Подберите детали для Microduck от kissqy, напечатайте корпус, настройте Radxa ZERO 3W, откалибруйте 15 сервоприводов и сделайте первые шаги с геймпадом.">
+<link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/guides/ru.html">
+<meta property="og:title" content="Как собрать Microduck на сервоприводах Feetech HD1910 | kissqy">
+<meta property="og:description" content="Подберите детали для Microduck от kissqy, напечатайте корпус, настройте Radxa ZERO 3W, откалибруйте 15 сервоприводов и сделайте первые шаги с геймпадом.">
+<meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/guides/ru.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-14-studio.webp">
+<meta property="og:site_name" content="Microduck · kissqy">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://kissqy.github.io/Microduck-kissqy/guides/ru.html#page",
+      "name": "Как собрать Microduck на сервоприводах Feetech HD1910 | kissqy",
+      "url": "https://kissqy.github.io/Microduck-kissqy/guides/ru.html",
+      "description": "Подберите детали для Microduck от kissqy, напечатайте корпус, настройте Radxa ZERO 3W, откалибруйте 15 сервоприводов и сделайте первые шаги с геймпадом.",
+      "inLanguage": "ru",
+      "image": "https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-14-studio.webp",
+      "isPartOf": {
+        "@id": "https://kissqy.github.io/Microduck-kissqy/#website"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../reference.css?v=20261220-cards">
+<link rel="stylesheet" href="../project-notice.css?v=20261220-cards">
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="../?lang=ru"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg>Microduck <span>kissqy</span></a>
+<nav aria-label="Навигация по проекту"><a href="../?lang=ru">Главная</a><a href="../guides/ru.html" aria-current="page">Руководство</a><a href="../build/shopping.html?lang=ru">Покупки</a><a href="../gallery/?lang=ru">Галерея</a><a href="../guides/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="../guides/en.html" lang="en" hreflang="en">English</a><a href="../build/model.html?lang=ru">3D-модель</a><a href="../build/wiring.html?lang=ru">Подключение</a><a href="../build/assembly.html?lang=ru">Сборка</a></nav>
+</div></header>
+<main id="main-content">
+<!-- project-cards:start -->
+<div class="project-cards">
+  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    <div class="video-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg><span>BILIBILI · ВИДЕО ОТ KISSQY</span></small>
+      <strong>Соберите Microduck вместе с kissqy</strong>
+      <p>Видеоинструкция от покупки деталей и сборки до прошивки и калибровки.</p>
+    </div>
+    <span class="duck-king-video-status">Смотреть ↗</span>
+  </a>
+  <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
+      <h2 class="project-notice__title" id="project-notice-title"><span>Совместимость и лицензии</span></h2>
+    </div>
+    <p><span>Проект рассчитан на открытые версии плат </span><strong>HAT, IMU и HUB</strong><span> из этого репозитория. Автор не предоставлял коммерческим организациям разрешений на использование проекта.</span></p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer"><span>Связаться с автором</span></a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span>Условия лицензий</span></a>
+    </div>
+  </aside>
+</div>
+<!-- project-cards:end -->
+<p class="kicker">MICRODUCK · РУКОВОДСТВО ПО СБОРКЕ</p>
+<h1>Как собрать Microduck на сервоприводах Feetech HD1910</h1>
+<p class="lead">Соберите шагающего робота-утку на базе Radxa ZERO 3W и 15 сервоприводов Feetech HD1910. Сначала сверьте модели комплектующих со списком ниже. Затем настройте систему и откалибруйте робота. Для первых шагов используйте готовые модели движений от kissqy.</p>
+<div class="reading">
+<nav aria-label="На этой странице"><strong>На этой странице</strong><a class="index-model" href="../build/model.html?lang=ru#assembly-3d"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>3D-модель</a><a target="_self" href="#project-overview">Комплектующие</a><a target="_self" href="#build">Панель и детали для печати</a><a target="_self" href="#downloads">Образ системы и консоль</a><a target="_self" href="#assembly">Номера сервоприводов</a><a target="_self" href="#gamepad-pairing">Калибровка и первые шаги</a><a target="_self" href="#mobile">Управление с телефона</a><a target="_self" href="#faq">Частые вопросы</a></nav>
+<article>
+<section id="project-overview">
+<h2>Что проверить перед печатью</h2>
+<p>В основе этой сборки — Microduck 0.15.1 от Pollen Robotics. Конструкция адаптирована под сервоприводы Feetech HD-1910-C001. В <a href="../build/shopping.html?lang=ru#electronics">списке комплектующих</a> указаны одноплатный компьютер ZERO 3W с 1 ГБ оперативной памяти, распаянным штыревым разъёмом и без eMMC, карта microSD на 32 ГБ и камера IMX219. Отдельно заложите в бюджет расходы на печать.</p>
+<p>Используйте совместимые <a href="../build/shopping.html?lang=ru#boards">платы HAT, IMU корпуса и HUB V3</a> из этого проекта. Перед распространением чертежей или программ прочтите лицензии по ссылке внизу страницы. В иллюстрированных разделах есть русские подписи и краткие пояснения. Часть инструкций и снимков экрана остаётся на китайском языке.</p>
+</section>
+<section id="build">
+<h2>Как выбрать лицевую панель и детали для печати</h2>
+<p>Откройте в Bambu Studio <a href="../build/assembly.html?lang=ru#prepare">проект 3MF с 11 печатными столами</a>. Для варианта с камерой IMX219 без светодиодов выберите на столе № 3 панель с расширяющимся наружу окном датчика ToF. Для версии M4 с подсветкой напечатайте лицевую панель и держатель линзы со стола № 2, нижнюю часть головы со стола № 1 и верхнюю крышку со стола № 8. Перед сборкой сверьте детали с <a href="../build/face.html?lang=ru#print">образцами для M4</a>.</p>
+<p>Гибкие подошвы со стола № 9 печатайте отдельно из TPU твёрдостью 90A. Если используете кнопку питания с фиксацией, подберите под её форму левую половину корпуса и колпачок. Для квадратной кнопки возьмите детали со стола № 7, для круглой — со стола № 10. Для обоих вариантов подходит правая половина корпуса со стола № 8.</p>
+</section>
+<section id="downloads">
+<h2 id="download">Как записать образ системы и установить консоль на компьютер</h2>
+<ol>
+<li>Скачайте <a href="../build/start.html?lang=ru#flash">образ R3</a>. Прежде чем записывать сжатый файл .img.xz через Armbian Imager, проверьте, какую карту вы выбрали. При записи образа все данные на этой карте будут удалены.</li>
+<li>Вставьте карту в ZERO и включите питание. Если плата не сможет подключиться к сохранённой сети, подключите телефон к точке доступа <strong>Microduck-kissqy</strong> по <a href="../build/start.html?lang=ru#hotspot">инструкции</a>. В этой сети откройте <strong>http://10.42.0.1:8088</strong>. Выберите домашнюю сеть Wi-Fi 5 ГГц и задайте отдельный системный пароль для учётной записи radxa.</li>
+<li>Полностью распакуйте <a href="../build/start.html?lang=ru#downloads">архив консоли управления</a>. В Windows запустите start.cmd, а в macOS — start.command. На компьютере откроется окно браузера с интерфейсом приложения.</li>
+</ol>
+<h3 id="console">Как найти робота в локальной сети</h3>
+<p>Подключите компьютер к тому же роутеру, что и робот. В списке подключённых устройств найдите ZERO. Например, если у платы адрес 192.168.1.123, введите в поле SSH консоли <strong>radxa@192.168.1.123</strong> и укажите системный пароль, заданный при настройке. Вместо адреса из примера подставьте адрес, который выдал ваш роутер. Установите подходящее обновление по <a href="../build/start.html?lang=ru#firmware">инструкции по обслуживанию системы</a>.</p>
+</section>
+<section id="assembly">
+<h2>Как назначить номера сервоприводам до установки качалок</h2>
+<p>Если номера сервоприводов неизвестны или повторяются, <a href="../build/wiring.html?lang=ru#numbering">подключайте сервоприводы по одному</a> и проверяйте каждый новый ID отдельно. Пока сервопривод не закреплён, установите его в среднее положение. Только после этого ставьте качалку. После сборки каркаса откалибруйте каждый сустав по отдельности.</p>
+<ul>
+<li><strong>10–14</strong> — правая нога от тазобедренного сустава до голеностопа.</li>
+<li><strong>20–24</strong> — левая нога от тазобедренного сустава до голеностопа.</li>
+<li><strong>30–34</strong> — шея и голова. Модуль IMU корпуса работает на той же шине с ID 200.</li>
+</ul>
+<figure><img src="../assets/body-assembly/leg-14-studio.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Корпус Microduck с обеими ногами на сервоприводах Feetech. Видны стопы и металлические кронштейны."><figcaption>Определяйте стороны относительно самого робота. Когда утка смотрит на вас, её правая нога находится слева от вас.</figcaption></figure>
+<p>Отключайте питание перед любыми изменениями в подключении. Сверьте оба конца каждого кабеля с маркировкой на платах и <a href="../build/wiring.html?lang=ru#wiring-guide">схемой подключения</a>. Оставьте запас длины, чтобы провода не натягивались при движении суставов. Перед закрытием корпуса проверьте <a href="../build/wiring.html?lang=ru#hardware-tests">IMU, микрофон и динамик</a>.</p>
+</section>
+<section id="gamepad-pairing">
+<h2>Калибровка, сопряжение геймпада и первые шаги</h2>
+<ol>
+<li>Убедитесь, что все 15 суставов передают данные о положении. На <a href="../build/start.html?lang=ru#calibration">экране калибровки</a> проверьте направление движения, нулевое положение и пределы хода каждого сустава. При выборе эталонной позы двигается только модель на экране.</li>
+<li>Закрепите IMU и медленно наклоните корпус вперёд, а затем в стороны. <a href="../build/start.html?lang=ru#imu">Поза 3D-модели</a> должна соответствовать реальному наклону. Устраните расхождения до запуска движений.</li>
+<li>Выполните <a href="../build/start.html?lang=ru#gamepad-pairing">сопряжение геймпада по схеме</a>. Придерживайте робота и отпустите оба стика, чтобы они вернулись в центр. В режиме движения нажмите Start один раз, чтобы робот принял исходную позу HOME. Когда он встанет устойчиво, нажмите Start ещё раз для запуска модели ходьбы.</li>
+<li>Убедитесь, что робот сохраняет равновесие, пока стики находятся в центре. Слегка отклоните стик вперёд и отпустите. Сервоприводы продолжат удерживать положение. Прежде чем <a href="../build/start.html?lang=ru#buttons">отключить удержание</a>, подхватите робота под корпус.</li>
+</ol>
+</section>
+<section id="mobile">
+<h2>Как управлять роботом с телефона</h2>
+<p>После установки службы мобильного управления откройте на телефоне список устройств Bluetooth. IP-адрес указан рядом с именем kissqy. Сопряжение не требуется. Подключите телефон к той же сети Wi-Fi, что и робот, и откройте в браузере IP-адрес робота с портом 8091. Для примера выше это <strong>http://192.168.1.123:8091</strong>. На <a href="../build/start.html?lang=ru#mobile-connection-photos">снимках экрана телефона</a> показано, где найти адрес.</p>
+</section>
+<section id="faq">
+<h2>Частые вопросы при первой сборке</h2>
+<h3>Записывается ли прошивка IMU вместе с образом R3?</h3>
+<p>У IMU корпуса собственный микроконтроллер. На готовой плате от автора уже установлена прошивка FT6. Если вы сами спаяли новую плату, воспользуйтесь <a href="../build/shopping.html?lang=ru#self-finish">отдельной инструкцией по прошивке</a>.</p>
+<h3 id="linux-ssh-askpass">Почему Linux выдаёт ошибку Permission denied для ssh-askpass?</h3>
+<p>Если в журнале указан локальный скрипт ssh-askpass, проверьте, есть ли у него право на выполнение. Скрипт находится в распакованной папке консоли на компьютере с Linux. Прежде чем менять пароль для входа на робота, выполните <a href="../build/start.html?lang=ru#linux-ssh-askpass">проверки для Linux</a>.</p>
+<h3>Нужна ли консоль обучения, чтобы робот начал ходить?</h3>
+<p>Для первых шагов достаточно готовых моделей. Для новых движений воспользуйтесь <a href="../build/advanced.html?lang=ru#training-review">инструкцией по проверке и оценке модели в симуляторе</a>. Перед установкой новой модели движения сохраните копии рабочей модели и данных калибровки.</p>
+<h3 id="contact">Что указать в сообщении о проблеме?</h3>
+<p>Укажите ревизию плат, версии консоли и прошивки. Опишите последний успешно выполненный шаг и первое отклонение от ожидаемого результата. Удалите пароли, ключи и личные данные из журналов, прежде чем отправлять их в <a href="../?lang=ru#community">сообщество проекта</a>.</p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="bar"><a href="https://github.com/kissqy/Microduck-kissqy">Microduck-kissqy ↗</a><a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE">Лицензии проекта</a><a target="_self" href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

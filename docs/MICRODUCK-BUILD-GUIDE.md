@@ -1,4 +1,4 @@
-**简体中文** | [English](MICRODUCK-BUILD-GUIDE.en.md)
+**简体中文** | [English](MICRODUCK-BUILD-GUIDE.en.md) | [Русский](MICRODUCK-BUILD-GUIDE.ru.md)
 
 # Microduck 飞特版从零复刻：从预算到第一次行走
 

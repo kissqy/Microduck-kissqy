@@ -1,4 +1,4 @@
-[简体中文](MICRODUCK-COMPARISON.md) | **English** · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/?lang=en#why-us)
+[简体中文](MICRODUCK-COMPARISON.md) | **English** | [Русский](MICRODUCK-COMPARISON.ru.md) · [网页版 / Web edition](https://kissqy.github.io/Microduck-kissqy/?lang=en#why-us)
 
 # Why Microduck-kissqy: our advantages and gaps in other repositories
 

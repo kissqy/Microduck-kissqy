@@ -7,7 +7,7 @@
 <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/duck-king-video-banner.svg" width="1200" alt="鸭王亲手教你做鸭 · 视频教程 · 点击前往 B站观看" /></a>
 <!-- duck-king-video:end -->
 
-**简体中文** | [English](README.en.md) · [Gitee 国内仓库](https://gitee.com/kissqy/microduck-kissqy)
+**简体中文** | [English](README.en.md) | [Русский](README.ru.md) · [Gitee 国内仓库](https://gitee.com/kissqy/microduck-kissqy)
 
 <div align="center">
 

@@ -9,9 +9,9 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 3220.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. This includes the HUB at CNY 69 and the standard banana power board at CNY 39. Additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3228.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. This includes the HUB at CNY 69 and the standard banana power board at CNY 39. Additional cables and shipping are extra.
 
-**Choose one power board.** The CNY 79 latching-switch version adds CNY 40 to either route, bringing the assembled-board total to **CNY 3260.06**.
+**Choose one power board.** The CNY 79 latching-switch version adds CNY 40 to either route, bringing the assembled-board total to **CNY 3268.06**.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -29,16 +29,16 @@ Open either image for a full-size view.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2757.06 | ¥2757.06 |
+| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2765.06 | ¥2765.06 |
 | kissqy-made HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | kissqy-made HUB (buffer capacitor included) | ¥69 | ¥69 |
 | kissqy-made banana power board (AMP2.0) | ¥39 | ¥39 |
 | kissqy-made neck integration board | ¥39 | ¥39 |
 | kissqy-made ToF | ¥98 | ¥98 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥3220.06** | **¥3896.28–4136.28** |
+| **Total without a printer** | **¥3228.06** | **¥3904.28–4144.28** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6720.06** | **¥7396.28–7636.28** |
+| **Total including a printer** | **¥6728.06** | **¥7404.28–7644.28** |
 
 Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and previews for all 11 plates](hardware/3d-print-frankenduck/README.en.md).
 
@@ -79,7 +79,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 
 ## Duck body
 
-**For Feetech HD1910 servos, we recommend extra-flexible silicone-insulated cables with AMP2.0 3-pin connectors and reversed connector orientation. Buy 30 of the 100 mm cables and 10 of the 200 mm cables.** Choose ready-made adapter cables to match the connectors on your HAT or IMU for peripheral modules. [Board connector guide](hardware/AMP2.0-VERSION.en.md)
+**For Feetech HD1910 servos, order one kit of 20 extra-flexible silicone cables with 3-pin AMP2.0 connectors facing opposite directions (24 AWG).** Choose ready-made adapter cables to match the connectors on your HAT or IMU for peripheral modules. [Board connector guide](hardware/AMP2.0-VERSION.en.md)
 
 ### 🦆 Controller, servos and external modules
 
@@ -122,8 +122,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |
 | --- | --- | ---: | ---: | --- |
-| **100 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>10 cm / 24 AWG / reversed connector orientation | cable | 30 | ¥45.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
-| **200 mm extra-flexible silicone servo cable (AMP2.0 3P)**<br>20 cm / 24 AWG / reversed connector orientation | cable | 10 | ¥15.00 | 永茂电子<br>[Product](https://item.taobao.com/item.htm?id=825340808235) |
+| **AMP2.0 extra-flexible silicone servo cable kit**<br>3P · 24 AWG · Connectors face opposite directions<br>20 cables per kit: 15 × 100 mm, 3 × 150 mm and 2 × 50 mm. | kit | 1 | ¥68.00 | [Buy on Taobao](https://item.taobao.com/item.htm?id=1108248039996&spm=a213gs.v2success.0.0.67cf48318oNhwf&skuId=6171419308944) |
 
 NP-F550 is the original 2200mAh kit with two batteries and a standard dual charger. The M2×5 screws had a historical ¥0 promotional amount; this is not a regular selling price.
 
@@ -145,7 +144,7 @@ NP-F550 is the original 2200mAh kit with two batteries and a standard dual charg
 - **M2×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
 - **M2×20 十字盘头平尾自攻螺丝**：Budget for one pack of 200. The CNY 3.88 estimate carries over from the previous list. Check the listed price for M2×20.
 - **M2.6×8 十字盘头平尾自攻螺丝**：每种买1包（200只），包含备料；按打印模型及对应安装位置选择长度；每包数量是备料数量。
-- The cable budget uses the previous reference price of ¥1.50 per cable. Check the price for the extra-flexible silicone option when ordering.
+- The body and full robot totals include one ¥68 servo cable kit. All three lengths come in the same kit.
 
 </details>
 

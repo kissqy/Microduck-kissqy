@@ -63,7 +63,7 @@ export const COMPONENTS=Object.freeze({
     description:'运行机器人系统、中控服务与运动模型的主控。',
     dimensionsMm:[65,30],
     locationNote:'安装位置按作者实机修正：ZERO 3W 与 HAT 组合在鸭脸内部，不放在后脑顶部。GPIO 接座朝向、支柱间距以实际板卡和头壳为准。',
-    purchase:{label:'购买 ZERO 3W',url:'https://item.taobao.com/item.htm?id=763812025816'},
+    purchase:{label:'购买 ZERO 3W',url:'https://item.taobao.com/item.htm?ft=t&id=1095121548583&skuId=6171971129812'},
     source:{label:'本项目主控采购款式',url:repository+'DUCK-SHOPPING-LIST.md'},
     facts:[
       '采购清单的参考款式为 1 GB、无 eMMC、带排针。',

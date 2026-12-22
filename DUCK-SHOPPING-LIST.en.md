@@ -9,9 +9,9 @@
 
 [🏠 Project homepage](README.en.md)
 
-**Assembled-board reference subtotal: CNY 3170.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. This includes the HUB at CNY 69 and the standard banana power board at CNY 39. Additional cables and shipping are extra.
+**Assembled-board reference subtotal: CNY 3220.06**, including the 32GB microSD card and card reader, before printing. Printing costs are additional, based on an actual quote or filament budget. This includes the HUB at CNY 69 and the standard banana power board at CNY 39. Additional cables and shipping are extra.
 
-**Choose one power board.** The CNY 79 latching-switch version adds CNY 40 to either route, bringing the assembled-board total to **CNY 3210.06**.
+**Choose one power board.** The CNY 79 latching-switch version adds CNY 40 to either route, bringing the assembled-board total to **CNY 3260.06**.
 
 **[Open the shopping checklist (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)** · [Compare budget totals (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/shopping.html)
 
@@ -29,16 +29,16 @@ Open either image for a full-size view.
 
 | Item | Buy assembled boards | DIY boards, including tools |
 | --- | ---: | ---: |
-| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2707.06 | ¥2707.06 |
+| Duck body, including gamepad, foot covers, metal parts and spare stock | ¥2757.06 | ¥2757.06 |
 | kissqy-made HAT + IMU | [HAT ¥119 + IMU ¥99](https://item.taobao.com/item.htm?id=1095121548583) | ¥94.22–134.22 · first component purchase |
 | kissqy-made HUB (buffer capacitor included) | ¥69 | ¥69 |
 | kissqy-made banana power board (AMP2.0) | ¥39 | ¥39 |
 | kissqy-made neck integration board | ¥39 | ¥39 |
 | kissqy-made ToF | ¥98 | ¥98 |
 | Soldering / programming tools and consumables | No board-soldering tools; assembled IMU has FT6 preflashed | ¥800–1000 |
-| **Total without a printer** | **¥3170.06** | **¥3846.28–4086.28** |
+| **Total without a printer** | **¥3220.06** | **¥3896.28–4136.28** |
 | 3D printer allowance | +¥3500 | +¥3500 |
-| **Total including a printer** | **¥6670.06** | **¥7346.28–7586.28** |
+| **Total including a printer** | **¥6720.06** | **¥7396.28–7636.28** |
 
 Printing-service fees are quoted separately. The complete set includes both face variants and their head shells. [Printing guide and previews for all 11 plates](hardware/3d-print-frankenduck/README.en.md).
 
@@ -86,7 +86,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |
 | --- | --- | ---: | ---: | --- |
 | **飞特 HD1910 串口总线舵机**<br>HD-1910-C001；HD-1910-C001 | 只 | 15 | ¥1845.00 | Author’s Taobao listing<br>[Purchase](https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS) |
-| **Radxa ZERO 3W**<br>**1GB RAM**; no eMMC, with header pins | 个 | 1 | ¥309.00 | 瑞莎计算机(深圳)有限公司<br>[Product](https://item.taobao.com/item.htm?id=763812025816) |
+| **Radxa ZERO 3W**<br>**1GB RAM**; no eMMC, with header pins | 个 | 1 | ¥359.00 | Author’s Taobao listing<br>[Product](https://item.taobao.com/item.htm?ft=t&id=1095121548583&skuId=6171971129812) |
 | **EAGET 32GB microSD / TF card**<br>Monitoring / dashcam variant; 32GB is sufficient; reference price supplied by the author | card | 1 | ¥39.90 | JD.com<br>[Product](https://item.jd.com/7363306.html) |
 | **SAMZHE dual-head high-speed card reader**<br>Simultaneous SD / TF card reading; reference price supplied by the author; reuse one you already have | unit | 1 | ¥22.90 | JD.com<br>[Product](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |
 | **NP-F550 电池与双充套装**<br>【NP-F550补光灯专用▲2200mAh】2电+标准双充套裝；沣标 NP-F550 / 2200mAh / 2块电池＋标准双充 | 套 | 1 | ¥84.59 | fb数码旗舰店<br>[Product](https://item.taobao.com/item.htm?id=585415365001) |

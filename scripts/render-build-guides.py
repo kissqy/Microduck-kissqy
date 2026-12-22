@@ -156,7 +156,8 @@ def purchase_row(item,optional=False):
   body=name+' <span class="badge">'+badge+'</span>'+details
  else:
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+details+'</span></label>'
- buy_label='购买 ↗'
+ unit=purchase_translation(item,'unit',E(item['unit']))
+ buy_label='<span data-en="Buy ↗">购买 ↗</span>'
  choice=item.get('purchaseAlternative')
  amount=money(item['subtotalCents'])
  if choice:
@@ -175,7 +176,7 @@ def purchase_row(item,optional=False):
   purchase+=' · '+link(item['guideUrl'],'板卡专题')
  if item.get('projectUrl'):
   purchase+=' · '+link(item['projectUrl'],'<span data-en="EDA project">EDA 工程</span>')
- return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {E(item["unit"])}</td><td class="amount" data-label="小计">{amount}</td><td class="buy">'+purchase+'</td></tr>'
+ return f'<tr{anchor}><td class="item-name">{body}</td><td class="quantity" data-label="参考采购量">{item["quantity"]} {unit}</td><td class="amount" data-label="小计">{amount}</td><td class="buy">'+purchase+'</td></tr>'
 
 def purchase_table(rows):
  return ('<div class="table-wrap"><table class="shopping-table"><thead><tr>'
@@ -186,7 +187,7 @@ shop=head('01 / SHOPPING DETAILS','我要买什么？','下面就是成品板路
 shop+=f'<div class="summary-bar"><div><small><span data-priced-count>{QUOTED_COUNT}</span> 项已列价采购参考</small><strong data-base-total>{money(BASE)}</strong><small>默认含 HUB ¥69 和普通香蕉板 ¥39，换自锁开关款加 ¥40，打印费用另计</small></div>'
 shop+='<div class="shopping-actions">'+link('#boards','查看采购明细 ↓','btn')+'<button class="btn" id="print-list" type="button" data-en="Print checklist">打印这份清单</button></div></div>'
 shop+=f'<div class="check-status"><div class="shopping-progress"><span id="prepared-count">0 / {REQUIRED_COUNT} 项已备齐</span><span><span data-en="Remaining priced items">未勾选的已列价项目合计</span> <strong id="remaining-total">{money(BASE)}</strong></span></div><button id="reset-prepared" type="button">重置勾选</button></div><div class="progress" aria-hidden="true"><span id="prepared-bar"></span></div>'
-shop+='<p class="price-note">勾选自己已买到或可复用的物品，进度只保存在这台设备。舵机线按建议购买的根数列出。其他物料的参考采购量含整包备料，实际装机用量可按打印件与走线核对。</p>'
+shop+='<p class="price-note" data-en="Check off parts you already have. Progress is saved on this device only. One servo cable kit includes all three lengths. Other quantities include spares.">勾选已买到或可复用的物品，进度只保存在这台设备。舵机线只需买 1 包，三种长度都已包含。其他物料的参考采购量含备料。</p>'
 shop+='<nav class="toc" aria-label="采购分类">'+''.join(link('#'+g['id'],purchase_translation(g,'name',E(g['name']))) for g in D['groups'])+link('#printing-kit','打印件与代打')+link('#parts-overview','零件一览')+'</nav>'
 for group in D['groups']:
  optional_items=[item for item in D['optional'] if item.get('group')==group['id']]

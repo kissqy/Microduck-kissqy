@@ -245,3 +245,22 @@
 .ai-config-table td:first-child{white-space:nowrap}
 .ai-activation-guide .small{overflow-wrap:anywhere}
 @media(max-width:640px){.ai-activation-guide .ai-model-id-value{width:100%}.ai-activation-guide,.ai-activation-step{scroll-margin-top:200px}}
+
+/* Armbian Imager screenshots in the R3 flashing chapter. */
+#flash .flash-notice {margin: 18px 0 12px; font-size: 13px; color: var(--muted);}
+#flash .flash-notice strong {color: #ffca85;}
+#flash .flash-steps {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 18px; padding: 0; list-style: none;}
+#flash .flash-steps li {display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; break-inside: avoid;}
+#flash .step-heading {margin-bottom: 6px;}
+#flash .step-heading h3 {font-size: 16px;}
+#flash .flash-steps p {margin: 0 0 12px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere;}
+#flash .flash-steps a {display: block; margin-top: auto; border-radius: 6px; cursor: zoom-in;}
+#flash .flash-steps a:is(:hover, :focus-visible) {outline: 2px solid var(--green); outline-offset: 3px;}
+#flash .flash-steps img {display: block; width: 100%; height: auto; border-radius: inherit;}
+@media screen and (min-width: 1520px) {
+  #flash .flash-steps {grid-template-columns: repeat(4, minmax(0, 1fr));}
+}
+@media (max-width: 760px) {
+  #flash .flash-steps {grid-template-columns: 1fr; gap: 12px;}
+  #flash .flash-steps li {padding: 12px;}
+}

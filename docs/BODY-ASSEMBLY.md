@@ -358,13 +358,29 @@ CN2–CN5 共用总线，按走线选择端口。另一面的 CN1 只接电源�
 
 不要把余线夹在头壳开口与支架之间。本图为头颈连接参考，颈部总成仍需继续与躯干连接。
 
-## 鸭脖集成板安装位置
+## 鸭脖集成板接线
 
-板卡固定在两只颈部舵机背面，线束从侧面的插座引出。
+将集成板固定在两只颈部舵机背面。把通往头部的线束接到上方插座，通往躯干的线束接到下方插座。
 
-<a href="assets/boards/neck-integrated-white-20261207.jpg"><img src="assets/boards/neck-integrated-white-20261207.jpg" width="480" alt="鸭脖集成板安装位置" /></a>
+<a href="assets/body-assembly/neck-board-wiring-studio.webp"><img src="assets/body-assembly/neck-board-wiring-studio.webp" width="480" alt="鸭脖集成板接线" /></a>
 
-点图放大，核对插头朝向和固定位置。给线束留出自然的弯曲余量，转头、抬头时不易夹线。 [嘉立创 EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2)
+从侧面看，两束线分别向上、向下自然弯曲。 [嘉立创 EDA 工程](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2)
+
+## 从斜侧检查插头
+
+从斜侧看板边的两个白色插头，确认上下插头都已插到底，没有歪斜。
+
+<a href="assets/body-assembly/neck-board-connectors-studio.webp"><img src="assets/body-assembly/neck-board-connectors-studio.webp" width="480" alt="从斜侧检查插头" /></a>
+
+检查板边和白色支架之间有没有夹住线。
+
+## 核对板背四颗螺丝
+
+从背面看黑色集成板，左右各有两颗固定螺丝。确认四颗螺丝都已装好，板面贴平。
+
+<a href="assets/body-assembly/neck-board-rear-studio.webp"><img src="assets/body-assembly/neck-board-rear-studio.webp" width="480" alt="核对板背四颗螺丝" /></a>
+
+保持断电，轻轻左右转头，再试着抬头和低头，确认线束不会绷紧或被夹住。
 
 ## 对照支路连接关系
 

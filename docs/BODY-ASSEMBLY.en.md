@@ -358,13 +358,29 @@ Join the head shell to the white neck bracket, checking the bracket, bearing and
 
 Do not trap spare cable between the head-shell opening and the bracket. This photo shows the head/neck connection; the neck assembly must still be joined to the torso.
 
-## Neck board installation photos
+## Connect the neck board
 
-Mount the board behind the two neck servos and route the cables from the sockets on the side.
+Mount the board behind the two neck servos. Plug the head cable into the upper socket and the torso cable into the lower one.
 
-<a href="assets/boards/neck-integrated-white-20261207.jpg"><img src="assets/boards/neck-integrated-white-20261207.jpg" width="480" alt="Neck board installation photos" /></a>
+<a href="assets/body-assembly/neck-board-wiring-studio.webp"><img src="assets/body-assembly/neck-board-wiring-studio.webp" width="480" alt="Connect the neck board" /></a>
 
-Enlarge the photos in the bottom row to check plug orientation and mounting position. Leave a gentle bend in the cables so they can move freely as the head turns and tilts. [EasyEDA Pro project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2)
+From the side, one cable should curve up and the other down. [EasyEDA Pro project](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2)
+
+## Check both plugs at an angle
+
+Look along the edge of the board at an angle. Check that both white plugs sit straight and are fully seated.
+
+<a href="assets/body-assembly/neck-board-connectors-studio.webp"><img src="assets/body-assembly/neck-board-connectors-studio.webp" width="480" alt="Check both plugs at an angle" /></a>
+
+Make sure no wire is pinched between the board and the white bracket.
+
+## Check the rear mounting screws
+
+Check the back of the black board. It should sit flat, with two mounting screws on each side, four in total.
+
+<a href="assets/body-assembly/neck-board-rear-studio.webp"><img src="assets/body-assembly/neck-board-rear-studio.webp" width="480" alt="Check the rear mounting screws" /></a>
+
+With power off, gently turn and tilt the head. Check that the cables stay slack and clear of the joints.
 
 ## Match the branch connections
 

@@ -71,7 +71,7 @@
 <h1>Microduck 飞特 HD1910 舵机编号与标定</h1>
 <p class="lead">飞特 HD1910 装机有三个容易混淆的步骤。编号让中控知道正在和哪只舵机通信，中位方便安装连接件，标定则让中控知道这只舵机装在机身上时的角度和方向。换过一只舵机后，即便沿用原 ID，也要重新核对这个关节。</p>
 <div class="reading">
-<nav aria-label="本页目录"><strong>本页目录</strong><a class="index-model" href="../build/model.html#assembly-3d"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a><a target="_self" href="#ids">15 只舵机的 ID 怎么排？</a><a target="_self" href="#single-servo">新舵机先逐颗编号，再安装连接件</a><a target="_self" href="#direction">装好以后，怎样判断方向选 +1 还是 −1？</a><a target="_self" href="#diagnosis">扫描或站姿异常，先查哪一步？</a></nav>
+<nav aria-label="本页目录"><strong>本页目录</strong><a class="index-model" href="../build/model.html#assembly-3d"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="3D model">3D 爆炸模型</span></a><a target="_self" href="#ids">15 只舵机的 ID 怎么排？</a><a target="_self" href="#single-servo">新舵机先逐颗编号，再安装连接件</a><a target="_self" href="#direction">装好以后，怎样判断方向选 +1 还是 −1？</a><a target="_self" href="#diagnosis">扫描或站姿异常，先查哪一步？</a><a target="_self" href="#feetech-certificate" data-en="Feetech guest blogger certificate">飞特特约合作博主证明</a></nav>
 <article>
 <section id="ids">
   <h2>15 只舵机的 ID 怎么排？</h2>
@@ -112,6 +112,16 @@
     <li><strong>关节能读到，但实物和模型动作相反。</strong>切回实测视图，依次核对实物位置、ID、方向和零位，暂时保持动作参数不变。</li>
     <li><strong>关节方向正确，机身倾斜却显示反了。</strong>单独检查<a href="../build/start.html#imu">躯干 IMU 安装与坐标方向</a>。确认各关节反馈与机身姿态正常后，再扶稳机器人进行<a href="../build/start.html#control">HOME 和首次行走</a>。</li>
   </ul>
+</section>
+<section id="feetech-certificate">
+  <h2 data-en="Feetech guest blogger certificate">飞特特约合作博主证明</h2>
+  <p>kissqy 与深圳飞特模型有限公司围绕 HD1910 舵机在双足机器人中的应用开展技术交流，向开源社区分享舵机安装、标定和实机调试经验。</p>
+  <figure style="text-align:center">
+  <a href="../assets/feetech-kissqy-certificate.webp" target="_blank" rel="noopener noreferrer" style="display:inline-block;max-width:100%">
+    <img src="../assets/feetech-kissqy-certificate.webp" width="320" height="464" loading="lazy" decoding="async" alt="飞特为 Microduck-kissqy 项目作者 kissqy 出具的特约合作博主证明" style="display:block;max-width:100%;height:auto;border-radius:6px">
+  </a>
+  <figcaption><a href="../assets/feetech-kissqy-certificate.webp" target="_blank" rel="noopener noreferrer" data-en="View full size ↗">查看原图 ↗</a></figcaption>
+</figure>
 </section>
 </article>
 </div>

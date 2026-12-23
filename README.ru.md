@@ -310,3 +310,10 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
     </td>
   </tr>
 </table>
+
+<a id="feetech-certificate"></a>
+<p align="center">
+  <strong>Подтверждение сотрудничества Feetech с блогером kissqy</strong><br><br>
+  <a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="280" alt="Документ Feetech о сотрудничестве с автором проекта Microduck-kissqy в качестве приглашённого блогера" /></a><br>
+  <sub>Нажмите на изображение, чтобы открыть его в полном размере</sub>
+</p>

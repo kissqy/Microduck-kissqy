@@ -156,6 +156,10 @@ def purchase_row(item,optional=False):
   body=name+' <span class="badge">'+badge+'</span>'+details
  else:
   body=f'<label class="prepared-label"><input type="checkbox" data-prepared="{item["id"]}" aria-label="{E(item["name"],quote=True)} 已备齐"><span>'+name+details+'</span></label>'
+ reference=item.get('reference')
+ if reference:
+  label=purchase_translation(reference,'label',E(reference['label']))
+  body+=link(reference['url'],label,'spec')
  unit=purchase_translation(item,'unit',E(item['unit']))
  buy_label='<span data-en="Buy ↗">购买 ↗</span>'
  choice=item.get('purchaseAlternative')

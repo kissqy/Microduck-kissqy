@@ -18,6 +18,8 @@
   "EDA project": "Проект EDA",
   "Face and head": "Лицевая панель и голова",
   "Face board": "Плата M4",
+  "Feetech guest blogger certificate": "Подтверждение сотрудничества Feetech с блогером kissqy",
+  "Feetech guest blogger certificate ↗": "Подтверждение сотрудничества Feetech с блогером kissqy ↗",
   "First steps": "Первый запуск",
   "Follow the build from parts and assembly through flashing and calibration.": "Видеоинструкция от покупки деталей и сборки до прошивки и калибровки.",
   "Follow the four chapters: buy the parts, assemble and wire the robot, flash and calibrate it, then optionally train new movements. The printing pack, real robot gallery and community are all on this homepage.": "Четыре этапа сборки — от выбора деталей до первых шагов и обучения новым движениям. Ниже вы найдёте файлы для печати, фотографии и группу проекта.",
@@ -52,6 +54,7 @@
   "The main checklist includes HAT, IMU, HUB and the battery adapter, plus the remaining robot parts. Prices and checkboxes use the existing shared price data. Open “Hand soldering” beside the boards for the full PCB, component and tool list.": "Сверьте цены и отметьте детали, которые уже есть. Для самостоятельной пайки откройте список плат, компонентов и инструментов.",
   "This guide supports only this repository’s open-source": "Проект рассчитан на открытые версии плат",
   "Training": "Обучение",
+  "View full size ↗": "Открыть в полном размере ↗",
   "View licenses": "Условия лицензий",
   "Watch ↗": "Смотреть ↗",
   "Wiring": "Подключение",
@@ -76,6 +79,7 @@
   "返回 GitHub 仓库首页": "Открыть репозиторий на GitHub",
   "采购分类": "Категории покупок",
   "项目导航": "Навигация",
+  "飞特为 Microduck-kissqy 项目作者 kissqy 出具的特约合作博主证明": "Документ Feetech о сотрудничестве с автором проекта Microduck-kissqy в качестве приглашённого блогера",
   "，": ", ",
   "；": ". "
 }

@@ -277,23 +277,21 @@ This is the author's personal replica and development project based on official 
 
 [FAQ](docs/MICRODUCK-FAQ.en.md) · [Historical issue / PR archive](docs/GitHub-Issues-PR-Archive-20261116.md)
 
-<table align="center">
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <b>❤️ Support the author</b><br><br>
-      <img width="180" alt="QR code to support the author" src="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b" />
-    </td>
-    <td align="center" valign="top" width="50%">
-      <b>💬 Contact the author</b><br><br>
-      <a href="docs/assets/purchase-wechat-qr.jpg"><img width="220" alt="WeChat QR code to contact the author" src="docs/assets/purchase-wechat-qr.jpg" /></a><br>
-      <sub>Scan in WeChat to contact the author.<br>Click the QR code for the original image.</sub>
-    </td>
-  </tr>
-</table>
-
 <a id="feetech-certificate"></a>
-<p align="center">
-  <strong>Feetech guest blogger certificate</strong><br><br>
-  <a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="280" alt="Feetech certificate naming kissqy, the author of Microduck-kissqy, as a guest blogger" /></a><br>
-  <sub>Click the image to view it at full size</sub>
-</p>
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center" width="33%">❤️ Support the author</th>
+      <th align="center" width="33%">💬 Contact the author</th>
+      <th align="center" width="33%">📜 Feetech guest blogger certificate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle"><a href="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b"><img src="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b" width="180" alt="QR code to support the author" /></a></td>
+      <td align="center" valign="middle"><a href="docs/assets/purchase-wechat-qr.jpg"><img src="docs/assets/purchase-wechat-qr.jpg" width="166" alt="WeChat QR code to contact the author" /></a></td>
+      <td align="center" valign="middle"><a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="169" alt="Feetech certificate naming kissqy, the author of Microduck-kissqy, as a guest blogger" /></a></td>
+    </tr>
+  </tbody>
+</table>
+<p align="center"><sub>Click any image to view it at full size</sub></p>

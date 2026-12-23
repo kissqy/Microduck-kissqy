@@ -140,3 +140,48 @@
   .board-views img { height: clamp(108px, 30vw, 165px); }
   .board-features th, .board-features td { padding: 8px; }
 }
+
+/* Keep the author's two QR codes and the Feetech certificate in one row. */
+.author-links {
+  max-width: 840px;
+  margin: 32px auto 0;
+  text-align: center;
+}
+.author-links__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 18px);
+}
+.author-links__row a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(6px, 1.6vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+}
+.author-links__row a:is(:hover, :focus-visible) {
+  color: var(--green);
+  border-color: var(--green);
+}
+.author-links__row strong {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  font-size: clamp(12px, 2.6vw, 16px);
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.author-links__row img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}

@@ -297,23 +297,21 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 
 [Частые вопросы](docs/MICRODUCK-FAQ.ru.md) · [Архив обсуждений и запросов на слияние](docs/GitHub-Issues-PR-Archive-20261116.md)
 
-<table align="center">
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <b>❤️ Поддержать автора</b><br><br>
-      <img width="180" alt="QR-код для поддержки автора" src="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b" />
-    </td>
-    <td align="center" valign="top" width="50%">
-      <b>💬 Связаться с автором</b><br><br>
-      <a href="docs/assets/purchase-wechat-qr.jpg"><img width="220" alt="QR-код автора в WeChat" src="docs/assets/purchase-wechat-qr.jpg" /></a><br>
-      <sub>Отсканируйте код в WeChat, чтобы написать автору.<br>Нажмите на код, чтобы открыть его в полном размере.</sub>
-    </td>
-  </tr>
-</table>
-
 <a id="feetech-certificate"></a>
-<p align="center">
-  <strong>Подтверждение сотрудничества Feetech с блогером kissqy</strong><br><br>
-  <a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="280" alt="Документ Feetech о сотрудничестве с автором проекта Microduck-kissqy в качестве приглашённого блогера" /></a><br>
-  <sub>Нажмите на изображение, чтобы открыть его в полном размере</sub>
-</p>
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center" width="33%">❤️ Поддержать автора</th>
+      <th align="center" width="33%">💬 Связаться с автором</th>
+      <th align="center" width="33%">📜 Сотрудничество с Feetech</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle"><a href="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b"><img src="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b" width="180" alt="QR-код для поддержки автора" /></a></td>
+      <td align="center" valign="middle"><a href="docs/assets/purchase-wechat-qr.jpg"><img src="docs/assets/purchase-wechat-qr.jpg" width="166" alt="QR-код автора в WeChat" /></a></td>
+      <td align="center" valign="middle"><a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="169" alt="Документ Feetech о сотрудничестве с автором проекта Microduck-kissqy в качестве приглашённого блогера" /></a></td>
+    </tr>
+  </tbody>
+</table>
+<p align="center"><sub>Нажмите на изображение, чтобы открыть его в полном размере</sub></p>

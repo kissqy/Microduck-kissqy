@@ -264,3 +264,15 @@
   #flash .flash-steps {grid-template-columns: 1fr; gap: 12px;}
   #flash .flash-steps li {padding: 12px;}
 }
+
+/* Show the available devices around the kissqy row. The link opens the full photo. */
+#router-ip .bluetooth-ip {display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 16px 24px; align-items: center; max-width: 1160px; margin: 16px 0 20px; padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;}
+#router-ip .bluetooth-ip a {display: block; text-align: center; cursor: zoom-in; font-size: 13px; border-radius: 8px;}
+#router-ip .bluetooth-ip img {display: block; width: 100%; height: auto; aspect-ratio: 931 / 402; object-fit: cover; object-position: center 55.5%; margin-bottom: 8px; border-radius: 8px;}
+#router-ip .bluetooth-ip h4 {margin: 0; font-size: 16px;}
+#router-ip .bluetooth-ip p {margin: 10px 0 0; line-height: 1.65;}
+#router-ip .bluetooth-ip code, #router-ip .bluetooth-url {font: 600 14px/1.6 ui-monospace, monospace; color: var(--green); overflow-wrap: anywhere;}
+@media (max-width: 850px) {
+  #router-ip .bluetooth-ip {grid-template-columns: minmax(0, 1fr); padding: 12px;}
+  #router-ip .bluetooth-ip a {width: min(100%, 480px); justify-self: center;}
+}

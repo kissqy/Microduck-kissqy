@@ -298,3 +298,10 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
     </td>
   </tr>
 </table>
+
+<a id="feetech-certificate"></a>
+<p align="center">
+  <strong>飞特特约合作博主证明</strong><br><br>
+  <a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="280" alt="飞特为 Microduck-kissqy 项目作者 kissqy 出具的特约合作博主证明" /></a><br>
+  <sub>点击图片查看原图</sub>
+</p>

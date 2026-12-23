@@ -85,7 +85,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 
 | Item / exact variant | Unit | Reference quantity | Subtotal | Shop / link |
 | --- | --- | ---: | ---: | --- |
-| **飞特 HD1910 串口总线舵机**<br>HD-1910-C001；HD-1910-C001 | 只 | 15 | ¥1845.00 | Author’s Taobao listing<br>[Purchase](https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS) |
+| **飞特 HD1910 串口总线舵机**<br>HD-1910-C001；HD-1910-C001<br>[Feetech guest blogger certificate](docs/assets/feetech-kissqy-certificate.webp) | 只 | 15 | ¥1845.00 | Author’s Taobao listing<br>[Purchase](https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS) |
 | **Radxa ZERO 3W**<br>**1GB RAM**; no eMMC, with header pins | 个 | 1 | ¥359.00 | Author’s Taobao listing<br>[Product](https://item.taobao.com/item.htm?ft=t&id=1095121548583&skuId=6171971129812) |
 | **EAGET 32GB microSD / TF card**<br>Monitoring / dashcam variant; 32GB is sufficient; reference price supplied by the author | card | 1 | ¥39.90 | JD.com<br>[Product](https://item.jd.com/7363306.html) |
 | **SAMZHE dual-head high-speed card reader**<br>Simultaneous SD / TF card reading; reference price supplied by the author; reuse one you already have | unit | 1 | ¥22.90 | JD.com<br>[Product](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |

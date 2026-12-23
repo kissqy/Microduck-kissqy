@@ -38,6 +38,9 @@
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/boards/tof-r2-both-white.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/feetech-kissqy-certificate.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/</loc>
@@ -556,6 +559,9 @@
     <loc>https://kissqy.github.io/Microduck-kissqy/topics/servo.html</loc>
     <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/tutorials/numbering-battery-wiring-white-20261206.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/feetech-kissqy-certificate.webp</image:loc>
     </image:image>
   </url>
   <url>

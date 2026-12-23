@@ -83,7 +83,7 @@
 
 | 商品 / 指定型号与款式 | 计价单位 | 参考采购数量 | 小计 | 店铺 / 商品链接 |
 | --- | --- | ---: | ---: | --- |
-| **飞特 HD1910 串口总线舵机**<br>HD-1910-C001；HD-1910-C001 | 只 | 15 | ¥1845.00 | 作者淘宝商品<br>[购买](https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS) |
+| **飞特 HD1910 串口总线舵机**<br>HD-1910-C001；HD-1910-C001<br>[飞特特约合作博主证明](docs/assets/feetech-kissqy-certificate.webp) | 只 | 15 | ¥1845.00 | 作者淘宝商品<br>[购买](https://e.tb.cn/h.jhmwoGCAcQbwZRt?tk=i4416azfdRS) |
 | **Radxa ZERO 3W**<br>**1GB RAM**；无 eMMC、带排针 | 个 | 1 | ¥359.00 | 作者淘宝商品<br>[购买商品](https://item.taobao.com/item.htm?ft=t&id=1095121548583&skuId=6171971129812) |
 | **忆捷 32GB TF 存储卡**<br>监控／记录仪款；32GB 即可；作者补充参考价 | 张 | 1 | ¥39.90 | 京东<br>[购买商品](https://item.jd.com/7363306.html) |
 | **山泽双头高速读卡器**<br>SD／TF 卡同读；作者补充参考价；已有可复用 | 个 | 1 | ¥22.90 | 京东<br>[购买商品](https://3.cn/393kj-8k?jkl=@I2cIJ7xKJzv@) |

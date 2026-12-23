@@ -290,3 +290,10 @@ This is the author's personal replica and development project based on official 
     </td>
   </tr>
 </table>
+
+<a id="feetech-certificate"></a>
+<p align="center">
+  <strong>Feetech guest blogger certificate</strong><br><br>
+  <a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="280" alt="Feetech certificate naming kissqy, the author of Microduck-kissqy, as a guest blogger" /></a><br>
+  <sub>Click the image to view it at full size</sub>
+</p>

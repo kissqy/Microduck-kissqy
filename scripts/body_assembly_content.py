@@ -274,9 +274,21 @@ STEPS = [
     {
         "slug": "neck-board", "anchor": "neck-board", "group": "neck",
         "project_url": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/ProPrj_KISSQY_NECK_R6_2026-12-08.epro2",
-        "image": "../assets/boards/neck-integrated-white-20261207.jpg", "size": (1440, 1440),
-        "zh": ("鸭脖集成板安装位置", "板卡固定在两只颈部舵机背面，线束从侧面的插座引出。", "点图放大，核对插头朝向和固定位置。给线束留出自然的弯曲余量，转头、抬头时不易夹线。"),
-        "en": ("Neck board installation photos", "Mount the board behind the two neck servos and route the cables from the sockets on the side.", "Enlarge the photos in the bottom row to check plug orientation and mounting position. Leave a gentle bend in the cables so they can move freely as the head turns and tilts."),
+        "image": "../assets/body-assembly/neck-board-wiring-studio.webp",
+        "zh": ("鸭脖集成板接线", "将集成板固定在两只颈部舵机背面。把通往头部的线束接到上方插座，通往躯干的线束接到下方插座。", "从侧面看，两束线分别向上、向下自然弯曲。"),
+        "en": ("Connect the neck board", "Mount the board behind the two neck servos. Plug the head cable into the upper socket and the torso cable into the lower one.", "From the side, one cable should curve up and the other down."),
+    },
+    {
+        "slug": "neck-board-connectors", "anchor": "neck-board-connectors", "group": "neck",
+        "image": "../assets/body-assembly/neck-board-connectors-studio.webp",
+        "zh": ("从斜侧检查插头", "从斜侧看板边的两个白色插头，确认上下插头都已插到底，没有歪斜。", "检查板边和白色支架之间有没有夹住线。"),
+        "en": ("Check both plugs at an angle", "Look along the edge of the board at an angle. Check that both white plugs sit straight and are fully seated.", "Make sure no wire is pinched between the board and the white bracket."),
+    },
+    {
+        "slug": "neck-board-rear", "anchor": "neck-board-rear", "group": "neck",
+        "image": "../assets/body-assembly/neck-board-rear-studio.webp",
+        "zh": ("核对板背四颗螺丝", "从背面看黑色集成板，左右各有两颗固定螺丝。确认四颗螺丝都已装好，板面贴平。", "保持断电，轻轻左右转头，再试着抬头和低头，确认线束不会绷紧或被夹住。"),
+        "en": ("Check the rear mounting screws", "Check the back of the black board. It should sit flat, with two mounting screws on each side, four in total.", "With power off, gently turn and tilt the head. Check that the cables stay slack and clear of the joints."),
     },
 ]
 
@@ -326,7 +338,7 @@ def render_neck():
             f'<p>{body}</p><p class="head-step__detail">{detail}</p>'
             '</div></article>'
         )
-    # Keep the three beak views together, followed by the two neck references.
+    # Keep the three beak views together, followed by the neck assembly and board checks.
     rows = ''.join(
         f'<div class="head-photo-grid torso-row-{len(row)}">{"".join(row)}</div>'
         for row in (cards[:3], cards[3:]) if row

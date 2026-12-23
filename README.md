@@ -285,23 +285,21 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 
 [常见问题](docs/MICRODUCK-FAQ.md) · [历史问题与 PR 归档](docs/GitHub-Issues-PR-Archive-20261116.md)
 
-<table align="center">
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <b>❤️ 支持作者</b><br><br>
-      <img width="180" alt="支持作者的二维码" src="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b" />
-    </td>
-    <td align="center" valign="top" width="50%">
-      <b>💬 联系作者</b><br><br>
-      <a href="docs/assets/purchase-wechat-qr.jpg"><img width="220" alt="联系作者微信二维码" src="docs/assets/purchase-wechat-qr.jpg" /></a><br>
-      <sub>微信扫码联系作者。<br>点击二维码查看原图。</sub>
-    </td>
-  </tr>
-</table>
-
 <a id="feetech-certificate"></a>
-<p align="center">
-  <strong>飞特特约合作博主证明</strong><br><br>
-  <a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="280" alt="飞特为 Microduck-kissqy 项目作者 kissqy 出具的特约合作博主证明" /></a><br>
-  <sub>点击图片查看原图</sub>
-</p>
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center" width="33%">❤️ 支持作者</th>
+      <th align="center" width="33%">💬 联系作者</th>
+      <th align="center" width="33%">📜 飞特特约合作博主证明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle"><a href="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b"><img src="https://github.com/user-attachments/assets/49054608-65ba-41d6-b3f1-a97941976c4b" width="180" alt="支持作者的二维码" /></a></td>
+      <td align="center" valign="middle"><a href="docs/assets/purchase-wechat-qr.jpg"><img src="docs/assets/purchase-wechat-qr.jpg" width="166" alt="联系作者微信二维码" /></a></td>
+      <td align="center" valign="middle"><a href="docs/assets/feetech-kissqy-certificate.webp"><img src="docs/assets/feetech-kissqy-certificate.webp" width="169" alt="飞特为 Microduck-kissqy 项目作者 kissqy 出具的特约合作博主证明" /></a></td>
+    </tr>
+  </tbody>
+</table>
+<p align="center"><sub>点击图片查看原图</sub></p>

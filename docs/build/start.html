@@ -38,7 +38,7 @@
 #calibration .calibration-film iframe {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#0d1113}
 @media print {#calibration .calibration-film iframe {display:none}}
 </style>
-<link rel="stylesheet" href="../project-notice.css?v=20261224-feetech">
+<link rel="stylesheet" href="../project-notice.css?v=20261224-dialog">
 </head><body data-site-page="3"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/latest" data-en="Latest console ↗">最新版中控 ↗</a><select class="language-toggle" data-language-toggle aria-label="语言 / Language / Язык"><option lang="zh-CN" value="zh">中文</option><option lang="en" value="en">English</option><option lang="ru" value="ru">Русский</option></select></div></div><nav class="route-nav" aria-label="主导航">
   <a href="../index.html"><span data-en="Home">首页</span></a>
   <a href="shopping.html"><span class="route-number">01 </span><span data-en="Shopping">采购清单</span></a>
@@ -85,14 +85,14 @@
     </div>
     <span class="duck-king-video-status card-action" data-en="Watch ↗">观看视频 ↗</span>
   </a>
-  <a class="feetech-certificate" href="../assets/feetech-kissqy-certificate.webp" target="_blank" rel="noopener noreferrer">
-    <div class="card-copy">
+  <button type="button" class="feetech-certificate" commandfor="feetech-proof" command="show-modal" aria-haspopup="dialog">
+    <span class="card-copy">
       <small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7.5"/><path d="m8.5 9 2.5 2.5 4.5-5M7 15l-1.5 7 6.5-3 6.5 3-1.5-7"/></svg>FEETECH · kissqy</small>
       <strong data-en="Official Feetech guest blogger">飞特官方特约合作博主</strong>
-      <p data-en="How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.">分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。</p>
-    </div>
-    <span class="card-action" data-en="View certificate ↗">查看盖章证明 ↗</span>
-  </a>
+      <span class="card-description" data-en="How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.">分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。</span>
+    </span>
+    <span class="card-action" data-en="View certificate">查看证明</span>
+  </button>
   <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
     <div class="project-notice__heading">
       <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
@@ -105,6 +105,17 @@
     </div>
   </aside>
 </div>
+<dialog id="feetech-proof" aria-labelledby="feetech-proof-title" closedby="any">
+  <form method="dialog">
+    <strong id="feetech-proof-title"><span data-en="Feetech partnership certificate">飞特特约合作博主证明</span></strong>
+    <button type="button" class="proof-zoom" aria-pressed="false" hidden><span data-en="Actual size">原图</span></button>
+    <button type="submit" autofocus><span data-en="Close">关闭</span> <span aria-hidden="true">×</span></button>
+  </form>
+  <div class="proof-sheet">
+    <img srcset="../assets/feetech-kissqy-certificate.webp 704w" sizes="(max-width: 728px) 96vw, 704px" loading="lazy" width="704" height="1020" alt="FEETECH · kissqy · HD1910">
+  </div>
+</dialog>
+<script defer src="../certificate.js?v=20261224-dialog"></script>
 <!-- project-cards:end -->
 <section class="page-head"><p class="eyebrow">MICRODUCK · 03 / BUILD</p><h1 data-en="Get your duck moving">我要让鸭子走起来</h1><p class="lead" data-en="Download, flash, connect, calibrate and operate your duck in one continuous guide.">下载、刷机、连接、标定与日常操控，一页按顺序完成。</p></section><div class="guide-content"><!-- shared-first-connection:start --><details class="content-foldout" id="first-connect"><summary data-en="First connection · system card, Wi-Fi and SSH">首次连接准备：系统卡、配网与 SSH</summary><div class="foldout-content"><ol><li>将 R3 系统镜像刷入 TF 卡并装入 ZERO，首次启动等待初始化。</li><li>手机连接热点 <code>Microduck-kissqy</code>（密码 <code>12345678</code>），打开 <code>http://10.42.0.1:8088</code>，填写家庭 5 GHz Wi-Fi，并设置自己的 radxa 系统登录密码。</li><li>电脑与鸭子连同一网络。在路由器设备列表找鸭子的 IP；已安装新版中控服务后，也可从蓝牙名称 <code>kissqy 当前IP</code> 读取，无需蓝牙配对。</li><li>下载并完整解压最新版中控，Windows 运行 <code>start.cmd</code>，macOS 运行 <code>start.command</code>；填写 <code>radxa@自己的IP</code> 和系统登录密码，再点击连接。</li></ol><p>连接后，按<a href="wiring.html#servo-numbering-photo">舵机编号</a>和<a href="wiring.html#wiring">硬件测试</a>图解操作。整机装好后，再完成关节标定、IMU 核对与首次行走。</p><div class="actions"><a class="btn primary" href="https://github.com/kissqy/Microduck-kissqy/releases/latest">下载最新版中控 ↗</a><a class="btn" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz">下载 R3 系统镜像</a><a target="_self" class="btn" href="start.html#network">完整配网与连接说明</a></div></div></details><!-- shared-first-connection:end --><section class="chapter" id="downloads"><div class="chapter-head"><span class="number">01</span><h2 data-en="Download the current software">下载当前配套软件</h2></div><p>机器人中控统一从同一个入口下载，始终指向 GitHub 最新正式发布版。系统镜像使用 R3，刷卡与中控升级分别按下方步骤进行。</p><div class="actions"><a class="btn primary" href="https://github.com/kissqy/Microduck-kissqy/releases/latest" data-en="Latest robot console ↗">下载最新版机器人中控 ↗</a><a target="_self" class="btn" href="#flash" data-en="R3 system image and flashing">R3 系统镜像与刷卡 ↓</a></div><p><strong><a href="https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377" target="_blank" rel="noopener" data-en="V377 release notes · 20 Dec 2026">V377 发布说明 · 2026-12-20</a></strong> · <span data-en="Includes control.141. Upgrade an existing R3 card directly or flash R3 on a new one.">配套固件 control.141。已有 R3 直接升级，新卡先刷 R3。</span> <a target="_self" href="#firmware" data-en="Upgrade steps ↓">升级步骤 ↓</a></p><p class="small"><strong data-en="From the V340 release">V340 发布时的说明</strong> · “当前已发布中控：V340。保留这一个下载入口，后续更新继续在这里获取。”</p></section><section class="chapter" id="flash"><div class="chapter-head"><span class="number">02</span><h2 data-en="Download and flash the system image">下载并刷入配套系统镜像</h2></div><p class="needed" data-en="You need an assembled robot, a microSD card, a card reader and a computer.">需要：已装配机器人、TF 卡与读卡器、电脑。</p><div class="actions"><a href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz" class="btn primary" data-en="Download R3 system image · .img.xz">下载系统镜像 R3 · .img.xz</a><a class="btn" href="https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52" data-en="R3 on Baidu Netdisk · Code km52">百度网盘下载 R3 · 提取码 km52</a><a href="https://imager.armbian.com/" class="btn" data-en="Download Armbian Imager ↗">下载 Armbian Imager ↗</a></div>
 <p class="flash-notice"><strong data-en="Flashing erases the selected drive. Back up your card first.">烧录会清空所选设备，请先备份 TF 卡。</strong> <span data-en="Select any screenshot to open it full size in a new tab.">点击图片可在新窗口查看大图。</span></p>

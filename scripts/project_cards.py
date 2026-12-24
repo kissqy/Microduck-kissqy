@@ -11,6 +11,7 @@ CERTIFICATE = 'assets/feetech-kissqy-certificate.webp'
 
 
 def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
+    viewer = (Path(certificate).parent.parent / 'certificate.js').as_posix()
     if russian:
         path = Path(__file__).resolve().parents[1] / "docs/i18n/ru/common.json"
         words = json.loads(path.read_text(encoding="utf-8"))
@@ -35,14 +36,14 @@ def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
     </div>
     {label('观看视频 ↗','Watch ↗','span','duck-king-video-status card-action')}
   </a>
-  <a class="feetech-certificate" href="{escape(certificate)}" target="_blank" rel="noopener noreferrer">
-    <div class="card-copy">
+  <button type="button" class="feetech-certificate" commandfor="feetech-proof" command="show-modal" aria-haspopup="dialog">
+    <span class="card-copy">
       <small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7.5"/><path d="m8.5 9 2.5 2.5 4.5-5M7 15l-1.5 7 6.5-3 6.5 3-1.5-7"/></svg>FEETECH · kissqy</small>
       {label('飞特官方特约合作博主','Official Feetech guest blogger','strong')}
-      {label('分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。','How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.','p')}
-    </div>
-    {label('查看盖章证明 ↗','View certificate ↗','span','card-action')}
-  </a>
+      {label('分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。','How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.','span','card-description')}
+    </span>
+    {label('查看证明','View certificate','span','card-action')}
+  </button>
   <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
     <div class="project-notice__heading">
       <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
@@ -55,6 +56,17 @@ def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
     </div>
   </aside>
 </div>
+<dialog id="feetech-proof" aria-labelledby="feetech-proof-title" closedby="any">
+  <form method="dialog">
+    <strong id="feetech-proof-title">{label('飞特特约合作博主证明','Feetech partnership certificate')}</strong>
+    <button type="button" class="proof-zoom" aria-pressed="false" hidden>{label('原图','Actual size')}</button>
+    <button type="submit" autofocus>{label('关闭','Close')} <span aria-hidden="true">×</span></button>
+  </form>
+  <div class="proof-sheet">
+    <img srcset="{escape(certificate)} 704w" sizes="(max-width: 728px) 96vw, 704px" loading="lazy" width="704" height="1020" alt="FEETECH · kissqy · HD1910">
+  </div>
+</dialog>
+<script defer src="{escape(viewer)}?v=20261224-dialog"></script>
 {END}'''
 
 

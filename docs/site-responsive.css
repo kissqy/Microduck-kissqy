@@ -60,7 +60,7 @@ html:lang(ru) .site-header .route-nav a {white-space:normal;hyphens:auto;overflo
 html:lang(ru) .assembly-index a {white-space:normal;overflow-wrap:anywhere}
 html:lang(ru) .assembly-index summary {font-size:13px}
 html:lang(ru) .assembly-index a.index-model {font-size:14px}
-html:lang(ru) .project-cards .video-copy strong {text-wrap:balance;line-height:1.18}
+html:lang(ru) .project-cards .card-copy strong {line-height:1.18}
 html:lang(ru) .translated-summary a {display:inline-block;font-weight:650;margin-top:6px}
 html:lang(ru) :is(.page-head, .chapter, .shopping-table, .assembly-index, .header-tools, .route-card, .model-copy) {overflow-wrap:anywhere;hyphens:auto}
 html:lang(ru) .shopping-table .buy {white-space:normal}
@@ -70,5 +70,4 @@ html:lang(ru) .shopping-table .buy {white-space:normal}
  html:lang(ru) .header-main {flex-wrap:wrap;gap:6px}
  html:lang(ru) .site-header .header-tools {flex:1 1 auto}
  html:lang(ru) .site-header .route-nav a {white-space:normal;line-height:1.15;font-size:clamp(10px,2.9vw,12px);min-height:40px}
- html:lang(ru) .project-cards .video-copy small {padding-right:104px}
 }

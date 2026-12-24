@@ -249,6 +249,24 @@ STEPS = [
         "en": ("Connect power and tuck cables along the backplate", "Plug the matching AMP2.0 power lead into HUB V3 CN1. Leave pin 1 open, connect VIN to pin 2 and GND to pin 3.", "Check polarity against the markings. Keep the cable clear of the battery latch and joints."),
     },
     {
+        "slug": "head-servo-bracket", "anchor": "head-servo-bracket", "group": "neck",
+        "image": "../assets/body-assembly/head-servo-bracket-studio.webp", "size": (1086, 1448),
+        "zh": ("装好支架两侧的轴承", "把白色支架的两个长方孔上下排齐，大圆孔朝右。将两只轴承分别装到图中支架的上、下两侧。", "从侧面看，两只轴承都应贴平，不能一边高、一边低。"),
+        "en": ("Fit both bracket bearings", "Hold the white bracket with the two rectangular openings one above the other and the large round hole on the right. Fit one bearing at the top and one at the bottom as shown.", "Check from the side that both bearings sit flat without tilting."),
+    },
+    {
+        "slug": "head-servo-alignment", "anchor": "head-servo-alignment", "group": "neck",
+        "image": "../assets/body-assembly/head-servo-alignment-studio.webp", "size": (1086, 1448),
+        "zh": ("对准头部舵机的输出轴", "保持支架方向不变。把舵机放在支架上方，标签朝向自己，输出轴对准上侧轴承。", "核对方向时看白色插座。它应朝图的上方，远离支架。"),
+        "en": ("Align the head servo shaft", "Keep the bracket in the same position. Place the servo above it with the label facing you. Align the output shaft with the upper bearing.", "The white socket should face the top of the image, away from the bracket."),
+    },
+    {
+        "slug": "head-servo-cables", "anchor": "head-servo-cables", "group": "neck",
+        "image": "../assets/body-assembly/head-servo-cables-studio.webp", "size": (1086, 1448),
+        "zh": ("固定支架，接好两根线", "将另一颗舵机的两个插座对准支架背面的长方孔。固定中间和四角的螺丝，再从两个窗口各插入一根三芯线。", "上面的线向左弯，下面的线向下绕回。两个白色插头都留在外面，方便下一步接线。"),
+        "en": ("Secure the bracket and connect both leads", "Align the second servo’s sockets with the two rectangular openings from behind. Tighten the centre screw and the four corner screws. Plug one three-wire lead into each socket through its opening.", "Curve the upper lead to the left and loop the lower one down and back up. Keep both white plugs free for the next step."),
+    },
+    {
         "slug": "head-lower-shell", "anchor": "head-lower-shell", "group": "neck",
         "image": "../assets/body-assembly/head-lower-shell-studio.webp", "size": (1086, 1448),
         "zh": ("把舵机组件放入头盖下壳", "将橙色下壳的圆弧端朝上、散热槽朝下。把舵机组件放入壳内，白色转轴在左，黑色舵机轴在右。", "对齐白色支架的固定孔，先把三个插头引到壳外，别让线束压在支架下面。"),
@@ -296,7 +314,7 @@ GROUPS = {
     "neck": (
         "neck-photos",
         bilingual("头颈连接与线束预留", "Head and neck assembly and cable routing"),
-        bilingual("先断电。装好头部舵机和鸭嘴，再连接颈部。前 3 步的左右方向以图为准。", "Disconnect power. Fit the servos and beak to the lower shell before connecting the neck. In steps 1–3, left and right refer to the views shown."),
+        bilingual("先断电。装好头部舵机组件，再把组件放入头盖下壳，装上鸭嘴，最后连接颈部。方向以各步配图为准。", "Disconnect power. Assemble the head servos, seat them in the lower shell, then fit the beak and connect the neck. Directions refer to the image in each step."),
         bilingual("头盖下壳 · 鸭嘴 · 颈部", "Lower shell · Beak · Neck"),
     ),
 }
@@ -338,10 +356,10 @@ def render_neck():
             f'<p>{body}</p><p class="head-step__detail">{detail}</p>'
             '</div></article>'
         )
-    # Keep the three beak views together, followed by the neck assembly and board checks.
+    # Group the servo assembly, shell and beak fitting, and neck checks in separate rows.
     rows = ''.join(
         f'<div class="head-photo-grid torso-row-{len(row)}">{"".join(row)}</div>'
-        for row in (cards[:3], cards[3:]) if row
+        for row in (cards[:3], cards[3:6], cards[6:]) if row
     )
     return (
         '<div class="torso-guide">'

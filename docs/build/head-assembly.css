@@ -126,7 +126,7 @@
 .torso-guide .head-step__photo { background: white; cursor: zoom-in; }
 .torso-guide .head-step__photo img { aspect-ratio: auto; max-height: none; }
 .torso-guide .head-step__copy { padding: 17px 18px 18px; }
-.torso-guide .head-step h4 { display: flex; align-items: baseline; gap: 10px; font-size: 17px; margin: 0 0 8px; }
+.torso-guide .head-step :is(h3, h4) { display: flex; align-items: baseline; gap: 10px; font-size: 17px; margin: 0 0 8px; }
 .torso-guide .head-step__number { flex: none; margin: 0; font-variant-numeric: tabular-nums; }
 .torso-guide .head-step__detail { margin: 12px 0 0; }
 .torso-guide .head-step:target { outline: 2px solid var(--green); outline-offset: 2px; }

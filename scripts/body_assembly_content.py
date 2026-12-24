@@ -224,12 +224,19 @@ def roller_image(number):
 
 def render_rollers():
     parts = [
-        f'<details class="head-photos body-photos" id="roller-shoes"><summary>{bilingual(*ROLLER_TITLE)}</summary>',
-        f'<p class="head-photos__intro">{bilingual(*ROLLER_INTRO)}</p>',
+        '<section class="page-head" id="roller-shoes"><div>',
+        '<p class="eyebrow">MICRODUCK · 02D / ROLLER SKATES</p>',
+        '<h1 data-en="Fitting roller skates">滑轮安装教程</h1>',
+        f'<p class="lead">{bilingual(*ROLLER_INTRO)}</p></div></section>',
     ]
-    for first, count in [(1, 3), (4, 3), (7, 4)]:
-        if first == 7:
-            parts.append(f'<h3>{bilingual(*ROLLER_GALLERY)}</h3>')
+    sections = [
+        ('roller-prepare', ('拆下鞋底，压入轴承', 'Remove the soles and fit the bearings'), 1, 3),
+        ('roller-fit', ('装好轮架，检查滚动', 'Mount the frames and check the wheels'), 4, 3),
+        ('roller-poses', ROLLER_GALLERY, 7, 4),
+    ]
+    for anchor, label, first, count in sections:
+        parts.append(f'<section class="chapter torso-guide" id="{anchor}">')
+        parts.append(f'<div class="chapter-head"><h2>{bilingual(*label)}</h2></div>')
         parts.append(f'<div class="head-photo-grid torso-row-{count}">')
         for i in range(first, first + count):
             image = roller_image(i)
@@ -244,11 +251,16 @@ def render_rollers():
                 f'<article class="head-step" id="roller-{i:02d}">'
                 f'<a class="head-step__photo" href="../{image}" target="_blank" rel="noopener">'
                 f'<img src="../{image}" width="1086" height="1448" alt="{escape(title[0])}" loading="lazy" decoding="async"></a>'
-                f'<div class="head-step__copy"><h4>{heading}</h4>{copy}</div></article>'
+                f'<div class="head-step__copy"><h3>{heading}</h3>{copy}</div></article>'
             )
-        parts.append('</div>')
-    parts.append(f'<p class="head-photos__more"><a target="_self" href="start.html#roller-mode">{bilingual(*ROLLER_MODE)}</a></p></details>')
-    return ''.join(parts)
+        parts.append('</div></section>')
+    parts.append(
+        '<section class="page-next"><div><small data-en="Next">下一步</small>'
+        '<strong data-en="Switch to roller mode">切换滑轮模式</strong></div>'
+        '<a class="btn primary" target="_self" href="start.html#roller-mode" '
+        'data-en="View controls →">查看操作方法 →</a></section>'
+    )
+    return '\n'.join(parts)
 
 
 def roller_markdown(english):
@@ -276,7 +288,6 @@ def render_legs():
         + render_phases(LEG_PHASES, LEG_INTRO, leg=True)
         + '<div class="actions"><a target="_self" class="btn" href="#leg-join" '
           'data-en="Torso ready? Join both legs · 14–16 ↓">已装好躯干？直接合装双腿 · 14–16 ↓</a></div>'
-        + render_rollers()
         + '</div>'
     )
 
@@ -490,15 +501,20 @@ if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
     for language, filename in [('zh', 'BODY-ASSEMBLY.md'), ('en', 'BODY-ASSEMBLY.en.md')]:
         (root / 'docs' / filename).write_text(render_markdown(language))
-    page = root / 'docs/build/assembly.html'
-    html = page.read_text()
-    for name, render in [('leg-guide', render_legs), ('torso-guide', render_torso),
-                         ('neck-guide', render_neck)]:
-        start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
-        if html.count(start) != 1 or html.count(end) != 1:
-            raise ValueError(f'Expected one {name} in the assembly page')
-        prefix, rest = html.split(start)
-        _, suffix = rest.split(end)
-        html = prefix + start + render() + end + suffix
-    page.write_text(html)
-    print('Rendered leg, torso and head/neck photos for the assembly page and both Markdown guides.')
+    pages = {
+        'assembly.html': [('leg-guide', render_legs), ('torso-guide', render_torso),
+                          ('neck-guide', render_neck)],
+        'roller.html': [('roller-guide', render_rollers)],
+    }
+    for filename, sections in pages.items():
+        page = root / 'docs/build' / filename
+        html = page.read_text()
+        for name, render in sections:
+            start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
+            if html.count(start) != 1 or html.count(end) != 1:
+                raise ValueError(f'Expected one {name} in {filename}')
+            prefix, rest = html.split(start)
+            _, suffix = rest.split(end)
+            html = prefix + start + render() + end + suffix
+        page.write_text(html)
+    print('Rendered assembly and roller skate guides, including both assembly Markdown editions.')

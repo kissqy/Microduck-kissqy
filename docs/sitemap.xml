@@ -93,36 +93,6 @@
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/leg-13-studio.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-01-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-02-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-03-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-04-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-05-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-06-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-07-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-08-studio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-09-scene.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-10-scene.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/torso-01-studio.webp?v=soft1</image:loc>
     </image:image>
     <image:image>
@@ -320,6 +290,39 @@
   </url>
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/model.html</loc>
+  </url>
+  <url>
+    <loc>https://kissqy.github.io/Microduck-kissqy/build/roller.html</loc>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-01-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-02-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-03-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-04-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-05-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-06-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-07-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-08-studio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-09-scene.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kissqy.github.io/Microduck-kissqy/assets/body-assembly/roller-10-scene.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kissqy.github.io/Microduck-kissqy/build/shopping.html</loc>

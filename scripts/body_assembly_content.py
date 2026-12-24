@@ -188,12 +188,96 @@ def render_phases(phases, intro, *, leg=False):
     return ''.join(parts)
 
 
+ROLLER_TITLE = ("滑轮鞋安装（选装）", "Fitting roller skates (optional)")
+ROLLER_INTRO = (
+    "换装前先断电并取下电池。脚踝舵机和橙色上座留在原位，只换下方的鞋底。",
+    "Disconnect power and remove the battery. Leave the ankle servos and orange upper mounts in place. Only the soles change.",
+)
+ROLLER_STEPS = [
+    (("拆下普通鞋底", "拧下每只脚底部的固定螺丝，松开卡扣，取下带格栅的鞋底。", "收好两颗螺丝。舵盘侧面的四颗螺丝不用拆。"),
+     ("Remove the flat soles", "Remove the retaining screw from the base of each foot. Release the tabs and lift off the ribbed soles.", "Keep both screws. Leave the four screws on each servo horn in place.")),
+    (("备好轮架和滑轮", "取出第 4 盘的左右轮架、第 9 盘的四个 90A TPU 滑轮和 623ZZ 轴承。", "核对轴承尺寸，内径 3 mm、外径 10 mm、厚 4 mm。"),
+     ("Gather the parts", "Use the left and right frames from plate 4, four 90A TPU wheels from plate 9 and 623ZZ bearings.", "Check the bearing dimensions. The bore is 3 mm, the outside diameter is 10 mm and the width is 4 mm.")),
+    (("把轴承压入轮心", "将滑轮平放，轴承对准中心孔，沿外圈均匀按压到位。", "从侧面看，轴承应平整。发现歪斜先取出再对正。"),
+     ("Seat the bearings", "Lay each wheel flat. Centre the bearing over the bore and press evenly on the outer race until seated.", "Check from the side. If a bearing sits at an angle, remove it and realign it.")),
+    (("装好前后轮", "把滑轮放入轮架两端的叉口，对齐轴承内孔和轮架轴孔，装好轮轴螺丝。", "每个轮架前后各一轮。用手拨动，检查轮侧是否蹭到支架。"),
+     ("Fit the front and rear wheels", "Place a wheel in each fork. Align the bearing bore with the axle holes and fit the axle screw.", "Each frame takes two wheels. Spin each one by hand and check that it clears the fork.")),
+    (("对准左右脚掌", "将两个轮架开口朝上，分别摆在对应的脚掌下。先对齐卡扣，再看固定孔能否重合。", "孔位对不上时，先核对左右和前后方向。"),
+     ("Match each frame to its foot", "Place the frames open side up below the corresponding feet. Line up the tabs, then check that the screw holes match.", "If the holes do not line up, check the left and right frames and their orientation.")),
+    (("扣紧并检查滚动", "将轮架扣入上座，装回两颗固定螺丝。扶稳机身，在平面上轻轻前后推。", "确认四个轮子都能顺畅滚动，轮架不松动，线束不碰轮子。"),
+     ("Secure the frames and test", "Clip the frames into the mounts and refit the two retaining screws. Support the robot and gently roll it back and forth on a flat surface.", "All four wheels should turn freely. Check that the frames are secure and the wires clear the wheels.")),
+]
+ROLLER_VIEWS = [
+    ("正面站姿", "Standing, front view"),
+    ("双腿展开", "Wide stance"),
+    ("滑轮鞋站姿近照", "Standing, close-up"),
+    ("收腿坐姿", "Seated with legs folded"),
+]
+ROLLER_GALLERY = ("装好后的整机姿态", "Poses with the skates fitted")
+ROLLER_MODE = ("装好后，如何切换滑轮模式？", "How do I switch to roller mode?")
+
+
+def roller_image(number):
+    style = 'studio' if number <= 8 else 'scene'
+    return f'assets/body-assembly/roller-{number:02d}-{style}.webp'
+
+
+def render_rollers():
+    parts = [
+        f'<details class="head-photos body-photos" id="roller-shoes"><summary>{bilingual(*ROLLER_TITLE)}</summary>',
+        f'<p class="head-photos__intro">{bilingual(*ROLLER_INTRO)}</p>',
+    ]
+    for first, count in [(1, 3), (4, 3), (7, 4)]:
+        if first == 7:
+            parts.append(f'<h3>{bilingual(*ROLLER_GALLERY)}</h3>')
+        parts.append(f'<div class="head-photo-grid torso-row-{count}">')
+        for i in range(first, first + count):
+            image = roller_image(i)
+            if i <= len(ROLLER_STEPS):
+                title, body, check = zip(*ROLLER_STEPS[i - 1])
+                heading = f'<span class="head-step__number">{i:02d}</span>{bilingual(*title)}'
+                copy = f'<p>{bilingual(*body)}</p><p class="head-step__detail">{bilingual(*check)}</p>'
+            else:
+                title = ROLLER_VIEWS[i - len(ROLLER_STEPS) - 1]
+                heading, copy = bilingual(*title), ''
+            parts.append(
+                f'<article class="head-step" id="roller-{i:02d}">'
+                f'<a class="head-step__photo" href="../{image}" target="_blank" rel="noopener">'
+                f'<img src="../{image}" width="1086" height="1448" alt="{escape(title[0])}" loading="lazy" decoding="async"></a>'
+                f'<div class="head-step__copy"><h4>{heading}</h4>{copy}</div></article>'
+            )
+        parts.append('</div>')
+    parts.append(f'<p class="head-photos__more"><a target="_self" href="start.html#roller-mode">{bilingual(*ROLLER_MODE)}</a></p></details>')
+    return ''.join(parts)
+
+
+def roller_markdown(english):
+    def photo(i, title, width):
+        image = roller_image(i)
+        return f'<a href="{image}"><img src="{image}" width="{width}" alt="{escape(title)}" /></a>'
+
+    lines = [f'<details><summary>{ROLLER_TITLE[english]}</summary>', '', ROLLER_INTRO[english], '']
+    for i, step in enumerate(ROLLER_STEPS, start=1):
+        title, body, check = step[english]
+        lines += [f'### {i:02d} · {title}', '', body, '', photo(i, title, 400), '', check, '']
+    lines += [f'### {ROLLER_GALLERY[english]}', '']
+    for i in range(0, len(ROLLER_VIEWS), 2):
+        left, right = [title[english] for title in ROLLER_VIEWS[i:i + 2]]
+        lines += [f'| {left} | {right} |', '| --- | --- |',
+                  f'| {photo(i + 7, left, 300)} | {photo(i + 8, right, 300)} |', '']
+    lang = 'en' if english else 'zh'
+    url = f'https://kissqy.github.io/Microduck-kissqy/build/start.html?lang={lang}#roller-mode'
+    return lines + [f'[{ROLLER_MODE[english]}]({url})', '', '</details>', '']
+
+
 def render_legs():
     return (
         '<div class="torso-guide">'
         + render_phases(LEG_PHASES, LEG_INTRO, leg=True)
         + '<div class="actions"><a target="_self" class="btn" href="#leg-join" '
-          'data-en="Torso ready? Join both legs · 14–16 ↓">已装好躯干？直接合装双腿 · 14–16 ↓</a></div></div>'
+          'data-en="Torso ready? Join both legs · 14–16 ↓">已装好躯干？直接合装双腿 · 14–16 ↓</a></div>'
+        + render_rollers()
+        + '</div>'
     )
 
 
@@ -379,6 +463,7 @@ def render_markdown(language):
         ('[Legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [Torso](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [Join the legs](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [Inside the head](HEAD-ASSEMBLY.en.md) · [3D reference](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)' if english else '[双腿装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-photos) · [躯干装配](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#body-photos) · [双腿合装](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#leg-join) · [头部内部安装五步图解](HEAD-ASSEMBLY.md) · [3D 装配参考](https://kissqy.github.io/Microduck-kissqy/build/assembly.html#assembly-3d)'), '',
     ]
     lines += phase_markdown(english, LEG_PHASES, LEG_INTRO, leg=True)
+    lines += roller_markdown(english)
     lines += phase_markdown(english, PHASES, INTRO)
     lines += phase_markdown(english, JOIN_PHASES, JOIN_INTRO, leg=True)
     for step in STEPS:

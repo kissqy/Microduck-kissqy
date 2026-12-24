@@ -116,6 +116,72 @@
 
 断电接好同侧舵机线。右腿 12 → 13 → 14，左腿 22 → 23 → 24。12、22 的上口留给躯干。
 
+<details><summary>滑轮鞋安装（选装）</summary>
+
+换装前先断电并取下电池。脚踝舵机和橙色上座留在原位，只换下方的鞋底。
+
+### 01 · 拆下普通鞋底
+
+拧下每只脚底部的固定螺丝，松开卡扣，取下带格栅的鞋底。
+
+<a href="assets/body-assembly/roller-01-studio.webp"><img src="assets/body-assembly/roller-01-studio.webp" width="400" alt="拆下普通鞋底" /></a>
+
+收好两颗螺丝。舵盘侧面的四颗螺丝不用拆。
+
+### 02 · 备好轮架和滑轮
+
+取出第 4 盘的左右轮架、第 9 盘的四个 90A TPU 滑轮和 623ZZ 轴承。
+
+<a href="assets/body-assembly/roller-02-studio.webp"><img src="assets/body-assembly/roller-02-studio.webp" width="400" alt="备好轮架和滑轮" /></a>
+
+核对轴承尺寸，内径 3 mm、外径 10 mm、厚 4 mm。
+
+### 03 · 把轴承压入轮心
+
+将滑轮平放，轴承对准中心孔，沿外圈均匀按压到位。
+
+<a href="assets/body-assembly/roller-03-studio.webp"><img src="assets/body-assembly/roller-03-studio.webp" width="400" alt="把轴承压入轮心" /></a>
+
+从侧面看，轴承应平整。发现歪斜先取出再对正。
+
+### 04 · 装好前后轮
+
+把滑轮放入轮架两端的叉口，对齐轴承内孔和轮架轴孔，装好轮轴螺丝。
+
+<a href="assets/body-assembly/roller-04-studio.webp"><img src="assets/body-assembly/roller-04-studio.webp" width="400" alt="装好前后轮" /></a>
+
+每个轮架前后各一轮。用手拨动，检查轮侧是否蹭到支架。
+
+### 05 · 对准左右脚掌
+
+将两个轮架开口朝上，分别摆在对应的脚掌下。先对齐卡扣，再看固定孔能否重合。
+
+<a href="assets/body-assembly/roller-05-studio.webp"><img src="assets/body-assembly/roller-05-studio.webp" width="400" alt="对准左右脚掌" /></a>
+
+孔位对不上时，先核对左右和前后方向。
+
+### 06 · 扣紧并检查滚动
+
+将轮架扣入上座，装回两颗固定螺丝。扶稳机身，在平面上轻轻前后推。
+
+<a href="assets/body-assembly/roller-06-studio.webp"><img src="assets/body-assembly/roller-06-studio.webp" width="400" alt="扣紧并检查滚动" /></a>
+
+确认四个轮子都能顺畅滚动，轮架不松动，线束不碰轮子。
+
+### 装好后的整机姿态
+
+| 正面站姿 | 双腿展开 |
+| --- | --- |
+| <a href="assets/body-assembly/roller-07-studio.webp"><img src="assets/body-assembly/roller-07-studio.webp" width="300" alt="正面站姿" /></a> | <a href="assets/body-assembly/roller-08-studio.webp"><img src="assets/body-assembly/roller-08-studio.webp" width="300" alt="双腿展开" /></a> |
+
+| 滑轮鞋站姿近照 | 收腿坐姿 |
+| --- | --- |
+| <a href="assets/body-assembly/roller-09-scene.webp"><img src="assets/body-assembly/roller-09-scene.webp" width="300" alt="滑轮鞋站姿近照" /></a> | <a href="assets/body-assembly/roller-10-scene.webp"><img src="assets/body-assembly/roller-10-scene.webp" width="300" alt="收腿坐姿" /></a> |
+
+[装好后，如何切换滑轮模式？](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=zh#roller-mode)
+
+</details>
+
 舵机编号、回中后，断开外接电源并取下电池。按接口丝印和针号接线，不按线色判断。点图可放大。接口、针序和孔位以实物及接线图为准。
 
 ## 髋部舵机与 HUB 分线

@@ -326,6 +326,30 @@ CN2–CN5 共用总线，按走线选择端口。另一面的 CN1 只接电源�
 
 断电轻弯两侧膝关节，确认线束不绷紧、盖板不蹭脚掌。图中的颈部在下一章安装。
 
+## 装好支架两侧的轴承
+
+把白色支架的两个长方孔上下排齐，大圆孔朝右。将两只轴承分别装到图中支架的上、下两侧。
+
+<a href="assets/body-assembly/head-servo-bracket-studio.webp"><img src="assets/body-assembly/head-servo-bracket-studio.webp" width="480" alt="装好支架两侧的轴承" /></a>
+
+从侧面看，两只轴承都应贴平，不能一边高、一边低。
+
+## 对准头部舵机的输出轴
+
+保持支架方向不变。把舵机放在支架上方，标签朝向自己，输出轴对准上侧轴承。
+
+<a href="assets/body-assembly/head-servo-alignment-studio.webp"><img src="assets/body-assembly/head-servo-alignment-studio.webp" width="480" alt="对准头部舵机的输出轴" /></a>
+
+核对方向时看白色插座。它应朝图的上方，远离支架。
+
+## 固定支架，接好两根线
+
+将另一颗舵机的两个插座对准支架背面的长方孔。固定中间和四角的螺丝，再从两个窗口各插入一根三芯线。
+
+<a href="assets/body-assembly/head-servo-cables-studio.webp"><img src="assets/body-assembly/head-servo-cables-studio.webp" width="480" alt="固定支架，接好两根线" /></a>
+
+上面的线向左弯，下面的线向下绕回。两个白色插头都留在外面，方便下一步接线。
+
 ## 把舵机组件放入头盖下壳
 
 将橙色下壳的圆弧端朝上、散热槽朝下。把舵机组件放入壳内，白色转轴在左，黑色舵机轴在右。

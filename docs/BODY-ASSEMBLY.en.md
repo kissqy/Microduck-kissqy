@@ -326,6 +326,30 @@ The bent leg shows the white knee cover. The opposite side is uncovered for comp
 
 With power off, gently bend each knee. Check for cable tension and contact with the foot. The neck shown here is covered in the next chapter.
 
+## Fit both bracket bearings
+
+Hold the white bracket with the two rectangular openings one above the other and the large round hole on the right. Fit one bearing at the top and one at the bottom as shown.
+
+<a href="assets/body-assembly/head-servo-bracket-studio.webp"><img src="assets/body-assembly/head-servo-bracket-studio.webp" width="480" alt="Fit both bracket bearings" /></a>
+
+Check from the side that both bearings sit flat without tilting.
+
+## Align the head servo shaft
+
+Keep the bracket in the same position. Place the servo above it with the label facing you. Align the output shaft with the upper bearing.
+
+<a href="assets/body-assembly/head-servo-alignment-studio.webp"><img src="assets/body-assembly/head-servo-alignment-studio.webp" width="480" alt="Align the head servo shaft" /></a>
+
+The white socket should face the top of the image, away from the bracket.
+
+## Secure the bracket and connect both leads
+
+Align the second servo’s sockets with the two rectangular openings from behind. Tighten the centre screw and the four corner screws. Plug one three-wire lead into each socket through its opening.
+
+<a href="assets/body-assembly/head-servo-cables-studio.webp"><img src="assets/body-assembly/head-servo-cables-studio.webp" width="480" alt="Secure the bracket and connect both leads" /></a>
+
+Curve the upper lead to the left and loop the lower one down and back up. Keep both white plugs free for the next step.
+
 ## Seat the servos in the lower head shell
 
 Orient the orange shell with its rounded end at the top and the vents at the bottom. Seat the assembly with the white pivot on the left and the black servo shaft on the right.

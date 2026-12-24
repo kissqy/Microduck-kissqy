@@ -35,7 +35,7 @@
   ]
 }</script>
 <link rel="stylesheet" href="../reference.css?v=20261220-cards">
-<link rel="stylesheet" href="../project-notice.css?v=20261224-feetech">
+<link rel="stylesheet" href="../project-notice.css?v=20261224-dialog">
 <script type="module" src="../i18n/companion.js?v=20261222"></script>
 </head>
 <body id="top">
@@ -54,14 +54,14 @@
     </div>
     <span class="duck-king-video-status card-action" data-en="Watch ↗">观看视频 ↗</span>
   </a>
-  <a class="feetech-certificate" href="../assets/feetech-kissqy-certificate.webp" target="_blank" rel="noopener noreferrer">
-    <div class="card-copy">
+  <button type="button" class="feetech-certificate" commandfor="feetech-proof" command="show-modal" aria-haspopup="dialog">
+    <span class="card-copy">
       <small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7.5"/><path d="m8.5 9 2.5 2.5 4.5-5M7 15l-1.5 7 6.5-3 6.5 3-1.5-7"/></svg>FEETECH · kissqy</small>
       <strong data-en="Official Feetech guest blogger">飞特官方特约合作博主</strong>
-      <p data-en="How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.">分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。</p>
-    </div>
-    <span class="card-action" data-en="View certificate ↗">查看盖章证明 ↗</span>
-  </a>
+      <span class="card-description" data-en="How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.">分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。</span>
+    </span>
+    <span class="card-action" data-en="View certificate">查看证明</span>
+  </button>
   <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
     <div class="project-notice__heading">
       <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
@@ -74,6 +74,17 @@
     </div>
   </aside>
 </div>
+<dialog id="feetech-proof" aria-labelledby="feetech-proof-title" closedby="any">
+  <form method="dialog">
+    <strong id="feetech-proof-title"><span data-en="Feetech partnership certificate">飞特特约合作博主证明</span></strong>
+    <button type="button" class="proof-zoom" aria-pressed="false" hidden><span data-en="Actual size">原图</span></button>
+    <button type="submit" autofocus><span data-en="Close">关闭</span> <span aria-hidden="true">×</span></button>
+  </form>
+  <div class="proof-sheet">
+    <img srcset="../assets/feetech-kissqy-certificate.webp 704w" sizes="(max-width: 728px) 96vw, 704px" loading="lazy" width="704" height="1020" alt="FEETECH · kissqy · HD1910">
+  </div>
+</dialog>
+<script defer src="../certificate.js?v=20261224-dialog"></script>
 <!-- project-cards:end -->
 <p class="kicker">MICRODUCK · REFERENCE</p>
 <h1>Microduck 故障排查，从配网到首次行走</h1>

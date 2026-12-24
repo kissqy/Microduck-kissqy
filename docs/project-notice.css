@@ -48,7 +48,7 @@
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.project-cards p {font-size: 14px; line-height: 1.65; margin: 0; text-wrap: balance}
+.project-cards :is(p, .card-description) {display: block; font-size: 14px; line-height: 1.65; margin: 0; text-wrap: balance}
 .project-cards .video-copy p {color: #693a1a}
 .project-cards .card-action {
   flex: none;
@@ -64,6 +64,10 @@
 .project-cards .duck-king-video:hover {border-color: #fff4dd}
 .project-cards .duck-king-video:hover .duck-king-video-status {background: #793608}
 .project-cards .feetech-certificate {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
   background: linear-gradient(115deg, #183e34, #102b26);
   border: 1px solid #448a6c;
   text-decoration: none;
@@ -72,7 +76,7 @@
 .project-cards .feetech-certificate small {color: #95e6bb}
 .project-cards .feetech-certificate svg {width: 16px; height: 16px; flex: none}
 .project-cards .feetech-certificate strong {color: #f1fff8}
-.project-cards .feetech-certificate p {color: #c5e5d6}
+.project-cards .feetech-certificate .card-description {color: #c5e5d6}
 .project-cards .feetech-certificate .card-action {background: #a5efc8; color: #103627}
 .project-cards .feetech-certificate:hover {border-color: #a5efc8}
 .project-cards .feetech-certificate:hover .card-action {background: #d2ffe7}
@@ -108,13 +112,13 @@
   text-underline-offset: 4px;
 }
 .project-cards .project-notice a:hover {color: white}
-.project-cards a:focus-visible {outline: 3px solid #c1f577; outline-offset: 3px}
+.project-cards :is(a, button):focus-visible {outline: 3px solid #c1f577; outline-offset: 3px}
 /* Let the labels and actions share a row without overlapping longer translations. */
 @container project (max-width: 1600px) {
   .project-cards > * {padding: 15px 18px; gap: 7px}
-  .project-cards > a {display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; row-gap: 0}
+  .project-cards > :is(a, button) {display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; row-gap: 0}
   .project-cards .card-copy {display: contents}
-  .project-cards .card-copy :is(strong, p) {grid-column: 1 / -1}
+  .project-cards .card-copy :is(strong, p, .card-description) {grid-column: 1 / -1}
   .project-cards .card-copy strong {font-size: 21px}
   .project-cards .card-action {grid-area: 1 / 2; font-size: 12px; padding: 6px 12px}
 }
@@ -122,7 +126,7 @@
   .project-cards > * {padding: 14px}
   .project-cards .card-copy small {letter-spacing: .5px}
   .project-cards .card-copy strong {font-size: 19px}
-  .project-cards p {font-size: 13px}
+  .project-cards :is(p, .card-description) {font-size: 13px}
   .project-cards .project-notice__title {font-size: 17px}
 }
 @container project (max-width: 810px) {
@@ -137,6 +141,58 @@
   .project-cards .project-notice a {padding-block: 3px}
 }
 @media print {.project-cards {display: none}}
+
+/* Keep the toolbar visible while the original-size document scrolls. */
+html:has(#feetech-proof[open]) {overflow: hidden}
+#feetech-proof {
+  width: min(704px, 94vw);
+  max-width: none;
+  max-height: 96vh;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #effff6;
+  background: #17382f;
+  box-shadow: 0 18px 70px #0008;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+#feetech-proof[open] {display: flex; flex-direction: column}
+#feetech-proof::backdrop {background: rgb(3 10 9 / 78%)}
+#feetech-proof form {display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; margin: 0}
+#feetech-proof strong {flex: 1; color: inherit; font-size: 15px; text-align: left}
+#feetech-proof button {
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  padding: 0 10px;
+  min-height: 40px;
+  background: #ffffff0d;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#feetech-proof button:is(:hover, [aria-pressed="true"]) {color: #103627; background: #a5efc8}
+#feetech-proof button:focus-visible {outline: 2px solid #a5efc8; outline-offset: 2px}
+#feetech-proof .proof-sheet {overflow: auto; overscroll-behavior: contain; background: #fff}
+#feetech-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(96vh - 56px);
+  max-height: calc(96dvh - 56px);
+  object-fit: contain;
+  margin: auto;
+  border-radius: 0;
+}
+#feetech-proof.actual-size img {width: 704px; max-width: none; max-height: none}
+@media (max-width: 480px) {
+  #feetech-proof form {padding-inline: 10px; gap: 6px}
+  #feetech-proof strong, #feetech-proof button {font-size: 13px}
+  #feetech-proof button {padding-inline: 8px}
+}
 
 /* Keep the cross-page shortcut distinct from the active chapter. */
 :is(.reading nav,.assembly-index) a.index-model {

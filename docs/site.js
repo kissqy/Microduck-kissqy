@@ -49,6 +49,7 @@
  const summary=document.createElement('aside');summary.className='translated-summary';summary.hidden=true;
  const summaryTitle=document.createElement('h2');summaryTitle.textContent='Quick guide';
  const guideSummaries = {
+  roller: 'Keep the ankle servos in place. Fit the bearings, mount the wheels and check that all four turn freely before switching to roller mode.',
   model: 'Rotate the model or use the orange button to separate the printed parts. Select a joint or board to inspect its position. No robot connection is required.',
   wiring: 'Choose the single-servo diagram for numbering. Use the hardware test diagram to check the boards and audio. Disconnect power before changing connections and verify pin labels at both ends.'
  };
@@ -70,7 +71,7 @@
   let startRussian;
   if(next==='ru'){
    try{
-    const module=await import('./i18n/russian.js?v=20261222');
+    const module=await import('./i18n/russian.js?v=20261225-roller');
     startRussian=await module.prepareRussian(section);
    }catch(error){
     if(id!==request)return;

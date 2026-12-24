@@ -32,14 +32,17 @@
   .site-footer{font-size:11px;padding:20px 0 25px}
 }
 
-/* All eight destinations stay in view. On narrow screens use two rows. */
+/* Nine destinations in one row, two balanced rows on tablets, or a phone grid. */
+.site-header .route-nav {grid-template-columns:.62fr 1fr 1.17fr 1fr 1.26fr 1fr 1.19fr 1.08fr 1.08fr}
 .site-header .route-nav a {justify-content:center;gap:5px;padding-inline:3px;line-height:1.4;white-space:nowrap}
 .route-number {font-variant-numeric:tabular-nums;opacity:.82}
-@media (max-width:1130px) {
-  .site-header .route-nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
+@media (min-width:641px) and (max-width:1130px) {
+  .site-header .route-nav {grid-template-columns:repeat(20,minmax(0,1fr));gap:0}
+  .site-header .route-nav a {grid-column:span 4}
+  .site-header .route-nav a:nth-child(n+6) {grid-column:span 5}
 }
-@media (max-width:560px) {
-  .site-header .route-nav {padding-inline:8px;gap:0}
+@media (max-width:640px) {
+  .site-header .route-nav {grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:8px;gap:0}
   .site-header .route-nav .route-number {display:none}
   .site-header .route-nav a {min-height:38px;font-size:clamp(11px,3.15vw,13px);padding:7px 0}
 }
@@ -57,6 +60,7 @@ body[data-build-guide] .page-head .actions {margin:0}
 .site-header select.language-toggle {font-family:inherit;max-width:105px;min-height:32px;padding:4px 6px}
 .site-header select.language-toggle:focus-visible {outline:2px solid var(--green);outline-offset:2px}
 html:lang(ru) .site-header .route-nav a {white-space:normal;hyphens:auto;overflow-wrap:anywhere}
+html:lang(ru) .site-header .route-nav a span {white-space:normal}
 html:lang(ru) .assembly-index a {white-space:normal;overflow-wrap:anywhere}
 html:lang(ru) .assembly-index summary {font-size:13px}
 html:lang(ru) .assembly-index a.index-model {font-size:14px}

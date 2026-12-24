@@ -14,7 +14,7 @@ function dictionary(name) {
 
 export async function prepareRussian(page) {
   const [common, local] = await Promise.all([dictionary('common'), dictionary(page)]);
-  const words = Object.assign(Object.create(null), common, local);
+  const words = Object.assign(Object.create(null), {'Roller skates': 'Ролики'}, common, local);
   return () => translatePage(words);
 }
 

@@ -1,14 +1,16 @@
-"""Render the shared video and licensing cards into the public HTML, including the no-JS guides."""
+"""Render the video, Feetech certificate and licensing cards, including the no-JS guides."""
 from html import escape
+from os.path import relpath
 from pathlib import Path
 import json
 import re
 
 START = '<!-- project-cards:start -->'
 END = '<!-- project-cards:end -->'
+CERTIFICATE = 'assets/feetech-kissqy-certificate.webp'
 
 
-def render_cards(english=False, russian=False):
+def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
     if russian:
         path = Path(__file__).resolve().parents[1] / "docs/i18n/ru/common.json"
         words = json.loads(path.read_text(encoding="utf-8"))
@@ -26,12 +28,20 @@ def render_cards(english=False, russian=False):
     return f'''{START}
 <div class="project-cards">
   <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
-    <div class="video-copy">
+    <div class="video-copy card-copy">
       <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>{label('BILIBILI · 作者亲授','BILIBILI · BY KISSQY')}</small>
       {label('鸭王亲手教你做鸭 · 视频教程','Build a Microduck with kissqy','strong')}
       {label('跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。','Follow the build from parts and assembly through flashing and calibration.','p')}
     </div>
-    {label('观看视频 ↗','Watch ↗','span','duck-king-video-status')}
+    {label('观看视频 ↗','Watch ↗','span','duck-king-video-status card-action')}
+  </a>
+  <a class="feetech-certificate" href="{escape(certificate)}" target="_blank" rel="noopener noreferrer">
+    <div class="card-copy">
+      <small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7.5"/><path d="m8.5 9 2.5 2.5 4.5-5M7 15l-1.5 7 6.5-3 6.5 3-1.5-7"/></svg>FEETECH · kissqy</small>
+      {label('飞特官方特约合作博主','Official Feetech guest blogger','strong')}
+      {label('分享 HD1910 舵机在双足机器人上的安装、标定与调试经验。','How kissqy installs, calibrates and tests HD1910 servos on bipedal robots.','p')}
+    </div>
+    {label('查看盖章证明 ↗','View certificate ↗','span','card-action')}
   </a>
   <aside class="project-notice" role="note" aria-labelledby="project-notice-title" data-project-notice>
     <div class="project-notice__heading">
@@ -50,7 +60,11 @@ def render_cards(english=False, russian=False):
 
 def sync_cards(root, check=False):
     pages = 0
-    for path in sorted((Path(root) / 'docs').rglob('*.html')):
+    docs = Path(root) / 'docs'
+    certificate = docs / CERTIFICATE
+    if not certificate.is_file():
+        raise FileNotFoundError(certificate)
+    for path in sorted(docs.rglob('*.html')):
         source = path.read_text(encoding='utf-8')
         if '<main ' not in source or 'id="main-content"' not in source:
             continue
@@ -60,7 +74,9 @@ def sync_cards(root, check=False):
         _, after = rest.split(END)
         if not re.search(r'<main [^>]*>\s*$', before):
             raise ValueError(f'Cards must come first in {path}')
-        updated = before + render_cards('<html lang="en">' in source, '<html lang="ru">' in source) + after
+        href = Path(relpath(certificate, path.parent)).as_posix()
+        cards = render_cards('<html lang="en">' in source, '<html lang="ru">' in source, certificate=href)
+        updated = before + cards + after
         if updated != source:
             if check:
                 raise ValueError(f'Stale cards in {path}')

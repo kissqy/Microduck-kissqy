@@ -116,6 +116,72 @@ Stretch a white TPU cover over each orange foot. Press around the edges and chec
 
 With power off, wire right 12 → 13 → 14 and left 22 → 23 → 24. Reserve the upper sockets of 12 and 22 for the torso.
 
+<details><summary>Fitting roller skates (optional)</summary>
+
+Disconnect power and remove the battery. Leave the ankle servos and orange upper mounts in place. Only the soles change.
+
+### 01 · Remove the flat soles
+
+Remove the retaining screw from the base of each foot. Release the tabs and lift off the ribbed soles.
+
+<a href="assets/body-assembly/roller-01-studio.webp"><img src="assets/body-assembly/roller-01-studio.webp" width="400" alt="Remove the flat soles" /></a>
+
+Keep both screws. Leave the four screws on each servo horn in place.
+
+### 02 · Gather the parts
+
+Use the left and right frames from plate 4, four 90A TPU wheels from plate 9 and 623ZZ bearings.
+
+<a href="assets/body-assembly/roller-02-studio.webp"><img src="assets/body-assembly/roller-02-studio.webp" width="400" alt="Gather the parts" /></a>
+
+Check the bearing dimensions. The bore is 3 mm, the outside diameter is 10 mm and the width is 4 mm.
+
+### 03 · Seat the bearings
+
+Lay each wheel flat. Centre the bearing over the bore and press evenly on the outer race until seated.
+
+<a href="assets/body-assembly/roller-03-studio.webp"><img src="assets/body-assembly/roller-03-studio.webp" width="400" alt="Seat the bearings" /></a>
+
+Check from the side. If a bearing sits at an angle, remove it and realign it.
+
+### 04 · Fit the front and rear wheels
+
+Place a wheel in each fork. Align the bearing bore with the axle holes and fit the axle screw.
+
+<a href="assets/body-assembly/roller-04-studio.webp"><img src="assets/body-assembly/roller-04-studio.webp" width="400" alt="Fit the front and rear wheels" /></a>
+
+Each frame takes two wheels. Spin each one by hand and check that it clears the fork.
+
+### 05 · Match each frame to its foot
+
+Place the frames open side up below the corresponding feet. Line up the tabs, then check that the screw holes match.
+
+<a href="assets/body-assembly/roller-05-studio.webp"><img src="assets/body-assembly/roller-05-studio.webp" width="400" alt="Match each frame to its foot" /></a>
+
+If the holes do not line up, check the left and right frames and their orientation.
+
+### 06 · Secure the frames and test
+
+Clip the frames into the mounts and refit the two retaining screws. Support the robot and gently roll it back and forth on a flat surface.
+
+<a href="assets/body-assembly/roller-06-studio.webp"><img src="assets/body-assembly/roller-06-studio.webp" width="400" alt="Secure the frames and test" /></a>
+
+All four wheels should turn freely. Check that the frames are secure and the wires clear the wheels.
+
+### Poses with the skates fitted
+
+| Standing, front view | Wide stance |
+| --- | --- |
+| <a href="assets/body-assembly/roller-07-studio.webp"><img src="assets/body-assembly/roller-07-studio.webp" width="300" alt="Standing, front view" /></a> | <a href="assets/body-assembly/roller-08-studio.webp"><img src="assets/body-assembly/roller-08-studio.webp" width="300" alt="Wide stance" /></a> |
+
+| Standing, close-up | Seated with legs folded |
+| --- | --- |
+| <a href="assets/body-assembly/roller-09-scene.webp"><img src="assets/body-assembly/roller-09-scene.webp" width="300" alt="Standing, close-up" /></a> | <a href="assets/body-assembly/roller-10-scene.webp"><img src="assets/body-assembly/roller-10-scene.webp" width="300" alt="Seated with legs folded" /></a> |
+
+[How do I switch to roller mode?](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#roller-mode)
+
+</details>
+
 After setting the servo IDs and centre positions, disconnect external power and remove the battery. Follow pin numbers and connector markings, never wire colours. Select an image to enlarge it. Verify the connectors, pin order and mounting holes against your parts and the wiring diagram.
 
 ## Hip servos and HUB wiring

@@ -9,8 +9,13 @@ import sys
 import time
 
 LEGACY_NAME = 'Microduck R17 Web Xbox'
-BUTTONS = {'start', 'select', 'a', 'b', 'x', 'y', 'rb'}
+BUTTONS = {'start', 'select', 'a', 'b', 'x', 'y', 'rb', 'dl'}
 AXES = {'lx', 'ly', 'rx', 'ry', 'lt', 'rt', 'dx', 'dy'}
+# 网页手柄自己加的键。主程序只允许改绑五个键（robotd-params PadParams::BUTTONS），
+# 十字左在走路模式下本来没作用，所以控制台把它默认绑到深蹲；实体手柄这个键仍不响应。
+DEFAULT_BINDINGS = {'dpad_left': 'crouch'}
+# 网页帧里的按键名和 pad.bindings 里的名字不完全一致，查技能时先翻译。
+BIND_KEY = {'dl': 'dpad_left'}
 
 
 def devices(root=Path('/sys/class/input')):
@@ -220,11 +225,11 @@ class Input:
                 intent('robot.relax')
             self.select_at = None
         # Bindings come from the authoritative feedback already received by the PC.
-        if self.bindings is None and (down & {'a','x','rb'} or axes['dy'] == 1):
+        if self.bindings is None and (down & {'a','x','rb','dl'} or axes['dy'] == 1):
             report=intent('pad.bindings')
             self.bindings={row['button']:row['skill'] for row in report['bindings']}
-        bindings = self.bindings or {}
-        skills = [bindings.get(button) for button in down & {'a','x','rb'}]
+        bindings = {**DEFAULT_BINDINGS, **(self.bindings or {})}
+        skills = [bindings.get(BIND_KEY.get(button, button)) for button in down & {'a','x','rb','dl'}]
         if axes['dy'] == 1 and 'dpad_down' not in self.previous:
             skills.append(bindings.get('dpad_down'))
         for skill in skills:

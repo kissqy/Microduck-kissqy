@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开机语音</title>
+<style>
+  :root {
+    --bg:#101216; --card:#191d24; --line:#2a303a; --text:#e8ecf2; --muted:#8b95a5;
+    --accent:#ffc53d; --ok:#4ade80; --bad:#f87171;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+    font:15px/1.5 -apple-system,"HarmonyOS Sans","PingFang SC","Noto Sans CJK SC",sans-serif;
+    padding: max(18px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+  }
+  a { color: var(--accent); text-decoration: none; }
+  h1 { font-size:19px; margin: 6px 0 2px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .nav { display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .card h2 { font-size:13px; color:var(--muted); font-weight:500; margin:0 0 12px; }
+  .switch-row { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .switch-label { font-size:16px; }
+  .switch-hint { color:var(--muted); font-size:12px; margin-top:6px; }
+  .switch { position:relative; width:52px; height:30px; flex:0 0 auto; }
+  .switch input { position:absolute; opacity:0; width:100%; height:100%; margin:0; }
+  .track {
+    position:absolute; inset:0; border-radius:999px; background:#2a303a;
+    transition:background .18s; pointer-events:none;
+  }
+  .track::after {
+    content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+    background:#8b95a5; transition:transform .18s, background .18s;
+  }
+  .switch input:checked + .track { background:rgba(255,197,61,.25); }
+  .switch input:checked + .track::after { transform:translateX(22px); background:var(--accent); }
+  .switch input:disabled + .track { opacity:.45; }
+  .msg { font-size:13px; min-height:18px; margin-top:12px; color:var(--muted); }
+  .msg.bad { color:var(--bad); } .msg.ok { color:var(--ok); }
+  .legend { color:var(--muted); font-size:12px; line-height:1.8; margin-top:10px; }
+  .legend b { color:var(--text); font-weight:500; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <a href="javascript:history.back()">‹ 返回</a>
+    <a href="ble-connect.html">连接页</a>
+  </div>
+  <h1>开机语音</h1>
+  <div class="sub">决定机器人每次启动时，是直接等你说话，还是只响一声。</div>
+
+  <div class="card">
+    <h2>启动方式</h2>
+    <div class="switch-row">
+      <div>
+        <div class="switch-label">启动即进入交互式语音</div>
+        <div class="switch-hint" id="switchHint">读取中…</div>
+      </div>
+      <label class="switch">
+        <input id="toggle" type="checkbox" disabled>
+        <span class="track"></span>
+      </label>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="legend">
+      <div><b>开启</b>：开机直接打开麦克风等待唤醒词，并播放唤醒后的提示音。</div>
+      <div><b>关闭</b>：开机不监听，播放原来的启动声音。</div>
+      <div>修改只影响下一次启动，不会打断当前会话。</div>
+    </div>
+  </div>
+
+  <div id="appVersion" style="text-align:center;font-size:11px;color:#8b95a5;margin:18px 0 8px"></div>
+
+<script src="ble-bridge.js"></script>
+<script src="version.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var toggle = $('toggle');
+  var hint = $('switchHint');
+  var msgEl = $('msg');
+  var loaded = false;
+  var saving = false;
+
+  function msg(text, kind) {
+    msgEl.textContent = text || '';
+    msgEl.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  function reflect(interactive) {
+    toggle.checked = !!interactive;
+    hint.textContent = interactive
+      ? '开机后直接进入语音交互，并播放唤醒提示音'
+      : '开机不监听，播放原来的启动声音';
+  }
+
+  function isMissingMethod(e) {
+    var text = (e && (e.message || e)) + '';
+    return /method_not_found|not found|未知|不支持/i.test(text);
+  }
+
+  async function load() {
+    if (loaded) return;
+    hint.textContent = '读取中…';
+    try {
+      var result = await window.duckBle.call('system.voiceStartup', {}, 5000);
+      reflect(result && result.interactive);
+      toggle.disabled = false;
+      loaded = true;
+      msg('');
+    } catch (e) {
+      toggle.disabled = true;
+      if (isMissingMethod(e)) {
+        hint.textContent = '机器人固件不支持这项设置';
+        msg('需要更新的机器人固件（API 43）', 'bad');
+      } else {
+        hint.textContent = '读取失败';
+        msg('读取失败：' + (e.message || e), 'bad');
+      }
+    }
+  }
+
+  async function save() {
+    if (saving || !loaded) return;
+    var wanted = toggle.checked;
+    saving = true;
+    toggle.disabled = true;
+    msg('保存中…', '');
+    try {
+      var result = await window.duckBle.call(
+        'system.setVoiceStartup', { interactive: wanted }, 5000
+      );
+      reflect(result && result.interactive);
+      msg('已保存，下次启动生效', 'ok');
+    } catch (e) {
+      reflect(!wanted);
+      msg('保存失败：' + (e.message || e), 'bad');
+    } finally {
+      saving = false;
+      toggle.disabled = false;
+    }
+  }
+
+  toggle.addEventListener('change', save);
+
+  if (!window.duckBle || !window.duckBle.config().address) {
+    hint.textContent = '还没有配过机器人，先回连接页连一次';
+    msg('未连接机器人', 'bad');
+    return;
+  }
+  // 这个页面不建 WebSocket，所以切页后要自己把会话接回来；方式与网络页相同。
+  window.duckBle.onLink = function (state, detail) {
+    if (state === 'ready') {
+      load();
+      return;
+    }
+    if (state === 'down') {
+      loaded = false;
+      toggle.disabled = true;
+      hint.textContent = '连接机器人后才能设置';
+      if (detail) msg('蓝牙未连接：' + detail, 'bad');
+    }
+  };
+  var cached = window.duckBle.state();
+  if (cached && cached.link === 'ready') load();
+  else window.duckBle.connect();
+})();
+</script>
+</body>
+</html>

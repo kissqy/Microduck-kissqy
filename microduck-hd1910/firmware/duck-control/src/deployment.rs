@@ -108,6 +108,8 @@ pub fn task_slot(task: &str) -> Result<&'static str, String> {
         Ok("ground_pick")
     } else if task.starts_with("Mjlab-Roulade-") {
         Ok("roulade")
+    } else if task.starts_with("Mjlab-MarchCycle-") {
+        Ok("march")
     } else {
         Err(format!("task adapter not supported: {task}"))
     }
@@ -240,9 +242,13 @@ impl Contract {
         )) && v["task_adapter"] == "hd1910-official0151";
         let roller_crouch = v["task"] == "Mjlab-RollerCrouch-Flat-Backlash-MicroDuck";
         let roller_stand = v["task"] == "Mjlab-RollerStandUp-Flat-MicroDuck";
-        let current_target_contract = roller_export || roller_stand || backlash_observations
+        let current_target_contract = roller_export
+            || roller_stand
+            || backlash_observations
             || (v["task_adapter"] == "hd1910-official0151"
-                && (v["task"] == "Mjlab-Roulade-Flat-MicroDuck" || ball_kick)
+                && (v["task"] == "Mjlab-Roulade-Flat-MicroDuck"
+                    || v["task"] == "Mjlab-MarchCycle-Flat-MicroDuck-HD1910"
+                    || ball_kick)
                 && (v.get("action_filter").is_some()
                     || v.get("export_contract_revision").is_some()));
         let official_supported = v["task_adapter"] == "hd1910-official0151"
@@ -263,6 +269,7 @@ impl Contract {
                         | "Mjlab-RollerCrouch-Flat-Backlash-MicroDuck"
                         | "Mjlab-Spin-Flat-MicroDuck"
                         | "Mjlab-RollerStandUp-Flat-MicroDuck"
+                        | "Mjlab-MarchCycle-Flat-MicroDuck-HD1910"
                 )
             )
             && v["target_firmware"]["version"] == "0.15.1"
@@ -694,6 +701,23 @@ mod tests {
         let mut original = read_json(&path.with_file_name("deployment-contract.json")).unwrap();
         original["slot"] = serde_json::json!("stand");
         assert!(Contract::parse(&original).is_err());
+    }
+
+    /// The march policy ships with its own contract so the runtime passes targets through
+    /// unfiltered — it was trained without a head/leg EMA, and an absent contract would apply
+    /// the 0.5/0.7 alpha-policy defaults instead.
+    #[test]
+    fn march_policy_loads_as_an_unfiltered_cycle_contract() {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../policies/march/policy.onnx");
+        let contract = Contract::load(&path).unwrap();
+        assert_eq!(contract.task, "Mjlab-MarchCycle-Flat-MicroDuck-HD1910");
+        assert_eq!(contract.slot, "march");
+        assert_eq!(contract.firmware_p, 5);
+        assert_eq!(contract.training_action_scale, 1.0);
+        assert_eq!(contract.scale, 1.0);
+        assert_eq!(contract.ema_old_weight, 0.0);
+        assert!(contract.target_filter_passthrough);
+        assert!(!contract.head_padding && !contract.body_padding);
     }
 
     fn right_kick_contract() -> Value {

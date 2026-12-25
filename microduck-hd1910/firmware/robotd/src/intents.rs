@@ -138,6 +138,8 @@ pub enum WheeeHold {
 pub struct Intents {
     /// Epoch for every stamp. `Instant` so the clock cannot run backwards under us.
     epoch: Instant,
+    /// Which connected source owns the velocity and head streams right now.
+    pub input: crate::input::InputArbiter,
     twist: ArcSwap<Stamped<[f64; 3]>>,
     head: ArcSwap<Stamped<[f64; 4]>>,
     /// Standing body pose. Unstamped: `active: false` is its own "nobody is posing".
@@ -279,6 +281,7 @@ impl Intents {
         let epoch = Instant::now();
         Self {
             epoch,
+            input: crate::input::InputArbiter::new(),
             // Stamped at zero, so before any client connects the twist already reads as
             // maximally stale and the deadman holds the robot still. Starting "fresh" would
             // mean a robot that briefly believes it has a live driver.
@@ -334,6 +337,12 @@ impl Intents {
     /// Zero the velocity now. Distinct from the deadman only in that it is deliberate.
     pub fn stop(&self) {
         self.set_twist([0.0; 3]);
+    }
+
+    /// Whether the robot is being asked to stand still right now. Read by the input arbiter
+    /// before it lets an idle client's heartbeat refresh the deadman clock.
+    pub fn twist_is_zero(&self) -> bool {
+        self.twist.load().value == [0.0; 3]
     }
 
     pub fn set_pose(&self, pose: PoseIntent) {

@@ -91,6 +91,7 @@ From left to right: plate 2, LED face and lens holder · plate 8, head and body 
 <!-- Nonbreaking spacer keeps GitHub video columns at a consistent minimum width. -->
 <table>
 <tr>
+  <td width="360" valign="top"><video aria-label="Microduck on roller skates" src="https://github.com/user-attachments/assets/e632c6ce-6776-480d-af0c-d7d860c76e9b" controls></video><br>Microduck on roller skates</td>
   <td width="360" valign="top"><video aria-label="Laser tracking" src="https://github.com/user-attachments/assets/7d3de91b-db72-484d-b417-99568fbe9a33" controls></video><br>Laser tracking</td>
       <td width="360" valign="top"><video aria-label="Free exploration" src="https://github.com/user-attachments/assets/faea869c-b8e3-4fc9-ad3b-96ac602b4937" controls></video><br>Free exploration</td>
       <td width="360" valign="top"><video aria-label="M4 face light" src="https://github.com/user-attachments/assets/28848904-d696-4fec-bedf-225c60e9df86" controls></video><br>M4 face light</td>
@@ -114,19 +115,21 @@ From left to right: plate 2, LED face and lens holder · plate 8, head and body 
 
 [🎬 Watch all real-robot videos →](https://kissqy.github.io/Microduck-kissqy/?v=20261119-gallery#more-videos)
 
-<p><b>📷 Microduck photo gallery</b> · <a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-gallery">9 photos · Browse the gallery →</a></p>
+<p><b>📷 Microduck photo gallery</b> · <a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-gallery">11 photos · Browse the gallery →</a></p>
 
 <table>
 <tr>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-08"><img width="90" alt="Microduck seated on a desk with its blue fill light and status LEDs on" src="docs/assets/showcase/night-seated-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-09"><img width="90" alt="Microduck standing on a desk, shining its blue fill light ahead" src="docs/assets/showcase/night-standing-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-04"><img width="90" alt="Microduck outdoor photo 4" src="docs/assets/showcase/outdoor-04-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-07"><img width="90" alt="Microduck outdoor photo 7" src="docs/assets/showcase/outdoor-07-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-03"><img width="90" alt="Microduck outdoor photo 3" src="docs/assets/showcase/outdoor-03-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-05"><img width="90" alt="Microduck outdoor photo 5" src="docs/assets/showcase/outdoor-05-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-02"><img width="90" alt="Microduck outdoor photo 2" src="docs/assets/showcase/outdoor-02-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-06"><img width="90" alt="Microduck outdoor photo 6" src="docs/assets/showcase/outdoor-06-thumb.webp" /></a></td>
-<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261212-night-gallery#photo-01"><img width="90" alt="Microduck outdoor photo 1" src="docs/assets/showcase/outdoor-01-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-10"><img width="70" alt="Microduck standing on a play mat with its orange roller skates apart" src="docs/assets/showcase/roller-standing-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-11"><img width="70" alt="Microduck seated on the play mat with both front wheels facing the camera" src="docs/assets/showcase/roller-seated-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-08"><img width="70" alt="Microduck seated on a desk with its blue fill light and status LEDs on" src="docs/assets/showcase/night-seated-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-09"><img width="70" alt="Microduck standing on a desk, shining its blue fill light ahead" src="docs/assets/showcase/night-standing-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-04"><img width="70" alt="Microduck outdoor photo 4" src="docs/assets/showcase/outdoor-04-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-07"><img width="70" alt="Microduck outdoor photo 7" src="docs/assets/showcase/outdoor-07-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-03"><img width="70" alt="Microduck outdoor photo 3" src="docs/assets/showcase/outdoor-03-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-05"><img width="70" alt="Microduck outdoor photo 5" src="docs/assets/showcase/outdoor-05-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-02"><img width="70" alt="Microduck outdoor photo 2" src="docs/assets/showcase/outdoor-02-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-06"><img width="70" alt="Microduck outdoor photo 6" src="docs/assets/showcase/outdoor-06-thumb.webp" /></a></td>
+<td><a href="https://kissqy.github.io/Microduck-kissqy/?v=20261225-roller-gallery&amp;lang=en#photo-01"><img width="70" alt="Microduck outdoor photo 1" src="docs/assets/showcase/outdoor-01-thumb.webp" /></a></td>
 </tr>
 </table>
 

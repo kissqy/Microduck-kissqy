@@ -1,6 +1,6 @@
 {
-  "description": "Microduck photo gallery. Original photographs are available alongside the web versions.",
-  "method": "The seven outdoor photographs use the lighting and color adjustments described below. The two night photographs are resized and compressed as WebP.",
+  "description": "Microduck photo gallery. The roller photos reuse the two indoor scenes in the assembly guide.",
+  "method": "The seven outdoor photographs use the lighting and color adjustments described below. The two night photographs are resized and compressed as WebP. The two roller thumbnails preserve the original framing and backgrounds.",
   "prompts": {
     "photo04": "Use case: lighting-weather. Asset type: documentary robot photo for the Microduck open-source project's photo gallery. Input image 1 is the edit target. Make a very restrained photographic tonal enhancement only: gently recover highlights on the white shell and bright paving, subtly lift shadow detail in the black servo housings, keep warm white and orange accurate, reduce the slightly harsh midday contrast, leave the blue sky and greenery natural with no extra saturation. Keep the exact original composition, 3:4 portrait framing, pose, all robot parts, screws, wiring, printed labels, textures, background buildings and orange-yellow duck statue completely unchanged. No removal, no extra objects, no redesign, no artificial blur, no text overlay, no watermark. The result must still look like the same real, unretouched engineering photograph, only with balanced light and clean natural color.",
     "others": "Use case: lighting-weather. Asset type: documentary robot photo for the Microduck open-source project's photo gallery. Input image 1 is the edit target. Make a very restrained photographic tonal enhancement only: gently recover highlights on the white shell and bright paving, subtly lift shadow detail in the black servo housings, keep warm white and orange accurate, reduce the slightly harsh midday contrast, leave the blue sky and greenery natural with no extra saturation. Keep the exact original composition, 3:4 portrait framing, pose, all robot parts, screws, wiring, printed labels, textures, background buildings completely unchanged. No removal, no extra objects, no redesign, no artificial blur, no text overlay, no watermark. The result must still look like the same real, unretouched engineering photograph, only with balanced light and clean natural color."
@@ -68,6 +68,20 @@
       "thumbnail": "night-standing-thumb.webp",
       "original": "original/night-standing.webp",
       "sourceFilename": "ed0f68fbfbf5d31396a1e32fea9a9893.webp"
+    },
+    {
+      "photo": 10,
+      "enhanced": "../body-assembly/roller-09-scene.webp",
+      "thumbnail": "roller-standing-thumb.webp",
+      "original": "../body-assembly/roller-09-scene.webp",
+      "sourceFilename": "roller-09-scene.webp"
+    },
+    {
+      "photo": 11,
+      "enhanced": "../body-assembly/roller-10-scene.webp",
+      "thumbnail": "roller-seated-thumb.webp",
+      "original": "../body-assembly/roller-10-scene.webp",
+      "sourceFilename": "roller-10-scene.webp"
     }
   ]
 }

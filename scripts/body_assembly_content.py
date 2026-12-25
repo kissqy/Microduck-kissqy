@@ -213,13 +213,31 @@ ROLLER_VIEWS = [
     ("滑轮鞋站姿近照", "Standing, close-up"),
     ("收腿坐姿", "Seated with legs folded"),
 ]
-ROLLER_GALLERY = ("装好后的整机姿态", "Poses with the skates fitted")
+ROLLER_GALLERY = ("滑轮实拍与整机姿态", "Skating video and poses")
+ROLLER_VIDEO = ("滑轮实机视频", "Microduck on roller skates")
+ROLLER_CLIP = "e632c6ce-6776-480d-af0c-d7d860c76e9b"
+ROLLER_URL = f"https://github.com/user-attachments/assets/{ROLLER_CLIP}"
 ROLLER_MODE = ("装好后，如何切换滑轮模式？", "How do I switch to roller mode?")
 
 
 def roller_image(number):
     style = 'studio' if number <= 8 else 'scene'
     return f'assets/body-assembly/roller-{number:02d}-{style}.webp'
+
+
+def roller_demo():
+    return (
+        '<article class="head-step skate-film" id="roller-demo" data-media-card>'
+        '<video controls playsinline preload="none" width="540" height="960" '
+        'aria-labelledby="roller-demo-title" data-standalone-video '
+        f'poster="../assets/showcase/video-posters/{ROLLER_CLIP}.webp" src="{ROLLER_URL}"></video>'
+        '<div class="head-step__copy">'
+        f'<h3 id="roller-demo-title">{bilingual(*ROLLER_VIDEO)}</h3>'
+        f'<a href="{ROLLER_URL}" target="_blank" rel="noopener noreferrer" '
+        'data-en="Open original video ↗">打开原视频 ↗</a>'
+        '<p class="media-error" hidden data-en="Video unavailable. Open the original video to watch.">'
+        '视频暂未加载成功，可打开原视频查看。</p></div></article>'
+    )
 
 
 def render_rollers():
@@ -237,7 +255,11 @@ def render_rollers():
     for anchor, label, first, count in sections:
         parts.append(f'<section class="chapter torso-guide" id="{anchor}">')
         parts.append(f'<div class="chapter-head"><h2>{bilingual(*label)}</h2></div>')
-        parts.append(f'<div class="head-photo-grid torso-row-{count}">')
+        if anchor == 'roller-poses':
+            parts.append('<div class="head-photo-grid skate-showcase">')
+            parts.append(roller_demo())
+        else:
+            parts.append(f'<div class="head-photo-grid torso-row-{count}">')
         for i in range(first, first + count):
             image = roller_image(i)
             if i <= len(ROLLER_STEPS):
@@ -272,7 +294,8 @@ def roller_markdown(english):
     for i, step in enumerate(ROLLER_STEPS, start=1):
         title, body, check = step[english]
         lines += [f'### {i:02d} · {title}', '', body, '', photo(i, title, 400), '', check, '']
-    lines += [f'### {ROLLER_GALLERY[english]}', '']
+    lines += [f'### {ROLLER_GALLERY[english]}', '',
+              f'<video aria-label="{ROLLER_VIDEO[english]}" src="{ROLLER_URL}" controls></video>', '']
     for i in range(0, len(ROLLER_VIEWS), 2):
         left, right = [title[english] for title in ROLLER_VIEWS[i:i + 2]]
         lines += [f'| {left} | {right} |', '| --- | --- |',

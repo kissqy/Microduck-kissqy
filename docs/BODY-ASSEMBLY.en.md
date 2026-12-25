@@ -168,7 +168,9 @@ Clip the frames into the mounts and refit the two retaining screws. Support the 
 
 All four wheels should turn freely. Check that the frames are secure and the wires clear the wheels.
 
-### Poses with the skates fitted
+### Skating video and poses
+
+<video aria-label="Microduck on roller skates" src="https://github.com/user-attachments/assets/e632c6ce-6776-480d-af0c-d7d860c76e9b" controls></video>
 
 | Standing, front view | Wide stance |
 | --- | --- |

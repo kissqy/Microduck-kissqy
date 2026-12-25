@@ -168,7 +168,9 @@
 
 确认四个轮子都能顺畅滚动，轮架不松动，线束不碰轮子。
 
-### 装好后的整机姿态
+### 滑轮实拍与整机姿态
+
+<video aria-label="滑轮实机视频" src="https://github.com/user-attachments/assets/e632c6ce-6776-480d-af0c-d7d860c76e9b" controls></video>
 
 | 正面站姿 | 双腿展开 |
 | --- | --- |

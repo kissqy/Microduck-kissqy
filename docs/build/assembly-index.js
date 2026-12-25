@@ -3,6 +3,7 @@
   const menu = document.querySelector('.assembly-index');
   const toggle = menu.querySelector('summary');
   const list = menu.querySelector('nav');
+  const film = document.querySelector('video[data-standalone-video]');
   const desktop = matchMedia('(min-width: 1080px)');
   const entries = Array.from(list.querySelectorAll('a:not(.index-top)'), link => ({
     link, section: document.getElementById(link.hash.slice(1))
@@ -34,6 +35,13 @@
   let frame = 0;
   function update() {
     frame = 0;
+    // Never leave the floating index button over the player's native controls.
+    if (film) {
+      const video = film.getBoundingClientRect();
+      const button = toggle.getBoundingClientRect();
+      menu.classList.toggle('over-video', !menu.open && button.right > video.left &&
+        button.left < video.right && button.top < video.bottom && button.bottom > video.top);
+    }
     if (!menu.open) return;
     const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 12;
     let current = null;
@@ -56,7 +64,7 @@
     }
   }
   function schedule() {
-    if (menu.open && !frame) frame = requestAnimationFrame(update);
+    if ((menu.open || film) && !frame) frame = requestAnimationFrame(update);
   }
   menu.addEventListener('toggle', schedule);
   window.addEventListener('scroll', schedule, {passive: true});
@@ -65,6 +73,7 @@
     const observer = new ResizeObserver(schedule);
     observer.observe(document.querySelector('.site-header'));
     observer.observe(document.querySelector('main.wrap'));
+    if (film) observer.observe(film);
   }
   schedule();
 })();

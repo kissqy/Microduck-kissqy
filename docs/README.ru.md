@@ -15,7 +15,7 @@
 | 04 · Обучение новым движениям | [Руководство по обучению](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) |
 | 05 · Лицевая панель M4 | [Плата M4 с подсветкой](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=ru) · [Детали для M4 в полном комплекте для печати](../hardware/3d-print-frankenduck/README.ru.md) |
 
-[Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Описание выпуска V377](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · [Системный образ R3](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash)
+[Скачать консоль V402 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Описание выпуска V402](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · [Системный образ R3](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash)
 
 <details>
 <summary>Материалы для разработки и изготовления</summary>

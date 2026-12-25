@@ -116,7 +116,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **M2×8 超薄平尾自攻螺丝**<br>HUB 板专用；超薄头防卡鸭脖；200 个包邮 | 包（200个） | 1 | ¥1.91 | 天猫<br>[Product](https://detail.tmall.com/item.htm?id=619742150926&skuId=5593142362558) |
 | **M2×20 十字盘头平尾自攻螺丝**<br>铁镀镍 / 十字圆头 / 平尾自攻 / M2×20 | 包（200个） | 1 | ¥3.88 (budget) | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 | **M2.6×8 十字盘头平尾自攻螺丝**<br>M2.6\*8[200只]镀镍；铁镀镍 / 十字圆头 / 平尾自攻 / M2.6×8 | 包（200个） | 1 | ¥3.59 | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
-| **M2.6×12 screws** (optional)<br>**For the skate frames only.** Select M2.6×12 in the listing. | pack | 1 | See listing | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
+| **M2.6×12 screws** (optional)<br>**For the skate frames only.** Select M2.6×12 in the listing. | pack of 200 | 1 | ¥3.20 | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 | **M2×5 machine screws for metal servo horns**<br>Choose the length for the mounting position. Priced separately. | pack (200 screws) | 1 | ¥1.16 | [Buy, select M2×5](https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903) |
 | **M2×6 machine screws for metal servo horns**<br>Choose the length for the mounting position. Priced separately. | pack (200 screws) | 1 | ¥1.49 | [Buy, select M2×6](https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903) |
 

@@ -93,6 +93,7 @@ From left to right: plate 2, LED face and lens holder · plate 8, head and body 
 <!-- Nonbreaking spacer keeps GitHub video columns at a consistent minimum width. -->
 <table>
 <tr>
+  <td width="360" valign="top"><video aria-label="Microduck sings with synchronized lights" src="https://github.com/user-attachments/assets/57a6f1cd-e506-4ce4-975e-0da16fe4e20b" controls></video><br>Microduck sings with synchronized lights</td>
   <td width="360" valign="top"><video aria-label="Microduck on roller skates" src="https://github.com/user-attachments/assets/e632c6ce-6776-480d-af0c-d7d860c76e9b" controls></video><br>Microduck on roller skates</td>
   <td width="360" valign="top"><video aria-label="Laser tracking" src="https://github.com/user-attachments/assets/7d3de91b-db72-484d-b417-99568fbe9a33" controls></video><br>Laser tracking</td>
       <td width="360" valign="top"><video aria-label="Free exploration" src="https://github.com/user-attachments/assets/faea869c-b8e3-4fc9-ad3b-96ac602b4937" controls></video><br>Free exploration</td>

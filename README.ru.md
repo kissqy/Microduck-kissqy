@@ -79,13 +79,15 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 
 ### 🖨️ Полный комплект для печати FrankenDuck
 
-Архив для Feetech HD1910 содержит 46 файлов STL и проект Bambu Studio с 11 печатными столами. Для лицевой панели M4 с подсветкой выберите стол № 2, а **для варианта с IMX219 без светодиодов — стол № 3**. В обновлении от 13 декабря у окна датчика ToF на столе № 3 появилась наружная фаска под углом 45°. Отверстия под винты M2 и обновлённые крепления глаз сохранены. В комплект также входят левые половинки корпуса под круглую и квадратную кнопки, роликовая обувь и детали ног с алюминиевыми вставками на столе № 11.
+**Обновление от 25 декабря.** Изменены раскладка и настройки нарезки отдельных деталей. Новая форма углублений под головки винтов в ногах с алюминиевыми вставками (стол № 11) снижает риск появления трещин. Роликовые рамы (стол № 4) теперь проще менять, оставляя на месте приводы голеностопов и верхние крепления.
 
-<p><a href="docs/assets/frankenduck-print/plate-02.webp"><img src="docs/assets/frankenduck-print/layout-02.webp" width="30%" alt="Стол № 2. Лицевая панель с подсветкой и держатель линзы"></a> <a href="docs/assets/frankenduck-print/plate-08.webp"><img src="docs/assets/frankenduck-print/layout-08.webp" width="30%" alt="Стол № 8. Верхняя крышка головы, корпус и держатель аккумулятора"></a> <a href="docs/assets/frankenduck-print/plate-09.webp"><img src="docs/assets/frankenduck-print/layout-09.webp" width="30%" alt="Стол № 9. Подошвы из TPU 90A и ролики"></a></p>
+В комплекте Feetech HD1910 есть 45 файлов STL и проект Bambu Studio на 11 столов. Для панели M4 с подсветкой выберите стол № 2, **для IMX219 без светодиодов — стол № 3**. На панели со стола № 3 сохранены фаска окна ToF под 45°, отверстия M2 и новые крепления глаз. Для квадратной кнопки выберите стол № 7, для круглой — № 10.
+
+<p><a href="docs/assets/frankenduck-print/project-02.png"><img src="docs/assets/frankenduck-print/layout-02.webp" width="30%" alt="Стол № 2. Лицевая панель с подсветкой и держатель линзы"></a> <a href="docs/assets/frankenduck-print/project-08.png"><img src="docs/assets/frankenduck-print/layout-08.webp" width="30%" alt="Стол № 8. Верхняя крышка головы, корпус и держатель аккумулятора"></a> <a href="docs/assets/frankenduck-print/project-09.png"><img src="docs/assets/frankenduck-print/layout-09.webp" width="30%" alt="Стол № 9. Подошвы из TPU 90A и ролики"></a></p>
 
 Слева направо показаны лицевая панель с подсветкой и держатель линзы (стол № 2), крышка головы и корпус (№ 8), подошвы из TPU 90A и ролики (№ 9).
 
-[Скачать полный архив RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [Профиль печати на MakerWorld](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Что изменилось, как выбрать стол и проверить раскладку](hardware/3d-print-frankenduck/README.ru.md)
+[Скачать полный архив RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar) · [Профиль печати на MakerWorld](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Что изменилось, как выбрать стол и проверить раскладку](hardware/3d-print-frankenduck/README.ru.md)
 
 <a id="real-robot-videos-and-photos"></a>
 

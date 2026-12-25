@@ -76,13 +76,15 @@ R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 i
 
 ### 🖨️ Complete optimized FrankenDuck print set
 
-The HD1910 download includes 46 STLs and an 11-plate Bambu Studio project. Choose plate 2 for the M4 LED face or **plate 3 for the IMX219 face without LEDs**. The December 13 update adds a 45° outward flare to the ToF opening on plate 3 and keeps the M2 mounting holes and updated eye mounts. The set also includes switch shells, roller shoes and the aluminium-inlay legs on plate 11.
+**December 25 update** The 3MF includes revised layouts and per-part slicing settings. Redesigned screw recesses on the aluminium-inlay legs (plate 11) help reduce cracking. The new skate frames (plate 4) are easier to swap with the ankle servos and upper mounts in place.
 
-<p><a href="docs/assets/frankenduck-print/plate-02.webp"><img src="docs/assets/frankenduck-print/layout-02.webp" width="30%" alt="Plate 2 · LED face and lens holder"></a> <a href="docs/assets/frankenduck-print/plate-08.webp"><img src="docs/assets/frankenduck-print/layout-08.webp" width="30%" alt="Plate 8 · Upper head shell, body shells and battery holder"></a> <a href="docs/assets/frankenduck-print/plate-09.webp"><img src="docs/assets/frankenduck-print/layout-09.webp" width="30%" alt="Plate 9 · 90A TPU soles and wheels"></a></p>
+The Feetech HD1910 set includes 45 STLs and an 11-plate Bambu Studio project. Choose plate 2 for the M4 LED face or **plate 3 for the IMX219 face without LEDs**. Plate 3 retains the 45° flared ToF opening, M2 holes and updated eye mounts. Choose plate 7 for a square switch or plate 10 for a round one.
+
+<p><a href="docs/assets/frankenduck-print/project-02.png"><img src="docs/assets/frankenduck-print/layout-02.webp" width="30%" alt="Plate 2 · LED face and lens holder"></a> <a href="docs/assets/frankenduck-print/project-08.png"><img src="docs/assets/frankenduck-print/layout-08.webp" width="30%" alt="Plate 8 · Upper head shell, body shells and battery holder"></a> <a href="docs/assets/frankenduck-print/project-09.png"><img src="docs/assets/frankenduck-print/layout-09.webp" width="30%" alt="Plate 9 · 90A TPU soles and wheels"></a></p>
 
 From left to right: plate 2, LED face and lens holder · plate 8, head and body shells · plate 9, 90A TPU soles and wheels.
 
-[Download the complete RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar) · [MakerWorld print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Improvements, plate selection and slicing previews](hardware/3d-print-frankenduck/README.en.md)
+[Download the complete RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar) · [MakerWorld print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Updates and layouts for all 11 plates](hardware/3d-print-frankenduck/README.en.md)
 
 ## Real-robot videos and photos
 

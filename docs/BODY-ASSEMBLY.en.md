@@ -46,7 +46,7 @@ Look along the knee bearing. Each white bracket should sit flat against it, with
 
 <a href="assets/body-assembly/leg-05-studio.webp"><img src="assets/body-assembly/leg-05-studio.webp" width="600" alt="Check the side profile" /></a>
 
-The ankle servos are still absent. If using metal inserts, check for raised edges.
+For aluminium inserts, use the revised brackets on plate 11. The new screw recesses help prevent cracks. Check that each insert sits flush before fitting the ankle servos.
 
 ### 06 · Fit the ankle servos
 
@@ -118,7 +118,7 @@ With power off, wire right 12 → 13 → 14 and left 22 → 23 → 24. Reserve t
 
 <details><summary>Fitting roller skates (optional)</summary>
 
-Disconnect power and remove the battery. Leave the ankle servos and orange upper mounts in place. Only the soles change.
+Disconnect power and remove the battery. The new skate frames and flat soles share the orange upper mounts. Remove one screw per foot and release the tabs. Leave the ankle servos in place.
 
 ### 01 · Remove the flat soles
 

@@ -554,12 +554,12 @@
       },
       {
         "title": "腿部与脚掌",
-        "description": "普通膝支撑和合金嵌腿均在包内。免拆舵机换滑轮鞋，防滑脚底和滑轮用 90A TPU。",
+        "description": "合金鸭腿改进了螺丝沉孔，降低孔边开裂风险。新版滑轮鞋更易拆装，换鞋时不用拆脚踝舵机。脚底和滑轮用 90A TPU。",
         "titleEn": "Legs and feet",
-        "descriptionEn": "Choose standard or aluminium-inlay knees. Swap roller shoes with the servos in place. Use 90A TPU for soles and wheels."
+        "descriptionEn": "Revised screw recesses help prevent cracks in the aluminium-inlay legs. Swap the new skate frames without removing the ankle servos. Use 90A TPU for soles and wheels."
       }
     ],
-    "archiveUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B0.rar",
+    "archiveUrl": "https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar",
     "guideUrl": "https://github.com/kissqy/Microduck-kissqy/tree/main/hardware/3d-print-frankenduck",
     "makerWorldUrl": "https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396"
   }

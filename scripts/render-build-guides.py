@@ -84,7 +84,7 @@ def printing_panel(identifier,checklist=False):
  check='<label class="printing-check"><input type="checkbox" data-prepared="printing"><span data-en="Complete print set ready">整套打印件已备齐</span></label>' if checklist else ''
  tiles=''.join('<article>'+label('h3',f['title'],f['titleEn'])+label('p',f['description'],f['descriptionEn'])+'</article>' for f in edition['features'])
  title=label('h2','鸭子全套打印件 · 全新优化缝合怪版','Complete optimized FrankenDuck print set')
- intro=label('p','46 个 STL 和 1 个 11 盘 3MF，按鸭脸、开关和脚型选件。','46 STLs and one 11-plate 3MF. Pick the parts for your face board, switch and feet.')
+ intro=label('p','12 月 25 日更新了摆盘和分件切片参数。整包包含 45 个 STL，推荐直接打开 11 盘 3MF 工程。','December 25 update: revised layouts and per-part settings. Open the 11-plate 3MF to keep these settings. The set also includes 45 STLs.')
  buttons=actions(button(PRINTS,'下载完整打印包','Download the complete RAR',True),button(MAKERWORLD,'MakerWorld 打印配置','MakerWorld print profile'),button(PRINT_GUIDE,'11 盘选件与打印预览','Parts and previews for all 11 plates'),button(edition['url'],'联系作者代打','Printing service'))
  return f'<section class="panel printing-edition" id="{identifier}"><div class="edition-head"><div>{title}</div></div>{check}{intro}<div class="printing-features">{tiles}</div>{buttons}</section>'
 

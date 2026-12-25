@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'">
+<title>Microduck · M4 脸板律动试听</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="24" height="21" viewBox="0 0 24 21" aria-hidden="true"><path fill="currentColor" d="M0 16 6 4h4L4 16zm7 3L16 1h4l-9 18zm8-3 6-12h3l-5 12z"/></svg>MICRODUCK <small>V384</small></div>
+<div class="source" role="group" aria-label="预览模式">
+<button type="button" id="real" aria-pressed="true"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.8"/><ellipse cx="17.5" cy="16" rx="3.5" ry="2.8"/></svg>音乐试听</button>
+<button type="button" id="sim" aria-pressed="false"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9v6m5-10v14m5-10v6m5-12v18m5-12v6"/></svg>模拟节拍</button>
+</div>
+</header>
+<div class="toolbar"><h1>M4 脸板律动</h1><div class="tabs" id="tabs" role="group" aria-label="选择试听音乐"></div></div>
+<section class="panel" aria-label="灯光播放器">
+<div class="scene">
+<div class="readouts"><div id="trackInfo"><small></small><span class="dash">·</span><b></b></div><span class="mode"><svg width="21" height="16" viewBox="0 0 21 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 7v2m4-5v8m4-10v12m4-8v4m4-5v6"/></svg><span id="mode"></span></span></div>
+<div class="board" id="board" role="img" aria-label="脸板俯视示意图，左侧 D1 至 D3，上方 D4、D7，右侧 D5、D6。">
+<svg class="drawing" viewBox="-7.5 -3.5 84 41" aria-hidden="true">
+<defs>
+<linearGradient id="pcb" x1="0" y1="0" x2=".45" y2="1"><stop stop-color="#34474c"/><stop offset=".52" stop-color="#25363e"/><stop offset="1" stop-color="#203036"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#819293"/><stop offset="1" stop-color="#52666b"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#a59972"/><stop offset="1" stop-color="#655d4b"/></linearGradient>
+<radialGradient id="glass" cx=".3" cy=".24"><stop stop-color="#576f86"/><stop offset=".45" stop-color="#1e3446"/><stop offset=".8" stop-color="#0e151c"/><stop offset="1" stop-color="#19212a"/></radialGradient>
+<path id="outline" d="M0 33V9.735A0.8 0.8 0 0 1 0.127 9.302L0.664 8.467A0.8 0.8 0 0 1 1.337 8.1H8.65A1.3 1.3 0 0 0 9.95 6.8V1.15A1.15 1.15 0 0 1 11.1 0H19.85A1.15 1.15 0 0 1 21 1.15V28.5A1.5 1.5 0 0 0 22.5 30H46.5A1.5 1.5 0 0 0 48 28.5V19.969A0.7 0.7 0 0 0 47.696 19.392L44.804 17.409A0.7 0.7 0 0 1 44.5 16.831V13.169A0.7 0.7 0 0 1 44.804 12.591L47.739 10.579A0.6 0.6 0 0 0 48 10.084V9.6A0.6 0.6 0 0 1 48.6 9H64.225A1.2 1.2 0 0 1 64.748 9.12L67.373 10.39A0.8 0.8 0 0 1 67.723 10.72L68.898 12.818A0.8 0.8 0 0 1 69 13.209V33A1 1 0 0 1 68 34H1A1 1 0 0 1 0 33Z"/>
+<g id="largeHole"><circle r="3.5" fill="#111a1e" stroke="#4d6063" stroke-width=".12"/><path d="M-3.3 0a3.3 3.3 0 0 1 6.6 0" fill="none" stroke="#0a1013" stroke-width=".35"/></g>
+<g id="smallHole"><circle r="1.64" fill="url(#ring)"/><circle r="1.19" fill="#111a1e" stroke="#0d1518" stroke-width=".17"/></g>
+<g id="pads"><rect width="1.95" height=".76" rx=".12" fill="#969482"/><rect width="1.22" height=".9" x=".37" y="-.07" rx=".08" fill="#141e21"/></g>
+<path id="line" d="M5.4 11.7H7L10 14.7H15.5L18 17.2V28.5L21.3 31.8H48L52 27.8V22L54 20H62L65 17H67" fill="none" stroke="#49616a" stroke-width=".11"/>
+</defs>
+<use href="#outline" y=".62" fill="#090e11" stroke="#0e171a" stroke-width=".25"/>
+<use href="#outline" fill="url(#pcb)" stroke="url(#edge)" stroke-width=".13"/>
+<g opacity=".58">
+<use href="#line"/><use href="#line" y=".5"/><use href="#line" y="-.5"/>
+<path d="M3 18.8H6.2L9 16H14L16.5 18.5V28L19 30.5M3 23.8V21.4L5.4 19H9.2M3 13.8H7L9 15.8M15 8.5V10L19 14V25M16 4L18.5 6.5V10.5L20 12V27M53.4 29.3L56 26.7V23.4L58.2 21.2H65L66.7 19.5M65 22.5L66.8 20.7M62.5 10.2L64.3 12V16L63.6 16.7H62M7.5 32.7H15L17 30.7" stroke="#53717a" stroke-width=".11" fill="none"/>
+<g fill="#8b8c78"><circle cx="7" cy="13.8" r=".21"/><circle cx="16.5" cy="28" r=".22"/><circle cx="19" cy="25" r=".22"/><circle cx="15" cy="10" r=".22"/><circle cx="53.4" cy="29.3" r=".21"/><circle cx="20" cy="27" r=".21"/><circle cx="64.3" cy="12" r=".21"/><circle cx="62" cy="16.7" r=".21"/><circle cx="5.4" cy="19" r=".21"/></g>
+</g>
+<use href="#largeHole" x="5.58" y="26.435"/><use href="#largeHole" x="63.42" y="26.435"/>
+<use href="#smallHole" x="12.5" y="18"/><use href="#smallHole" x="47.1" y="15"/><use href="#smallHole" x="66.9" y="15"/>
+<g opacity=".72"><use href="#pads" x="4.7" y="10.25"/><use href="#pads" x="4.7" y="11.45"/><use href="#pads" x="11.6" y="22.6"/><use href="#pads" x="11.6" y="23.95"/><use href="#pads" x="61.65" y="12.3"/><use href="#pads" x="61.65" y="13.65"/><use href="#pads" x="53.5" y="23.55"/><use href="#pads" x="53.5" y="24.9"/></g>
+<g transform="translate(56.72 16.9)"><rect x="-3.87" y="-2.11" width="7.74" height="4.22" rx=".64" fill="#10191e" stroke="#536269" stroke-width=".12"/><rect x="-3.35" y="-1.55" width="6.7" height="3.1" rx=".34" fill="#242d34"/><circle cx="-1.7" r="1.12" fill="url(#glass)"/><circle cx="1.6" r=".9" fill="url(#glass)"/></g>
+<g fill="#8b9da0" font-family="monospace" font-weight="bold"><text x="10.6" y="29.8" font-size="2">M4</text><text x="56.72" y="13.75" font-size="1.15" text-anchor="middle">ToF</text><text x="34.5" y="32.5" font-size="1.24" text-anchor="middle" letter-spacing=".4">KISSQY</text></g>
+<g stroke="#6b7e84" stroke-width=".1"><path d="M-2 13.8H-.35M-2 18.8H-.35M-2 23.8H-.35M69.35 19.5H71M69.35 24.5H71M8 6H9.6M21.35 1.95H23"/></g>
+</svg>
+</div></div>
+<audio id="media" preload="none" playsinline hidden></audio>
+<div class="control">
+<button type="button" id="play" aria-pressed="false"><svg class="start" width="14" height="14" viewBox="0 0 16 16"><path d="M3 1.5v13L14 8Z" fill="currentColor"/></svg><svg class="pause" width="14" height="14" viewBox="0 0 16 16"><path d="M3 2h4v12H3Zm7 0h4v12h-4Z" fill="currentColor"/></svg><span id="action">播放</span></button>
+<div class="seek" id="ruler"><canvas id="peaks" aria-hidden="true"></canvas><input aria-label="预览进度" id="seek" type="range" min="0" max="1" value="0" step="1"></div>
+<div class="time"><output id="elapsed">00:00</output> / <span id="length">00:00</span></div>
+<div id="volumeBox">
+<button type="button" id="mute" aria-label="静音" title="静音" aria-pressed="false"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9h-3v6h3L11 20Z"/><path class="waves" d="M15 8c2.2 2.1 2.2 5.9 0 8m3-11c4 3.8 4 10.2 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<input id="volume" type="range" min="0" max="100" value="60" step="1" aria-label="音量">
+</div>
+<button type="button" id="loop" title="列表连播，点击切换为单曲循环" aria-label="单曲循环" aria-pressed="false"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 2 3 3-3 3M3 11V9a4 4 0 014-4h12m-11 17-3-3 3-3m13-3v2a4 4 0 01-4 4H5"/></svg><span id="loopLabel">连播</span></button>
+<button type="button" id="slow" aria-pressed="false">慢放 ½×</button>
+</div>
+</section>
+<footer><span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4V9M8 10.5V12"/></svg>含闪动效果，可暂停后拖动进度查看。</span><span id="state" role="status">待播放</span></footer>
+</main>
+<script src="cues.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

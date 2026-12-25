@@ -228,3 +228,42 @@
   .face-pair-details img { height: auto; aspect-ratio: 7 / 9; }
   .tof-connection img { aspect-ratio: 5 / 9; object-fit: contain; background: #fff; }
 }
+
+/* The singing video and the interactive M4 preview share the D7 chapter. */
+.rhythm-layout {
+  display: grid;
+  grid-template-columns: min(27vw, 270px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 1.8vw, 30px);
+}
+.rhythm-player iframe {
+  display: block;
+  background: #10171c;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+.rhythm-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column: 1 / -1;
+  gap: 24px;
+}
+.rhythm-notes h3 { margin: 0 0 8px; }
+.rhythm-notes p { margin: 8px 0 0; }
+.rhythm-notes .light-palette { padding: 0; gap: 6px 15px; margin: 12px 0; }
+.rhythm-notes .light-palette li { margin: 0; }
+@media (min-width: 1340px) {
+  .rhythm-layout { grid-template-columns: 270px minmax(0, 1fr) 27%; }
+  .rhythm-notes {
+    grid-template-columns: 1fr;
+    grid-column: auto;
+    gap: 18px;
+    align-self: center;
+  }
+  .rhythm-notes > div + div { border-top: 1px solid var(--line); padding-top: 18px; }
+}
+@media (max-width: 760px) {
+  .rhythm-layout,.rhythm-notes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .face-demo.rhythm-player { width: 100%; }
+}

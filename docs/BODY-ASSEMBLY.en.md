@@ -120,6 +120,8 @@ With power off, wire right 12 → 13 → 14 and left 22 → 23 → 24. Reserve t
 
 Disconnect power and remove the battery. The new skate frames and flat soles share the orange upper mounts. Remove one screw per foot and release the tabs. Leave the ankle servos in place.
 
+[Quick-change skates · ¥96](https://kissqy.github.io/Microduck-kissqy/build/shopping.html?lang=en#roller-skates) · [M2.6×12 frame screws · Optional](https://kissqy.github.io/Microduck-kissqy/build/shopping.html?lang=en#roller-frame-screws)
+
 ### 01 · Remove the flat soles
 
 Remove the retaining screw from the base of each foot. Release the tabs and lift off the ribbed soles.

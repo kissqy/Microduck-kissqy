@@ -73,8 +73,8 @@ LEG_STEPS = [
      ("Check the back of each bracket", "Turn both assemblies over and place them side by side. The two free ends should point toward each other.", "Leave these holes open. They connect to torso servos 11 and 21 when the legs are fitted.")),
     (("把长支架装到膝部", "回到舵盘面。长支架的宽圆头对准膝舵盘，每边用四颗螺丝固定。细端朝脚掌。", "长支架中段两侧的小孔先留空，下一步从侧面检查贴合情况。"),
      ("Attach the lower leg brackets", "Return to the horn side. Fit the wide end of each long bracket onto the knee horn with four screws. Point the narrow end toward the foot.", "Leave the two small holes midway down each bracket open. Check the fit from the side next.")),
-    (("检查长支架侧面", "从侧面看，白色长支架应贴着膝部轴承，左右两根的窄端都朝下。", "图中下端还没有舵机。若装了金属加强片，先检查边缘是否翘起。"),
-     ("Check the side profile", "Look along the knee bearing. Each white bracket should sit flat against it, with the narrow end pointing down.", "The ankle servos are still absent. If using metal inserts, check for raised edges.")),
+    (("检查长支架侧面", "从侧面看，白色长支架应贴着膝部轴承，左右两根的窄端都朝下。", "选装合金鸭腿时，用第 11 盘的新版支架。螺丝沉孔已改进，可降低孔边开裂风险。装脚踝舵机前，确认嵌片贴平、边缘没有翘起。"),
+     ("Check the side profile", "Look along the knee bearing. Each white bracket should sit flat against it, with the narrow end pointing down.", "For aluminium inserts, use the revised brackets on plate 11. The new screw recesses help prevent cracks. Check that each insert sits flush before fitting the ankle servos.")),
     (("装入脚踝舵机", "把右腿 14 号、左腿 24 号舵机分别放到长支架背面。对准中段两侧的小孔，拧入螺丝。", "踝部输出轴靠近脚掌，三针插座露在外面。两侧舵机的安装方向互为镜像。"),
      ("Fit the ankle servos", "Place servo 14 on the right and 24 on the left behind the long brackets. Fasten through the two small holes halfway down each bracket.", "The output shafts sit near the feet. Keep the three-pin sockets accessible and mirror the two sides.")),
     (("把小轴承压入脚掌侧片", "将两片橙色三角侧片平放。小轴承对准圆座，沿外圈均匀压入。", "从侧面看一圈，轴承边缘应与座面平行，不能一边高一边低。"),
@@ -190,8 +190,8 @@ def render_phases(phases, intro, *, leg=False):
 
 ROLLER_TITLE = ("滑轮鞋安装（选装）", "Fitting roller skates (optional)")
 ROLLER_INTRO = (
-    "换装前先断电并取下电池。脚踝舵机和橙色上座留在原位，只换下方的鞋底。",
-    "Disconnect power and remove the battery. Leave the ankle servos and orange upper mounts in place. Only the soles change.",
+    "换装前先断电并取下电池。新版轮架和普通鞋底共用橙色上座。每只脚只需拆一颗固定螺丝、松开卡扣，脚踝舵机留在原位。",
+    "Disconnect power and remove the battery. The new skate frames and flat soles share the orange upper mounts. Remove one screw per foot and release the tabs. Leave the ankle servos in place.",
 )
 ROLLER_STEPS = [
     (("拆下普通鞋底", "拧下每只脚底部的固定螺丝，松开卡扣，取下带格栅的鞋底。", "收好两颗螺丝。舵盘侧面的四颗螺丝不用拆。"),
@@ -245,7 +245,8 @@ def render_rollers():
         '<section class="page-head" id="roller-shoes"><div>',
         '<p class="eyebrow">MICRODUCK · 02D / ROLLER SKATES</p>',
         '<h1 data-en="Fitting roller skates">滑轮安装教程</h1>',
-        f'<p class="lead">{bilingual(*ROLLER_INTRO)}</p></div></section>',
+        f'<p class="lead">{bilingual(*ROLLER_INTRO)}</p>'
+        '<a class="btn" href="../topics/printing.html#download" data-en="Print the frames and wheels · Plates 4 and 9">打印轮架和滑轮 · 第 4、9 盘</a></div></section>',
     ]
     sections = [
         ('roller-prepare', ('拆下鞋底，压入轴承', 'Remove the soles and fit the bearings'), 1, 3),

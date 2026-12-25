@@ -1,13 +1,13 @@
 {
-  "publication_date": "2026-12-13",
+  "publication_date": "2026-12-25",
   "archive": {
-    "file": "全新优化缝合怪鸭鸭3D打印.rar",
-    "bytes": 19263543,
-    "sha256": "961b3e1b5460c0ff8047d69e7965325f80970bd4f39493a98dc4e836f64d257f",
+    "file": "全新优化缝合怪鸭鸭3D打印12月25日.rar",
+    "bytes": 20278524,
+    "sha256": "33e33cde12a9cfe4b24d7c8a513eba3c8b934322d914d260f67518dae7182f6b",
     "uploaded_content_unchanged": true
   },
   "contents": {
-    "stl_files": 46,
+    "stl_files": 45,
     "project_3mf_files": 1,
     "plates": 11,
     "placed_instances": 46
@@ -39,14 +39,14 @@
       "sha256": "c7fc2e9c1e2db1a2d3c84acd8192c3d05e2717ca3dce631b2407c608b4147331"
     },
     {
-      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右胯旋转.stl.stl",
-      "bytes": 717684,
-      "sha256": "30daec97ed003165c6d103e4d4525539657ca31008fc5e7fba0772c9388fc711"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右胯旋转.stl",
+      "bytes": 756284,
+      "sha256": "78ff9368f3743729a38b6b69ce95f71275783f62e96fea45746ef7f31f7fa7fe"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右脚.stl.stl",
-      "bytes": 253084,
-      "sha256": "f4ce09a9c28bac142cd521499794ee1e0c7d43c033775a414a3b4e1e98cd429a"
+      "bytes": 255484,
+      "sha256": "c8c56c4f77762374abb26fa9f4950bb2bd5124f0e62f4f7a15e509269d135a9a"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/右脚底.stl.stl",
@@ -119,14 +119,14 @@
       "sha256": "bda5ef536c2acbc0ca797bac4efa8b5a4243842628e8f625713bd2093128b53d"
     },
     {
-      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左胯旋转.stl.stl",
-      "bytes": 717684,
-      "sha256": "e83dcd1ba895a7e32372d59dfeff80a6cab3776be2aaf2b381048d93748117b0"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左胯旋转.stl",
+      "bytes": 756284,
+      "sha256": "78ff9368f3743729a38b6b69ce95f71275783f62e96fea45746ef7f31f7fa7fe"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左脚.stl.stl",
-      "bytes": 253184,
-      "sha256": "551b5d4aeb30b615d93358f7a8c039311f8a134204f32360b68c2aacc7496f91"
+      "bytes": 255584,
+      "sha256": "d65621e5dc18de0b252cd6029c60cee953c352abaf7f77534c8f0be38278dde3"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/左脚底.stl.stl",
@@ -194,14 +194,14 @@
       "sha256": "51308ff2f886d7b27f30ca4db333a9297f22d8fb4fd159c0c8b486209a97ef5d"
     },
     {
-      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮支架右.stl.stl",
-      "bytes": 1063084,
-      "sha256": "627b658367846e4cf14c7a149b6cd2f5952347514e009721ffc33f35b823fff3"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮支架右.stl",
+      "bytes": 2479684,
+      "sha256": "e0d93269aeb47627531837636046180585b644eb4ab1b8864d208d634489a847"
     },
     {
-      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮支架左.stl.stl",
-      "bytes": 1063084,
-      "sha256": "1c04838f9488bb536299bdaa18a163f45ec6d57c5abb18d1a5308a3b90b09b4b"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/滑轮支架左.stl",
+      "bytes": 2479684,
+      "sha256": "f44f57332811fd7eac92fe970d1621d58c5cc16186d2ce6af009e7a6593c933e"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/灯镜座.stl.stl",
@@ -219,14 +219,9 @@
       "sha256": "2c63e80c7decee8e49ed1025e6c765c3fb17f11e7f48a2d979bb636eac5d5d9a"
     },
     {
-      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/铝合金嵌入式鸭腿.stl.stl",
-      "bytes": 894884,
-      "sha256": "d45cb5aa4690bb4e65b1827eec52c79de7a841858b1001c0375d3a40d4139ed9"
-    },
-    {
-      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/铝合金嵌入式鸭腿1.stl.stl",
-      "bytes": 894884,
-      "sha256": "9a3bdab73bdbe7190543338303f3cfc6fa3e4d91cc95b70c9af4327c6df98640"
+      "path": "全新优化缝合怪鸭鸭3D打印/STL文件/铝合金嵌入式鸭腿.stl",
+      "bytes": 895184,
+      "sha256": "67876d954df9569059dc67c3906acb2fe4f2d48800be9caa525871357d51932e"
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/STL文件/颈部固定右.stl.stl",
@@ -245,8 +240,8 @@
     },
     {
       "path": "全新优化缝合怪鸭鸭3D打印/全新优化版缝合怪摆盘.3mf",
-      "bytes": 8545621,
-      "sha256": "0c2ae818fcdf9587e465df83e1b9d636a9442b2e57f35ff668b11ec858db5ea2"
+      "bytes": 8466798,
+      "sha256": "fd1133fed19a326f495d2d8899f2ffdf6ab1a0c8c89831401b24a8d9edbc621f"
     }
   ],
   "plate_layout": [
@@ -282,8 +277,8 @@
       "plate": 4,
       "project_label": "这一盘是不用拆舵机就可以替换的轮滑鞋",
       "objects": [
-        "滑轮支架右.stl",
-        "滑轮支架左.stl"
+        "滑轮架.stl",
+        "滑轮架.stl"
       ]
     },
     {
@@ -319,7 +314,6 @@
       "objects": [
         "头盖上壳.stl",
         "头部集成盖.stl",
-        "电池仓.stl",
         "原版左壳.stl",
         "原版右壳.stl",
         "左胯外盖.stl",
@@ -331,7 +325,8 @@
         "颈部固定左.stl",
         "右胯侧摆.stl",
         "左胯侧摆.stl",
-        "头部旋转.stl"
+        "头部旋转.stl",
+        "电池仓.stl"
       ]
     },
     {
@@ -359,7 +354,7 @@
       "project_label": "这一盘是1mm铝合金嵌入式鸭腿",
       "objects": [
         "铝合金嵌入式鸭腿.stl",
-        "铝合金嵌入式鸭腿1.stl"
+        "铝合金嵌入式鸭腿.stl"
       ]
     }
   ]

@@ -6,7 +6,7 @@
 
 **Если на карте уже установлен образ R3, обновите систему через консоль на компьютере. На новую карту сначала запишите образ R3.**
 
-[Скачать последнюю версию консоли](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Инструкция для V340](versions/v340/README.en.md)
+[Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu · код rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [Архив V340](versions/v340/README.en.md)
 
 ## [Установка V377 и описание выпуска](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 20 декабря 2026 г.
 

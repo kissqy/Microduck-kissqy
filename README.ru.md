@@ -61,7 +61,7 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 
 Если на карте уже установлен R3, обновите систему через раздел **系统维护** («Обслуживание системы») на компьютере. На новую карту сначала запишите [образ R3](#загрузки-и-версии).
 
-[Скачать консоль управления](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Настройка телефона](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile) · [Подключение ИИ](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#ai-activation) · [Исходный код](versions/v340/console/)
+[Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu · код rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [Настройка телефона](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile) · [Подключение ИИ](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#ai-activation) · [Исходный код V340](versions/v340/console/)
 
 <table>
 <tr>
@@ -186,11 +186,11 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 ## Загрузки и версии
 
 
-**Используйте последнюю версию консоли управления и образ R3. Если на карте уже установлен R3, обновите его без перезаписи карты.**
+**Используйте консоль управления V377 и образ R3. Если на карте уже установлен R3, обновите его без перезаписи карты.**
 
 | Задача | Куда перейти |
 | --- | --- |
-| Скачать консоль управления | [Последний стабильный выпуск](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
+| Скачать консоль управления | [Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu · код rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) |
 | Подготовить новую карту microSD (TF) | [Образ R3 и инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash) |
 | Обновить существующую карту с R3 | [Обновление программы и прошивки](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#firmware) |
 | Обучить робота новым движениям | [Этап 4. Обучение, демоверсия и исходный код](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) |

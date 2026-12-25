@@ -2,7 +2,7 @@
 
 # Get started with the latest kissqyduck Console
 
-**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download the latest console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [V340 guide](versions/v340/README.en.md)
+**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu Drive · code rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [V340 archive](versions/v340/README.en.md)
 
 ## [V377 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 20 Dec 2026
 

@@ -20,9 +20,7 @@ REPO='https://github.com/kissqy/Microduck-kissqy'
 FILE=REPO+'/blob/main/'
 RAW=REPO+'/raw/refs/heads/main/'
 IMAGE=REPO+'/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz'
-CONSOLE=REPO+'/releases/latest'
 IMAGE_RELEASE=REPO+'/releases/tag/console-studio-v313'
-CONSOLE_RELEASE=CONSOLE
 PRINTS=D['printingEdition']['archiveUrl']
 PRINT_GUIDE=D['printingEdition']['guideUrl']
 MAKERWORLD=D['printingEdition']['makerWorldUrl']
@@ -94,7 +92,6 @@ def next_page(index):
  return '<section class="page-next"><div><small>下一步 · '+str(index+2).zfill(2)+'</small><strong>'+title+'</strong><p>'+desc+'</p></div>'+link(f,'继续下一步 →','btn primary')+'</section>'
 
 
-CONSOLE_RELEASE_NOTE=f'<aside class="console-release-note" role="note"><strong>V340 中控 · 手机操控、共享 AI、蓝牙查 IP</strong><p>手机浏览器可直接操控鸭鸭、看视频，与电脑共用 Zero 上的 AI。鸭鸭联网后，手机或电脑的蓝牙设备列表会显示 <code>kissqy 当前IP</code>。已有 R3 在中控「系统维护」升级即可。</p><a href="{CONSOLE}">下载 V340 中控 ↓</a> · <a href="{CONSOLE_RELEASE}">V340 更新与手机连接教程 ↗</a></aside>'
 
 def shell(filename,title,description,content,index=-1):
  # Keep published metadata, release notices and navigation when rebuilding prices.

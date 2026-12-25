@@ -9,7 +9,7 @@
 
 Microduck-kissqy is kissqy's working physical replica project based on Pollen Robotics Microduck 0.15.1, for **Radxa ZERO 3W, 15 Feetech HD1910 servos and this repository's HAT / torso IMU**. It includes a system image, a Chinese-language Robot Console, ready-made motion models, PCB projects and printing files. **Ordinary use starts with the released models; training your own is optional.**
 
-**System Image R3, Robot Console V340, bundled firmware `control.128` and Wi-Fi setup R10.** [V340 downloads and upgrades](../versions/v340/README.en.md). [Image R1](releases/public-image-r1.en.md) and the verified V167 / control.43 baseline remain available. This release does not replace existing real-robot Known-Good records. Follow budget, shopping, assembly and first walking below. See the [release baseline and validation scope](../microduck-hd1910/docs/BASELINE.en.md). Source is available; the author's original additions carry personal noncommercial terms, while upstream and third-party components retain their respective licenses. See [component licensing](../microduck-hd1910/LICENSE).
+**System Image R3, Robot Console V377, bundled firmware `control.141` and Wi-Fi setup R10.** [Download the V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 release notes and upgrade steps](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377). [Image R1](releases/public-image-r1.en.md) and the verified V167 / control.43 baseline remain available. This release does not replace existing real-robot Known-Good records. Follow budget, shopping, assembly and first walking below. See the [release baseline and validation scope](../microduck-hd1910/docs/BASELINE.en.md). Source is available; the author's original additions carry personal noncommercial terms, while upstream and third-party components retain their respective licenses. See [component licensing](../microduck-hd1910/LICENSE).
 
 ## Start with these four questions
 
@@ -66,13 +66,13 @@ Follow the [assembly notes](ASSEMBLY-NOTES.en.md) for 5 GHz Wi-Fi and power conn
 
 **[Open the six-step first-walking route (Chinese) →](https://kissqy.github.io/Microduck-kissqy/build/start.html)** · [Illustrated console guide (Chinese)](https://kissqy.github.io/Microduck-kissqy/build/start.html#downloads)
 
-Connect V340 to ZERO over SSH. Under **系统维护 (System Maintenance)**, select the bundled firmware and click **升级所选固件 (Upgrade selected firmware)**. On stock R3, this upgrades `control.127` to `control.128` and installs the matching models and mobile console. On V322 with `control.128`, it updates only the application components. Both paths retain the robot’s calibration. For older R2 cards, see the [archived V315 migration guide](../versions/v315/README.en.md).
+If your card already runs R3, keep it. If Wi-Fi is configured, start at step 3. The full V377 ZIP exceeds V360’s import limit, so launch V377 from a new folder. For older R2 cards, see the [archived V315 migration guide](../versions/v315/README.en.md).
 
 1. Download [System Image R3](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) ([Baidu Netdisk mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and write the compressed image directly to a microSD card using Armbian Imager.
 2. At boot, wait for the Wi-Fi adapter and network service, then let ZERO try its saved networks. If no saved network connects, join the `Microduck-kissqy` hotspot and configure home Wi-Fi and a new login password. If setup does not open automatically, visit `http://10.42.0.1:8088`. A later disconnection does not automatically enable the hotspot; use the console to enable it manually.
-3. Download the [V340 desktop console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/latest), extract it and run `start.cmd` on Windows or `start.command` on macOS.
-4. Enter ZERO’s SSH address and login details, then run the System Maintenance upgrade described above. On a freshly flashed R3 card, find ZERO’s first IP in the router’s connected-device list.
-5. After installing V340, look for `kissqy <current IP>` in the Bluetooth device list on a phone or computer. Open `http://<current IP>:8091` on a phone on the same network to control the duck. The GitHub Pages demos use simulated data. [V340 usage guide](../versions/v340/README.en.md)
+3. Download the [V377 desktop console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip), extract it completely into a new folder and close the old console. In the new folder, run `start.cmd` on Windows or `bash start.command` on macOS or Linux.
+4. On a freshly flashed R3 card, find ZERO’s first IP in the router’s connected-device list. Place the duck on a stable surface and stop walking, autonomous behavior and AI. Connect V377 to ZERO over SSH and select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled firmware → Upgrade). Check that the running version ends in `control.141`.
+5. After the upgrade, look for `kissqy <current IP>` in the Bluetooth device list on a phone or computer. Open `http://<current IP>:8091` on a phone on the same network to control the duck. The GitHub Pages demos use simulated data. [Mobile console guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#mobile)
 
 ### Calibrate your own robot before movement
 
@@ -84,7 +84,7 @@ For GameSir Nova 2 Lite, complete pairing before HOME and walking. [View the V36
 
 <a href="assets/gamepad-buttons-guide.webp"><img src="assets/gamepad-buttons-guide.webp" alt="GameSir Nova 2 Lite pairing and controls for the Feetech version of Microduck Console V365 (Chinese)" width="780" /></a>
 
-Inspect joint and pose feedback before HOME, hold and walking. Follow V340's bundled instructions and runtime prompts for gamepad modes, roller movements and their conditions. The [V167 control guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference for that version. The [FAQ](MICRODUCK-FAQ.en.md) helps distinguish connection, service, communication and movement problems.
+Inspect joint and pose feedback before HOME, hold and walking. Follow V377’s bundled instructions and runtime prompts for gamepad modes, roller movements and their conditions. The [V167 control guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference for that version. The [FAQ](MICRODUCK-FAQ.en.md) helps distinguish connection, service, communication and movement problems.
 
 ## Advanced: train your own movements
 

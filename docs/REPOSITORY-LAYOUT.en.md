@@ -14,7 +14,7 @@ The website has five content pages. All detailed content opens within its owning
 | [03 Operation](https://kissqy.github.io/Microduck-kissqy/build/start.html) | Latest download, R3 image, connection, calibration, gamepad, phone and AI |
 | [04 Training](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) | Training workflow, source guide and embedded preview |
 
-[Download Console V377 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) with bundled firmware `control.141`. Use the R3 image for a new card or upgrade an existing R3 card in place. Existing version directories remain engineering archives.
+[Download Console V402 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) with bundled firmware `control.148`. Use the R3 image for a new card or upgrade an existing R3 card in place. Existing version directories remain engineering archives.
 
 Project status: documentation consolidation completed. Known-Good firmware, models, geometry and hardware validation remain governed by [the existing baseline](../microduck-hd1910/docs/BASELINE.en.md). This website change adds no hardware validation claim. The deployed five-page flow has been verified. Future documentation updates use this structure and the unified download entry.
 
@@ -22,7 +22,7 @@ Project status: documentation consolidation completed. Known-Good firmware, mode
 
 | Content | Location and purpose |
 | --- | --- |
-| Ready-to-use downloads | [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Download Console V377 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) |
+| Ready-to-use downloads | [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Download Console V402 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [V402 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) |
 | Training configuration and references | `microduck-hd1910/training-console/data/`, for the independent training console; the V167 snapshot retains its original training material. |
 | Online-demo resources | `docs/`, the GitHub Pages publication directory; copied geometry and training parameters keep the demo independent. |
 | Build baseline | One pinned V164 ZIP in `versions/v167/release-assets/build-baselines/`, used to reproduce V167. The root copy is removed; updated links and the legacy source packaging tools use this archive. |

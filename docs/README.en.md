@@ -13,7 +13,7 @@ The site includes the four-part build guide and the M4 face board guide.
 | 04 · Train new movements | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=en) |
 | 05 · M4 face board | [M4 face board guide](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en) · [M4 print parts in the complete set](../hardware/3d-print-frankenduck/README.en.md) |
 
-[Download Console V377 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
+[Download Console V402 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [V402 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
 
 <details>
 <summary>开发与生产参考 / Engineering references</summary>

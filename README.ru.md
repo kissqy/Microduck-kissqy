@@ -61,7 +61,7 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 
 Если на карте уже установлен R3, обновите систему через раздел **系统维护** («Обслуживание системы») на компьютере. На новую карту сначала запишите [образ R3](#загрузки-и-версии).
 
-[Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu · код rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [Настройка телефона](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile) · [Подключение ИИ](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#ai-activation) · [Исходный код V340](versions/v340/console/)
+[Скачать консоль V402 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Baidu · код jau4](https://pan.baidu.com/s/1u33py0JuChKQnl3poVBSfw?pwd=jau4) · [Настройка телефона](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile) · [Подключение ИИ](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#ai-activation) · [Исходный код V340](versions/v340/console/)
 
 <table>
 <tr>
@@ -186,18 +186,18 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 ## Загрузки и версии
 
 
-**Используйте консоль управления V377 и образ R3. Если на карте уже установлен R3, обновите его без перезаписи карты.**
+**Используйте консоль управления V402 и образ R3. Если на карте уже установлен R3, обновите его без перезаписи карты.**
 
 | Задача | Куда перейти |
 | --- | --- |
-| Скачать консоль управления | [Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu · код rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) |
+| Скачать консоль управления | [Скачать консоль V402 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Baidu · код jau4](https://pan.baidu.com/s/1u33py0JuChKQnl3poVBSfw?pwd=jau4) |
 | Подготовить новую карту microSD (TF) | [Образ R3 и инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash) |
 | Обновить существующую карту с R3 | [Обновление программы и прошивки](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#firmware) |
 | Обучить робота новым движениям | [Этап 4. Обучение, демоверсия и исходный код](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) |
 
-**[Описание выпуска V377](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 20 декабря 2026 г. · `control.141`**
+**[Описание выпуска V402](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · 26 декабря 2026 г. · `control.148`**
 
-Если у вас уже есть карта с R3, обновите систему на ней. На новую карту сначала запишите R3. Полностью распакуйте V377 в новую папку и запустите программу из неё. Размер полного ZIP-архива превышает лимит импорта в V360.
+Если у вас уже есть карта с R3, обновите систему на ней. На новую карту сначала запишите R3. Полностью распакуйте V402 в новую папку и запустите программу из неё. Размер полного ZIP-архива превышает лимит импорта в V360.
 
 [Технические руководства](https://kissqy.github.io/Microduck-kissqy/topics/?lang=ru) · [Видео и фотографии робота](https://kissqy.github.io/Microduck-kissqy/gallery/?lang=ru)
 

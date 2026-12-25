@@ -58,7 +58,7 @@ Use the same Wi-Fi or a phone hotspot and open the browser console. No extra app
 
 R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 image](#downloads-and-versions).
 
-[Download V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu Drive · code rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [V340 source](versions/v340/console/)
+[Download V402 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Baidu Drive · code jau4](https://pan.baidu.com/s/1u33py0JuChKQnl3poVBSfw?pwd=jau4) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [V340 source](versions/v340/console/)
 
 <table>
 <tr>
@@ -174,18 +174,18 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 ## Downloads and versions
 
 
-**Use the V377 desktop console and the R3 image. Existing R3 cards can upgrade in place.**
+**Use the V402 desktop console and the R3 image. Existing R3 cards can upgrade in place.**
 
 | Need | Direct entry |
 | --- | --- |
-| Robot console | [Download V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu Drive · code rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) |
+| Robot console | [Download V402 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Baidu Drive · code jau4](https://pan.baidu.com/s/1u33py0JuChKQnl3poVBSfw?pwd=jau4) |
 | New TF card | [R3 image and flashing](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
 | Update an existing R3 card | [Upgrade instructions](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | Train new movements | [Part 4: training, preview and source](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
-**[V377 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · 20 Dec 2026 · `control.141`**
+**[V402 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · 26 Dec 2026 · `control.148`**
 
-Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V377 into a new folder and start it there. The full ZIP exceeds the V360 import limit.
+Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V402 into a new folder and start it there. The full ZIP exceeds the V360 import limit.
 
 [Technical guides](https://kissqy.github.io/Microduck-kissqy/topics/) · [Robot videos and photos](https://kissqy.github.io/Microduck-kissqy/gallery/)
 

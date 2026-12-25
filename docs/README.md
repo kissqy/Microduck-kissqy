@@ -13,7 +13,7 @@
 | 04 · 我要训练新动作 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 | 05 · M4 补光鸭脸 | [M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html) · [整包选取 M4 打印件](../hardware/3d-print-frankenduck/README.md) |
 
-[下载 V377 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
+[下载 V402 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [V402 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · [R3 镜像 / System image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
 
 <details>
 <summary>开发与生产参考 / Engineering references</summary>

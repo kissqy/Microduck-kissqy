@@ -7,7 +7,7 @@
 >
 > 本仓库未授权任何商业组织。商业使用请[联系作者](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg)，并遵守[分项许可](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE)。
 
-适用于 Radxa ZERO 3W、飞特 HD1910、R3 系统镜像、V377 中控（随包 `control.141`）与 R10 配网。作者 kissqy，更新于 2026 年 12 月 25 日。[从零复刻总指南](MICRODUCK-BUILD-GUIDE.md)
+适用于 Radxa ZERO 3W、飞特 HD1910、R3 系统镜像、V402 中控（随包 `control.148`）与 R10 配网。作者 kissqy，更新于 2026 年 12 月 26 日。[从零复刻总指南](MICRODUCK-BUILD-GUIDE.md)
 
 ## Microduck 复刻需要多少钱？材料清单在哪里？
 
@@ -19,9 +19,9 @@
 
 ## Microduck 飞特 HD1910 版需要下载什么？
 
-首次安装系统时，下载[系统镜像 R3](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)（[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)，提取码 `km52`）和[V377 机器人中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip)。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
+首次安装系统时，下载[系统镜像 R3](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)（[百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)，提取码 `km52`）和[V402 机器人中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip)。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
 
-已有 R3 系统卡可直接升级。请将 V377 完整解压到新目录，关闭旧中控，从新目录启动 V377。完整包超过 V360 的导入上限。放稳鸭鸭，停止步行、自主行为和 AI。用 V377 电脑中控通过 SSH 连接 ZERO，选择 **系统维护 → 随包固件 → 升级**。升级后确认实际运行版本以 `control.141` 结尾。
+已有 R3 系统卡可直接升级。请将 V402 完整解压到新目录，关闭旧中控，从新目录启动 V402。完整包超过 V360 的导入上限。放稳鸭鸭，停止步行、自主行为和 AI。用 V402 电脑中控通过 SSH 连接 ZERO，选择 **系统维护 → 随包固件 → 升级**。升级后确认实际运行版本以 `control.148` 结尾。
 
 使用更早的 R2 卡时，可参考 [V315 历史迁移说明](../versions/v315/README.md)。
 
@@ -29,7 +29,7 @@ R3 开机先等待网卡和网络服务就绪，再尝试已保存的 Wi-Fi；�
 
 ## 在哪里能操控实机？
 
-在电脑上启动 V377，填写 ZERO 的 SSH 地址和登录信息。手机中控安装到 ZERO 后，手机可在同一网络打开 `http://<鸭鸭 IP>:8091`，电脑可以关机。仓库的 GitHub Pages 在线演示使用模拟数据。[手机中控图文指南](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile)
+在电脑上启动 V402，填写 ZERO 的 SSH 地址和登录信息。手机中控安装到 ZERO 后，手机可在同一网络打开 `http://<鸭鸭 IP>:8091`，电脑可以关机。仓库的 GitHub Pages 在线演示使用模拟数据。[手机中控图文指南](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile)
 
 ## 怎样找到鸭鸭的 IP？
 
@@ -77,7 +77,7 @@ SSH 超时本身不能证明一定是无线干扰；仍需结合 ZERO 是否重�
 
 ## 舵机动作方向或姿势不对，可以直接复制作者标定吗？
 
-不能直接照搬。每只机器人都要核对零位、方向、限位和 IMU 安装。先比较中控关节反馈、机械实际运动与标定，再启用模型；不要用增大力度来掩盖方向或机械装配错误。以[V377 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377)、随包使用说明和本机提示为操作依据；[V167 历史指南](../microduck-hd1910/firmware/console/README.zh-CN.md)用于旧版对照。
+不能直接照搬。每只机器人都要核对零位、方向、限位和 IMU 安装。先比较中控关节反馈、机械实际运动与标定，再启用模型；不要用增大力度来掩盖方向或机械装配错误。以[V402 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402)、随包使用说明和本机提示为操作依据；[V167 历史指南](../microduck-hd1910/firmware/console/README.zh-CN.md)用于旧版对照。
 
 ## HAT、IMU 和 HUB 当前使用什么接口？
 

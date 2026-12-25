@@ -17,7 +17,7 @@
 | [04 · Обучение движениям](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) | Порядок обучения, описание исходного кода и демонстрация в браузере |
 | [05 · Лицевая плата M4](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=ru) | Подсветка, индикаторы, датчики, подключение и установка |
 
-[Скачайте консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) с прошивкой `control.141`. Для новой карты используйте образ R3. Если R3 уже установлен, обновите систему без перезаписи карты. Каталоги отдельных версий сохранены как технический архив.
+[Скачайте консоль V402 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) с прошивкой `control.148`. Для новой карты используйте образ R3. Если R3 уже установлен, обновите систему без перезаписи карты. Каталоги отдельных версий сохранены как технический архив.
 
 ### Как сайт был устроен 6 декабря 2026 года
 
@@ -29,7 +29,7 @@
 
 | Материалы | Расположение и назначение |
 | --- | --- |
-| Готовые файлы | [Образ R3 (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Скачать консоль V377 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Описание выпуска V377](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) · [Архивный выпуск V340](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
+| Готовые файлы | [Образ R3 (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Скачать консоль V402 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Описание выпуска V402](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · [Архивный выпуск V340](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
 | Настройки обучения и справочные данные | `microduck-hd1910/training-console/data/` — параметры для отдельной консоли обучения. В зафиксированной копии исходного кода V167 также сохранены материалы для обучения. |
 | Ресурсы демонстраций | `docs/` — каталог публикации GitHub Pages. Копии 3D-моделей и параметров обучения позволяют запускать демонстрации независимо от других компонентов. |
 | Основа для воспроизведения сборки | В `versions/v167/release-assets/build-baselines/` хранится один зафиксированный ZIP-архив V164 для воспроизведения установочного пакета V167. Ссылки и прежние инструменты упаковки указывают на этот архив. |

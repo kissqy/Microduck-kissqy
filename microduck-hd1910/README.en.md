@@ -8,7 +8,7 @@ A Feetech HD1910 adaptation based on official Microduck **0.15.1**, including ro
 
 **Source-available under component licenses. Original material explicitly covered by personal noncommercial terms requires written permission for commercial or organizational use. Other material retains its applicable license. See [LICENSE](LICENSE).**
 
-**Console Studio V377 · bundled firmware `control.141` · R3 system image** · [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [R3 image on Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) · [V377 console (.zip)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377)
+**Console Studio V402 · bundled firmware `control.148` · R3 system image** · [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [R3 image on Baidu Netdisk](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`) · [V402 console (.zip)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [V402 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402)
 
 **The author's assembled IMU is pre-flashed with FT6; no initial flashing is needed. Calibrate it after installation.** For a new self-soldered board, replacement MCU or maintenance, see the [FT6 guide](../hardware/IMU-FIRMWARE.en.md); installing robot-service firmware on ZERO does not program the external IMU.
 
@@ -23,8 +23,8 @@ A Feetech HD1910 adaptation based on official Microduck **0.15.1**, including ro
 
 | Component | Version | Source or release |
 | --- | --- | --- |
-| Robot firmware and device services | Bundled with V377 · `control.141` | [Upgrade from R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) |
-| Robot Console | Studio V377 | [Console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) |
+| Robot firmware and device services | Bundled with V402 · `control.148` | [Upgrade from R3](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) |
+| Robot Console | Studio V402 | [Console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) |
 | Public system image | R3 · R10 Wi-Fi | [Image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) |
 | Training Studio | R1.5.27 | [Training Studio guide](training-console/README.en.md) |
 | Historical robot firmware and console | V167 / control.43 | [V167 firmware](../versions/v167/microduck-hd1910/firmware/) · [V167 console](../versions/v167/microduck-hd1910/firmware/console/) |
@@ -37,8 +37,8 @@ If you already use R3, start at step 3 and keep your current card.
 
 1. [Download Image R3](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) and flash it to a microSD card with [Armbian Imager](https://imager.armbian.com/).
 2. If the system cannot connect to saved Wi-Fi on boot, join `Microduck-kissqy` (password `12345678`), then configure home Wi-Fi and a new system login password. If the page does not open automatically, visit `http://10.42.0.1:8088`.
-3. [Download the V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip), extract it into a new folder and close the old console. In the new folder, run `start.cmd` on Windows or `bash start.command` on macOS or Linux. The local page is `http://127.0.0.1:8090`.
-4. Connect to Zero using `username@robot-IP`. On a freshly flashed R3 card, find the IP in the router’s connected devices after Wi-Fi setup. Place the duck on a stable surface and stop walking, autonomous behavior and AI. In V377, select **System Maintenance → Bundled Firmware → Upgrade**. Verify that the running version ends in `control.141`, then refresh the mobile console.
+3. [Download the V402 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip), extract it into a new folder and close the old console. In the new folder, run `start.cmd` on Windows or `bash start.command` on macOS or Linux. The local page is `http://127.0.0.1:8090`.
+4. Connect to Zero using `username@robot-IP`. On a freshly flashed R3 card, find the IP in the router’s connected devices after Wi-Fi setup. Place the duck on a stable surface and stop walking, autonomous behavior and AI. In V402, select **System Maintenance → Bundled Firmware → Upgrade**. Verify that the running version ends in `control.148`, then refresh the mobile console.
 5. Open `http://<IP>:8091` from a phone on the same network. Before walking, check your robot’s calibration and follow **HOME → hold → walk**.
 6. For training, [download Training Studio R1.5.27](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip), run `start-training.cmd` or `bash start-training.command`, and open `http://127.0.0.1:8092`.
 

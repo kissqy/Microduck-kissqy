@@ -120,6 +120,8 @@
 
 换装前先断电并取下电池。新版轮架和普通鞋底共用橙色上座。每只脚只需拆一颗固定螺丝、松开卡扣，脚踝舵机留在原位。
 
+[易拆装滑轮鞋 · ¥96](https://kissqy.github.io/Microduck-kissqy/build/shopping.html?lang=zh#roller-skates) · [M2.6×12 支架螺丝 · 选配](https://kissqy.github.io/Microduck-kissqy/build/shopping.html?lang=zh#roller-frame-screws)
+
 ### 01 · 拆下普通鞋底
 
 拧下每只脚底部的固定螺丝，松开卡扣，取下带格栅的鞋底。

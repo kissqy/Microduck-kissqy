@@ -164,6 +164,8 @@ def purchase_row(item,optional=False):
  buy_label='<span data-en="Buy ↗">购买 ↗</span>'
  choice=item.get('purchaseAlternative')
  amount=money(item['subtotalCents'])
+ if item['subtotalCents'] is None:
+  amount=f'<span data-en="See listing">{amount}</span>'
  if choice:
   buy_label=f'<span data-en="{E(choice["standaloneEn"],quote=True)}">{E(choice["standaloneZh"])}</span>'
   body+=f'<div class="spec purchase-alternative" data-en="{E(choice["en"],quote=True)}">{E(choice["zh"])}</div>'

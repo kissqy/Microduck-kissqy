@@ -63,13 +63,14 @@ The author supplied reference prices for the EAGET 32GB monitoring / dashcam mic
 
 ### Foot covers and metal parts
 
-All three items are included in the base budget at CNY 124.40 combined.
+The first three items total CNY 124.40 in the base budget. Quick-change roller skates are optional and priced separately.
 
 | Accessory | Quantity | Reference price | Benefits | Shop |
 | --- | ---: | ---: | --- | --- |
 | **Microduck TPU anti-slip foot covers** | 1 set | CNY 59.00 per set | Flexible TPU improves grip when starting and turning on smooth floors such as tile or wood, while protecting both the feet and the floor. | [Buy on Taobao](https://e.tb.cn/h.ju7w8NgGzfHxz0u?tk=LGjO6lq26JF) |
 | **Metal kit (body brackets)** | 1 set | CNY 12.90 per set | Rigid brackets reinforce the body-to-leg connections and reduce flex under load. | [Buy on Taobao](https://e.tb.cn/h.ju7CMdCOGPzMhZ2?tk=RqXP6lqWAn8) |
 | **Metal servo horn** | 15 | CNY 3.50 each, CNY 52.50 total | Transfers torque from the servo shaft to the joint. | [Buy on Taobao](https://item.taobao.com/item.htm?id=1099891150825&skuId=6323184222733) |
+| **Quick-change roller skates** (optional) | 1 set | CNY 96.00 per set | Switch between flat soles and skates without removing the ankle servos or orange upper mounts. [Installation guide](https://kissqy.github.io/Microduck-kissqy/build/roller.html?lang=en) | [Buy on Taobao](https://item.taobao.com/item.htm?id=1112088440422&skuId=6336705006285) |
 
 ### Battery power connection
 
@@ -115,6 +116,7 @@ The repository provides only the **all-AMP2.0 HUB V3 project**. Connect the batt
 | **M2×8 超薄平尾自攻螺丝**<br>HUB 板专用；超薄头防卡鸭脖；200 个包邮 | 包（200个） | 1 | ¥1.91 | 天猫<br>[Product](https://detail.tmall.com/item.htm?id=619742150926&skuId=5593142362558) |
 | **M2×20 十字盘头平尾自攻螺丝**<br>铁镀镍 / 十字圆头 / 平尾自攻 / M2×20 | 包（200个） | 1 | ¥3.88 (budget) | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 | **M2.6×8 十字盘头平尾自攻螺丝**<br>M2.6\*8[200只]镀镍；铁镀镍 / 十字圆头 / 平尾自攻 / M2.6×8 | 包（200个） | 1 | ¥3.59 | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
+| **M2.6×12 screws** (optional)<br>**For the skate frames only.** Select M2.6×12 in the listing. | pack | 1 | See listing | 固万基官方旗舰店<br>[Product](https://item.taobao.com/item.htm?id=534923831046) |
 | **M2×5 machine screws for metal servo horns**<br>Choose the length for the mounting position. Priced separately. | pack (200 screws) | 1 | ¥1.16 | [Buy, select M2×5](https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903) |
 | **M2×6 machine screws for metal servo horns**<br>Choose the length for the mounting position. Priced separately. | pack (200 screws) | 1 | ¥1.49 | [Buy, select M2×6](https://detail.tmall.com/item.htm?id=16908083014&skuId=5505364984903) |
 

@@ -246,7 +246,10 @@ def render_rollers():
         '<p class="eyebrow">MICRODUCK · 02D / ROLLER SKATES</p>',
         '<h1 data-en="Fitting roller skates">滑轮安装教程</h1>',
         f'<p class="lead">{bilingual(*ROLLER_INTRO)}</p>'
-        '<a class="btn" href="../topics/printing.html#download" data-en="Print the frames and wheels · Plates 4 and 9">打印轮架和滑轮 · 第 4、9 盘</a></div></section>',
+        '<div class="actions">'
+        '<a class="btn" href="../topics/printing.html#download" data-en="Print the frames and wheels · Plates 4 and 9">轮架和滑轮打印指南</a>'
+        '<a class="btn" href="shopping.html#roller-skates" data-en="Quick-change skates · ¥96">易拆装滑轮鞋 · ¥96</a>'
+        '</div></div></section>',
     ]
     sections = [
         ('roller-prepare', ('拆下鞋底，压入轴承', 'Remove the soles and fit the bearings'), 1, 3),
@@ -267,6 +270,8 @@ def render_rollers():
                 title, body, check = zip(*ROLLER_STEPS[i - 1])
                 heading = f'<span class="head-step__number">{i:02d}</span>{bilingual(*title)}'
                 copy = f'<p>{bilingual(*body)}</p><p class="head-step__detail">{bilingual(*check)}</p>'
+                if i == 2:
+                    copy += '<p><a href="shopping.html#roller-frame-screws" data-en="M2.6×12 frame screws · Optional">M2.6×12 支架螺丝 · 选配</a></p>'
             else:
                 title = ROLLER_VIEWS[i - len(ROLLER_STEPS) - 1]
                 heading, copy = bilingual(*title), ''
@@ -292,6 +297,10 @@ def roller_markdown(english):
         return f'<a href="{image}"><img src="{image}" width="{width}" alt="{escape(title)}" /></a>'
 
     lines = [f'<details><summary>{ROLLER_TITLE[english]}</summary>', '', ROLLER_INTRO[english], '']
+    store = 'https://kissqy.github.io/Microduck-kissqy/build/shopping.html?lang=' + ('en' if english else 'zh')
+    skates = ('易拆装滑轮鞋 · ¥96', 'Quick-change skates · ¥96')[english]
+    screws = ('M2.6×12 支架螺丝 · 选配', 'M2.6×12 frame screws · Optional')[english]
+    lines += [f'[{skates}]({store}#roller-skates) · [{screws}]({store}#roller-frame-screws)', '']
     for i, step in enumerate(ROLLER_STEPS, start=1):
         title, body, check = step[english]
         lines += [f'### {i:02d} · {title}', '', body, '', photo(i, title, 400), '', check, '']

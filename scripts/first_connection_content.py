@@ -2,6 +2,8 @@
 from pathlib import Path
 import re
 
+CONSOLE='https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip'
+
 START='<!-- shared-first-connection:start -->'
 END='<!-- shared-first-connection:end -->'
 
@@ -14,7 +16,7 @@ def render_first_connection(filename='start.html'):
         network = '手机连接热点 <code>Microduck-kissqy</code>（密码 <code>12345678</code>），打开 <code>http://10.42.0.1:8088</code>，填写家庭 5 GHz Wi-Fi，并设置自己的 radxa 系统登录密码。'
         account = '填写 <code>radxa@自己的IP</code> 和系统登录密码'
         wiring_link = 'href="wiring.html#'
-    return START+f'''<details class="content-foldout" id="first-connect"><summary data-en="First connection · system card, Wi-Fi and SSH">首次连接准备：系统卡、配网与 SSH</summary><div class="foldout-content"><ol><li>将 R3 系统镜像刷入 TF 卡并装入 ZERO，首次启动等待初始化。</li><li>{network}</li><li>电脑与鸭子连同一网络。在路由器设备列表找鸭子的 IP；已安装新版中控服务后，也可从蓝牙名称 <code>kissqy 当前IP</code> 读取，无需蓝牙配对。</li><li>下载并完整解压最新版中控，Windows 运行 <code>start.cmd</code>，macOS 运行 <code>start.command</code>；{account}，再点击连接。</li></ol><p>连接后，按<a {wiring_link}servo-numbering-photo">舵机编号</a>和<a {wiring_link}wiring">硬件测试</a>图解操作。整机装好后，再完成关节标定、IMU 核对与首次行走。</p><div class="actions"><a class="btn primary" href="https://github.com/kissqy/Microduck-kissqy/releases/latest">下载最新版中控 ↗</a><a class="btn" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz">下载 R3 系统镜像</a><a class="btn" href="start.html#network">完整配网与连接说明</a></div></div></details>'''+END
+    return START+f'''<details class="content-foldout" id="first-connect"><summary data-en="First connection · system card, Wi-Fi and SSH">首次连接准备：系统卡、配网与 SSH</summary><div class="foldout-content"><ol><li>将 R3 系统镜像刷入 TF 卡并装入 ZERO，首次启动等待初始化。</li><li>{network}</li><li>电脑与鸭子连同一网络。在路由器设备列表找鸭子的 IP；已安装新版中控服务后，也可从蓝牙名称 <code>kissqy 当前IP</code> 读取，无需蓝牙配对。</li><li>将 V377 中控完整解压到新目录。Windows 运行 <code>start.cmd</code>，macOS 或 Linux 运行 <code>bash start.command</code>；{account}，再点击连接。</li></ol><p>连接后，按<a {wiring_link}servo-numbering-photo">舵机编号</a>和<a {wiring_link}wiring">硬件测试</a>图解操作。整机装好后，再完成关节标定、IMU 核对与首次行走。</p><div class="actions"><a class="btn primary" href="{CONSOLE}" data-en="Download V377 console ZIP ↓">下载 V377 中控 ZIP ↓</a><a class="btn" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz">下载 R3 系统镜像</a><a class="btn" href="start.html#network">完整配网与连接说明</a></div></div></details>'''+END
 
 def sync_first_connection(root):
     for filename in ('wiring.html','start.html'):

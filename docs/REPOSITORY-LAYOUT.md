@@ -14,7 +14,7 @@
 | [03 让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) | 最新中控、R3 刷卡、连接、标定、手柄、手机与 AI |
 | [04 训练新动作](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) | 训练流程、源码说明与页内训练预览 |
 
-机器人中控只使用 [最新版正式发布入口](https://github.com/kissqy/Microduck-kissqy/releases/latest)。当前已发布中控为 V340，新卡使用 R3 镜像；已有版本目录保留为工程归档。
+[下载 V377 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip)，随包固件为 `control.141`。新卡使用 R3 镜像，已有 R3 可保留原卡升级。已有版本目录保留为工程归档。
 
 项目状态：网站内容合并完成。Known-Good 固件、模型、几何与实机验收继续以[既有基线](../microduck-hd1910/docs/BASELINE.md)为准，本次网站修改不增加实机验收结论。上线后的五页使用流程已复核。后续文档维护只沿用这套五页结构与统一下载入口。
 
@@ -22,7 +22,7 @@
 
 | 内容 | 位置与用途 |
 | --- | --- |
-| 成品下载 | [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [下载 V340 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [V340 更新说明](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
+| 成品下载 | [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [下载 V377 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) |
 | 训练配置与参考数据 | `microduck-hd1910/training-console/data/`，供独立训练中控查看参数；V167 冻结源码也保留原训练资料。 |
 | 在线演示资源 | `docs/`，GitHub Pages 从此目录发布；3D 资源和训练参数副本为演示独立运行所需。 |
 | 构建基线 | `versions/v167/release-assets/build-baselines/`，一份固定 V164 ZIP，用于复现 V167 安装包。旧根目录已移除，现有链接与旧源码包装工具使用此归档位置。 |

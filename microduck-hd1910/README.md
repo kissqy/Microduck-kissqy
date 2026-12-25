@@ -8,12 +8,12 @@
 
 **源码公开、分项许可；明确适用个人非商业条款的原创部分限个人非商业使用，商业及组织用途须书面授权。其余内容保留各自许可，范围见 [LICENSE](LICENSE)。**
 
-**V340 中控 · 随包固件 `control.128` · R3 系统镜像** · [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） · [下载 V340 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) · [V340 更新与升级指南](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340)
+**V377 中控 · 随包固件 `control.141` · R3 系统镜像** · [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [R3 镜像百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） · [下载 V377 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [V377 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377)
 
 **作者成品 IMU 已预烧录 FT6，到手无需另行烧录，安装后仍需本机标定。** 自焊新板、换芯片或维护升级再看 [STM32 FT6 下载与烧录指南](../hardware/IMU-FIRMWARE.md)；ZERO 机器人服务固件不会烧录外置 IMU。
 
 
-> **V340 更新要点**
+> **V340 历史更新要点**
 >
 > 用手机浏览器就能操控鸭鸭、看实时画面和使用 AI。手机中控运行在 Zero 上，和电脑共用 AI 配置及对话记录，电脑关机后也能用。
 >
@@ -23,8 +23,8 @@
 
 | 内容 | 版本 | 源码或发布位置 |
 | --- | --- | --- |
-| 机器人固件与设备服务 | V340 随包 `control.128` | [R3 原卡升级说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
-| 机器人中控 | Studio V340 | [下载中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip) |
+| 机器人固件与设备服务 | V377 随包 `control.141` | [R3 原卡升级说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377) |
+| 机器人中控 | Studio V377 | [下载中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) |
 | 公开系统镜像 | R3 · 配网 R10 | [下载系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) |
 | 训练中控 | R1.5.27 | [training-console/](training-console/) |
 | 历史机器人固件与中控 | V167 / control.43 | [V167 固件](../versions/v167/microduck-hd1910/firmware/) · [V167 中控](../versions/v167/microduck-hd1910/firmware/console/) |
@@ -37,8 +37,8 @@ V260 源码归入 `versions/v260/`；V167 源码与构建资源归入 `versions/
 
 1. [下载系统镜像 R3](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz)，用 [Armbian Imager](https://imager.armbian.com/) 刷入 TF 卡。
 2. 开机未能连接已保存 Wi-Fi 时，连接 `Microduck-kissqy` 热点（密码 `12345678`），设置家庭 Wi-Fi 和新的系统登录密码。未自动弹出页面时访问 `http://10.42.0.1:8088`。
-3. [下载 V340 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v340/kissqyduck-Console-Studio-V340.zip)，完整解压后运行 `start.cmd`；macOS/Linux 运行 `bash start.command`。页面地址为 `http://127.0.0.1:8090`。
-4. 用 `用户名@机器人IP` 连接 Zero。首次刷原版 R3，配网后可从路由器的已连接设备列表查 IP。在**系统维护**保留**随包固件**，点**升级**。原版 R3 的 `control.127` 会升至 `control.128` 并装好手机中控，保留本机标定。已经是 `control.128` 的只更新 Zero 应用，保留现有运动模型和标定。
+3. [下载 V377 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip)，完整解压到新目录，关闭旧中控。Windows 在新目录运行 `start.cmd`，macOS/Linux 运行 `bash start.command`。页面地址为 `http://127.0.0.1:8090`。
+4. 用 `用户名@机器人IP` 连接 Zero。首次刷原版 R3，配网后可从路由器的已连接设备列表查 IP。放稳鸭鸭，停止步行、自主行为和 AI，在 V377 选择 **系统维护 → 随包固件 → 升级**。确认实际运行版本以 `control.141` 结尾后，再刷新手机页面。
 5. 手机和鸭鸭在同一网络时，打开 `http://当前IP:8091` 即可使用手机中控。行走前先核对本机标定，按 **HOME → 保持 → 行走** 使用。
 6. 需要训练时，[下载训练中控 R1.5.27](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip)，运行 `start-training.cmd` 或 `bash start-training.command`，打开 `http://127.0.0.1:8092`。
 

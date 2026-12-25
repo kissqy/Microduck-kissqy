@@ -2,11 +2,13 @@
 English: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.en.md
 Русский: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.ru.md
 
-kissqyduck 最新版中控快速开始
+kissqyduck V377 中控快速开始
 适用 Radxa ZERO 3W / 飞特 HD1910。新卡沿用 R3 镜像，已有 R3 可直接在电脑中控升级。
 
 【V377 快速升级 · 2026-12-20 · control.141】
-中控包与发布说明　https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377
+中控 V377 ZIP　https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip
+V377 百度网盘（提取码 rfph）　https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph
+V377 发布说明　https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v377
 1. 已有 R3 可用原卡升级。新卡先按下方配网步骤写入 R3 并连接 Wi-Fi。
 2. 将 V377 完整解压到新目录，关闭旧中控。Windows 双击 start.cmd，macOS 或 Linux 运行 bash start.command。完整包超过 V360 的导入上限。
 3. 放稳鸭鸭，停止步行、自主行为和 AI。用 V377 连接 ZERO，选择「系统维护 → 随包固件 → 升级」。
@@ -19,7 +21,6 @@ kissqyduck 最新版中控快速开始
 蓝牙名称显示 IP：鸭鸭连上 Wi-Fi 或手机热点后，在手机或电脑的系统蓝牙列表找「kissqy 当前IP」，无需配对。首次配网后、换网络或忘记 IP 时都可以用（ZERO 须已安装 V340 设备端组件）。
 
 【下载与升级】
-最新版电脑中控：https://github.com/kissqy/Microduck-kissqy/releases/latest
 V340 更新与使用：https://github.com/kissqy/Microduck-kissqy/tree/main/versions/v340
 R3 镜像（仅新卡需要）：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz
 R3 镜像百度网盘（提取码 km52）：https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52

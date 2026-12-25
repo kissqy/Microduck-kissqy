@@ -63,7 +63,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 已有 R3：在中控 **系统维护** 中升级原卡；首次刷卡用 [R3 镜像](#下载与版本)。
 
-[下载中控](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [手机使用教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI 开通教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [源码](versions/v340/console/)
+[下载 V377 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [百度网盘 · 提取码 rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [手机使用教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI 开通教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [V340 源码](versions/v340/console/)
 
 <table>
 <tr>
@@ -182,11 +182,11 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 ## 下载与版本
 
 
-**中控只保留最新版入口，系统镜像沿用 R3。已有 R3 可用原卡升级。**
+**电脑中控使用 V377，系统镜像沿用 R3。已有 R3 可用原卡升级。**
 
 | 要做什么 | 直接入口 |
 | --- | --- |
-| 下载机器人中控 | [最新版正式发布](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
+| 下载机器人中控 | [下载 V377 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [百度网盘 · 提取码 rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) |
 | 给新 TF 卡刷系统 | [R3 镜像与刷卡步骤](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
 | 已有 R3，升级原卡 | [中控升级与固件维护](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | 训练新动作 | [第四部：训练流程、预览与源码](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
@@ -199,7 +199,7 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 
 > **V340 发布时的记录，仅供旧版对照**
 >
-> 当前已发布中控为 V340。R3/control.127 可升级到 control.128 并安装手机端，保留标定；已经使用 control.128 时只更新设备应用，保留模型和标定。
+> 使用 V340 时，R3/control.127 可升级到 control.128 并安装手机端，保留标定；已经使用 control.128 时只更新设备应用，保留模型和标定。
 
 ## 硬件与打印资料
 

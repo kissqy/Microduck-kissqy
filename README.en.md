@@ -58,7 +58,7 @@ Use the same Wi-Fi or a phone hotspot and open the browser console. No extra app
 
 R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 image](#downloads-and-versions).
 
-[Download console](https://github.com/kissqy/Microduck-kissqy/releases/latest) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [Source](versions/v340/console/)
+[Download V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu Drive · code rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [V340 source](versions/v340/console/)
 
 <table>
 <tr>
@@ -174,11 +174,11 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 ## Downloads and versions
 
 
-**Use the latest released robot console and the R3 image. Existing R3 cards can upgrade in place.**
+**Use the V377 desktop console and the R3 image. Existing R3 cards can upgrade in place.**
 
 | Need | Direct entry |
 | --- | --- |
-| Robot console | [Latest official release](https://github.com/kissqy/Microduck-kissqy/releases/latest) |
+| Robot console | [Download V377 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v377/kissqyduck-Console-Studio-V377.zip) · [Baidu Drive · code rfph](https://pan.baidu.com/s/1gspIQejBuq0Kq6pGynFgUw?pwd=rfph) |
 | New TF card | [R3 image and flashing](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
 | Update an existing R3 card | [Upgrade instructions](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | Train new movements | [Part 4: training, preview and source](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
@@ -191,7 +191,7 @@ Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V3
 
 > **Archived V340 release notes**
 >
-> The current release is V340. Its upgrade installs control.128 and the mobile apps on stock R3/control.127 while keeping calibration. A device already on control.128 updates only its apps and keeps models and calibration.
+> The V340 upgrade installed control.128 and the mobile apps on stock R3/control.127 while keeping calibration. A device already on control.128 updated only its apps and kept models and calibration.
 
 ## Hardware and printing
 

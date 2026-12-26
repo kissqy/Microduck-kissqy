@@ -68,8 +68,8 @@ R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 i
 </td>
 <td width="50%" align="center" valign="middle">
 <b>💬 WeChat community</b><br><br>
-<a href="docs/assets/community-wechat-qr-source-group5-20261220.webp"><img src="docs/assets/community-wechat-qr-source-group5-20261220.webp" width="280" alt="Microduck WeChat Group 5 QR code" /></a><br>
-<sub>Assembly, calibration and development<br>The Group 5 QR code is valid before December 27<br>Click for the original image</sub>
+<a href="docs/assets/community-wechat-qr-source-group5-20261226.webp"><img src="docs/assets/community-wechat-qr-source-group5-20261226.webp" width="280" alt="Microduck WeChat Group 5 QR code" /></a><br>
+<sub>Assembly, calibration and development<br>The Group 5 QR code is valid before January 2, 2027<br>Click for the original image</sub>
 </td>
 </tr>
 </table>

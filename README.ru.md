@@ -71,8 +71,8 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 </td>
 <td width="50%" align="center" valign="middle">
 <b>💬 Сообщество в WeChat</b><br><br>
-<a href="docs/assets/community-wechat-qr-source-group5-20261220.webp"><img src="docs/assets/community-wechat-qr-source-group5-20261220.webp" width="280" alt="QR-код пятой группы Microduck в WeChat" /></a><br>
-<sub>Обсуждаем сборку, калибровку и разработку.<br>QR-код группы № 5 действителен до 27 декабря.<br>Нажмите, чтобы открыть в полном размере.</sub>
+<a href="docs/assets/community-wechat-qr-source-group5-20261226.webp"><img src="docs/assets/community-wechat-qr-source-group5-20261226.webp" width="280" alt="QR-код пятой группы Microduck в WeChat" /></a><br>
+<sub>Обсуждаем сборку, калибровку и разработку.<br>QR-код группы № 5 действителен до 2 января 2027 года.<br>Нажмите, чтобы открыть в полном размере.</sub>
 </td>
 </tr>
 </table>

@@ -58,19 +58,18 @@ IMU update, 2026-11-13: J1 footprint pads 1 and 3 exchange physical positions. E
 
 ## Hardware test: IMU / HAT / HUB wiring
 
-### Power supply mode
-
-<a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="Hardware test: IMU, HAT, HUB and speaker wiring on a white background" width="420" /></a>
-
-### Battery mode
-
 > [!WARNING]
 > **Mount the banana power board on the 3D-printed battery backplate before use.**<br>
 > Reversing the battery polarity can burn out the mainboard.
 
-<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="Banana power board mounted on the white 3D-printed battery backplate, with GND and BAT+ marked on either side of the socket" /></a>
-
-<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Hardware test: battery-powered wiring reference" width="720" /></a>
+<table>
+<tr><th width="33%">Mounting the board</th><th width="33%">External power</th><th width="33%">Battery power</th></tr>
+<tr>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" alt="Banana power board mounted on the white 3D-printed battery backplate, with GND and BAT+ marked on either side of the socket" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="Hardware test: IMU, HAT, HUB and speaker wiring on a white background" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Hardware test: battery-powered wiring reference" width="100%" /></a></td>
+</tr>
+</table>
 
 Battery supply through the pickup board and HUB. The setup includes the IMU and speaker.
 
@@ -80,17 +79,14 @@ With power disconnected, connect the HAT, HUB, IMU and speaker as shown. Check s
 
 ## Servo numbering: HAT / HUB and one servo
 
-### Power supply mode
-
-<a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="720" /></a>
-
-### Battery mode
-
-> [!WARNING]
-> **Mount the banana power board on the 3D-printed battery backplate before use.**<br>
-> Reversing the battery polarity can burn out the mainboard. [View the mounting photo](../docs/assets/tutorials/banana-board-battery-backplate.webp)
-
-<a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Servo numbering: battery-powered wiring reference" width="720" /></a>
+<table>
+<tr><th width="33%">Rear wiring</th><th width="33%">External power</th><th width="33%">Battery power</th></tr>
+<tr>
+  <td align="center" valign="middle"><a href="../docs/assets/boards/banana-battery-rear-white.jpg"><img src="../docs/assets/boards/banana-battery-rear-white.jpg" alt="Rear view of the battery with the power board, socket and cables" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Servo numbering: battery-powered wiring reference" width="100%" /></a></td>
+</tr>
+</table>
 
 Battery supply through the pickup board and HUB. One servo is connected.
 

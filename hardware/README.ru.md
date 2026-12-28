@@ -58,19 +58,18 @@
 
 ## Проверка IMU, HAT и HUB
 
-### Внешний источник питания
-
-<a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="Проверка HAT, IMU, HUB и динамика от внешнего питания" width="420" /></a>
-
-### Питание от аккумулятора
-
 > [!WARNING]
 > **Сначала закрепите плату питания на задней стенке аккумуляторного отсека, напечатанной на 3D-принтере.**<br>
 > Если перепутать полярность аккумулятора, основная плата может сгореть.
 
-<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="Плата питания на белой задней стенке аккумуляторного отсека. По бокам разъёма видны обозначения GND и BAT+" /></a>
-
-<a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Проверка плат от аккумулятора" width="720" /></a>
+<table>
+<tr><th width="33%">Установка платы питания</th><th width="33%">Внешнее питание</th><th width="33%">Питание от аккумулятора</th></tr>
+<tr>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" alt="Плата питания на белой задней стенке аккумуляторного отсека. По бокам разъёма видны обозначения GND и BAT+" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/hardware-power-wiring-white-20261206.webp" alt="Проверка HAT, IMU, HUB и динамика от внешнего питания" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Проверка плат от аккумулятора" width="100%" /></a></td>
+</tr>
+</table>
 
 Аккумулятор подключён через контактную плату и HUB. На фото показаны IMU, динамик и один сервопривод.
 
@@ -80,17 +79,14 @@
 
 ## Назначение ID с HAT, HUB и одним приводом
 
-### Внешний источник питания
-
-<a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Назначение ID приводу HD1910 через HAT и HUB от внешнего источника" width="720" /></a>
-
-### Питание от аккумулятора
-
-> [!WARNING]
-> **Сначала закрепите плату питания на задней стенке аккумуляторного отсека, напечатанной на 3D-принтере.**<br>
-> Если перепутать полярность аккумулятора, основная плата может сгореть. [Показать фото установки](../docs/assets/tutorials/banana-board-battery-backplate.webp)
-
-<a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Назначение ID при питании от аккумулятора" width="720" /></a>
+<table>
+<tr><th width="33%">Проводка с обратной стороны</th><th width="33%">Внешнее питание</th><th width="33%">Питание от аккумулятора</th></tr>
+<tr>
+  <td align="center" valign="middle"><a href="../docs/assets/boards/banana-battery-rear-white.jpg"><img src="../docs/assets/boards/banana-battery-rear-white.jpg" alt="Вид сзади на аккумулятор, плату питания, разъём и провода" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Назначение ID приводу HD1910 через HAT и HUB от внешнего источника" width="100%" /></a></td>
+  <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Назначение ID при питании от аккумулятора" width="100%" /></a></td>
+</tr>
+</table>
 
 Питание от аккумулятора через контактную плату и HUB. Подключён один привод.
 

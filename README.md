@@ -4,16 +4,10 @@
 
 
 <!-- duck-king-video:start -->
-<table width="100%">
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.webp" width="100%" alt="鸭王手把手教你做鸭" /><br><strong>▶ 首次使用仓库？先看入门教程</strong></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.webp" width="100%" alt="鸭鸭安装与标定实机演示" /><br><strong>▶ 安装与标定详细解说</strong></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.svg" width="49%" alt="首次使用仓库？从这里开始 · 观看视频 (Bilibili)" /></a>
+  <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.svg" width="49%" alt="安装与标定详细解说 · 观看视频 (Bilibili)" /></a>
+</p>
 <!-- duck-king-video:end -->
 
 **简体中文** | [English](README.en.md) | [Русский](README.ru.md) · [Gitee 国内仓库](https://gitee.com/kissqy/microduck-kissqy)

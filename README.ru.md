@@ -1,14 +1,8 @@
 <!-- duck-king-video:start -->
-<table width="100%">
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.webp" width="100%" alt="Соберите Microduck вместе с kissqy" /><br><strong>▶ Впервые здесь? Начните с обзора</strong></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.webp" width="100%" alt="Как собрать робота и откалибровать сервоприводы" /><br><strong>▶ Сборка и калибровка по шагам</strong></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.ru.svg" width="49%" alt="Знакомство с проектом · Смотреть (Bilibili)" /></a>
+  <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.ru.svg" width="49%" alt="Сборка и калибровка по шагам · Смотреть (Bilibili)" /></a>
+</p>
 <!-- duck-king-video:end -->
 
 [简体中文](README.md) | [English](README.en.md) | **Русский** · [Репозиторий на Gitee](https://gitee.com/kissqy/microduck-kissqy)

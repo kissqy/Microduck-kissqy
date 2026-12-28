@@ -1,14 +1,8 @@
 <!-- duck-king-video:start -->
-<table width="100%">
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.webp" width="100%" alt="Build a Microduck with kissqy" /><br><strong>▶ New to the repository? Start here</strong></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.webp" width="100%" alt="Step-by-step Microduck assembly and servo calibration" /><br><strong>▶ Assembly and calibration in detail</strong></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.en.svg" width="49%" alt="New to Microduck? Start here · Watch (Bilibili)" /></a>
+  <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.en.svg" width="49%" alt="Assembly and calibration · Watch (Bilibili)" /></a>
+</p>
 <!-- duck-king-video:end -->
 
 [简体中文](README.md) | **English** | [Русский](README.ru.md) · [Gitee repository](https://gitee.com/kissqy/microduck-kissqy)

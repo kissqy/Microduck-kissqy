@@ -81,6 +81,7 @@
 .project-cards .feetech-certificate:hover {border-color: #a5efc8}
 .project-cards .feetech-certificate:hover .card-action {background: #d2ffe7}
 .project-cards .project-notice {
+  grid-column: 1 / -1;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
@@ -124,19 +125,18 @@
 .project-cards .assembly-video .card-action {background: #12385e; color: #f1f9ff}
 .project-cards .assembly-video:hover {border-color: #eefaff}
 .project-cards .assembly-video:hover .card-action {background: #1a5488}
-/* On the homepage the notice spans the video and certificate row. */
-.project-cards--home .project-notice {grid-column: 1 / -1}
+/* Keep the shared notice compact whenever all three cards fit on one row. */
 @container project (min-width: 811px) {
-  .project-cards--home .project-notice {
+  .project-cards .project-notice {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
     gap: 12px 20px;
     padding: 11px 18px;
   }
-  .project-cards--home .project-notice__heading {flex: none}
-  .project-cards--home .project-notice p {flex: 1; text-wrap: pretty}
-  .project-cards--home .project-notice__footer {max-width: 32%; justify-content: flex-end}
+  .project-cards .project-notice__heading {flex: none}
+  .project-cards .project-notice p {flex: 1; text-wrap: pretty}
+  .project-cards .project-notice__footer {max-width: 32%; justify-content: flex-end}
 }
 /* Let the labels and actions share a row without overlapping longer translations. */
 @container project (max-width: 1600px) {

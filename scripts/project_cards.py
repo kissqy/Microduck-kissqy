@@ -1,4 +1,4 @@
-"""Render the video, Feetech certificate and licensing cards, including the no-JS guides."""
+"""Render the shared video cards, Feetech certificate and licensing notice on every content page."""
 from html import escape
 from os.path import relpath
 from pathlib import Path
@@ -8,23 +8,20 @@ import re
 START = '<!-- project-cards:start -->'
 END = '<!-- project-cards:end -->'
 CERTIFICATE = 'assets/feetech-kissqy-certificate.webp'
+STYLE_VERSION = '20261229-videos'
 
 
-def render_cards(english=False, russian=False, *, certificate=CERTIFICATE, home=False):
+def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
     viewer = (Path(certificate).parent.parent / 'certificate.js').as_posix()
     if russian:
         path = Path(__file__).resolve().parents[1] / "docs/i18n/ru/common.json"
         words = json.loads(path.read_text(encoding="utf-8"))
-        if home:
-            words.update(json.loads(path.with_name("home.json").read_text(encoding="utf-8")))
 
     def label(zh, en, tag='span', cls=''):
         klass = f' class="{cls}"' if cls else ''
         text = escape(en if english else zh)
         if russian:
             text = escape(words[en.strip()])
-            if en.endswith(' '):
-                text += ' '
         translation = '' if english or russian else f' data-en="{escape(en)}"'
         return f'<{tag}{klass}{translation}>{text}</{tag}>'
 
@@ -38,36 +35,23 @@ def render_cards(english=False, russian=False, *, certificate=CERTIFICATE, home=
     {label('观看视频 ↗','Watch ↗','span','duck-king-video-status card-action')}
   </a>'''
 
-    intro = 'https://www.bilibili.com/video/BV1kuyjzjEC1/'
-    if home:
-        videos = video(
-            intro,
-            ('首次使用仓库？从这里开始', 'New to this repository? Start here'),
-            ('从选购零件到刷机标定，先了解复刻鸭鸭的完整流程。', 'See the full build, from choosing parts to flashing and calibration.'),
-        ) + '\n' + video(
-            'https://www.bilibili.com/video/BV1TY2wzHEgy/',
-            ('安装与标定详细解说', 'Assembly and calibration in detail'),
-            ('跟着实机演示，一步步装好鸭鸭并标定舵机。', 'Follow along as kissqy assembles the robot and calibrates the servos.'),
-            ' assembly-video',
-        )
-        notice = (
-            label('非本仓库方案的硬件，不保证与本项目兼容。', 'Compatibility with hardware outside this repository’s designs is not guaranteed.', 'strong')
-            + ' ' + label('本仓库未授权任何商业组织。', 'No commercial organization has been authorized.')
-        )
-    else:
-        videos = video(
-            intro,
-            ('鸭王亲手教你做鸭 · 视频教程', 'Build a Microduck with kissqy'),
-            ('跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。', 'Follow the build from parts and assembly through flashing and calibration.'),
-        )
-        notice = (
-            label('仅适配本仓库开源版本的 ', 'This guide supports only this repository’s open-source ')
-            + label('HAT、IMU、HUB', 'HAT, IMU and HUB', 'strong')
-            + label('。本仓库未授权任何商业组织。', ' boards. No commercial organization has been authorized.')
-        )
+    videos = video(
+        'https://www.bilibili.com/video/BV1kuyjzjEC1/',
+        ('首次使用仓库？从这里开始', 'New to this repository? Start here'),
+        ('从选购零件到刷机标定，先了解复刻鸭鸭的完整流程。', 'See the full build, from choosing parts to flashing and calibration.'),
+    ) + '\n' + video(
+        'https://www.bilibili.com/video/BV1TY2wzHEgy/',
+        ('安装与标定详细解说', 'Assembly and calibration in detail'),
+        ('跟着实机演示，一步步装好鸭鸭并标定舵机。', 'Follow along as kissqy assembles the robot and calibrates the servos.'),
+        ' assembly-video',
+    )
+    notice = (
+        label('非本仓库方案的硬件，不保证与本项目兼容。', 'Compatibility with hardware outside this repository’s designs is not guaranteed.', 'strong')
+        + ' ' + label('本仓库未授权任何商业组织。', 'No commercial organization has been authorized.')
+    )
 
     return f'''{START}
-<div class="project-cards{' project-cards--home' if home else ''}">
+<div class="project-cards">
 {videos}
   <button type="button" class="feetech-certificate" commandfor="feetech-proof" command="show-modal" aria-haspopup="dialog">
     <span class="card-copy">
@@ -119,9 +103,16 @@ def sync_cards(root, check=False):
         _, after = rest.split(END)
         if not re.search(r'<main [^>]*>\s*$', before):
             raise ValueError(f'Cards must come first in {path}')
+        css = Path(relpath(docs / 'project-notice.css', path.parent)).as_posix()
+        before, count = re.subn(
+            r'<link rel="stylesheet" href="(?:\.\./)*project-notice\.css(?:\?[^"]*)?">',
+            f'<link rel="stylesheet" href="{css}?v={STYLE_VERSION}">', before,
+        )
+        if count != 1:
+            raise ValueError(f'Expected one shared card stylesheet in {path}')
         href = Path(relpath(certificate, path.parent)).as_posix()
         cards = render_cards('<html lang="en">' in source, '<html lang="ru">' in source,
-                             certificate=href, home=path == docs / 'index.html')
+                             certificate=href)
         updated = before + cards + after
         if updated != source:
             if check:

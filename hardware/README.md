@@ -77,9 +77,8 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 ## 编号模式：HAT / HUB 与单颗舵机接线
 
 <table>
-<tr><th width="33%">电池背面接线</th><th width="33%">电源模式</th><th width="33%">电池模式</th></tr>
+<tr><th width="50%">电源模式</th><th width="50%">电池模式</th></tr>
 <tr>
-  <td align="center" valign="middle"><a href="../docs/assets/boards/banana-battery-rear-white.jpg"><img src="../docs/assets/boards/banana-battery-rear-white.jpg" alt="电池背面的香蕉板、插座和连接线" width="100%" /></a></td>
   <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线图" width="100%" /></a></td>
   <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="编号模式：电池供电白底接线参考" width="100%" /></a></td>
 </tr>

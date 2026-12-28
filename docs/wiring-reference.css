@@ -24,7 +24,8 @@
 .battery-warning b { color: #fff8f5; margin-right: .35em }
 .wiring-power-modes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 16px;
   margin: 16px 0 22px;
 }
@@ -57,7 +58,7 @@
 .wiring-test-intro{max-width:900px}.wiring-test-intro p{line-height:1.8}
 @media (max-width:760px) {
   .battery-warning { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 14px }
-  .wiring-power-modes { grid-template-columns: 1fr }
+  .wiring-power-modes { grid-auto-flow: row; grid-template-columns: 1fr }
   .wiring-power-modes img { aspect-ratio: auto }
 }
 html:lang(ru) .battery-warning { flex-wrap: wrap }

@@ -80,9 +80,8 @@ With power disconnected, connect the HAT, HUB, IMU and speaker as shown. Check s
 ## Servo numbering: HAT / HUB and one servo
 
 <table>
-<tr><th width="33%">Rear wiring</th><th width="33%">External power</th><th width="33%">Battery power</th></tr>
+<tr><th width="50%">External power</th><th width="50%">Battery power</th></tr>
 <tr>
-  <td align="center" valign="middle"><a href="../docs/assets/boards/banana-battery-rear-white.jpg"><img src="../docs/assets/boards/banana-battery-rear-white.jpg" alt="Rear view of the battery with the power board, socket and cables" width="100%" /></a></td>
   <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="100%" /></a></td>
   <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Servo numbering: battery-powered wiring reference" width="100%" /></a></td>
 </tr>

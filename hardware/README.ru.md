@@ -80,9 +80,8 @@
 ## Назначение ID с HAT, HUB и одним приводом
 
 <table>
-<tr><th width="33%">Проводка с обратной стороны</th><th width="33%">Внешнее питание</th><th width="33%">Питание от аккумулятора</th></tr>
+<tr><th width="50%">Внешнее питание</th><th width="50%">Питание от аккумулятора</th></tr>
 <tr>
-  <td align="center" valign="middle"><a href="../docs/assets/boards/banana-battery-rear-white.jpg"><img src="../docs/assets/boards/banana-battery-rear-white.jpg" alt="Вид сзади на аккумулятор, плату питания, разъём и провода" width="100%" /></a></td>
   <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Назначение ID приводу HD1910 через HAT и HUB от внешнего источника" width="100%" /></a></td>
   <td align="center" valign="middle"><a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Назначение ID при питании от аккумулятора" width="100%" /></a></td>
 </tr>

@@ -14,7 +14,13 @@
 
 ## 安装与接线图解
 
-将两根金色香蕉插针插入 NP-F550 电池触点，PCB 位于打印电池仓顶部，白色卧式插口留出插线空间。
+> [!WARNING]
+> **使用香蕉板前请先安装到3D打印电池背板上**<br>
+> 否则可能接反电池正负极，烧坏主板。
+
+<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="香蕉板已固定在白色 3D 打印电池背板上，插座两侧标有 GND 和 BAT+" /></a>
+
+将香蕉板固定在背板顶部，给白色卧式插口留出插线空间。核对板上的 GND（负极）、BAT+（正极）与电池极性一致后，再将两根金色香蕉插针插入 NP-F550 电池触点。
 
 配套成品电源线连接 HUB V3 的 CN1：VIN → 2 脚，GND → 3 脚，1 脚 NC 留空。按实板丝印及导通关系核对，不凭全黑线束的颜色判断；三针外壳不代表接入舵机 DATA。
 

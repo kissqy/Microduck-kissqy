@@ -64,6 +64,12 @@
 
 ### Питание от аккумулятора
 
+> [!WARNING]
+> **Сначала закрепите плату питания на задней стенке аккумуляторного отсека, напечатанной на 3D-принтере.**<br>
+> Если перепутать полярность аккумулятора, основная плата может сгореть.
+
+<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="Плата питания на белой задней стенке аккумуляторного отсека. По бокам разъёма видны обозначения GND и BAT+" /></a>
+
 <a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Проверка плат от аккумулятора" width="720" /></a>
 
 Аккумулятор подключён через контактную плату и HUB. На фото показаны IMU, динамик и один сервопривод.
@@ -79,6 +85,10 @@
 <a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Назначение ID приводу HD1910 через HAT и HUB от внешнего источника" width="720" /></a>
 
 ### Питание от аккумулятора
+
+> [!WARNING]
+> **Сначала закрепите плату питания на задней стенке аккумуляторного отсека, напечатанной на 3D-принтере.**<br>
+> Если перепутать полярность аккумулятора, основная плата может сгореть. [Показать фото установки](../docs/assets/tutorials/banana-board-battery-backplate.webp)
 
 <a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Назначение ID при питании от аккумулятора" width="720" /></a>
 

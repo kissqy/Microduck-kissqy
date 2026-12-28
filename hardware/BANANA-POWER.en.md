@@ -14,7 +14,13 @@ Individuals may download, modify and build the design for personal use. Free sha
 
 ## Installation and wiring
 
-Insert the two gold banana contacts into the NP-F550 battery contacts, with the PCB at the top of the printed holder. Keep the white right-angle connector accessible.
+> [!WARNING]
+> **Mount the banana power board on the 3D-printed battery backplate before use.**<br>
+> Reversing the battery polarity can burn out the mainboard.
+
+<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="Banana power board mounted on the white 3D-printed battery backplate, with GND and BAT+ marked on either side of the socket" /></a>
+
+Secure the board at the top of the backplate and leave room for the white right-angle connector. Check that GND (negative) and BAT+ (positive) match the battery terminals before inserting the two gold pins into the NP-F550 battery.
 
 Connect the matching premade power cable to HUB V3 CN1: VIN → pin 2, GND → pin 3; pin 1 is NC. Match actual silkscreen and continuity, not wire color. The third housing position is not servo DATA.
 

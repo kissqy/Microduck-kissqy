@@ -64,6 +64,12 @@ IMU update, 2026-11-13: J1 footprint pads 1 and 3 exchange physical positions. E
 
 ### Battery mode
 
+> [!WARNING]
+> **Mount the banana power board on the 3D-printed battery backplate before use.**<br>
+> Reversing the battery polarity can burn out the mainboard.
+
+<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="Banana power board mounted on the white 3D-printed battery backplate, with GND and BAT+ marked on either side of the socket" /></a>
+
 <a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="Hardware test: battery-powered wiring reference" width="720" /></a>
 
 Battery supply through the pickup board and HUB. The setup includes the IMU and speaker.
@@ -79,6 +85,10 @@ With power disconnected, connect the HAT, HUB, IMU and speaker as shown. Check s
 <a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="Servo numbering: HAT, HUB and a single HD1910 servo on a white background" width="720" /></a>
 
 ### Battery mode
+
+> [!WARNING]
+> **Mount the banana power board on the 3D-printed battery backplate before use.**<br>
+> Reversing the battery polarity can burn out the mainboard. [View the mounting photo](../docs/assets/tutorials/banana-board-battery-backplate.webp)
 
 <a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="Servo numbering: battery-powered wiring reference" width="720" /></a>
 

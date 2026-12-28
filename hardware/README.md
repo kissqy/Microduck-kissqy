@@ -61,6 +61,12 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 
 ### 电池模式
 
+> [!WARNING]
+> **使用香蕉板前请先安装到3D打印电池背板上**<br>
+> 否则可能接反电池正负极，烧坏主板。
+
+<a href="../docs/assets/tutorials/banana-board-battery-backplate.webp"><img src="../docs/assets/tutorials/banana-board-battery-backplate.webp" width="420" alt="香蕉板已固定在白色 3D 打印电池背板上，插座两侧标有 GND 和 BAT+" /></a>
+
 <a href="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp"><img src="../docs/assets/tutorials/hardware-battery-wiring-white-20261206-v2.webp" alt="测试模式：电池供电白底接线参考" width="720" /></a>
 
 电池经取电板与 HUB 供电。图示包含 IMU、扬声器与单颗舵机。
@@ -76,6 +82,10 @@ HAT 的思路是先分析官方器件及外围，按实际需要精简，再用�
 <a href="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-power-wiring-white-20261206.webp" alt="编号模式：HAT、HUB 与单颗 HD1910 舵机白底接线图" width="720" /></a>
 
 ### 电池模式
+
+> [!WARNING]
+> **使用香蕉板前请先安装到3D打印电池背板上**<br>
+> 否则可能接反电池正负极，烧坏主板。 [查看背板安装图](../docs/assets/tutorials/banana-board-battery-backplate.webp)
 
 <a href="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp"><img src="../docs/assets/tutorials/numbering-battery-wiring-white-20261206.webp" alt="编号模式：电池供电白底接线参考" width="720" /></a>
 

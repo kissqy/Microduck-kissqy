@@ -1,5 +1,14 @@
 <!-- duck-king-video:start -->
-<a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/duck-king-video-banner.svg" width="1200" alt="Duck King teaches you to build a Microduck · Watch kissqy's video tutorial on Bilibili" /></a>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.webp" width="100%" alt="Build a Microduck with kissqy" /><br><strong>▶ New to the repository? Start here</strong></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.webp" width="100%" alt="Step-by-step Microduck assembly and servo calibration" /><br><strong>▶ Assembly and calibration in detail</strong></a>
+    </td>
+  </tr>
+</table>
 <!-- duck-king-video:end -->
 
 [简体中文](README.md) | **English** | [Русский](README.ru.md) · [Gitee repository](https://gitee.com/kissqy/microduck-kissqy)
@@ -267,7 +276,7 @@ Choose tasks and recipes, manage training queues and reward curves, evaluate che
 
 ## Usage and licensing
 
-**Supported hardware: only the published HAT, IMU and HUB versions in this repository.** Other boards, servos or mechanical changes require compatibility checks.
+**Compatibility with hardware outside this repository’s designs is not guaranteed.** Use the published HAT, IMU and HUB versions as a reference. Check compatibility if you change the boards, servos or mechanical design.
 
 No commercial organization has been authorized. For commercial use, [contact the author](docs/assets/purchase-wechat-qr.jpg) and follow the [component licenses](LICENSE).
 

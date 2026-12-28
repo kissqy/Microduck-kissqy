@@ -10,11 +10,13 @@ END = '<!-- project-cards:end -->'
 CERTIFICATE = 'assets/feetech-kissqy-certificate.webp'
 
 
-def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
+def render_cards(english=False, russian=False, *, certificate=CERTIFICATE, home=False):
     viewer = (Path(certificate).parent.parent / 'certificate.js').as_posix()
     if russian:
         path = Path(__file__).resolve().parents[1] / "docs/i18n/ru/common.json"
         words = json.loads(path.read_text(encoding="utf-8"))
+        if home:
+            words.update(json.loads(path.with_name("home.json").read_text(encoding="utf-8")))
 
     def label(zh, en, tag='span', cls=''):
         klass = f' class="{cls}"' if cls else ''
@@ -26,16 +28,47 @@ def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
         translation = '' if english or russian else f' data-en="{escape(en)}"'
         return f'<{tag}{klass}{translation}>{text}</{tag}>'
 
-    return f'''{START}
-<div class="project-cards">
-  <a class="duck-king-video" href="https://www.bilibili.com/video/BV1kuyjzjEC1/" target="_blank" rel="noopener noreferrer">
+    def video(url, title, description, extra_class=''):
+        return f'''  <a class="duck-king-video{extra_class}" href="{url}" target="_blank" rel="noopener noreferrer">
     <div class="video-copy card-copy">
       <small><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5 14 8 3 14.5Z"/></svg>{label('BILIBILI · 作者亲授','BILIBILI · BY KISSQY')}</small>
-      {label('鸭王亲手教你做鸭 · 视频教程','Build a Microduck with kissqy','strong')}
-      {label('跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。','Follow the build from parts and assembly through flashing and calibration.','p')}
+      {label(*title, tag='strong')}
+      {label(*description, tag='p')}
     </div>
     {label('观看视频 ↗','Watch ↗','span','duck-king-video-status card-action')}
-  </a>
+  </a>'''
+
+    intro = 'https://www.bilibili.com/video/BV1kuyjzjEC1/'
+    if home:
+        videos = video(
+            intro,
+            ('首次使用仓库？从这里开始', 'New to this repository? Start here'),
+            ('从选购零件到刷机标定，先了解复刻鸭鸭的完整流程。', 'See the full build, from choosing parts to flashing and calibration.'),
+        ) + '\n' + video(
+            'https://www.bilibili.com/video/BV1TY2wzHEgy/',
+            ('安装与标定详细解说', 'Assembly and calibration in detail'),
+            ('跟着实机演示，一步步装好鸭鸭并标定舵机。', 'Follow along as kissqy assembles the robot and calibrates the servos.'),
+            ' assembly-video',
+        )
+        notice = (
+            label('非本仓库方案的硬件，不保证与本项目兼容。', 'Compatibility with hardware outside this repository’s designs is not guaranteed.', 'strong')
+            + ' ' + label('本仓库未授权任何商业组织。', 'No commercial organization has been authorized.')
+        )
+    else:
+        videos = video(
+            intro,
+            ('鸭王亲手教你做鸭 · 视频教程', 'Build a Microduck with kissqy'),
+            ('跟着 kissqy，从采购、装配到刷机标定与进阶，手把手做出自己的 Microduck。', 'Follow the build from parts and assembly through flashing and calibration.'),
+        )
+        notice = (
+            label('仅适配本仓库开源版本的 ', 'This guide supports only this repository’s open-source ')
+            + label('HAT、IMU、HUB', 'HAT, IMU and HUB', 'strong')
+            + label('。本仓库未授权任何商业组织。', ' boards. No commercial organization has been authorized.')
+        )
+
+    return f'''{START}
+<div class="project-cards{' project-cards--home' if home else ''}">
+{videos}
   <button type="button" class="feetech-certificate" commandfor="feetech-proof" command="show-modal" aria-haspopup="dialog">
     <span class="card-copy">
       <small><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="7.5"/><path d="m8.5 9 2.5 2.5 4.5-5M7 15l-1.5 7 6.5-3 6.5 3-1.5-7"/></svg>FEETECH · kissqy</small>
@@ -49,7 +82,7 @@ def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
       <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.1"/></svg>
       <h2 class="project-notice__title" id="project-notice-title">{label('硬件与授权','Hardware and licensing')}</h2>
     </div>
-    <p>{label('仅适配本仓库开源版本的 ','This guide supports only this repository’s open-source ')}{label('HAT、IMU、HUB','HAT, IMU and HUB','strong')}{label('。本仓库未授权任何商业组织。',' boards. No commercial organization has been authorized.')}</p>
+    <p>{notice}</p>
     <div class="project-notice__footer">
       <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer">{label('商业授权请联系作者','Contact the author')}</a>
       <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{label('查看分项许可','View licenses')}</a>
@@ -87,7 +120,8 @@ def sync_cards(root, check=False):
         if not re.search(r'<main [^>]*>\s*$', before):
             raise ValueError(f'Cards must come first in {path}')
         href = Path(relpath(certificate, path.parent)).as_posix()
-        cards = render_cards('<html lang="en">' in source, '<html lang="ru">' in source, certificate=href)
+        cards = render_cards('<html lang="en">' in source, '<html lang="ru">' in source,
+                             certificate=href, home=path == docs / 'index.html')
         updated = before + cards + after
         if updated != source:
             if check:

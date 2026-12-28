@@ -1,5 +1,14 @@
 <!-- duck-king-video:start -->
-<a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/duck-king-video-banner.svg" width="1200" alt="Соберите робота-утку вместе с kissqy. Видеоурок на Bilibili" /></a>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.webp" width="100%" alt="Соберите Microduck вместе с kissqy" /><br><strong>▶ Впервые здесь? Начните с обзора</strong></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.webp" width="100%" alt="Как собрать робота и откалибровать сервоприводы" /><br><strong>▶ Сборка и калибровка по шагам</strong></a>
+    </td>
+  </tr>
+</table>
 <!-- duck-king-video:end -->
 
 [简体中文](README.md) | [English](README.en.md) | **Русский** · [Репозиторий на Gitee](https://gitee.com/kissqy/microduck-kissqy)
@@ -287,7 +296,7 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 
 ## Условия использования и лицензии
 
-**Поддерживаются только версии HAT, IMU и HUB, опубликованные в этом репозитории.** Если вы меняете платы, сервоприводы или механику, проверяйте совместимость отдельно.
+**Совместимость с оборудованием, которое отличается от описанного в репозитории, не гарантируется.** Ориентируйтесь на опубликованные здесь версии HAT, IMU и HUB. Если вы меняете платы, сервоприводы или механику, проверяйте совместимость отдельно.
 
 Автор не предоставлял разрешение на использование проекта ни одной коммерческой организации. Для коммерческого использования сначала [свяжитесь с автором](docs/assets/purchase-wechat-qr.jpg) и соблюдайте [лицензии отдельных компонентов](LICENSE).
 

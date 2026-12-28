@@ -4,7 +4,16 @@
 
 
 <!-- duck-king-video:start -->
-<a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/duck-king-video-banner.svg" width="1200" alt="鸭王亲手教你做鸭 · 视频教程 · 点击前往 B站观看" /></a>
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.webp" width="100%" alt="鸭王手把手教你做鸭" /><br><strong>▶ 首次使用仓库？先看入门教程</strong></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://www.bilibili.com/video/BV1TY2wzHEgy/"><img src="docs/assets/video-assembly-calibration.webp" width="100%" alt="鸭鸭安装与标定实机演示" /><br><strong>▶ 安装与标定详细解说</strong></a>
+    </td>
+  </tr>
+</table>
 <!-- duck-king-video:end -->
 
 **简体中文** | [English](README.en.md) | [Русский](README.ru.md) · [Gitee 国内仓库](https://gitee.com/kissqy/microduck-kissqy)
@@ -275,7 +284,7 @@ HAT、IMU 和 HUB 由作者设计，经实机验证，由**嘉立创 SMT 贴片�
 
 ## 使用范围与授权
 
-**硬件适配范围：仅适配本仓库开源版本的 HAT、IMU、HUB。** 第三方板卡、不同舵机或机械改动，需要重新核对兼容性。
+**非本仓库方案的硬件，不保证与本项目兼容。** 请以本仓库发布的 HAT、IMU、HUB 为准。更换板卡、舵机或改动机械结构时，请重新核对兼容性。
 
 本仓库未授权任何商业组织。商业使用请先[联系作者](docs/assets/purchase-wechat-qr.jpg)，并遵守[分项许可](LICENSE)。
 

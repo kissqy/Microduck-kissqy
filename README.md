@@ -94,6 +94,8 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
 [下载全新缝合怪打印包](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar) · [MakerWorld 打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [查看优化说明与 11 盘摆盘图](hardware/3d-print-frankenduck/README.md)
 
+**[下载全套 STP（45 件）](https://codeload.github.com/kissqy/Microduck-kissqy/zip/f62b2f1306b1d4ed7c90fd606528a099fb0cb23a)** · [按部位下载与编辑说明](hardware/3d-print-frankenduck/STP/README.md)
+
 ## 实机视频与照片
 
 ### 🎬 实机视频

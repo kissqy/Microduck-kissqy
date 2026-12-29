@@ -89,6 +89,8 @@ From left to right: plate 2, LED face and lens holder · plate 8, head and body 
 
 [Download the complete RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar) · [MakerWorld print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Updates and layouts for all 11 plates](hardware/3d-print-frankenduck/README.en.md)
 
+**[Download all 45 STEP files](https://codeload.github.com/kissqy/Microduck-kissqy/zip/f62b2f1306b1d4ed7c90fd606528a099fb0cb23a)** · [Browse parts and editing notes](hardware/3d-print-frankenduck/STP/README.en.md)
+
 ## Real-robot videos and photos
 
 ### 🎬 Real-robot videos

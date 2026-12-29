@@ -4,6 +4,10 @@
 
 **[Скачать полный архив RAR (19,34 МиБ)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar)** · [Профиль печати на MakerWorld](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Список файлов](FILES.md) · [Контрольные суммы SHA-256](SHA256SUMS)
 
+**[Скачать все 45 файлов STEP](https://codeload.github.com/kissqy/Microduck-kissqy/zip/f62b2f1306b1d4ed7c90fd606528a099fb0cb23a)** · [Детали по группам и советы по редактированию](STP/README.ru.md)
+
+Детали преобразованы из STL от 25 декабря. В них можно делать отверстия и вырезы. Исходные эскизы и параметры отсутствуют.
+
 **Обновление от 25 декабря 2026 г.**
 
 - В проекте 3MF обновлены раскладки на столах и настройки печати отдельных деталей.

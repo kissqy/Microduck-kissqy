@@ -4,6 +4,10 @@
 
 **[下载完整打印包（RAR，19.34 MiB）](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar)** · [MakerWorld 打印配置](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [文件清单](FILES.md) · [SHA-256 校验](SHA256SUMS)
 
+**[下载全套 STP（45 件）](https://codeload.github.com/kissqy/Microduck-kissqy/zip/f62b2f1306b1d4ed7c90fd606528a099fb0cb23a)** · [按部位下载与编辑说明](STP/README.md)
+
+由 12 月 25 日版 STL 转换，适合测量、开孔和切槽。原始草图与参数未保留。
+
 **2026 年 12 月 25 日更新**
 
 - **摆盘参数**　调整了零件的摆放位置和切片参数。用 Bambu Studio 打开随包的 3MF 即可保留这些设置。

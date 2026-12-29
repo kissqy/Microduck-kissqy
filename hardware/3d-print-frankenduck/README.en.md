@@ -4,6 +4,10 @@
 
 **[Download the complete RAR (19.34 MiB)](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar)** · [MakerWorld print profile](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [File list](FILES.md) · [SHA-256](SHA256SUMS)
 
+**[Download all 45 STEP files](https://codeload.github.com/kissqy/Microduck-kissqy/zip/f62b2f1306b1d4ed7c90fd606528a099fb0cb23a)** · [Browse parts and editing notes](STP/README.en.md)
+
+Faceted solids converted from the December 25 STL set. You can measure, cut and add geometry. Original sketches and parameters are unavailable.
+
 **December 25, 2026 update**
 
 - The 3MF project has updated plate layouts and slicing settings for individual parts.

@@ -92,6 +92,8 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 
 [Скачать полный архив RAR](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/hardware/3d-print-frankenduck/%E5%85%A8%E6%96%B0%E4%BC%98%E5%8C%96%E7%BC%9D%E5%90%88%E6%80%AA%E9%B8%AD%E9%B8%AD3D%E6%89%93%E5%8D%B012%E6%9C%8825%E6%97%A5.rar) · [Профиль печати на MakerWorld](https://makerworld.com.cn/zh/models/3258815-microduck-kissqykai-yuan-quan-xin-you-hua-feng-he#profileId-4072396) · [Что изменилось, как выбрать стол и проверить раскладку](hardware/3d-print-frankenduck/README.ru.md)
 
+**[Скачать все 45 файлов STEP](https://codeload.github.com/kissqy/Microduck-kissqy/zip/f62b2f1306b1d4ed7c90fd606528a099fb0cb23a)** · [Детали по группам и советы по редактированию](hardware/3d-print-frankenduck/STP/README.ru.md)
+
 <a id="real-robot-videos-and-photos"></a>
 
 ## Видео и фотографии робота

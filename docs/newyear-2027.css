@@ -1,0 +1,273 @@
+/* Microduck 2027. The base theme remains in the original stylesheets. */
+
+.site-header .header-tools{display:flex;align-items:center}
+.skin-switch{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;padding:3px;color:#ffdf9e;background:#44080ca3;border:1px solid #eeb16399;border-radius:9px;line-height:1.25;min-height:34px;box-shadow:inset 0 1px 3px #33000066}
+.skin-switch button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 10px;min-height:26px;font:600 12px/1.25 "Segoe UI",system-ui,sans-serif;white-space:nowrap;border:0;border-radius:5.5px;background:transparent;color:inherit;cursor:pointer}
+.skin-switch svg{flex:0 0 auto;width:15px;height:15px}
+.skin-switch button[aria-pressed=true]{color:#631009;background:linear-gradient(#fff1bd,#f6c06a);box-shadow:0 1px 4px #40100850}
+.skin-switch button[aria-pressed=false]:hover{background:#ffffff19}
+.skin-switch button:focus-visible{outline:2px solid currentColor;outline-offset:0}
+.site-header .header-tools{gap:clamp(8px,1.2vw,18px)}
+html[data-skin=classic] .skin-switch{background:#111b1d;color:#d8e4df;border-color:#3a494a;box-shadow:none}
+html[data-skin=classic] .skin-switch button[aria-pressed=true]{color:#203018;background:#c1f577}
+html[data-skin=classic] .skin-switch button:last-child svg{color:#ffbb6f}
+
+html[data-skin="classic"] .brand .ny-logo,
+html[data-skin="classic"] .project-cards .ny-caption,
+html[data-skin="classic"] .banner,
+html[data-skin="newyear"] .brand>svg:not(.ny-logo),
+html[data-skin="newyear"] .project-notice__heading>.project-notice__icon,
+.banner .greeting em:empty {display:none!important}
+@media(max-width:1024px){.site-header .header-tools .latest-link{display:none!important}.site-header .route-number{display:none}}
+@media(max-width:780px){.site-header .header-main .header-tools{gap:6px}.skin-switch button{font-size:11.5px;padding:5px 7px}.site-header .header-main{gap:7px}.site-header .brand small{display:none}}
+@media(max-width:590px){
+ .skin-switch svg{display:none}
+ .site-header .header-main .brand{font-size:17px;gap:5px}
+ .site-header .header-main .brand svg{width:29px;height:29px}
+ .site-header .header-main .header-tools{gap:5px}
+ .site-header .header-main .language-toggle{appearance:auto;max-width:72px;height:31px;font-size:12px;padding:3px 4px}
+ .skin-switch button{padding:5px 6px;font-size:11.5px}
+ .site-header .header-main .skin-switch{padding:2px;min-height:31px}
+ html:not([lang=zh-CN]) .site-header .header-main .brand>span{font-size:15px}
+ html[data-skin=classic] .header-main{padding-inline:9px}
+}
+@media(max-width:385px){
+ .site-header .header-main .brand{font-size:15px;letter-spacing:-.5px}
+ .site-header .header-main .language-toggle{width:57px}
+ html:not([lang=zh-CN]) .site-header .brand>span{display:none}
+ .skin-switch button{padding-inline:5px;font-size:11px}
+}
+@media(max-width:343px){.site-header .header-main .brand>span{display:none}}
+@media print{.skin-switch{display:none}}
+
+:root:where([data-skin="newyear"]) {--bg:#0d1113;--panel:#192024;--line:#343b3e;--text:#e2e8e8;--muted:#a6b2b2;--warm:#e2b977;--muted-gold:#d9ac73;--bar:linear-gradient(108deg,#32191c 0%,#21171a 29%,#151819 61%,#1d1719);--active:linear-gradient(108deg,#7d2726,#4b2224)}
+:where(html[data-skin="newyear"]) body {background:#0d1113}
+:where(html[data-skin="newyear"]) body .site-header {background:var(--bar);border-color:#5a3630;box-shadow:0 1px 0 #130d0c;backdrop-filter:none}
+:where(html[data-skin="newyear"]) body .site-header .brand {color:#fff0db;font-weight:680;letter-spacing:-.4px}
+:where(html[data-skin="newyear"]) .site-header .brand small {color:#dfb891}
+:where(html[data-skin="newyear"]) .brand .lantern,
+:where(html[data-skin="newyear"]) .seal,
+:where(html[data-skin="newyear"]) .cloud {display:none!important}
+:where(html[data-skin="newyear"]) .site-header .brand:after {content:"";height:56px;width:91px;margin:-14px 0 -6px 1px;align-self:flex-start;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTE2IDcyIj4KIDxkZWZzPgogIDxyYWRpYWxHcmFkaWVudCBpZD0icGFwZXIiIGN4PSIuNDMiIGN5PSIuNCIgcj0iLjYyIj4KICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmODA1MSIvPjxzdG9wIG9mZnNldD0iLjUzIiBzdG9wLWNvbG9yPSIjZTMzNjI2Ii8+PHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iI2FjMTUxZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgxMTIxYSIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJhdXJhIj48c3RvcCBzdG9wLWNvbG9yPSIjZjA1MzIyIiBzdG9wLW9wYWNpdHk9Ii4zNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzNDUxOCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJyYXNzIj48c3RvcCBzdG9wLWNvbG9yPSIjYzQ3NTI5Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNmZmU3YTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNDhhMzUiLz48L2xpbmVhckdyYWRpZW50PgogIDxnIGlkPSJsYW1wIj4KICAgPGNpcmNsZSByPSIzMyIgZmlsbD0idXJsKCNhdXJhKSIvPgogICA8cGF0aCBkPSJNMC0zOFYxNyIgc3Ryb2tlPSIjZTdhZDU0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICA8cGF0aCBkPSJNLTIgMThIMkwzIDMxTDAgMjlMLTMgMzFaIiBmaWxsPSIjZGYzNzI1Ii8+CiAgIDxwYXRoIGQ9Ik0wIDE5VjMwTS0yIDIzSDIiIHN0cm9rZT0iI2ZmYzE2NiIgc3Ryb2tlLXdpZHRoPSIuOCIvPgogICA8Y2lyY2xlIGN5PSIxNyIgcj0iMi4zNSIgZmlsbD0idXJsKCNicmFzcykiLz4KICAgPGVsbGlwc2Ugcng9IjE2LjgiIHJ5PSIxMi4xIiBmaWxsPSJ1cmwoI3BhcGVyKSIgc3Ryb2tlPSIjZjQ5YjQ4IiBzdHJva2Utd2lkdGg9Ii45Ii8+CiAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDU3OSIgc3Ryb2tlLXdpZHRoPSIuODciIG9wYWNpdHk9Ii43OCI+CiAgICA8ZWxsaXBzZSByeD0iMTEuNCIgcnk9IjExLjkiLz48ZWxsaXBzZSByeD0iNS40IiByeT0iMTEuOCIvPgogICAgPHBhdGggZD0iTS0xMy03UTAtMTEgMTMtN00tMTMgN1EwIDExIDEzIDciLz4KICAgPC9nPgogICA8ZyBmaWxsPSJ1cmwoI2JyYXNzKSI+PHJlY3QgeD0iLTYuNSIgeT0iLTE0LjEiIHdpZHRoPSIxMyIgaGVpZ2h0PSIzLjgiIHJ4PSIxLjIiLz48cmVjdCB4PSItNi41IiB5PSIxMC4zIiB3aWR0aD0iMTMiIGhlaWdodD0iMy44IiByeD0iMS4yIi8+PC9nPgogIDwvZz4KICA8cGF0aCBpZD0ic2hpbmUiIGQ9Ik0wLTVRLjYtLjggNCAwUS42LjUgMCA1US0uNS41LTQgMFEtLjUtLjggMC01IiBmaWxsPSIjZmZkNTgwIi8+CiA8L2RlZnM+CiA8dXNlIHhsaW5rOmhyZWY9IiNsYW1wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MyAxOSkgc2NhbGUoLjc0KSIvPgogPHVzZSB4bGluazpocmVmPSIjbGFtcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIgMzQpIHNjYWxlKDEuMDYpIi8+CiA8dXNlIHhsaW5rOmhyZWY9IiNzaGluZSIgeD0iMTciIHk9IjIwIi8+PHVzZSB4bGluazpocmVmPSIjc2hpbmUiIHg9Ijk2IiB5PSIzNiIvPgogPHVzZSB4bGluazpocmVmPSIjc2hpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYyIDUxKSBzY2FsZSguNjQpIi8+CiA8ZyBmaWxsPSIjZWZhOTU2Ij48Y2lyY2xlIGN4PSIyMyIgY3k9IjQ0IiByPSIxLjIiLz48Y2lyY2xlIGN4PSI1NSIgY3k9IjEwIiByPSIxLjMiLz48Y2lyY2xlIGN4PSI4MSIgY3k9IjQ3IiByPSIxLjMiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjEyIiByPSIxIi8+PC9nPgo8L3N2Zz4K') center top/contain no-repeat;pointer-events:none}
+:where(html[data-skin="newyear"]) .site-header .header-main {padding-block:13px}
+:where(html[data-skin="newyear"]) .site-header .header-tools :is(a,button,select) {font-weight:550;font-size:12.5px;line-height:1.3;text-decoration:none;white-space:nowrap}
+:where(html[data-skin="newyear"]) .site-header .header-tools .repo-home-link {color:#c2b9b5}
+:where(html[data-skin="newyear"]) .site-header .header-tools .repo-home-link:hover {color:#ffdc9d}
+:where(html[data-skin="newyear"]) .site-header .header-tools .language-toggle,
+:where(html[data-skin="newyear"]) .site-header .header-tools .latest-link {background:#1d2224;border:1px solid #404444;border-radius:7px;color:#dddeda;height:34px;display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;gap:6px;cursor:pointer}
+:where(html[data-skin="newyear"]) .site-header .header-tools .latest-link {color:#efc989;background:#30261f;border-color:#725137}
+:where(html[data-skin="newyear"]) body .skin-switch {border:1px solid #573936;box-shadow:none;background:#161517;color:#bdb5ae;border-radius:7px;padding:2px}
+:where(html[data-skin="newyear"]) body .skin-switch button[aria-pressed=true] {box-shadow:inset 0 0 0 1px #975343;background:#452323;color:#ffdc9d;border-radius:5px}
+:where(html[data-skin="newyear"]) body .site-header .route-nav a {background:transparent;color:#c9c5c1;font-size:clamp(12px,1.02vw,14px);border-radius:6px 6px 0 0;min-height:39px;font-weight:550;border-bottom:2px solid transparent}
+:where(html[data-skin="newyear"]) body .site-header .route-nav .route-number {color:#cf9f70;letter-spacing:.3px;font-size:.83em}
+:where(html[data-skin="newyear"]) body .site-header .route-nav a:hover {background:#ffffff09;color:#fff0db}
+:where(html[data-skin="newyear"]) body .site-header .route-nav a[aria-current=page] {background:linear-gradient(180deg,#5624226b,#75322b80);border-color:#eeb376;color:#ffdc9d}
+:where(html[data-skin="newyear"]) body .site-header .route-nav a[aria-current=page] .route-number {color:#ffdc9d}
+:where(html[data-skin="newyear"]) body>main.wrap {padding-top:18px}
+:where(html[data-skin="newyear"]) body .page-head .eyebrow {color:#daaa71;font:600 11px/1.45 ui-monospace,monospace;letter-spacing:1.45px;margin-bottom:8px}
+:where(html[data-skin="newyear"]) body .page-head h1 {font-size:clamp(23px,2.15vw,33px);line-height:1.3;font-weight:680;letter-spacing:-.5px;color:#ffebd2;margin-bottom:9px}
+:where(html[data-skin="newyear"]) body .page-head .lead {color:#abb6b6;font-size:14px;max-width:82ch;margin:0}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] .page-head {padding:5px 0 0}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions {margin:18px 0 24px;gap:10px}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions>a {display:inline-flex;align-items:center;justify-content:center;line-height:1.45;font-size:13px;font-weight:580;min-height:39px;padding:8px 14px;border-radius:7px;box-shadow:none}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions>a:not(.primary) {background:#192024;color:#dce2e3;border:1px solid #394246}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions>a:hover {border-color:#d9ac73}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions>a.primary,
+:where(html[data-skin="newyear"]) .assembly-welcome .model-open {background:#edbe82;color:#2e1e11;border-color:#edbe82}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions>a.primary:hover {background:#ffda9b}
+:where(html[data-skin="newyear"]) body .chapter-head :is(.number,.num),
+:where(html[data-skin="newyear"]) body #four-parts .route-card>b {background:#2b2420;color:#e6b87e;border:1px solid #624631;border-radius:6px;box-shadow:none}
+:where(html[data-skin="newyear"]) body #four-parts .route-card {background:#151c1f;border:1px solid #2c3539;border-radius:9px}
+:where(html[data-skin="newyear"]) body #four-parts .route-card:hover {background:#1b2225;border-color:#926641}
+:where(html[data-skin="newyear"]) body #four-parts .route-card>span {color:#edc793}
+:where(html[data-skin="newyear"]) body #four-parts .route-card h2 {font-size:18px}
+:where(html[data-skin="newyear"]) body .assembly-welcome .model-preview {border:1px solid #705039;background:linear-gradient(115deg,#28211f,#1b1f21 76%);border-radius:10px}
+:where(html[data-skin="newyear"]) body .assembly-welcome .model-preview:hover {border-color:#c89960}
+:where(html[data-skin="newyear"]) body .assembly-welcome .model-preview .model-open {background:#edbe82;color:#2e1e11}
+:where(html[data-skin="newyear"]) body .assembly-welcome .model-preview .model-copy strong {color:#ffebd2}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] {background:linear-gradient(177deg,#2c181b,#1c1719 53%,#181619);border-color:#533331;box-shadow:none}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] summary {color:#f7d59b;background:transparent;border-color:#533331}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] :is(a,summary) {height:auto;min-height:32px;white-space:normal;line-height:1.4;overflow-wrap:anywhere}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] summary {min-height:44px}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a {color:#eedfd6}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a.index-part {color:#cdbbb1}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] :is(svg,b) {color:#ebb783}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a.index-part:before {background:#754c42}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] nav {scrollbar-color:#744435 transparent}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a:is(:hover,[aria-current]):not(.index-model) {background:#382529;color:#ffdc9d}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a.index-model {background:var(--active);border-color:#ac6746;color:#ffebcf;box-shadow:inset 3px 0 #f7c476;min-height:38px}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a.index-model svg {color:#ffdc9d}
+:where(html[data-skin="newyear"]) body details.assembly-index:not([open]) summary {background:#472326;color:#ffdc9d;border-color:#975343}
+@media(min-width:1131px) {
+html:where([data-skin="newyear"]):not([lang=zh-CN]) body .site-header .route-nav {display:flex;justify-content:space-between;gap:4px}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) body .site-header .route-nav a {flex:1 1 auto;white-space:normal;hyphens:none;overflow-wrap:normal;font-size:clamp(12px,1vw,14px)}
+}
+@media(min-width:1190px) {
+:where(html[data-skin="newyear"]) body main #four-parts .route-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+}
+@media(max-width:1130px) {
+:where(html[data-skin="newyear"]) body .site-header .route-nav a {white-space:normal;text-wrap:balance}
+}
+@media(max-width:990px) {
+:where(html[data-skin="newyear"]) .site-header .brand:after {width:66px;height:43px}
+}
+@media(max-width:740px) {
+:where(html[data-skin="newyear"]) .site-header .brand:after {display:none}
+:where(html[data-skin="newyear"]) body .site-header .route-nav a {min-height:35px;padding:6px 2px;font-size:clamp(10.5px,2.93vw,12.5px)}
+:where(html[data-skin="newyear"]) body .site-header .header-main {padding:9px 12px;gap:5px}
+:where(html[data-skin="newyear"]) body .site-header .header-tools :is(a,button,select) {font-size:12px}
+:where(html[data-skin="newyear"]) body>main.wrap {padding:12px 12px 0}
+}
+@media(max-width:600px) {
+:where(html[data-skin="newyear"]) body .site-header .header-tools :is(button,select) {font-size:11.5px}
+:where(html[data-skin="newyear"]) body .site-header .header-tools select.language-toggle {padding:3px 4px;height:31px;min-height:31px}
+:where(html[data-skin="newyear"]) body .site-header .header-main .brand {gap:4px}
+:where(html[data-skin="newyear"]) body .site-header .header-main .brand>svg {height:25px;width:25px}
+:where(html[data-skin="newyear"]) body .site-header {position:relative}
+}
+@media(max-width:475px) {
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .site-header .header-main .brand>span {display:none}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .site-header .header-main .header-tools .language-toggle {width:78px;max-width:78px}
+}
+@media(max-width:370px) {
+:where(html[data-skin="newyear"]) body .site-header .header-tools .skin-switch button {font-size:10.8px;padding-inline:4px}
+}
+@media print {
+:where(html[data-skin="newyear"]) .banner,
+:where(html[data-skin="newyear"]) .site-header,
+:where(html[data-skin="newyear"]) .project-cards,
+:where(html[data-skin="newyear"]) .assembly-index {display:none!important}
+}
+@media(min-width:761px) {
+:where(html[data-skin="newyear"]) body>main.wrap,
+:where(html[data-skin="newyear"]) .site-header .header-main,
+:where(html[data-skin="newyear"]) .site-header .route-nav {width:min(96%,1920px)}
+}
+@media(min-width:1131px) and (max-width:1220px) {
+html:where([data-skin="newyear"]):not([lang=zh-CN]) body .site-header .route-nav .route-number {display:none}
+}
+@media screen and (min-width:1080px) {
+:where(html[data-skin="newyear"]) body details.assembly-index[open] ~ main.wrap {padding-left:max(28px,calc(224px - max(2%,50% - 960px)))}
+}
+:where(html[data-skin="newyear"]) body #four-parts .route-card>b {display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;font:600 12px/1 ui-monospace,monospace}
+:where(html[data-skin="newyear"]) body[data-site-page="0"] main.wrap>.actions>a {text-decoration:none}
+:where(html[data-skin="newyear"]) body .page-head .actions .btn {border-color:#465152}
+:where(html[data-skin="newyear"]) body details.assembly-index[open] a.index-model {border:1px solid #874e3b}
+:where(html[data-skin="newyear"]) body details.assembly-index:not([open]) {border-color:#975343;background:#472326}
+:where(html[data-skin="newyear"]) body .project-cards {display:grid;gap:12px;margin-bottom:22px}
+:where(html[data-skin="newyear"]) body .project-cards>:is(a,button,.project-notice) {display:flex;flex-flow:column;align-items:flex-start;justify-content:flex-start;padding:16px 17px;gap:7px;background:#192024;border:1px solid #343b3e;color:#e2e8e8;border-radius:9px;text-decoration:none;overflow-wrap:break-word}
+:where(html[data-skin="newyear"]) body .project-cards>:is(a,button):hover {background:#1e2528;border-color:#886343}
+:where(html[data-skin="newyear"]) body .project-cards .card-copy {display:flex;flex-direction:column;gap:7px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice__heading {display:flex;align-items:flex-start;flex-direction:column;gap:7px}
+:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy,.project-notice__heading) small {display:flex;align-items:center;gap:6px;font:600 10.5px/1.4 system-ui,sans-serif;letter-spacing:.6px;color:#d5ae7d}
+:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy,.project-notice__heading) small svg {width:15px;height:15px;flex:none}
+:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy strong,.project-notice__title) {font-family:inherit;font-size:clamp(15px,1.16vw,19px);font-weight:650;letter-spacing:0;line-height:1.38;color:#e8eded;margin:0;text-wrap:pretty}
+:where(html[data-skin="newyear"]) body .project-cards :is(.video-copy p,.feetech-certificate .card-description,.project-notice p) {font-size:13px;color:#abb5b8;line-height:1.6;text-wrap:pretty}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice p strong {font-weight:500;color:inherit}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice__footer {display:flex;flex-wrap:wrap;gap:5px 12px}
+:where(html[data-skin="newyear"]) body .project-cards :is(.card-action,.project-notice__footer) {margin-top:auto;padding:5px 0 0}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice a,
+:where(html[data-skin="newyear"]) body .project-cards :is(a,button) .card-action,
+:where(html[data-skin="newyear"]) body .project-cards :is(a,button):hover .card-action {color:#efd1a3;background:none;font-size:12px;font-weight:560;line-height:1.5;text-decoration:none;border:none;border-radius:0}
+:where(html[data-skin="newyear"]) body .project-cards :is(a,button):hover .card-action,
+:where(html[data-skin="newyear"]) body .project-cards .project-notice a:hover {color:#ffe7c4;text-decoration:underline;text-underline-offset:4px}
+@container project (min-width:990px) and (max-width:1220px) {
+:where(html[data-skin="newyear"]) body .project-cards>:is(a,button,.project-notice) {padding:13px;gap:6px}
+:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy strong,.project-notice__title) {font-size:clamp(14px,1.1vw,15px)}
+:where(html[data-skin="newyear"]) body .project-cards :is(.video-copy p,.feetech-certificate .card-description,.project-notice p) {font-size:12px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice__footer {gap:3px 9px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice a {font-size:11px}
+}
+:where(html[data-skin="newyear"]) body .project-cards {grid-template-columns:repeat(30,minmax(0,1fr));column-gap:0;margin-inline:-6px}
+:where(html[data-skin="newyear"]) body .project-cards>:is(a,button,.project-notice) {margin-inline:6px;grid-column:span 30}
+@container project (min-width:740px) and (max-width:989.99px) {
+:where(html[data-skin="newyear"]) body .project-cards > :is(a,button) {grid-column:span 10}
+:where(html[data-skin="newyear"]) body .project-cards > .project-notice {grid-column:span 15}
+}
+@container project (min-width:990px) {
+:where(html[data-skin="newyear"]) body .project-cards > :is(a,button,.project-notice) {grid-column:span 6}
+}
+@container project (max-width:739.99px) {
+:where(html[data-skin="newyear"]) body .project-cards > :is(a,button) {display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:13px 15px}
+:where(html[data-skin="newyear"]) body .project-cards .card-copy {display:contents}
+:where(html[data-skin="newyear"]) body .project-cards .card-copy :is(strong,p,.card-description) {grid-column:1 / -1}
+:where(html[data-skin="newyear"]) body .project-cards :is(a,button) .card-action {grid-area:1/2;padding:0;margin:0}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice {padding:13px 15px}
+}
+@media(max-width:965px) {
+}
+@media(max-width:600px) {
+}
+:where(html[data-skin="newyear"]) body .project-cards .card-copy strong span {white-space:normal!important}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice {justify-content:flex-start}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice a {overflow-wrap:break-word}
+@container project (min-width:990px) and (max-width:1050px) {
+:where(html[data-skin="newyear"]) body .project-cards > .project-notice {padding:12px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice a {font-size:10.5px}
+}
+html[data-skin=newyear] .project-cards :is(.duck-king-video,.feetech-certificate) .card-action {background:none;color:#efd1a3}
+html[data-skin=newyear] .project-cards .model-notice .project-notice__title {color:#e8eded}
+@container project (max-width:739.99px) {
+:where(html[data-skin="newyear"]) body .project-cards>:is(.duck-king-video,.feetech-certificate) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 7px;padding:12px 14px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice {gap:5px;padding:12px 14px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice__heading {flex-direction:row;align-items:center;gap:8px}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice__heading small {font-size:0;gap:0}
+:where(html[data-skin="newyear"]) body .project-cards :is(.video-copy p,.feetech-certificate .card-description,.project-notice p) {font-size:12px;line-height:1.5}
+:where(html[data-skin="newyear"]) body .project-cards .project-notice__footer {padding-top:0}
+}
+:where(html[data-skin="newyear"]) body .banner {
+--band:clamp(112px,8.9vw,146px);
+position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;
+width:100%;height:var(--band);padding:0;margin:0 0 16px;cursor:zoom-in;
+background:radial-gradient(ellipse 32% 160% at 85% 104%,#582b24a0,transparent),linear-gradient(102deg,#381c20,#281b1e 35%,#211b1d 67%,#312024);
+border:1px solid #623a35;border-radius:9px;text-align:center;
+}
+:where(html[data-skin="newyear"]) .banner:before {content:"";width:34%;position:absolute;left:2%;height:100%;bottom:0;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjEwIDEyMCI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiMzVlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmEzOTI3Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNsb3BlIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4ZTM0MmIiIHN0b3Atb3BhY2l0eT0iLjc2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWIzMTI4IiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q1NjgzOCIgc3RvcC1vcGFjaXR5PSIuMjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNTQ4MzEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPHBhdGggaWQ9InJpZGdlIiBkPSJNMCA4NUMzMSA4MCA0NCA2MSA2NiA2MlMxMTQgODEgMTM3IDc0UzE4MCA1MyAyMTAgNTQiLz4KICA8cGF0aCBpZD0iaGlsbCIgZD0iTTAgNTdDMjYgNjAgNTEgODYgODEgODZDMTEzIDg2IDEzMSA1NyAxNTMgNjFTMTgxIDg0IDIxMCA4MCIvPgogIDxwYXRoIGlkPSJjbG91ZCIgZD0iTTAgMkgyMkMzMCAyIDMwLTUgMjYtNUMyNC01IDIzLTQgMjMtMkMyMC0xMCAxMS03IDExLTNINk0xNiA1SDM1Ii8+CiAgPHBhdGggaWQ9InNwYXJrcyIgZD0iTTAtOFYtMTZNMCA4VjE2TS04IDBILTE2TTggMEgxNk02IDZMMTIgMTJNLTYtNkwtMTItMTJNNi02TDEyLTEyTS02IDZMLTEyIDEyTS04LTNMLTEyLTVNOCAzTDEyIDVNLTggM0wtMTIgNU04LTNMMTItNU0zLThMNS0xMk0tMyA4TC01IDEyTS0zLThMLTUtMTJNMyA4TDUgMTIiLz4KIDwvZGVmcz4KIDxjaXJjbGUgY3g9IjExMiIgY3k9IjU1IiByPSI1NCIgZmlsbD0idXJsKCNoYWxvKSIvPgogPGNpcmNsZSBjeD0iMTEyIiBjeT0iNTUiIHI9IjI0IiBmaWxsPSJ1cmwoI3N1bikiLz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYzE3ZSIgc3Ryb2tlLXdpZHRoPSIuOTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgPHVzZSB4bGluazpocmVmPSIjY2xvdWQiIHg9IjcyIiB5PSI0NyIvPjx1c2UgeGxpbms6aHJlZj0iI2Nsb3VkIiB4PSIxMjQiIHk9IjU0Ii8+CiAgPHVzZSB4bGluazpocmVmPSIjc3BhcmtzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MCAyOSkgcm90YXRlKDEyKSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3NwYXJrcyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYwIDIzKSBzY2FsZSguNjUpIiBzdHJva2U9IiNlYzgwNTAiLz4KIDwvZz4KIDxnIGZpbGw9IiNmZmQyN2UiPgogIDxjaXJjbGUgY3g9Ijc4IiBjeT0iMjAiIHI9IjEiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQ0IiByPSIxIi8+PGNpcmNsZSBjeD0iMTgxIiBjeT0iMzYiIHI9IjEuMyIvPgogIDxwYXRoIGQ9Ik02MCA0NGwxIDQgNCAxLTQgMS0xIDQtMS00LTQtMSA0LTFaTTEyOSAxMWwxIDQgNCAxLTQgMS0xIDQtMS00LTQtMSA0LTFaIi8+CiA8L2c+CiA8cGF0aCBkPSJNMCA4MVEyOSA3NiA2MCA3OUM4NyA4MCA4OSA1MyAxMTUgNTdTMTYyIDg2IDIxMCA3M1YxMDhIMFoiIGZpbGw9IiM2ZDI4MjYiLz4KIDxwYXRoIGQ9Ik0wIDg1QzMxIDgwIDQ0IDYxIDY2IDYyUzExNCA4MSAxMzcgNzRTMTgwIDUzIDIxMCA1NFYxMDVIMFoiIGZpbGw9IiMzZDFmMWYiLz4KIDxwYXRoIGQ9Ik0wIDU3QzI2IDYwIDUxIDg2IDgxIDg2QzExMyA4NiAxMzEgNTcgMTUzIDYxUzE4MSA4NCAyMTAgODBWMTA5SDBaIiBmaWxsPSIjMTkxNjE4Ii8+CiA8cGF0aCBkPSJNMCA1N0MyNiA2MCA1MSA4NiA4MSA4NkMxMTMgODYgMTMxIDU3IDE1MyA2MVMxODEgODQgMjEwIDgwVjExNEgwWiIgZmlsbD0idXJsKCNzbG9wZSkiLz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ViYWM2OCIgc3Ryb2tlLXdpZHRoPSIuODUiPgogIDx1c2UgeGxpbms6aHJlZj0iI3JpZGdlIiBvcGFjaXR5PSIuNzIiLz48dXNlIHhsaW5rOmhyZWY9IiNoaWxsIi8+CiAgPHVzZSB4bGluazpocmVmPSIjaGlsbCIgeT0iNSIgb3BhY2l0eT0iLjQ4Ii8+PHVzZSB4bGluazpocmVmPSIjaGlsbCIgeT0iMTAiIG9wYWNpdHk9Ii4yNCIvPgogPC9nPgo8L3N2Zz4K') center 40%/100% 125% no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 28%,black 64%,transparent 100%);opacity:.95;pointer-events:none;z-index:-1}
+:where(html[data-skin="newyear"]) .banner .pair {display:block;height:88%;width:auto;max-width:30%;object-fit:contain;position:absolute;right:15%;top:6%;transform:translateX(50%);filter:drop-shadow(0 3px 4px #140e0d60);pointer-events:none}
+:where(html[data-skin="newyear"]) .banner .greeting {display:flex;flex-direction:column;gap:7px;align-items:center;position:relative}
+:where(html[data-skin="newyear"]) .banner .greeting small {display:flex;align-items:center;gap:14px;letter-spacing:.13em;font:500 clamp(13px,1vw,17px)/1.45 system-ui,'Microsoft YaHei',sans-serif;color:#e2ba8f}
+:where(html[data-skin="newyear"]) .banner .greeting small:before,
+:where(html[data-skin="newyear"]) .banner .greeting small:after {content:"";display:block;width:36px;height:1px;background:linear-gradient(90deg,transparent,#a87b54)}
+:where(html[data-skin="newyear"]) .banner .greeting small:after {transform:rotate(180deg)}
+:where(html[data-skin="newyear"]) .banner .greeting strong {font:650 clamp(26px,2.15vw,36px)/1.35 'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif;letter-spacing:.14em;color:#ffe0b0;padding-left:.14em}
+:where(html[data-skin="newyear"]) .banner .greeting em {font:400 clamp(12px,1.04vw,16px)/1.2 system-ui,sans-serif;color:#e0b894}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner .greeting {gap:4px}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner .greeting small {letter-spacing:.025em}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner .greeting strong {font-family:Georgia,serif;font-size:clamp(22px,1.9vw,32px);letter-spacing:.015em}
+:where(html[data-skin="newyear"]) body .banner:hover {border-color:#9c654b}
+:where(html[data-skin="newyear"]) #banner-zoom {padding:0;background:none;max-width:96vw;width:min(94vw,1440px);max-height:90dvh;border:none;overflow:auto}
+:where(html[data-skin="newyear"]) #banner-zoom::backdrop {background:#080a0bdb}
+:where(html[data-skin="newyear"]) #banner-zoom>button:first-child {position:fixed;z-index:51;top:3vh;right:3vw;border-radius:50%;width:40px;height:40px;background:#302123;color:#efc989;font:24px/1 Arial;border:1px solid #725137}
+:where(html[data-skin="newyear"]) #banner-zoom .poster-art {--band:clamp(220px,26vw,425px);cursor:zoom-out;margin:0;flex-direction:column-reverse;gap:10px;background:radial-gradient(ellipse at 50% 60%,#4e2926,#25191b 80%)}
+:where(html[data-skin="newyear"]) #banner-zoom .poster-art .pair {max-width:80%;position:relative;height:54%;top:auto;right:auto;transform:none}
+:where(html[data-skin="newyear"]) #banner-zoom .poster-art:before {background-size:contain;background-position:bottom;width:42%;height:70%}
+:where(html[data-skin="newyear"]) #banner-zoom .greeting strong {font-size:clamp(22px,3.2vw,48px)}
+:where(html[data-skin="newyear"]) #banner-zoom .greeting small {font-size:clamp(13px,1.4vw,22px)}
+@media(max-width:850px) {
+:where(html[data-skin="newyear"]) body .banner {--band:105px;margin-bottom:12px}
+:where(html[data-skin="newyear"]) .banner:before {left:-1%;width:31%;background-size:100% 100%}
+:where(html[data-skin="newyear"]) .banner .greeting strong {font-size:23px;letter-spacing:.1em}
+}
+@media(max-width:640px) {
+:where(html[data-skin="newyear"]) body .banner:not(.poster-art) {--band:96px;justify-content:flex-start;padding-left:5%;border-radius:8px}
+:where(html[data-skin="newyear"]) .banner:not(.poster-art):before {display:none}
+:where(html[data-skin="newyear"]) .banner:not(.poster-art) .pair {right:18%;max-width:34%;height:80%;top:10%}
+:where(html[data-skin="newyear"]) .banner .greeting {gap:6px}
+:where(html[data-skin="newyear"]) .banner .greeting small {font-size:12px;letter-spacing:.1em;gap:7px}
+:where(html[data-skin="newyear"]) .banner .greeting small:before,
+:where(html[data-skin="newyear"]) .banner .greeting small:after {width:17px}
+:where(html[data-skin="newyear"]) .banner .greeting strong {font-size:clamp(16px,5.1vw,23px);letter-spacing:.045em}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner:not(.poster-art) .greeting small {font-size:11px;letter-spacing:0}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner:not(.poster-art) .greeting small:after,
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner:not(.poster-art) .greeting small:before {display:none}
+html:where([data-skin="newyear"]):not([lang=zh-CN]) .banner:not(.poster-art) .greeting strong {font-size:clamp(16px,4.6vw,21px)}
+:where(html[data-skin="newyear"]) .banner:not(.poster-art) .greeting em {font-size:clamp(10px,2.68vw,12px)}
+:where(html[data-skin="newyear"]) #banner-zoom .poster-art {--band:280px}
+}
+@media(max-width:385px) {
+}
+:where(html[data-skin="newyear"]) .banner:not(.poster-art):before {width:min(34%,calc(var(--band) * 2.14));left:17%;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent)}
+@media(max-width:850px) {
+:where(html[data-skin="newyear"]) .banner:not(.poster-art):before {width:30%;background-size:contain;left:15%}
+}
+

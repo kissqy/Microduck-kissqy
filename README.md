@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/newyear-2027-zh.svg" width="100%" alt="祝所有鸭友　2027年 · 羊羊得意　要咩有咩" /></p>
+
 
 
 

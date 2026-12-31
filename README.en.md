@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/newyear-2027-en.svg" width="100%" alt="To our Microduck friends · Happy 2027! · May all your wishes come true!" /></p>
+
 <!-- duck-king-video:start -->
 <p align="center">
   <a href="https://www.bilibili.com/video/BV1kuyjzjEC1/"><img src="docs/assets/video-getting-started.en.svg" width="49%" alt="New to Microduck? Start here · Watch (Bilibili)" /></a>

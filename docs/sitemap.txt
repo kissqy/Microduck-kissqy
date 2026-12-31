@@ -25,3 +25,4 @@ https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html
 https://kissqy.github.io/Microduck-kissqy/topics/printing.html
 https://kissqy.github.io/Microduck-kissqy/topics/servo.html
 https://kissqy.github.io/Microduck-kissqy/topics/training.html
+https://kissqy.github.io/Microduck-kissqy/topics/credits.html

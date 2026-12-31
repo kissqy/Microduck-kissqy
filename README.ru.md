@@ -17,7 +17,7 @@
 
 Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT, IMU и HUB
 
-**[▶️ Как утка самостоятельно исследует пространство · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[Лицевая плата M4 и подсветка](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=ru)**
+**[▶️ Как утка самостоятельно исследует пространство · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[Лицевая плата M4 и подсветка](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=ru)** · **[Проверка авторства (中文)](https://kissqy.github.io/Microduck-kissqy/topics/credits.html)**
 
 </div>
 

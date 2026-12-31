@@ -1,0 +1,3716 @@
+{
+  "date": "2026-12-31",
+  "reference": {
+    "repository": "kissqy/Microduck-kissqy",
+    "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66"
+  },
+  "scope": [
+    "2026 年 12 月 31 日以 GitHub 公开仓库为范围，检索 Microduck、HD1910、kissqy、DuckBuddy、机器鸭复刻等词，结合代码引用补充候选。去重后比对 937 个候选仓库的文件树，共 343,568 条文件路径。候选数包含官方上游和检索噪声，不能当作使用本项目的仓库数量。",
+    "用 Git blob 标识比对已提交的文件，重名不能证明复用，改名也不会改变同一文件的标识。另对 359 个候选比对公开 R17 包内的策略。对命中项按需查提交历史、README、许可、使用配置、模型元数据和网络参数，排除共同上游、通用协议、第三方依赖及空文件等。",
+    "相同哈希能核对内容，不能单独确定最初作者、取得途径或授权关系。张量按 FP32 小端连续字节比较，单列形状与算子，未执行第三方模型或脚本。未穷尽所有分支、压缩包、私有授权、镜像及线下发行物。遗漏可凭固定版本补充。"
+  ],
+  "limits": "本页只记录具体版本中可以复查的事实。未找到署名仅限列明的文件和范围，不推定主观恶意、商业使用或侵权。",
+  "correction": "https://github.com/kissqy/Microduck-kissqy/issues/new?title=%E7%BD%B2%E5%90%8D%E6%A0%B8%E6%9F%A5%E8%A1%A5%E5%85%85%E6%88%96%E6%9B%B4%E6%AD%A3%20%C2%B7%20",
+  "cases": [
+    {
+      "group": "黑榜",
+      "project": "MHDuck/microduck",
+      "revision": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "finding": "左踢文件更名后，使用说明缺少出处",
+      "notes": [
+        "左踢文件与 kissqy 的 kick_left 完全相同，均为 795,426 字节。首次提交的文件名含 kissqy，当天改为 net，之后另存为 v2.9。现行配置启用了 v2.9。中英文首页和左踢文件本身未见对应署名，首页提醒读者另查模型许可。",
+        "起身文件 standup_v4.4.onnx 还包含与我方 walk 9599 相同的四层权重、偏置及两组归一化数值。10 组共 791,584 字节，归一化数组形状有变化。模型内未见 kissqy 署名。完整文件不同，无法确定传递路径。",
+        "右踢文件内部保留了我方左踢模型与许可链接，并说明使用左右镜像变换。右踢已有署名。现有证据只能确认文件更名及上述说明缺口，无法证明故意。"
+      ],
+      "request": "建议在模型列表和分发目录补列左踢及起身所用网络的实际来源、许可与修改说明，保留右踢已有的来源记录。"
+    },
+    {
+      "group": "黑榜",
+      "project": "tommywu052/MircoDuck_Runtime",
+      "revision": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "finding": "捡物模型有校验值，未找到对应作者说明",
+      "notes": [
+        "repaired/ground_pick.onnx 与我方捡物模型逐字节相同，均为 795,476 字节。示例配置使用该文件。来源表列出本地导出路径，所核对的 NOTICE、模型说明、映射表和文件元数据中未找到这份捡物权重对应的 kissqy 署名。",
+        "同目录坐站模型也与我方一致。随附的上游说明写明 Kissqy SitStand，功能文档将其哈希与本仓库文件对应。坐站不计入缺项。捡物原文件本身也没有作者字段，无法据此判定对方删除过署名。"
+      ],
+      "request": "建议在 policies/README.md 和来源表中逐项补齐捡物模型的来源、适用许可与修改情况。"
+    },
+    {
+      "group": "发行核查",
+      "project": "Animan-AI/DuckBuddy",
+      "revision": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "finding": "R16 的三份脚本检查 kissqy 标识",
+      "notes": [
+        "镜像构建、升级打包和升级校验脚本共五处将 6b6973737179 解码为 kissqy。检查涉及 robotd、部分配置和脚本、文件名等。打包时的文本检查跳过 ONNX 内容。R14 与 R16 的两个配置键也发生更名。",
+        "README 和训练参数说明均致谢 kissqy。训练适配脚本与本仓库同一文件，其中保留 fanhao375 的来源注释，我方许可也明确排除该脚本。公开检查规则不能证明已发布镜像删掉了许可或署名。"
+      ],
+      "request": "建议区分运行参数与作者署名，公开发行包内的第三方声明路径。"
+    },
+    {
+      "group": "发行核查",
+      "project": "fanhao375/microduck-replica",
+      "revision": "de1effb2bcf2e3b6e240a08d84fb3454664fd2f8",
+      "finding": "镜像扫描作者名，明确保留两个署名文件",
+      "notes": [
+        "构建脚本把 kis 和 sqy 拼为 kissqy，扫描镜像内普通文件，含二进制。模型说明.txt 和 payload.json 明确豁免。其他路径命中时构建失败。脚本还要求指定目录不含原使用说明和训练归档。",
+        "模型说明写明作者、个人非商业条款和删减内容。早期脚本已豁免模型说明。Nhercar 的适配仓库保留同一上游旧版脚本和说明，合并记录。这些是公开构建规则，未据此推定实际交付情况。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "许可提示",
+      "project": "zelux-Microduck/zelux-policies",
+      "revision": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "finding": "六份权重已署名，许可正文待补",
+      "notes": [
+        "六份 ONNX 与本仓库 policies 目录的六份权重分别一致，含训练用的 stand。首页给出来源并说明没有自行训练。NOTICE 说明未随附完整授权文本，所查版本未检出我方个人非商业许可全文。"
+      ],
+      "request": "建议按每份模型实际适用的条款附上完整文本及范围。"
+    },
+    {
+      "group": "许可提示",
+      "project": "shenjin73/microduck-build",
+      "revision": "f3db56df72cd7aeff0088d81191cbefd6198f593",
+      "finding": "中控原件和修改版所在目录未见许可",
+      "notes": [
+        "温度显示修复目录保留了原版、改版及补丁。原版与我方 raw_telemetry.py 内容相同，文档有 Microduck-kissqy 路径和改动说明。该工具目录未见对应许可全文和第三方声明。"
+      ],
+      "request": "建议在工具目录随附适用许可及第三方声明。"
+    },
+    {
+      "group": "许可提示",
+      "project": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "revision": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "finding": "首页的代码许可概括与随附分项条款不一致",
+      "notes": [
+        "首页注明外壳、HAT、IMU 与固件来源，HAT、IMU 两份工程也与本仓库历史文件完全相同。首页把代码与固件概括为 Apache 2.0，后文另有非商业说明。随附许可区分了原创中控、权重和上游 Rust 固件。"
+      ],
+      "request": "建议在首页分别列出代码、权重和硬件的许可。"
+    },
+    {
+      "group": "许可提示",
+      "project": "Jimzjy/microduck-opi3w",
+      "revision": "cf0caff840df72cb9c4d2426ab0808d42509cfb9",
+      "finding": "上游许可表需与固定版本逐项对照",
+      "notes": [
+        "已注明使用 kissqy HAT-V5，固件也固定了我方版本。上游表将仓内代码概括为 Apache 2.0，另有模型说明。被引用版本已对原创中控和原有固件分别列出条款。"
+      ],
+      "request": "建议把 Apache 2.0 的描述限定到实际适用的上游部分。"
+    },
+    {
+      "group": "红榜",
+      "project": "lxm/microduck-maker",
+      "revision": "13806fef73985a175b192bd06a1b4c20a785b138",
+      "finding": "标定组件逐件记录来源",
+      "notes": [
+        "公开列出引用文件、固定提交和 11 项 SHA-256，并为第三方依赖和几何模型保留单独说明。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "红榜",
+      "project": "snoopy3921/microduck-cdc",
+      "revision": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "finding": "区分离线测试与实机使用",
+      "notes": [
+        "迁移测试记录写明我方提交、取件方式、用途与许可，明确没有把这些测试样本当作实机部署证据。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "红榜",
+      "project": "lucienxxxxxx/mircoduck-lew",
+      "revision": "a8fe485783384a38ee4a243508d1e503a3b4ad0a",
+      "finding": "中控、固件和自有改动分开列出",
+      "notes": [
+        "保留 R17 V167 中控来源，区分原创中控和上游 Rust 的许可，注明修改范围。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "红榜",
+      "project": "Ley-WL/microduck-observer",
+      "revision": "4a2fef65509c5c82968a25712fc070a330824945",
+      "finding": "行走策略有版本和历史记录",
+      "notes": [
+        "walk.onnx 与我方行走模型一致。README、适配文档和历史元数据均有来源记录。收录文件不等于当前默认启用。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "红榜",
+      "project": "STAMONI/DriveLab",
+      "revision": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "finding": "上游工程与二次修改分列",
+      "notes": [
+        "保留原工程目录，说明中控版本与改动范围，分别列出上游工程和第三方许可。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "红榜",
+      "project": "max-physical-lab/duck-sim",
+      "revision": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "finding": "仿真代码与策略权重分别说明",
+      "notes": [
+        "在 NOTICE 中将 HD1910 部署契约和模型对应到 kissqy，并在策略目录附上许可。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "13021984978/MicroDuckLab",
+      "revision": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "finding": "六份同内容权重。源码写明 kissqy，并区分展示的两个动作和仅存放在磁盘的文件。行走文件仍以 alpha_walking 命名，建议单独写明来源。",
+      "notes": [
+        "六份同内容权重。源码写明 kissqy，并区分展示的两个动作和仅存放在磁盘的文件。行走文件仍以 alpha_walking 命名，建议单独写明来源。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "howe12/MicroDuck_1910_RL",
+      "revision": "ad711a4fa9905508bc42d7396a24ddda42c6ed3c",
+      "finding": "两份行走参考 JSON 与我方相同。源码明示从 kissqy 权重和归一化参数起步。不能把微调成果计为同一权重文件。",
+      "notes": [
+        "两份行走参考 JSON 与我方相同。源码明示从 kissqy 权重和归一化参数起步。不能把微调成果计为同一权重文件。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "jlunight/superduck",
+      "revision": "63f302b1ec94cdb69a8bb28de028fd6f34c84889",
+      "finding": "标定网页保留我方版本、文件标识和本地修改说明。",
+      "notes": [
+        "标定网页保留我方版本、文件标识和本地修改说明。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "janauto/microduck-calibration-guide",
+      "revision": "da004ce3220ff9b85c8dd465e7bccc83cc2ca50e",
+      "finding": "向导说明从使用者的 V167 本地目录读取依赖，并列明各自来源。",
+      "notes": [
+        "向导说明从使用者的 V167 本地目录读取依赖，并列明各自来源。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "XXuQ/microduck-hd1910-train",
+      "revision": "4444c8813cc4cbb6b706944a5593826e4d4d8ded",
+      "finding": "训练包首页明确标出中控来源和 834g 配方改动。",
+      "notes": [
+        "训练包首页明确标出中控来源和 834g 配方改动。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "eminem-git/mircoduck--fudan",
+      "revision": "c870e5195a237b89737a919dedf6ec211bd57f8d",
+      "finding": "项目子目录保留原项目 README 署名和分项许可。",
+      "notes": [
+        "项目子目录保留原项目 README 署名和分项许可。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "winster-bai/microduck-dfrobot",
+      "revision": "9ed33a401008d0442a45972a5a852613f301afe4",
+      "finding": "训练常量注释标明 kissqy Training Studio 适配来源。",
+      "notes": [
+        "训练常量注释标明 kissqy Training Studio 适配来源。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "H-river/microduck-camp",
+      "revision": "cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24",
+      "finding": "HUB、IMU 两张照片与我方一致，页面注明图片来源。",
+      "notes": [
+        "HUB、IMU 两张照片与我方一致，页面注明图片来源。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "makebriker/microduck-assembly-guide",
+      "revision": "577828d83dc960af0c6780c75ddb2cf4de351f63",
+      "finding": "装配图旁给出 kissqy 署名和图片链接。",
+      "notes": [
+        "装配图旁给出 kissqy 署名和图片链接。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "yilv1982/duck-robot",
+      "revision": "1a7b1611fdb84af499073705164d888073e69c7b",
+      "finding": "HAT 参考资料写明来源仓库和固定版本。",
+      "notes": [
+        "HAT 参考资料写明来源仓库和固定版本。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "jaggerzhong/microduck-hub-board",
+      "revision": "b68c6ff5e45fb392cfebe651cd409e40d0a0764b",
+      "finding": "说明端口和网络设计参考了 kissqy。",
+      "notes": [
+        "说明端口和网络设计参考了 kissqy。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "viniedodo/microduck-3d-viewer",
+      "revision": "3e794b704565c961a38075d6b9be8ca8b76c16a6",
+      "finding": "查看器说明区分了中控几何文件的来源与 Pollen 上游。",
+      "notes": [
+        "查看器说明区分了中控几何文件的来源与 Pollen 上游。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "aminadav-ai/duckspace",
+      "revision": "430098023977c2e965b5ca411ddf7dba361742a5",
+      "finding": "捡物、前滚翻两份同内容模型的文件名保留 kissqy，文档列出项目。",
+      "notes": [
+        "捡物、前滚翻两份同内容模型的文件名保留 kissqy，文档列出项目。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "chenshiyilisha/microduck-flat-walk",
+      "revision": "d8277650c12fa2f7469959dc2991abcce00f0064",
+      "finding": "行走权重比对文档给出仓库名、路径和校验值。",
+      "notes": [
+        "行走权重比对文档给出仓库名、路径和校验值。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "DhruvGoswami10/microduck",
+      "revision": "9f68e968d0349a97e27356a13245a9a99045d507",
+      "finding": "训练转换工具保留 kissqy 名称，日志记录了模型实验。",
+      "notes": [
+        "训练转换工具保留 kissqy 名称，日志记录了模型实验。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "Sigmastar-Opensource/microduck",
+      "revision": "251f8fd4771f8bdfe4e19b909c783316b2a4e3bf",
+      "finding": "飞特舵机适配说明注明参考 kissqy。",
+      "notes": [
+        "飞特舵机适配说明注明参考 kissqy。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "Scienceche/microduck-journal",
+      "revision": "c6d53f77f3a4e136855694ba14e312fc9d13ccea",
+      "finding": "项目日志说明行走和站立模型来自 kissqy。",
+      "notes": [
+        "项目日志说明行走和站立模型来自 kissqy。"
+      ],
+      "request": ""
+    },
+    {
+      "group": "其他记录",
+      "project": "chris-embodied/duckup-models",
+      "revision": "ec13191ad2085f8d7189b9b3ca0f2c4956b060ef",
+      "finding": "项目列出捡取、踢球和前滚翻的模型来源。",
+      "notes": [
+        "项目列出捡取、踢球和前滚翻的模型来源。"
+      ],
+      "request": ""
+    }
+  ],
+  "changes": [
+    {
+      "repo": "MHDuck/microduck",
+      "revision": "44958ebf013c8abb529f37de5d69ce4980cf5f8d",
+      "commitTime": "2026-12-01T06:18:54Z",
+      "changes": [
+        [
+          "added",
+          "policies/kick_left_kissqy.onnx",
+          null,
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0"
+        ]
+      ],
+      "policies": [
+        [
+          "policies/kick_left_kissqy.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ]
+      ],
+      "url": "https://github.com/MHDuck/microduck/commit/44958ebf013c8abb529f37de5d69ce4980cf5f8d"
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "revision": "291b15d34d570dcbc6f48a540cae69d91ff327cf",
+      "commitTime": "2026-12-01T09:33:26Z",
+      "changes": [
+        [
+          "renamed",
+          "policies/kick_left_net.onnx",
+          "policies/kick_left_kissqy.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0"
+        ]
+      ],
+      "policies": [
+        [
+          "policies/kick_left_net.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ]
+      ],
+      "url": "https://github.com/MHDuck/microduck/commit/291b15d34d570dcbc6f48a540cae69d91ff327cf"
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "revision": "8117139c787e424a9c28cf71cc33f232be8ddf9f",
+      "commitTime": "2026-12-29T11:41:26Z",
+      "changes": [
+        [
+          "added",
+          "policies/kick_left_v2.9.onnx",
+          null,
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0"
+        ]
+      ],
+      "policies": [
+        [
+          "policies/kick_left_net.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ],
+        [
+          "policies/kick_left_v2.9.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ]
+      ],
+      "url": "https://github.com/MHDuck/microduck/commit/8117139c787e424a9c28cf71cc33f232be8ddf9f"
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "revision": "51e8d6afc628a8fc61f4f46a154ceedbb5637f67",
+      "commitTime": "2026-12-30T05:52:51Z",
+      "changes": [
+        [
+          "removed",
+          "policies/kick_left_net.onnx",
+          null,
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0"
+        ]
+      ],
+      "policies": [
+        [
+          "policies/kick_left_v2.9.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ]
+      ],
+      "url": "https://github.com/MHDuck/microduck/commit/51e8d6afc628a8fc61f4f46a154ceedbb5637f67"
+    },
+    {
+      "repo": "tommywu052/MircoDuck_Runtime",
+      "revision": "fc32551cb78ee265125a56b48ecab6108e602f77",
+      "commitTime": "2026-12-12T07:46:50Z",
+      "changes": [],
+      "policies": [
+        [
+          "policies/repaired/ground_pick.onnx",
+          "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+          795476
+        ],
+        [
+          "policies/repaired/sitstand.onnx",
+          "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+          793860
+        ]
+      ],
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/commit/fc32551cb78ee265125a56b48ecab6108e602f77"
+    },
+    {
+      "repo": "13021984978/MicroDuckLab",
+      "revision": "04787e6c464bf1c2cd84c5625242834ec93dbcec",
+      "commitTime": "2026-12-18T05:58:46Z",
+      "changes": [
+        [
+          "added",
+          "microduck/policies/official/ground_pick.onnx",
+          null,
+          "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0"
+        ],
+        [
+          "added",
+          "microduck/policies/official/kick_left.onnx",
+          null,
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0"
+        ],
+        [
+          "added",
+          "microduck/policies/official/roulade.onnx",
+          null,
+          "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9"
+        ],
+        [
+          "added",
+          "microduck/policies/official/sitstand.onnx",
+          null,
+          "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f"
+        ],
+        [
+          "added",
+          "microduck/policies/official/stand.onnx",
+          null,
+          "a2adfc893d1125e1fd08836799a6a5bffdfe3020"
+        ]
+      ],
+      "policies": [
+        [
+          "microduck/policies/alpha_walking.onnx",
+          "cadea39ee4a5253660cf08eced75e473f75a20a4",
+          795454
+        ],
+        [
+          "microduck/policies/official/ground_pick.onnx",
+          "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+          795476
+        ],
+        [
+          "microduck/policies/official/kick_left.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ],
+        [
+          "microduck/policies/official/roulade.onnx",
+          "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+          795451
+        ],
+        [
+          "microduck/policies/official/sitstand.onnx",
+          "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+          793860
+        ],
+        [
+          "microduck/policies/official/stand.onnx",
+          "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+          795462
+        ]
+      ],
+      "url": "https://github.com/13021984978/MicroDuckLab/commit/04787e6c464bf1c2cd84c5625242834ec93dbcec"
+    },
+    {
+      "repo": "kissqy/Microduck-kissqy",
+      "revision": "26c750cea75fdf9e98d90c25674e29f0c385f5bf",
+      "commitTime": "2026-10-12T08:52:48Z",
+      "changes": [],
+      "policies": [
+        [
+          "microduck-hd1910/firmware/packaging/models/1c94934c6421ec72ed48079cea749668/policy.onnx",
+          "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+          793860
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx",
+          "cadea39ee4a5253660cf08eced75e473f75a20a4",
+          795454
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/59e15d7b04d0c40e9b11b8a70bdecae6/policy.onnx",
+          "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+          795451
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/67ad09d82f4865d222a7ae06f250cf9f/policy.onnx",
+          "752052486452c203232564f90a2241f78a87aecb",
+          795427
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/a481d9f211f31d9476ab1a319fe362a2/policy.onnx",
+          "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+          795462
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/b14e3a8b56ddbb8d2d831e727774a168/policy.onnx",
+          "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+          795476
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/models/ee0376c927044cdece056ba1d3e6eac77/policy.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/roller/crouch/policy.onnx",
+          "08a0b8048c72a9c31f6caa3d1d254b780a7e0e40",
+          795485
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/roller/spin/policy.onnx",
+          "974ced22caab8b5ac64648736985812e7f3ccca4",
+          795476
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/roller/standup/policy.onnx",
+          "d329c5a0e26a6f01a7a88cf450f24d8ecfb1d593",
+          795427
+        ],
+        [
+          "microduck-hd1910/firmware/packaging/roller/swizzle/policy.onnx",
+          "ae5e223907055f3cfb57b8f7e31d0536b570106c",
+          795459
+        ],
+        [
+          "microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+          "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+          795476
+        ],
+        [
+          "microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+          "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          795426
+        ],
+        [
+          "microduck-hd1910/firmware/policies/roulade/policy.onnx",
+          "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+          795451
+        ],
+        [
+          "microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+          "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+          793860
+        ],
+        [
+          "microduck-hd1910/firmware/policies/stand/policy.onnx",
+          "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+          795462
+        ],
+        [
+          "microduck-hd1910/firmware/policies/walk/policy.onnx",
+          "cadea39ee4a5253660cf08eced75e473f75a20a4",
+          795454
+        ]
+      ],
+      "url": "https://github.com/kissqy/Microduck-kissqy/commit/26c750cea75fdf9e98d90c25674e29f0c385f5bf"
+    }
+  ],
+  "sourceArchive": {
+    "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/console/updates/Microduck-Robotd-FT6-R17.tar.gz",
+    "git_blob": "8dad3db66a632f4288014cedc06fc165e387a467",
+    "members": {
+      "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f": [
+        "Microduck-Robotd-FT6-R17/models/1c94934c6421ec72ed48079cea749668/policy.onnx",
+        793860,
+        "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+      ],
+      "cadea39ee4a5253660cf08eced75e473f75a20a4": [
+        "Microduck-Robotd-FT6-R17/models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx",
+        795454,
+        "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+      ],
+      "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9": [
+        "Microduck-Robotd-FT6-R17/models/59e15d7b04d0c40e9b11b8a70bdecae6/policy.onnx",
+        795451,
+        "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+      ],
+      "752052486452c203232564f90a2241f78a87aecb": [
+        "Microduck-Robotd-FT6-R17/models/67ad09d82f4865d222a7ae06f250cf9f/policy.onnx",
+        795427,
+        "67ad09d82f4865d222a7ae06f250cf9f77f08c27e4f019ee3f7e431a764419fd"
+      ],
+      "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0": [
+        "Microduck-Robotd-FT6-R17/models/b14e3a8b56ddbb8d2d831e727774a168/policy.onnx",
+        795476,
+        "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+      ],
+      "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0": [
+        "Microduck-Robotd-FT6-R17/models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx",
+        795426,
+        "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+      ],
+      "08a0b8048c72a9c31f6caa3d1d254b780a7e0e40": [
+        "Microduck-Robotd-FT6-R17/roller/crouch/policy.onnx",
+        795485,
+        "82be20b115d925ab5adfd20c12188364dd841a2c533eba3bfd64fb9212fe4aa4"
+      ],
+      "974ced22caab8b5ac64648736985812e7f3ccca4": [
+        "Microduck-Robotd-FT6-R17/roller/spin/policy.onnx",
+        795476,
+        "621fe9f3ae3463089033c76354f8290e23457898af7e3e78de008af4a7180569"
+      ],
+      "d329c5a0e26a6f01a7a88cf450f24d8ecfb1d593": [
+        "Microduck-Robotd-FT6-R17/roller/standup/policy.onnx",
+        795427,
+        "2575b5894bcd8e3fdbe005b1a7b90d9491085726df32000c26cf5b92b7a10ebb"
+      ],
+      "ae5e223907055f3cfb57b8f7e31d0536b570106c": [
+        "Microduck-Robotd-FT6-R17/roller/swizzle/policy.onnx",
+        795459,
+        "14195135fcaa60cc45c36181d31542e76f07d873261ecae41dca72c0b795fcc8"
+      ]
+    }
+  },
+  "modelComparison": {
+    "method": "ONNX initializer, little-endian FP32 values in C order. Shapes recorded separately. No inference. Only multi-tensor matches are listed.",
+    "reference": {
+      "walk": {
+        "bytes": 795454,
+        "blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+        "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+      },
+      "kick_left": {
+        "bytes": 795426,
+        "blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+        "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+      },
+      "ground_pick": {
+        "bytes": 795476,
+        "blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+        "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+      },
+      "roulade": {
+        "bytes": 795451,
+        "blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+        "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+      },
+      "sitstand": {
+        "bytes": 793860,
+        "blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+        "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+      },
+      "stand": {
+        "bytes": 795462,
+        "blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+        "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+      }
+    },
+    "candidate": "MHDuck/microduck",
+    "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+    "files": {
+      "policies/ground_pick_v3.2.onnx": {
+        "bytes": 803177,
+        "blob": "0611a63bdeb6cc9ca69f301b5bcf008d277c0a6b",
+        "sha256": "ff0bd6fa98e17a09c355f25f3f04e57eca5dfdea7c4de65e4db74b67e005edce",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      },
+      "policies/handstand.onnx": {
+        "bytes": 793777,
+        "blob": "552c0aa787490d762afc421d0b8af05424e2e940",
+        "sha256": "d8bc24da4ca5585963e1ac2a4dbde9704f64bd38a26ff5f82f8c82630a2381b2",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      },
+      "policies/hop_stable.onnx": {
+        "bytes": 819282,
+        "blob": "3d4e484b6040b57feb84e9fafeeb50023c9b96b5",
+        "sha256": "ddc7f7a0221b5c3e0cfa1d7cc392bba3e270a348b9cf21d66bef3cd7eff37bca",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      },
+      "policies/kick_left_v2.9.onnx": {
+        "bytes": 795426,
+        "blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+        "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d",
+        "explicit_kissqy": false,
+        "matched_tensors": {
+          "kick_left": [
+            {
+              "reference": "obs_normalizer._mean",
+              "candidate": "obs_normalizer._mean",
+              "reference_shape": [
+                1,
+                61
+              ],
+              "candidate_shape": [
+                1,
+                61
+              ],
+              "bytes": 244,
+              "fp32_le_sha256": "fd87c6cf147955e7aa2b46a9f66f22e1485bec76f95c5d77e0d5982166fd587b",
+              "used_by": [
+                "Sub"
+              ]
+            },
+            {
+              "reference": "mlp.0.weight",
+              "candidate": "mlp.0.weight",
+              "reference_shape": [
+                512,
+                61
+              ],
+              "candidate_shape": [
+                512,
+                61
+              ],
+              "bytes": 124928,
+              "fp32_le_sha256": "46f0fc4946e73c43ff83f97178df8428d99ec621ee79c79b9782ee0b73709976",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.0.bias",
+              "candidate": "mlp.0.bias",
+              "reference_shape": [
+                512
+              ],
+              "candidate_shape": [
+                512
+              ],
+              "bytes": 2048,
+              "fp32_le_sha256": "a9c93718c38def81a2944dc2eda6cc7b0b317561bd02294e3bb2ee4cdbc49758",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.2.weight",
+              "candidate": "mlp.2.weight",
+              "reference_shape": [
+                256,
+                512
+              ],
+              "candidate_shape": [
+                256,
+                512
+              ],
+              "bytes": 524288,
+              "fp32_le_sha256": "d99c755285d4021772df7fd56c07e3d77fa24cc4754ac858d89b095b4ac7e258",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.2.bias",
+              "candidate": "mlp.2.bias",
+              "reference_shape": [
+                256
+              ],
+              "candidate_shape": [
+                256
+              ],
+              "bytes": 1024,
+              "fp32_le_sha256": "af278f901e427d1506bda94b23ee79518e26b0bb47ad66c97c2f122742ea2629",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.4.weight",
+              "candidate": "mlp.4.weight",
+              "reference_shape": [
+                128,
+                256
+              ],
+              "candidate_shape": [
+                128,
+                256
+              ],
+              "bytes": 131072,
+              "fp32_le_sha256": "5e744f7b9840301ec274ea4a846a620175ef9e4f0d198c3a041da7e88b485603",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.4.bias",
+              "candidate": "mlp.4.bias",
+              "reference_shape": [
+                128
+              ],
+              "candidate_shape": [
+                128
+              ],
+              "bytes": 512,
+              "fp32_le_sha256": "c44df83baba569f446c71289516b5705a21b11cfc02f879da5149e50d4316a9a",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.6.weight",
+              "candidate": "mlp.6.weight",
+              "reference_shape": [
+                14,
+                128
+              ],
+              "candidate_shape": [
+                14,
+                128
+              ],
+              "bytes": 7168,
+              "fp32_le_sha256": "d89a8984f7a84316a95b16947e7d3aa004ad7b95db8226f8f8505942d2f053ff",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.6.bias",
+              "candidate": "mlp.6.bias",
+              "reference_shape": [
+                14
+              ],
+              "candidate_shape": [
+                14
+              ],
+              "bytes": 56,
+              "fp32_le_sha256": "cc6c95df1c1e852e6fd76fcf1e2c8f0fab6514c5fd6512afbd744103dc9c4954",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "onnx::Div_24",
+              "candidate": "onnx::Div_24",
+              "reference_shape": [
+                1,
+                61
+              ],
+              "candidate_shape": [
+                1,
+                61
+              ],
+              "bytes": 244,
+              "fp32_le_sha256": "ae7606415a4721ab8037d86c1efe15d0d654bc3d4a3799680465b3841e7895cd",
+              "used_by": [
+                "Div"
+              ]
+            }
+          ]
+        }
+      },
+      "policies/kick_right_v2.9.onnx": {
+        "bytes": 794927,
+        "blob": "4c9bbe3f275e66bc9212afdfd059c55f0341babb",
+        "sha256": "9d58763afb7ab990e02479bacafcbb67ca1ce2d6d4cf138335e3ca5946153c4d",
+        "explicit_kissqy": true,
+        "matched_tensors": {
+          "kick_left": [
+            {
+              "reference": "mlp.2.weight",
+              "candidate": "mlp.2.weight",
+              "reference_shape": [
+                256,
+                512
+              ],
+              "candidate_shape": [
+                256,
+                512
+              ],
+              "bytes": 524288,
+              "fp32_le_sha256": "d99c755285d4021772df7fd56c07e3d77fa24cc4754ac858d89b095b4ac7e258",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.2.bias",
+              "candidate": "mlp.2.bias",
+              "reference_shape": [
+                256
+              ],
+              "candidate_shape": [
+                256
+              ],
+              "bytes": 1024,
+              "fp32_le_sha256": "af278f901e427d1506bda94b23ee79518e26b0bb47ad66c97c2f122742ea2629",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.4.weight",
+              "candidate": "mlp.4.weight",
+              "reference_shape": [
+                128,
+                256
+              ],
+              "candidate_shape": [
+                128,
+                256
+              ],
+              "bytes": 131072,
+              "fp32_le_sha256": "5e744f7b9840301ec274ea4a846a620175ef9e4f0d198c3a041da7e88b485603",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.4.bias",
+              "candidate": "mlp.4.bias",
+              "reference_shape": [
+                128
+              ],
+              "candidate_shape": [
+                128
+              ],
+              "bytes": 512,
+              "fp32_le_sha256": "c44df83baba569f446c71289516b5705a21b11cfc02f879da5149e50d4316a9a",
+              "used_by": [
+                "Gemm"
+              ]
+            }
+          ]
+        },
+        "kick_reference_source": "https://github.com/kissqy/Microduck-kissqy/blob/c31e446f629bd3ccb4e57dc6e00705fee57dbc29/microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+        "kick_reference_license": "https://github.com/kissqy/Microduck-kissqy/blob/c31e446f629bd3ccb4e57dc6e00705fee57dbc29/microduck-hd1910/firmware/policies/LICENSE",
+        "reference_sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d",
+        "transform": "exact_bilateral_reflection"
+      },
+      "policies/rollerswalk_v2.8.onnx": {
+        "bytes": 303011,
+        "blob": "e4d260b26e2bc3dc2935aacc841f5b3a4f9a8040",
+        "sha256": "2878be6d6f61295a5545b51701ab0b94f5322d7afd8448bc5c7a9b81c35c8f7f",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      },
+      "policies/roulade_v3.22.onnx": {
+        "bytes": 798375,
+        "blob": "6a5fbb5e78a2c4dadb74dd8f206098b638a1ebe9",
+        "sha256": "78d214ce18ef629b66405665fef2d432f20355828b568391eb2949631dee4d1b",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      },
+      "policies/sitstand_v3.1.onnx": {
+        "bytes": 794796,
+        "blob": "66063510d6348f36e03dfc90b47eb023f839610d",
+        "sha256": "b888a4c0b5cb6f4090bbe886ecb1faa47121b91fbf3af23637fedecc51da7c44",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      },
+      "policies/standup_v4.4.onnx": {
+        "bytes": 808176,
+        "blob": "9d260ff3460b44dfaefbffd0e793cc4da2e82a43",
+        "sha256": "d0193100acd2f5a827133498d44f39c1dc702a5a443bf5cdb39067238f8355e6",
+        "explicit_kissqy": false,
+        "matched_tensors": {
+          "walk": [
+            {
+              "reference": "obs_normalizer._mean",
+              "candidate": "mean",
+              "reference_shape": [
+                1,
+                61
+              ],
+              "candidate_shape": [
+                61
+              ],
+              "bytes": 244,
+              "fp32_le_sha256": "21ad5db6da78f460b07a3a7593281f8df84b5714a1017fe873fa836b4b19cb15",
+              "used_by": [
+                "Sub"
+              ]
+            },
+            {
+              "reference": "mlp.0.weight",
+              "candidate": "W0",
+              "reference_shape": [
+                512,
+                61
+              ],
+              "candidate_shape": [
+                512,
+                61
+              ],
+              "bytes": 124928,
+              "fp32_le_sha256": "fc35f8481589d4aee21687c688e262bb3554bdacc8a18ec67115a9526cab5375",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.0.bias",
+              "candidate": "b0",
+              "reference_shape": [
+                512
+              ],
+              "candidate_shape": [
+                512
+              ],
+              "bytes": 2048,
+              "fp32_le_sha256": "200102408c7ac2a9083beac6c68cc909373148a2fcc6479c27e3287188f33135",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.2.weight",
+              "candidate": "W1",
+              "reference_shape": [
+                256,
+                512
+              ],
+              "candidate_shape": [
+                256,
+                512
+              ],
+              "bytes": 524288,
+              "fp32_le_sha256": "816f8ccc8c548de597396e5f9e3ed8c605894505a8720d2779968cbc22b97b04",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.2.bias",
+              "candidate": "b1",
+              "reference_shape": [
+                256
+              ],
+              "candidate_shape": [
+                256
+              ],
+              "bytes": 1024,
+              "fp32_le_sha256": "b98e00fa33cdbfe48fd7e1852d12fe1d74538aaaa14916d9a1e6599576e8a4d6",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.4.weight",
+              "candidate": "W2",
+              "reference_shape": [
+                128,
+                256
+              ],
+              "candidate_shape": [
+                128,
+                256
+              ],
+              "bytes": 131072,
+              "fp32_le_sha256": "5ec6d51c1274090b76d87cb6e937b4c0df04594e79c0679cd092353554e5e620",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.4.bias",
+              "candidate": "b2",
+              "reference_shape": [
+                128
+              ],
+              "candidate_shape": [
+                128
+              ],
+              "bytes": 512,
+              "fp32_le_sha256": "4f83b2f400dc09d499c48c7f63e281304cab4ce4b3412f54c5f2735dc080f893",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.6.weight",
+              "candidate": "W3",
+              "reference_shape": [
+                14,
+                128
+              ],
+              "candidate_shape": [
+                14,
+                128
+              ],
+              "bytes": 7168,
+              "fp32_le_sha256": "fb0d4c7867643710bc4d1d477d3c44451004b0a5ee7b57979f397ffb7ac2e79f",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "mlp.6.bias",
+              "candidate": "b3",
+              "reference_shape": [
+                14
+              ],
+              "candidate_shape": [
+                14
+              ],
+              "bytes": 56,
+              "fp32_le_sha256": "c2f92b028d50f1413149087bde9c87aff22318f3e3a8891eb67c7a7caf9a1f9f",
+              "used_by": [
+                "Gemm"
+              ]
+            },
+            {
+              "reference": "onnx::Div_24",
+              "candidate": "std",
+              "reference_shape": [
+                1,
+                61
+              ],
+              "candidate_shape": [
+                61
+              ],
+              "bytes": 244,
+              "fp32_le_sha256": "c8c7b67ad9b26d5807fdbf3772eec9eda542a8dee9255119ebb9e36159baf1da",
+              "used_by": [
+                "Div"
+              ]
+            }
+          ]
+        }
+      },
+      "policies/walk_v2.14.onnx": {
+        "bytes": 795479,
+        "blob": "d031f17da031d8a5585ef2f970b1a3c6a44a32b0",
+        "sha256": "1a90b9c7961fd8320a5d02f39c4cc966e7ec257b6d4eb0b386895a2360dd7bd0",
+        "explicit_kissqy": false,
+        "matched_tensors": {}
+      }
+    }
+  },
+  "records": [
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "LICENSE",
+      "git_blob": "ae12e85ffa3756c26231e9aa30e9ff6d3822b268",
+      "sha256": "9197f7f2106260163c8ef1fcd4402c1dcd7ca8c3b11bb689ccbc786ee98d1f4a",
+      "bytes": 5047,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/LICENSE",
+      "citations": [
+        {
+          "label": "仓库分项许可",
+          "lines": [
+            3,
+            19
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/LICENSE#L3-L19"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/LICENSE",
+      "git_blob": "c2c50278a570858fe2ac939e73869a726ec12913",
+      "sha256": "33ef427d3cff1b1262bff2a26a0f5b81a5ec366a4ffb688e02461a6d72c5dd20",
+      "bytes": 3011,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/LICENSE",
+      "citations": [
+        {
+          "label": "策略权重许可",
+          "lines": [
+            1,
+            23
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/LICENSE#L1-L23"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "26c750cea75fdf9e98d90c25674e29f0c385f5bf",
+      "path": "microduck-hd1910/firmware/policies/LICENSE",
+      "git_blob": "16b8908f611d42d3ee4fcb96e3bf4c6d8f52efd7",
+      "sha256": "512d652a95c135569376892c64794808a6a052045c2144700d9de27ef8e2b1a0",
+      "bytes": 2664,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/26c750cea75fdf9e98d90c25674e29f0c385f5bf/microduck-hd1910/firmware/policies/LICENSE",
+      "citations": [
+        {
+          "label": "10 月 12 日许可",
+          "lines": [
+            1,
+            17
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/26c750cea75fdf9e98d90c25674e29f0c385f5bf/microduck-hd1910/firmware/policies/LICENSE#L1-L17"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/docs/MODEL-PROVENANCE.md",
+      "git_blob": "4ac1a73654878742b4de0bc093a6ce5557ab28a1",
+      "sha256": "0cc8fb7c0a9e81f7a9ebfe4d3524bd687e92713e933298a481b145e82dd183fe",
+      "bytes": 9171,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/docs/MODEL-PROVENANCE.md",
+      "citations": [
+        {
+          "label": "模型来源及适用范围",
+          "lines": [
+            30,
+            49
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/docs/MODEL-PROVENANCE.md#L30-L49"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/LICENSES/Personal-NonCommercial.txt",
+      "git_blob": "9df01d3b106b16f089aa11fea95891627a1e24ae",
+      "sha256": "5e234ea9a19b2f2c48654f55e3ac7335d7e730647ffd862bab5f7930e0a5b01b",
+      "bytes": 2313,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/LICENSES/Personal-NonCommercial.txt",
+      "citations": [
+        {
+          "label": "分享须知",
+          "lines": [
+            4,
+            15
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/LICENSES/Personal-NonCommercial.txt#L4-L15"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/walk/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/walk/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/roulade/policy.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/roulade/policy.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/stand/policy.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/stand/policy.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "44958ebf013c8abb529f37de5d69ce4980cf5f8d",
+      "path": "deploy/robotd.toml",
+      "git_blob": "d4d6994799e33f4da48af75d5b39c2f0bd477e51",
+      "sha256": "8175947a36890d4cd103c188528b0052c5560445e6c27ac1cba209bab99b8a5a",
+      "bytes": 27572,
+      "url": "https://github.com/MHDuck/microduck/blob/44958ebf013c8abb529f37de5d69ce4980cf5f8d/deploy/robotd.toml",
+      "citations": [
+        {
+          "label": "原配置",
+          "lines": [
+            161,
+            161
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/44958ebf013c8abb529f37de5d69ce4980cf5f8d/deploy/robotd.toml#L161",
+          "excerpt": "kick_left_kissqy.onnx"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "291b15d34d570dcbc6f48a540cae69d91ff327cf",
+      "path": "deploy/robotd.toml",
+      "git_blob": "7392b9704cf42412d42c89ccb5f6d58daf43aec0",
+      "sha256": "392951571a6085e4354adfdef1367679740d0c04c84761a4d4e51579cd6c071b",
+      "bytes": 27593,
+      "url": "https://github.com/MHDuck/microduck/blob/291b15d34d570dcbc6f48a540cae69d91ff327cf/deploy/robotd.toml",
+      "citations": [
+        {
+          "label": "改名后配置",
+          "lines": [
+            161,
+            161
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/291b15d34d570dcbc6f48a540cae69d91ff327cf/deploy/robotd.toml#L161",
+          "excerpt": "kick_left_net.onnx"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "8117139c787e424a9c28cf71cc33f232be8ddf9f",
+      "path": "deploy/robotd.toml",
+      "git_blob": "37176fe2137195af67b622d0963d0257367e01d6",
+      "sha256": "3a5fb2b3c2589d7da7dee8c66297704ed7874e2d55955615975c0f3ef069a40d",
+      "bytes": 27990,
+      "url": "https://github.com/MHDuck/microduck/blob/8117139c787e424a9c28cf71cc33f232be8ddf9f/deploy/robotd.toml",
+      "citations": [
+        {
+          "label": "v2.9 配置",
+          "lines": [
+            164,
+            164
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/8117139c787e424a9c28cf71cc33f232be8ddf9f/deploy/robotd.toml#L164",
+          "excerpt": "kick_left_v2.9.onnx"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "path": "README.md",
+      "git_blob": "3a0286fefeb53cab02c62d3cbbf06476edbf1825",
+      "sha256": "e8733578f81621297847e6bc66280be945bb67c52325b4ceea66c34d6ee9d1fe",
+      "bytes": 33511,
+      "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/README.md",
+      "citations": [
+        {
+          "label": "模型列表",
+          "lines": [
+            87,
+            98
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/README.md#L87-L98"
+        },
+        {
+          "label": "致谢和许可",
+          "lines": [
+            379,
+            397
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/README.md#L379-L397"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "path": "README.en.md",
+      "git_blob": "090a329fb28491620c262e42d0e98a24c818a458",
+      "sha256": "6c0720c5f2f9b6030752025616b4b379a6b0e96617c6610947f315cca88eb4a3",
+      "bytes": 29784,
+      "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/README.en.md",
+      "citations": [
+        {
+          "label": "英文说明",
+          "lines": [
+            84,
+            88
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/README.en.md#L84-L88"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "path": "deploy/robotd.toml",
+      "git_blob": "5313a96a4d5e4f50fb58fa26445da67d89b824c0",
+      "sha256": "23fe05dc569073ad0478db49860dedef36de8b5395b71d50a51b1c73cba29b14",
+      "bytes": 27990,
+      "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/deploy/robotd.toml",
+      "citations": [
+        {
+          "label": "当前配置",
+          "lines": [
+            159,
+            167
+          ],
+          "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/deploy/robotd.toml#L159-L167"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "path": "policies/kick_left_v2.9.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/policies/kick_left_v2.9.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/kick_left/manifest.json",
+      "git_blob": "560f133da3a6c52fd06d878e25501ff7d1286a04",
+      "sha256": "b02df1889d690219b900c7a7d41e57ac901c14791f7e27c681fa84eadc17db57",
+      "bytes": 6349,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/kick_left/manifest.json",
+      "citations": [
+        {
+          "label": "原始 SHA-256",
+          "lines": [
+            142,
+            142
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/kick_left/manifest.json#L142"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "path": "policies/standup_v4.4.onnx",
+      "git_blob": "9d260ff3460b44dfaefbffd0e793cc4da2e82a43",
+      "bytes": 808176,
+      "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/policies/standup_v4.4.onnx",
+      "sha256": "d0193100acd2f5a827133498d44f39c1dc702a5a443bf5cdb39067238f8355e6"
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "6a2ba6b548ea7d067d72e6832ea81a96cbc69354",
+      "path": "policies/kick_right_v2.9.onnx",
+      "git_blob": "4c9bbe3f275e66bc9212afdfd059c55f0341babb",
+      "bytes": 794927,
+      "url": "https://github.com/MHDuck/microduck/blob/6a2ba6b548ea7d067d72e6832ea81a96cbc69354/policies/kick_right_v2.9.onnx",
+      "sha256": "9d58763afb7ab990e02479bacafcbb67ca1ce2d6d4cf138335e3ca5946153c4d"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "c31e446f629bd3ccb4e57dc6e00705fee57dbc29",
+      "path": "microduck-hd1910/firmware/policies/LICENSE",
+      "git_blob": "c2c50278a570858fe2ac939e73869a726ec12913",
+      "sha256": "33ef427d3cff1b1262bff2a26a0f5b81a5ec366a4ffb688e02461a6d72c5dd20",
+      "bytes": 3011,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/c31e446f629bd3ccb4e57dc6e00705fee57dbc29/microduck-hd1910/firmware/policies/LICENSE",
+      "citations": [
+        {
+          "label": "右踢指向的许可"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "policies/repaired/ground_pick.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/repaired/ground_pick.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "policies/manifest.json",
+      "git_blob": "1aebae4ab34b0136e9639563a3fe443587c816b2",
+      "sha256": "e7468e3212874b25e44a8004f50515a7c6e8e47c62bd7af39327a9264cb95d0b",
+      "bytes": 5998,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/manifest.json",
+      "citations": [
+        {
+          "label": "两个哈希",
+          "lines": [
+            107,
+            125
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/manifest.json#L107-L125"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/verification/v167/arm64-models.json",
+      "git_blob": "4cd9d6793f61c6115fc52ef350038509cb1fa481",
+      "sha256": "2efec88f0c62e805d31ad79475b78719ef655c8ff740db9a724634be296d7652",
+      "bytes": 4008,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/verification/v167/arm64-models.json",
+      "citations": [
+        {
+          "label": "我方哈希",
+          "lines": [
+            20,
+            31
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/verification/v167/arm64-models.json#L20-L31"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "docs/source-map.json",
+      "git_blob": "0161ea95b417bface1d038195d59764f2cf0aab2",
+      "sha256": "dd5d17a2c74f3312884c6fbc44da019069a13c323193eb65e53e2e0d01a018ab",
+      "bytes": 248485,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/docs/source-map.json",
+      "citations": [
+        {
+          "label": "路径映射",
+          "lines": [
+            1928,
+            1934
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/docs/source-map.json#L1928-L1934"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "config/robotd.example.toml",
+      "git_blob": "090f329ea48902868ab98979483b430bf3af3e0c",
+      "sha256": "c31d1bf38fe157388e74eec01eb97c2c9b15292c8eceba7d7c0a193324584d8c",
+      "bytes": 24720,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/config/robotd.example.toml",
+      "citations": [
+        {
+          "label": "示例配置",
+          "lines": [
+            107,
+            113
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/config/robotd.example.toml#L107-L113"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "NOTICE.md",
+      "git_blob": "f1e08558164e9944b7cf68999e3b502947f0b547",
+      "sha256": "14ad77d6afce53c1ac0443380599c925359589e02b208f287e9b0b13e14d090b",
+      "bytes": 2955,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/NOTICE.md",
+      "citations": [
+        {
+          "label": "项目声明",
+          "lines": [
+            8,
+            20
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/NOTICE.md#L8-L20"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "policies/README.md",
+      "git_blob": "bcfd699be9b4ed16e517acf2abd6a1b841cc6361",
+      "sha256": "c6ccf2610563bacb4b007de93e47d3435dcd40b14cacd79312b8d8b6776fc145",
+      "bytes": 2442,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/README.md",
+      "citations": [
+        {
+          "label": "策略目录",
+          "lines": [
+            7,
+            14
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/README.md#L7-L14"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "policies/seated/UPSTREAM-README-zh-TW.md",
+      "git_blob": "af18ef39845b412a25fce24905d8260f913653cc",
+      "sha256": "dc8cafdcd0de0a0c0d1948087b3c3ee4a695ffe0db3bb4249f640c7d6a087aa3",
+      "bytes": 4334,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/seated/UPSTREAM-README-zh-TW.md",
+      "citations": [
+        {
+          "label": "坐站署名",
+          "lines": [
+            15,
+            15
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/seated/UPSTREAM-README-zh-TW.md#L15",
+          "excerpt": "Kissqy SitStand"
+        }
+      ]
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "docs/FEATURES.zh-TW.md",
+      "git_blob": "6913669d7558b60907b415416b92b15717d32d7d",
+      "sha256": "0bff48cbc02195b8139b95c94375f97d0f5e417defe1f1f04974dcc7cc0c226f",
+      "bytes": 6087,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/docs/FEATURES.zh-TW.md",
+      "citations": [
+        {
+          "label": "坐站对应关系",
+          "lines": [
+            40,
+            40
+          ],
+          "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/docs/FEATURES.zh-TW.md#L40"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "deploy/opi-image/r16/build-r16-from-r15.sh",
+      "git_blob": "3b7bd32ac18b0c9b6d280ec24fffc084c943afc4",
+      "sha256": "6945ea7d0ec217f555b53697db72e195579ad817790f8b4f77cf5bf3c223ee24",
+      "bytes": 23121,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/build-r16-from-r15.sh",
+      "citations": [
+        {
+          "label": "镜像检查",
+          "lines": [
+            92,
+            93
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/build-r16-from-r15.sh#L92-L93",
+          "excerpt": "6b6973737179"
+        },
+        {
+          "label": "配置检查值",
+          "lines": [
+            235,
+            235
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/build-r16-from-r15.sh#L235",
+          "excerpt": "6b6973737179"
+        },
+        {
+          "label": "扫描范围",
+          "lines": [
+            259,
+            263
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/build-r16-from-r15.sh#L259-L263"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "deploy/opi-image/r16/pack-r16-upgrade.sh",
+      "git_blob": "5ca829d459ec2c58cd9b6b29515c1806c1f89556",
+      "sha256": "650d8a2d53005d7cbce25ffce437aa2e60a2c40989027ac436fc421851a1ba38",
+      "bytes": 8758,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/pack-r16-upgrade.sh",
+      "citations": [
+        {
+          "label": "打包检查",
+          "lines": [
+            81,
+            82
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/pack-r16-upgrade.sh#L81-L82",
+          "excerpt": "6b6973737179"
+        },
+        {
+          "label": "文本例外",
+          "lines": [
+            183,
+            188
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/pack-r16-upgrade.sh#L183-L188",
+          "excerpt": "6b6973737179"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "deploy/opi-image/r16/upgrade-to-r16.sh",
+      "git_blob": "349c15a02d71fe31c8ac1fb08baf1903b9cfd6e3",
+      "sha256": "71c09a289f5a5c6c9422c18abbb138856e1c977440259c3988f411748d530620",
+      "bytes": 25534,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/upgrade-to-r16.sh",
+      "citations": [
+        {
+          "label": "升级校验",
+          "lines": [
+            479,
+            482
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/upgrade-to-r16.sh#L479-L482",
+          "excerpt": "6b6973737179"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "deploy/opi-image/r14/duck-model",
+      "git_blob": "54ca462834a6e2d0d6aaeada150c7c2c689ec7c0",
+      "sha256": "6ef62f10661790261650f4c87564a8d5e5ba4e46fc9a780074ad4956cf53b9a3",
+      "bytes": 2460,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r14/duck-model",
+      "citations": [
+        {
+          "label": "R14 键名",
+          "lines": [
+            22,
+            22
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r14/duck-model#L22"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "deploy/opi-image/r16/duck-model",
+      "git_blob": "ea7082373f45236b9ebfa385a9a58c2a0c919893",
+      "sha256": "767390e7972ff84f010aed48178c07021860e9d61789a61444bd9ad5b403804f",
+      "bytes": 2766,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/duck-model",
+      "citations": [
+        {
+          "label": "R16 键名",
+          "lines": [
+            22,
+            22
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/deploy/opi-image/r16/duck-model#L22"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "README.md",
+      "git_blob": "36dcf593ef6deceb5cb23e3072febf6fa601ec6c",
+      "sha256": "1316d363fa031867bf0780353da24fbeb877f601cdefdf66311141e205248860",
+      "bytes": 19376,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/README.md",
+      "citations": [
+        {
+          "label": "主页致谢",
+          "lines": [
+            203,
+            203
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/README.md#L203",
+          "excerpt": "KissQY"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "training/bam/params/hd1910/README.md",
+      "git_blob": "205eb7d8c948f52da10c02b0bcba37288540e04a",
+      "sha256": "4fa72c6f9f81e67789e93c9e7c76ec37cc379d69839bf32feec5b04142238163",
+      "bytes": 731,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/training/bam/params/hd1910/README.md",
+      "citations": [
+        {
+          "label": "训练致谢",
+          "lines": [
+            9,
+            9
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/training/bam/params/hd1910/README.md#L9",
+          "excerpt": "KissQY"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "2348b507c812dc3dbbc55c37ecf93bc81eab78b5",
+      "path": "training/r16_skills/hd1910_actuator.py",
+      "git_blob": "07a887d159a5a18541f54e672fdacdbfc67e84ea",
+      "sha256": "da82aca077fec48a459825b651b764779f04973dd397598cb1a644d899e4233f",
+      "bytes": 2814,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/2348b507c812dc3dbbc55c37ecf93bc81eab78b5/training/r16_skills/hd1910_actuator.py",
+      "citations": [
+        {
+          "label": "对方脚本",
+          "lines": [
+            1,
+            6
+          ],
+          "url": "https://github.com/Animan-AI/DuckBuddy/blob/2348b507c812dc3dbbc55c37ecf93bc81eab78b5/training/r16_skills/hd1910_actuator.py#L1-L6"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "37adc979da3926a8b8f916f1d6bef331f42b53ba",
+      "path": "microduck-hd1910/training-console/training/hd1910_actuator.py",
+      "git_blob": "07a887d159a5a18541f54e672fdacdbfc67e84ea",
+      "sha256": "da82aca077fec48a459825b651b764779f04973dd397598cb1a644d899e4233f",
+      "bytes": 2814,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/37adc979da3926a8b8f916f1d6bef331f42b53ba/microduck-hd1910/training-console/training/hd1910_actuator.py",
+      "citations": [
+        {
+          "label": "我方脚本",
+          "lines": [
+            1,
+            6
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/37adc979da3926a8b8f916f1d6bef331f42b53ba/microduck-hd1910/training-console/training/hd1910_actuator.py#L1-L6"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/training-console/LICENSE",
+      "git_blob": "73617e9afa5d9954e582848b86d62fcb03337814",
+      "sha256": "5d50cf28e6faf220d002b931f45d7690682843a31be6c3226e6c89d528b25c29",
+      "bytes": 2866,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/training-console/LICENSE",
+      "citations": [
+        {
+          "label": "排除条款",
+          "lines": [
+            5,
+            8
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/training-console/LICENSE#L5-L8"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "de1effb2bcf2e3b6e240a08d84fb3454664fd2f8",
+      "path": "software/image/apply-rootfs.sh",
+      "git_blob": "02f3cdbf08b3b2f6f8784f96e18fad8f474a4ebc",
+      "sha256": "20c37473dd47ec51d960e2c96ed358c7ee3a30b2299d7c177d074651812fdd72",
+      "bytes": 70018,
+      "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/software/image/apply-rootfs.sh",
+      "citations": [
+        {
+          "label": "扫描与两处豁免",
+          "lines": [
+            1494,
+            1512
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/software/image/apply-rootfs.sh#L1494-L1512",
+          "excerpt": "NAME_SCAN='kis''sqy'"
+        },
+        {
+          "label": "文件排除",
+          "lines": [
+            1600,
+            1610
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/software/image/apply-rootfs.sh#L1600-L1610"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "de1effb2bcf2e3b6e240a08d84fb3454664fd2f8",
+      "path": "software/image/overlay/usr/share/doc/microduck/模型说明.txt",
+      "git_blob": "addd84630c675984c1ec770abadf2158c1c1ab34",
+      "sha256": "e7d5fcf31301131180b07508d0d84d9b12f1453846e03e9c5f3f8037706f2505",
+      "bytes": 6066,
+      "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/software/image/overlay/usr/share/doc/microduck/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.txt",
+      "citations": [
+        {
+          "label": "模型作者与许可",
+          "lines": [
+            7,
+            18
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/software/image/overlay/usr/share/doc/microduck/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.txt#L7-L18",
+          "excerpt": "作者：kissqy"
+        },
+        {
+          "label": "删减说明",
+          "lines": [
+            23,
+            30
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/software/image/overlay/usr/share/doc/microduck/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.txt#L23-L30"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "24a26709712b33c40a766f3ab5912dbea586e449",
+      "path": "software/image/apply-rootfs.sh",
+      "git_blob": "753462fff1fc77b3e52fb29d70b6cdad87a495aa",
+      "sha256": "296044dc63d3d082b561961d3fb39e99288ddb39963cc8dc96e6de8d4a883403",
+      "bytes": 65814,
+      "url": "https://github.com/fanhao375/microduck-replica/blob/24a26709712b33c40a766f3ab5912dbea586e449/software/image/apply-rootfs.sh",
+      "citations": [
+        {
+          "label": "早期例外",
+          "lines": [
+            1451,
+            1465
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/24a26709712b33c40a766f3ab5912dbea586e449/software/image/apply-rootfs.sh#L1451-L1465"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "de1effb2bcf2e3b6e240a08d84fb3454664fd2f8",
+      "path": "docs/软件来源与我们的改动.md",
+      "git_blob": "d8effb1dd222c0f4a7b770be397f9a5f5afb518a",
+      "sha256": "d6ca946daa5d7daba27f8027bc66330b9af117a36fbd345763309e31bc543eb7",
+      "bytes": 14581,
+      "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/docs/%E8%BD%AF%E4%BB%B6%E6%9D%A5%E6%BA%90%E4%B8%8E%E6%88%91%E4%BB%AC%E7%9A%84%E6%94%B9%E5%8A%A8.md",
+      "citations": [
+        {
+          "label": "来源说明",
+          "lines": [
+            3,
+            18
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/de1effb2bcf2e3b6e240a08d84fb3454664fd2f8/docs/%E8%BD%AF%E4%BB%B6%E6%9D%A5%E6%BA%90%E4%B8%8E%E6%88%91%E4%BB%AC%E7%9A%84%E6%94%B9%E5%8A%A8.md#L3-L18"
+        }
+      ]
+    },
+    {
+      "repository": "Nhercar/adaptation-microduck-replica",
+      "commit": "285a8717b9ce3bb37733c62d0333defbead9db7e",
+      "path": "README.md",
+      "git_blob": "c8003f43674bef8a6d4b696a0ff3f389f6bb5b14",
+      "sha256": "4995a8a427d013573971a8c8d5c2e476dd37de6ad00f35f0d517d832bdc41f3c",
+      "bytes": 6490,
+      "url": "https://github.com/Nhercar/adaptation-microduck-replica/blob/285a8717b9ce3bb37733c62d0333defbead9db7e/README.md",
+      "citations": [
+        {
+          "label": "适配仓库",
+          "lines": [
+            9,
+            12
+          ],
+          "url": "https://github.com/Nhercar/adaptation-microduck-replica/blob/285a8717b9ce3bb37733c62d0333defbead9db7e/README.md#L9-L12"
+        }
+      ]
+    },
+    {
+      "repository": "Nhercar/adaptation-microduck-replica",
+      "commit": "285a8717b9ce3bb37733c62d0333defbead9db7e",
+      "path": "replica-repo/software/image/apply-rootfs.sh",
+      "git_blob": "daf06157adda7a87b0f47900e23b490f925f3a54",
+      "sha256": "2a89318016742e33f10021693634f34382f6befea9715e548b4c53258c7023bb",
+      "bytes": 67435,
+      "url": "https://github.com/Nhercar/adaptation-microduck-replica/blob/285a8717b9ce3bb37733c62d0333defbead9db7e/replica-repo/software/image/apply-rootfs.sh",
+      "citations": [
+        {
+          "label": "转载脚本",
+          "lines": [
+            1480,
+            1493
+          ],
+          "url": "https://github.com/Nhercar/adaptation-microduck-replica/blob/285a8717b9ce3bb37733c62d0333defbead9db7e/replica-repo/software/image/apply-rootfs.sh#L1480-L1493"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "b43de55311773bcef311d56bb49df6e69eed9343",
+      "path": "software/image/apply-rootfs.sh",
+      "git_blob": "daf06157adda7a87b0f47900e23b490f925f3a54",
+      "sha256": "2a89318016742e33f10021693634f34382f6befea9715e548b4c53258c7023bb",
+      "bytes": 67435,
+      "url": "https://github.com/fanhao375/microduck-replica/blob/b43de55311773bcef311d56bb49df6e69eed9343/software/image/apply-rootfs.sh",
+      "citations": [
+        {
+          "label": "上游旧版",
+          "lines": [
+            1480,
+            1493
+          ],
+          "url": "https://github.com/fanhao375/microduck-replica/blob/b43de55311773bcef311d56bb49df6e69eed9343/software/image/apply-rootfs.sh#L1480-L1493"
+        }
+      ]
+    },
+    {
+      "repository": "Nhercar/adaptation-microduck-replica",
+      "commit": "285a8717b9ce3bb37733c62d0333defbead9db7e",
+      "path": "replica-repo/software/image/overlay/usr/share/doc/microduck/模型说明.txt",
+      "git_blob": "addd84630c675984c1ec770abadf2158c1c1ab34",
+      "sha256": "e7d5fcf31301131180b07508d0d84d9b12f1453846e03e9c5f3f8037706f2505",
+      "bytes": 6066,
+      "url": "https://github.com/Nhercar/adaptation-microduck-replica/blob/285a8717b9ce3bb37733c62d0333defbead9db7e/replica-repo/software/image/overlay/usr/share/doc/microduck/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.txt",
+      "citations": [
+        {
+          "label": "转载署名",
+          "lines": [
+            7,
+            15
+          ],
+          "url": "https://github.com/Nhercar/adaptation-microduck-replica/blob/285a8717b9ce3bb37733c62d0333defbead9db7e/replica-repo/software/image/overlay/usr/share/doc/microduck/%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%98%8E.txt#L7-L15"
+        }
+      ]
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "README.md",
+      "git_blob": "483971831471142822c0adf91cb0423a9a6f2e47",
+      "sha256": "156f3531736e1113d5a1f5ceea699b180d8e6263394dd84d5ffeb5cfd07fa2ad",
+      "bytes": 4429,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/README.md",
+      "citations": [
+        {
+          "label": "模型致谢",
+          "lines": [
+            7,
+            11
+          ],
+          "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/README.md#L7-L11",
+          "excerpt": "kissqy"
+        },
+        {
+          "label": "文件清单",
+          "lines": [
+            15,
+            34
+          ],
+          "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/README.md#L15-L34"
+        }
+      ]
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "docs/NOTICE",
+      "git_blob": "4bf2b544ed91422d11a7c725636bb50a8e818745",
+      "sha256": "0572528936b3551fee955fc15ee996219e5662362b4fe7f61e870f02a5b0eab6",
+      "bytes": 866,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/docs/NOTICE",
+      "citations": [
+        {
+          "label": "许可说明",
+          "lines": [
+            3,
+            10
+          ],
+          "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/docs/NOTICE#L3-L10"
+        }
+      ]
+    },
+    {
+      "repository": "shenjin73/microduck-build",
+      "commit": "f3db56df72cd7aeff0088d81191cbefd6198f593",
+      "path": "tools/console-zero-temp/README.md",
+      "git_blob": "72ea4bd9d530d49531ff7629aaf592b7c86fe6d7",
+      "sha256": "a3a6ca8633e8dc5ecdeb4fc3c7f4893f7c3f8653c595f632870a27675ff35a05",
+      "bytes": 4853,
+      "url": "https://github.com/shenjin73/microduck-build/blob/f3db56df72cd7aeff0088d81191cbefd6198f593/tools/console-zero-temp/README.md",
+      "citations": [
+        {
+          "label": "修订说明",
+          "lines": [
+            41,
+            60
+          ],
+          "url": "https://github.com/shenjin73/microduck-build/blob/f3db56df72cd7aeff0088d81191cbefd6198f593/tools/console-zero-temp/README.md#L41-L60"
+        }
+      ]
+    },
+    {
+      "repository": "shenjin73/microduck-build",
+      "commit": "f3db56df72cd7aeff0088d81191cbefd6198f593",
+      "path": "tools/console-zero-temp/raw_telemetry.py.r17v167.orig",
+      "git_blob": "b86d6805832700410fcb1a4fc4ddf5877f4dc95e",
+      "sha256": "da34bf7e285b0787e78b17cd0519fe6b997cbfeac3d705025ae237ce993d3f7a",
+      "bytes": 21248,
+      "url": "https://github.com/shenjin73/microduck-build/blob/f3db56df72cd7aeff0088d81191cbefd6198f593/tools/console-zero-temp/raw_telemetry.py.r17v167.orig",
+      "citations": [
+        {
+          "label": "保留原件"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "be8c106c78d0f72d5685bdf345c9ab61e56a77f0",
+      "path": "microduck-hd1910/firmware/console/raw_telemetry.py",
+      "git_blob": "b86d6805832700410fcb1a4fc4ddf5877f4dc95e",
+      "sha256": "da34bf7e285b0787e78b17cd0519fe6b997cbfeac3d705025ae237ce993d3f7a",
+      "bytes": 21248,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/be8c106c78d0f72d5685bdf345c9ab61e56a77f0/microduck-hd1910/firmware/console/raw_telemetry.py",
+      "citations": [
+        {
+          "label": "同内容原件"
+        }
+      ]
+    },
+    {
+      "repository": "shenjin73/microduck-build",
+      "commit": "f3db56df72cd7aeff0088d81191cbefd6198f593",
+      "path": "working-docs/zero3w-bringup-log.md",
+      "git_blob": "5826d2840f3a1758d0b4c1eaec3f854d466ad961",
+      "sha256": "ccc8ec540c0451207cd591f8228d95ad4f5cb3b378b5773e7b385b4cb5eaccdd",
+      "bytes": 19796,
+      "url": "https://github.com/shenjin73/microduck-build/blob/f3db56df72cd7aeff0088d81191cbefd6198f593/working-docs/zero3w-bringup-log.md",
+      "citations": [
+        {
+          "label": "项目来源",
+          "lines": [
+            310,
+            312
+          ],
+          "url": "https://github.com/shenjin73/microduck-build/blob/f3db56df72cd7aeff0088d81191cbefd6198f593/working-docs/zero3w-bringup-log.md#L310-L312"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "be8c106c78d0f72d5685bdf345c9ab61e56a77f0",
+      "path": "microduck-hd1910/firmware/console/LICENSE",
+      "git_blob": "b1686e4afe5fd592512ef4985d7a56b3622579d7",
+      "sha256": "74009f8060dfb296c31aa3f853dabaac8cc02556b08952b26f75b5be15d9793b",
+      "bytes": 2779,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/be8c106c78d0f72d5685bdf345c9ab61e56a77f0/microduck-hd1910/firmware/console/LICENSE",
+      "citations": [
+        {
+          "label": "同期许可",
+          "lines": [
+            1,
+            17
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/be8c106c78d0f72d5685bdf345c9ab61e56a77f0/microduck-hd1910/firmware/console/LICENSE#L1-L17"
+        }
+      ]
+    },
+    {
+      "repository": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "commit": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "path": "README.md",
+      "git_blob": "56e2a066fceb781d88766f9c203d0a74ad5c7745",
+      "sha256": "85ffb4575c1aa91637e42b8ebcbd5e38355a3a0579000a650a3268f7a5b838b1",
+      "bytes": 29222,
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/README.md",
+      "citations": [
+        {
+          "label": "项目署名",
+          "lines": [
+            24,
+            28
+          ],
+          "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/README.md#L24-L28"
+        },
+        {
+          "label": "首页许可",
+          "lines": [
+            295,
+            315
+          ],
+          "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/README.md#L295-L315"
+        }
+      ]
+    },
+    {
+      "repository": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "commit": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "path": "03-DuckCode/microduck-hd1910/LICENSE",
+      "git_blob": "b4b1b1615568f8ee7d74999a84601c09a5aee5f6",
+      "sha256": "03e2f32a34524881e6521983b852f3c6a0e1eea827327f751bcbdc7a9c348498",
+      "bytes": 2470,
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/03-DuckCode/microduck-hd1910/LICENSE",
+      "citations": [
+        {
+          "label": "随附分项许可",
+          "lines": [
+            3,
+            18
+          ],
+          "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/03-DuckCode/microduck-hd1910/LICENSE#L3-L18"
+        }
+      ]
+    },
+    {
+      "repository": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "commit": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "path": "02-PCB/01-IMU/README.md",
+      "git_blob": "99ed67593ad4d6e747b998d94b44fe794dfd112c",
+      "sha256": "570241753aafd05c1695d078c12a82c1b5b8e5e3a34bddeb846cbce811c64eb5",
+      "bytes": 2296,
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/02-PCB/01-IMU/README.md",
+      "citations": [
+        {
+          "label": "IMU 来源",
+          "lines": [
+            9,
+            9
+          ],
+          "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/02-PCB/01-IMU/README.md#L9"
+        }
+      ]
+    },
+    {
+      "repository": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "commit": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "path": "02-PCB/02-HAT/README.md",
+      "git_blob": "ee6f6e389910daabb4824460a747e735bb55458c",
+      "sha256": "64be38d8e5bff2a44c82dc53015f27b5165c30a72115ab0250078d9a0dc75f92",
+      "bytes": 1654,
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/02-PCB/02-HAT/README.md",
+      "citations": [
+        {
+          "label": "HAT 来源",
+          "lines": [
+            9,
+            9
+          ],
+          "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/02-PCB/02-HAT/README.md#L9"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "02a8548d86d9bdcc04047c0ef8b706432cee6a59",
+      "path": "hardware/README.md",
+      "git_blob": "6f85dc276671158ab1e78a18413a3b5b6e14fd3e",
+      "sha256": "18f0a37c123df88af8e7be97182b3114def8359b6964b8704e959fdae6e49723",
+      "bytes": 65965,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/02a8548d86d9bdcc04047c0ef8b706432cee6a59/hardware/README.md",
+      "citations": [
+        {
+          "label": "我方历史工程",
+          "lines": [
+            13,
+            16
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/02a8548d86d9bdcc04047c0ef8b706432cee6a59/hardware/README.md#L13-L16"
+        }
+      ]
+    },
+    {
+      "repository": "Jimzjy/microduck-opi3w",
+      "commit": "cf0caff840df72cb9c4d2426ab0808d42509cfb9",
+      "path": "docs/00-upstreams.md",
+      "git_blob": "cc0bcfebd6f7530ab2df2d66b3b70be98e6937c3",
+      "sha256": "0c73a89c42a17f17ba2c098ae7c9189cb0f25739b76c79bda9b080af7070117f",
+      "bytes": 7822,
+      "url": "https://github.com/Jimzjy/microduck-opi3w/blob/cf0caff840df72cb9c4d2426ab0808d42509cfb9/docs/00-upstreams.md",
+      "citations": [
+        {
+          "label": "HAT 与模型",
+          "lines": [
+            37,
+            43
+          ],
+          "url": "https://github.com/Jimzjy/microduck-opi3w/blob/cf0caff840df72cb9c4d2426ab0808d42509cfb9/docs/00-upstreams.md#L37-L43"
+        },
+        {
+          "label": "许可表",
+          "lines": [
+            58,
+            62
+          ],
+          "url": "https://github.com/Jimzjy/microduck-opi3w/blob/cf0caff840df72cb9c4d2426ab0808d42509cfb9/docs/00-upstreams.md#L58-L62"
+        },
+        {
+          "label": "固定版本",
+          "lines": [
+            74,
+            74
+          ],
+          "url": "https://github.com/Jimzjy/microduck-opi3w/blob/cf0caff840df72cb9c4d2426ab0808d42509cfb9/docs/00-upstreams.md#L74"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "eccc2fdbbf4c835e12abfa7ae6c93b1b1462fc51",
+      "path": "microduck-hd1910/LICENSE",
+      "git_blob": "b4b1b1615568f8ee7d74999a84601c09a5aee5f6",
+      "sha256": "03e2f32a34524881e6521983b852f3c6a0e1eea827327f751bcbdc7a9c348498",
+      "bytes": 2470,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/eccc2fdbbf4c835e12abfa7ae6c93b1b1462fc51/microduck-hd1910/LICENSE",
+      "citations": [
+        {
+          "label": "同期分项许可",
+          "lines": [
+            3,
+            19
+          ],
+          "url": "https://github.com/kissqy/Microduck-kissqy/blob/eccc2fdbbf4c835e12abfa7ae6c93b1b1462fc51/microduck-hd1910/LICENSE#L3-L19"
+        }
+      ]
+    },
+    {
+      "repository": "lxm/microduck-maker",
+      "commit": "13806fef73985a175b192bd06a1b4c20a785b138",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "git_blob": "9f058f8e707db9745da038d8596040959042e3cf",
+      "sha256": "d2d82395c8890b33bc988d0f52a252616c3d14d508eb0abee377420b1ea51655",
+      "bytes": 8980,
+      "url": "https://github.com/lxm/microduck-maker/blob/13806fef73985a175b192bd06a1b4c20a785b138/THIRD_PARTY_NOTICES.md",
+      "citations": [
+        {
+          "label": "来源与改动",
+          "lines": [
+            23,
+            32
+          ],
+          "url": "https://github.com/lxm/microduck-maker/blob/13806fef73985a175b192bd06a1b4c20a785b138/THIRD_PARTY_NOTICES.md#L23-L32"
+        },
+        {
+          "label": "模型说明",
+          "lines": [
+            34,
+            41
+          ],
+          "url": "https://github.com/lxm/microduck-maker/blob/13806fef73985a175b192bd06a1b4c20a785b138/THIRD_PARTY_NOTICES.md#L34-L41"
+        }
+      ]
+    },
+    {
+      "repository": "lxm/microduck-maker",
+      "commit": "13806fef73985a175b192bd06a1b4c20a785b138",
+      "path": "tools/calibrator/static/source-manifest.json",
+      "git_blob": "018054ef71176be6e1117fbf2f57bbf46c61e6e8",
+      "sha256": "8ed44a6a67742bf00116cb83696b527084932ba2b9009aea65eb57e10d7fcb08",
+      "bytes": 1175,
+      "url": "https://github.com/lxm/microduck-maker/blob/13806fef73985a175b192bd06a1b4c20a785b138/tools/calibrator/static/source-manifest.json",
+      "citations": [
+        {
+          "label": "逐文件清单",
+          "lines": [
+            2,
+            15
+          ],
+          "url": "https://github.com/lxm/microduck-maker/blob/13806fef73985a175b192bd06a1b4c20a785b138/tools/calibrator/static/source-manifest.json#L2-L15"
+        }
+      ]
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/duck-control/tests/fixtures/MIGRATION-PROVENANCE.md",
+      "git_blob": "dedaadf3f6c7c313532f19699cd509825c094c09",
+      "sha256": "da9094ce2521be40d9ab574f7834acaef83e6d6e73d8fc5ddfa3ccddca54b210",
+      "bytes": 15678,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/duck-control/tests/fixtures/MIGRATION-PROVENANCE.md",
+      "citations": [
+        {
+          "label": "迁移记录",
+          "lines": [
+            3,
+            29
+          ],
+          "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/duck-control/tests/fixtures/MIGRATION-PROVENANCE.md#L3-L29"
+        }
+      ]
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/robotd/test-data/MIGRATION-PROVENANCE.md",
+      "git_blob": "3d5e4df90bc0f283204dfde5499bf207668058b2",
+      "sha256": "72632b8948e9f062e1723882da16d40d7162d5b48626a40206abf217841c250b",
+      "bytes": 3299,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/robotd/test-data/MIGRATION-PROVENANCE.md",
+      "citations": [
+        {
+          "label": "测试数据",
+          "lines": [
+            3,
+            9
+          ],
+          "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/robotd/test-data/MIGRATION-PROVENANCE.md#L3-L9"
+        }
+      ]
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/policies/LICENSE",
+      "git_blob": "16b8908f611d42d3ee4fcb96e3bf4c6d8f52efd7",
+      "sha256": "512d652a95c135569376892c64794808a6a052045c2144700d9de27ef8e2b1a0",
+      "bytes": 2664,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/policies/LICENSE",
+      "citations": [
+        {
+          "label": "权重许可"
+        }
+      ]
+    },
+    {
+      "repository": "lucienxxxxxx/mircoduck-lew",
+      "commit": "a8fe485783384a38ee4a243508d1e503a3b4ad0a",
+      "path": "NOTICE.md",
+      "git_blob": "c5e3ac88d4d0842b99f0a41d8073128df96c5e61",
+      "sha256": "8519d1be7a664d3f4dab347d965c4b40abd1610723851cb647d7cca3cc98dbed",
+      "bytes": 1816,
+      "url": "https://github.com/lucienxxxxxx/mircoduck-lew/blob/a8fe485783384a38ee4a243508d1e503a3b4ad0a/NOTICE.md",
+      "citations": [
+        {
+          "label": "署名与改动",
+          "lines": [
+            3,
+            12
+          ],
+          "url": "https://github.com/lucienxxxxxx/mircoduck-lew/blob/a8fe485783384a38ee4a243508d1e503a3b4ad0a/NOTICE.md#L3-L12"
+        }
+      ]
+    },
+    {
+      "repository": "lucienxxxxxx/mircoduck-lew",
+      "commit": "a8fe485783384a38ee4a243508d1e503a3b4ad0a",
+      "path": "docs/PROVENANCE.md",
+      "git_blob": "8cfc95db5c954362d0515c02bb3f47e9616bcfe3",
+      "sha256": "276378f000e34cf49e36bce2ee67054bd0f1af19fa93eb7e2ad8163877443a1d",
+      "bytes": 2024,
+      "url": "https://github.com/lucienxxxxxx/mircoduck-lew/blob/a8fe485783384a38ee4a243508d1e503a3b4ad0a/docs/PROVENANCE.md",
+      "citations": [
+        {
+          "label": "固定版本",
+          "lines": [
+            6,
+            11
+          ],
+          "url": "https://github.com/lucienxxxxxx/mircoduck-lew/blob/a8fe485783384a38ee4a243508d1e503a3b4ad0a/docs/PROVENANCE.md#L6-L11"
+        }
+      ]
+    },
+    {
+      "repository": "Ley-WL/microduck-observer",
+      "commit": "4a2fef65509c5c82968a25712fc070a330824945",
+      "path": "README.md",
+      "git_blob": "6c432ce0c87a0099fbf05a35b2c2ffaec092bd0e",
+      "sha256": "a9ee94071e5794feed9cecbff781e1b8e5b01bbca85328dccef352e8f1a565b1",
+      "bytes": 17739,
+      "url": "https://github.com/Ley-WL/microduck-observer/blob/4a2fef65509c5c82968a25712fc070a330824945/README.md",
+      "citations": [
+        {
+          "label": "主页署名",
+          "lines": [
+            224,
+            231
+          ],
+          "url": "https://github.com/Ley-WL/microduck-observer/blob/4a2fef65509c5c82968a25712fc070a330824945/README.md#L224-L231"
+        }
+      ]
+    },
+    {
+      "repository": "Ley-WL/microduck-observer",
+      "commit": "4a2fef65509c5c82968a25712fc070a330824945",
+      "path": "backend-rust/DUCKLINK.md",
+      "git_blob": "45c265f9063b66fa9f25e998ebbd2f7c8eadb9d2",
+      "sha256": "cbfdcf29daf29682227c54fc77d7fad7763da58b01f892054e5bf39d7359180e",
+      "bytes": 7326,
+      "url": "https://github.com/Ley-WL/microduck-observer/blob/4a2fef65509c5c82968a25712fc070a330824945/backend-rust/DUCKLINK.md",
+      "citations": [
+        {
+          "label": "上游提交",
+          "lines": [
+            26,
+            32
+          ],
+          "url": "https://github.com/Ley-WL/microduck-observer/blob/4a2fef65509c5c82968a25712fc070a330824945/backend-rust/DUCKLINK.md#L26-L32"
+        }
+      ]
+    },
+    {
+      "repository": "Ley-WL/microduck-observer",
+      "commit": "a81c5cd8e4d4b5fda2484950d683340f7d210ad0",
+      "path": "models/xgoduck_walk.metadata.json",
+      "git_blob": "c5ac49b487217afa5c50b11f67c2e141d44548fe",
+      "sha256": "3c72809376e903012f459de8969181f766036b4e0a8b1fbba0cc485627f264e0",
+      "bytes": 2429,
+      "url": "https://github.com/Ley-WL/microduck-observer/blob/a81c5cd8e4d4b5fda2484950d683340f7d210ad0/models/xgoduck_walk.metadata.json",
+      "citations": [
+        {
+          "label": "历史来源",
+          "lines": [
+            51,
+            69
+          ],
+          "url": "https://github.com/Ley-WL/microduck-observer/blob/a81c5cd8e4d4b5fda2484950d683340f7d210ad0/models/xgoduck_walk.metadata.json#L51-L69"
+        }
+      ]
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "README.md",
+      "git_blob": "4b2eea9ca73b0ef206d7e61cee272548293f6a03",
+      "sha256": "069e5a52b9d27e0aeb920dcad213d425e8418cb5462b095555b1494cffdc7199",
+      "bytes": 7685,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/README.md",
+      "citations": [
+        {
+          "label": "目录与改动",
+          "lines": [
+            13,
+            16
+          ],
+          "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/README.md#L13-L16"
+        },
+        {
+          "label": "许可说明",
+          "lines": [
+            126,
+            127
+          ],
+          "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/README.md#L126-L127"
+        }
+      ]
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "NOTICE.md",
+      "git_blob": "554494198186eb1cc4e2f8a8ff270120e7f19edb",
+      "sha256": "c677e8fa486ec6bdd1ddb840e1ea316f13982573c24305e723a205526d5ab221",
+      "bytes": 1249,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/NOTICE.md",
+      "citations": [
+        {
+          "label": "分项记录",
+          "lines": [
+            3,
+            11
+          ],
+          "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/NOTICE.md#L3-L11"
+        }
+      ]
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/LICENSE",
+      "git_blob": "16b8908f611d42d3ee4fcb96e3bf4c6d8f52efd7",
+      "sha256": "512d652a95c135569376892c64794808a6a052045c2144700d9de27ef8e2b1a0",
+      "bytes": 2664,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/LICENSE",
+      "citations": [
+        {
+          "label": "随附许可",
+          "lines": [
+            1,
+            17
+          ],
+          "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/LICENSE#L1-L17"
+        }
+      ]
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck_local/src/microduck_local/robots/microduck.py",
+      "git_blob": "c2ddb30cd4960fab6f0dbaebfacc6fc0d6f8c72d",
+      "sha256": "c5590a48de0a25841813143fdaa2805e0865647340ac7ad15e83c25432ede908",
+      "bytes": 17908,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck_local/src/microduck_local/robots/microduck.py",
+      "citations": [
+        {
+          "label": "来源及分组",
+          "lines": [
+            158,
+            177
+          ],
+          "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck_local/src/microduck_local/robots/microduck.py#L158-L177"
+        },
+        {
+          "label": "界面标注",
+          "lines": [
+            184,
+            207
+          ],
+          "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck_local/src/microduck_local/robots/microduck.py#L184-L207"
+        }
+      ]
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "training-stack/software/training-studio/docs/pretrained-and-resources-design.md",
+      "git_blob": "a5349174aa64df5ff95e98717f6a37d3fd09fc5a",
+      "sha256": "bc2ec4246c07af6105afa4128b67bcde8a80982d3122c268b0596b97d643769b",
+      "bytes": 3075,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/training-stack/software/training-studio/docs/pretrained-and-resources-design.md",
+      "citations": [
+        {
+          "label": "预训练说明",
+          "lines": [
+            7,
+            9
+          ],
+          "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/training-stack/software/training-studio/docs/pretrained-and-resources-design.md#L7-L9"
+        }
+      ]
+    },
+    {
+      "repository": "howe12/MicroDuck_1910_RL",
+      "commit": "ad711a4fa9905508bc42d7396a24ddda42c6ed3c",
+      "path": "src/mjlab_microduck/tasks/microduck_kissqy_aligned_hd1910_env_cfg.py",
+      "git_blob": "a301586a918cd9c0e5854781bbd661cedb6e9a01",
+      "sha256": "f19082848edfb19595095a49c0a1550c3b61caebd0f8ef8f76b3974607d8cdd5",
+      "bytes": 4126,
+      "url": "https://github.com/howe12/MicroDuck_1910_RL/blob/ad711a4fa9905508bc42d7396a24ddda42c6ed3c/src/mjlab_microduck/tasks/microduck_kissqy_aligned_hd1910_env_cfg.py",
+      "citations": [
+        {
+          "label": "微调来源",
+          "lines": [
+            1,
+            12
+          ],
+          "url": "https://github.com/howe12/MicroDuck_1910_RL/blob/ad711a4fa9905508bc42d7396a24ddda42c6ed3c/src/mjlab_microduck/tasks/microduck_kissqy_aligned_hd1910_env_cfg.py#L1-L12"
+        },
+        {
+          "label": "奖励配置",
+          "lines": [
+            29,
+            57
+          ],
+          "url": "https://github.com/howe12/MicroDuck_1910_RL/blob/ad711a4fa9905508bc42d7396a24ddda42c6ed3c/src/mjlab_microduck/tasks/microduck_kissqy_aligned_hd1910_env_cfg.py#L29-L57"
+        }
+      ]
+    },
+    {
+      "repository": "howe12/MicroDuck_1910_RL",
+      "commit": "ad711a4fa9905508bc42d7396a24ddda42c6ed3c",
+      "path": "docs/reference/official-walk-model-info.json",
+      "git_blob": "8554affa98047daea5493531c445aca101b6ff1c",
+      "sha256": "27333c5744d4b94800eee07c3183d13324862437979c79169b52769d5eafb327",
+      "bytes": 123,
+      "url": "https://github.com/howe12/MicroDuck_1910_RL/blob/ad711a4fa9905508bc42d7396a24ddda42c6ed3c/docs/reference/official-walk-model-info.json",
+      "citations": [
+        {
+          "label": "参考文件"
+        }
+      ]
+    },
+    {
+      "repository": "howe12/MicroDuck_1910_RL",
+      "commit": "ad711a4fa9905508bc42d7396a24ddda42c6ed3c",
+      "path": "docs/reference/official-walk-training-config.json",
+      "git_blob": "0f224099e1bc5ea1f8482c83a49dcb12fc09db86",
+      "sha256": "df8cfd4d46a062b6d177ab903a6347ec2088e568273a918653f8b4d0d983c396",
+      "bytes": 228584,
+      "url": "https://github.com/howe12/MicroDuck_1910_RL/blob/ad711a4fa9905508bc42d7396a24ddda42c6ed3c/docs/reference/official-walk-training-config.json",
+      "citations": [
+        {
+          "label": "训练配置"
+        }
+      ]
+    },
+    {
+      "repository": "jlunight/superduck",
+      "commit": "63f302b1ec94cdb69a8bb28de028fd6f34c84889",
+      "path": "handoff-hardware-team/board/calibration-web/ref/source-manifest.json",
+      "git_blob": "637ef9ffe500d9283e5e7d4b3dd034218bff4fe6",
+      "sha256": "ce244007c23255e59de92486022b91959b3806a016f24f2c6f7ca34c1df2afd1",
+      "bytes": 1461,
+      "url": "https://github.com/jlunight/superduck/blob/63f302b1ec94cdb69a8bb28de028fd6f34c84889/handoff-hardware-team/board/calibration-web/ref/source-manifest.json",
+      "citations": [
+        {
+          "label": "来源清单",
+          "lines": [
+            2,
+            27
+          ],
+          "url": "https://github.com/jlunight/superduck/blob/63f302b1ec94cdb69a8bb28de028fd6f34c84889/handoff-hardware-team/board/calibration-web/ref/source-manifest.json#L2-L27"
+        }
+      ]
+    },
+    {
+      "repository": "jlunight/superduck",
+      "commit": "63f302b1ec94cdb69a8bb28de028fd6f34c84889",
+      "path": "handoff-hardware-team/board/calibration-web/ref/LOCAL-CHANGES.md",
+      "git_blob": "376343a3191e57f4f3e8eca83237e10519b10583",
+      "sha256": "5a0054f39ce923be26899222bed046a44caa7e091bda4afd45ab7eb376587115",
+      "bytes": 337,
+      "url": "https://github.com/jlunight/superduck/blob/63f302b1ec94cdb69a8bb28de028fd6f34c84889/handoff-hardware-team/board/calibration-web/ref/LOCAL-CHANGES.md",
+      "citations": [
+        {
+          "label": "本地改动",
+          "lines": [
+            1,
+            2
+          ],
+          "url": "https://github.com/jlunight/superduck/blob/63f302b1ec94cdb69a8bb28de028fd6f34c84889/handoff-hardware-team/board/calibration-web/ref/LOCAL-CHANGES.md#L1-L2"
+        }
+      ]
+    },
+    {
+      "repository": "janauto/microduck-calibration-guide",
+      "commit": "da004ce3220ff9b85c8dd465e7bccc83cc2ca50e",
+      "path": "THIRD_PARTY.md",
+      "git_blob": "e857ee29334369ff407b0444f23804e2a6ede72c",
+      "sha256": "d320e684ad381a9cfe1e7fccb0ea2c6e6b64b513ef89c94c72bce76bddd2891c",
+      "bytes": 1220,
+      "url": "https://github.com/janauto/microduck-calibration-guide/blob/da004ce3220ff9b85c8dd465e7bccc83cc2ca50e/THIRD_PARTY.md",
+      "citations": [
+        {
+          "label": "依赖说明",
+          "lines": [
+            3,
+            8
+          ],
+          "url": "https://github.com/janauto/microduck-calibration-guide/blob/da004ce3220ff9b85c8dd465e7bccc83cc2ca50e/THIRD_PARTY.md#L3-L8"
+        }
+      ]
+    },
+    {
+      "repository": "janauto/microduck-calibration-guide",
+      "commit": "da004ce3220ff9b85c8dd465e7bccc83cc2ca50e",
+      "path": "build.py",
+      "git_blob": "6809a494e5cecb9c423a1cc6ac9336f6eecd613c",
+      "sha256": "202ff0a98a5f1aaf26b030075f9d81d92d1d1675dd2b2b3b13dd6e454b79de85",
+      "bytes": 2963,
+      "url": "https://github.com/janauto/microduck-calibration-guide/blob/da004ce3220ff9b85c8dd465e7bccc83cc2ca50e/build.py",
+      "citations": [
+        {
+          "label": "构建逻辑",
+          "lines": [
+            5,
+            17
+          ],
+          "url": "https://github.com/janauto/microduck-calibration-guide/blob/da004ce3220ff9b85c8dd465e7bccc83cc2ca50e/build.py#L5-L17"
+        }
+      ]
+    },
+    {
+      "repository": "XXuQ/microduck-hd1910-train",
+      "commit": "4444c8813cc4cbb6b706944a5593826e4d4d8ded",
+      "path": "README.md",
+      "git_blob": "a3f7877e0b7a82df2d6f6af9a7b43108e06c7a76",
+      "sha256": "7646a602f32346d7f558c7b4bf5f8e90d50e97e1c9336ca78c3671b219561a67",
+      "bytes": 3486,
+      "url": "https://github.com/XXuQ/microduck-hd1910-train/blob/4444c8813cc4cbb6b706944a5593826e4d4d8ded/README.md",
+      "citations": [
+        {
+          "label": "训练包说明",
+          "lines": [
+            3,
+            10
+          ],
+          "url": "https://github.com/XXuQ/microduck-hd1910-train/blob/4444c8813cc4cbb6b706944a5593826e4d4d8ded/README.md#L3-L10"
+        }
+      ]
+    },
+    {
+      "repository": "XXuQ/microduck-hd1910-train",
+      "commit": "4444c8813cc4cbb6b706944a5593826e4d4d8ded",
+      "path": "console/LICENSE",
+      "git_blob": "73617e9afa5d9954e582848b86d62fcb03337814",
+      "sha256": "5d50cf28e6faf220d002b931f45d7690682843a31be6c3226e6c89d528b25c29",
+      "bytes": 2866,
+      "url": "https://github.com/XXuQ/microduck-hd1910-train/blob/4444c8813cc4cbb6b706944a5593826e4d4d8ded/console/LICENSE",
+      "citations": [
+        {
+          "label": "许可"
+        }
+      ]
+    },
+    {
+      "repository": "eminem-git/mircoduck--fudan",
+      "commit": "c870e5195a237b89737a919dedf6ec211bd57f8d",
+      "path": "microduck-kissqy-main/README.md",
+      "git_blob": "5043789c977ba2ef67aae3ff15664c5879733cd8",
+      "sha256": "81acb7820a004795edd1dd2f892e665b85b7c49f8a5b7e5ff05705372596004d",
+      "bytes": 18165,
+      "url": "https://github.com/eminem-git/mircoduck--fudan/blob/c870e5195a237b89737a919dedf6ec211bd57f8d/microduck-kissqy-main/README.md",
+      "citations": [
+        {
+          "label": "原项目说明",
+          "lines": [
+            13,
+            13
+          ],
+          "url": "https://github.com/eminem-git/mircoduck--fudan/blob/c870e5195a237b89737a919dedf6ec211bd57f8d/microduck-kissqy-main/README.md#L13"
+        }
+      ]
+    },
+    {
+      "repository": "eminem-git/mircoduck--fudan",
+      "commit": "c870e5195a237b89737a919dedf6ec211bd57f8d",
+      "path": "microduck-kissqy-main/microduck-hd1910/LICENSE",
+      "git_blob": "a9e74a26bbc83fa780b058f5b98f1d7faa8393d6",
+      "sha256": "7c9f3d86c89ae13d4ced7e4e727eb92c0ec86eaa84a1881ee381868a6ff3ff0b",
+      "bytes": 3716,
+      "url": "https://github.com/eminem-git/mircoduck--fudan/blob/c870e5195a237b89737a919dedf6ec211bd57f8d/microduck-kissqy-main/microduck-hd1910/LICENSE",
+      "citations": [
+        {
+          "label": "分项许可",
+          "lines": [
+            3,
+            14
+          ],
+          "url": "https://github.com/eminem-git/mircoduck--fudan/blob/c870e5195a237b89737a919dedf6ec211bd57f8d/microduck-kissqy-main/microduck-hd1910/LICENSE#L3-L14"
+        }
+      ]
+    },
+    {
+      "repository": "winster-bai/microduck-dfrobot",
+      "commit": "9ed33a401008d0442a45972a5a852613f301afe4",
+      "path": "src/mjlab_microduck/robot/microduck_constants.py",
+      "git_blob": "e3a9581cc46ef1b1f08415cd4b8bee1b0ff0191c",
+      "sha256": "ccbbaa946eafdb79f9899c7228c11e79e291724db886fcbb21d06cc2147c08c3",
+      "bytes": 15045,
+      "url": "https://github.com/winster-bai/microduck-dfrobot/blob/9ed33a401008d0442a45972a5a852613f301afe4/src/mjlab_microduck/robot/microduck_constants.py",
+      "citations": [
+        {
+          "label": "适配注释",
+          "lines": [
+            188,
+            198
+          ],
+          "url": "https://github.com/winster-bai/microduck-dfrobot/blob/9ed33a401008d0442a45972a5a852613f301afe4/src/mjlab_microduck/robot/microduck_constants.py#L188-L198"
+        }
+      ]
+    },
+    {
+      "repository": "winster-bai/microduck-dfrobot",
+      "commit": "9ed33a401008d0442a45972a5a852613f301afe4",
+      "path": "scripts/export_deployment.py",
+      "git_blob": "e054fa358d3599f31cb7b21e974e9d3bfc65954b",
+      "sha256": "294971cd5e038afa899ce626a3ab4250570b7208f2d6989e15ba79320f868665",
+      "bytes": 12717,
+      "url": "https://github.com/winster-bai/microduck-dfrobot/blob/9ed33a401008d0442a45972a5a852613f301afe4/scripts/export_deployment.py",
+      "citations": [
+        {
+          "label": "导出说明",
+          "lines": [
+            43,
+            45
+          ],
+          "url": "https://github.com/winster-bai/microduck-dfrobot/blob/9ed33a401008d0442a45972a5a852613f301afe4/scripts/export_deployment.py#L43-L45"
+        }
+      ]
+    },
+    {
+      "repository": "H-river/microduck-camp",
+      "commit": "cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24",
+      "path": "index.html",
+      "git_blob": "9562960c815c07ad8998fe599f81fae1c30ac786",
+      "sha256": "73f15aa839e3126f70e45444dbee38753383c686753008afe620b8ffd031ad06",
+      "bytes": 38947,
+      "url": "https://github.com/H-river/microduck-camp/blob/cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24/index.html",
+      "citations": [
+        {
+          "label": "图片署名",
+          "lines": [
+            252,
+            263
+          ],
+          "url": "https://github.com/H-river/microduck-camp/blob/cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24/index.html#L252-L263"
+        },
+        {
+          "label": "来源链接",
+          "lines": [
+            332,
+            332
+          ],
+          "url": "https://github.com/H-river/microduck-camp/blob/cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24/index.html#L332"
+        }
+      ]
+    },
+    {
+      "repository": "makebriker/microduck-assembly-guide",
+      "commit": "577828d83dc960af0c6780c75ddb2cf4de351f63",
+      "path": "README.zh.md",
+      "git_blob": "0a7f9d58e6914776041289843c5c4cb9a2cc8f56",
+      "sha256": "67f812c111606100cf40e5ff5f8ddc63ef15914089e164a557968ca5c5e185d4",
+      "bytes": 36361,
+      "url": "https://github.com/makebriker/microduck-assembly-guide/blob/577828d83dc960af0c6780c75ddb2cf4de351f63/README.zh.md",
+      "citations": [
+        {
+          "label": "图片出处",
+          "lines": [
+            233,
+            249
+          ],
+          "url": "https://github.com/makebriker/microduck-assembly-guide/blob/577828d83dc960af0c6780c75ddb2cf4de351f63/README.zh.md#L233-L249"
+        }
+      ]
+    },
+    {
+      "repository": "makebriker/microduck-assembly-guide",
+      "commit": "577828d83dc960af0c6780c75ddb2cf4de351f63",
+      "path": "LICENSE.md",
+      "git_blob": "213e8b311716d18ae837272ff49f30cd43052bbe",
+      "sha256": "6966be3e88b379943436b5a8d5be53d4c2089b87c57dfb5e1da4240d61fcc742",
+      "bytes": 1491,
+      "url": "https://github.com/makebriker/microduck-assembly-guide/blob/577828d83dc960af0c6780c75ddb2cf4de351f63/LICENSE.md",
+      "citations": [
+        {
+          "label": "引用说明",
+          "lines": [
+            11,
+            11
+          ],
+          "url": "https://github.com/makebriker/microduck-assembly-guide/blob/577828d83dc960af0c6780c75ddb2cf4de351f63/LICENSE.md#L11"
+        }
+      ]
+    },
+    {
+      "repository": "yilv1982/duck-robot",
+      "commit": "1a7b1611fdb84af499073705164d888073e69c7b",
+      "path": "docs/schematics/kissqy-hat-reva-reference/README.md",
+      "git_blob": "505c27c96d74ec4f5900cfd6af9e8d1730b18aa4",
+      "sha256": "45027f1bde3209eac756cd73cb661ab3bb0baabf3f4770e7e7ca9ec935589332",
+      "bytes": 9178,
+      "url": "https://github.com/yilv1982/duck-robot/blob/1a7b1611fdb84af499073705164d888073e69c7b/docs/schematics/kissqy-hat-reva-reference/README.md",
+      "citations": [
+        {
+          "label": "工程说明",
+          "lines": [
+            7,
+            13
+          ],
+          "url": "https://github.com/yilv1982/duck-robot/blob/1a7b1611fdb84af499073705164d888073e69c7b/docs/schematics/kissqy-hat-reva-reference/README.md#L7-L13"
+        }
+      ]
+    },
+    {
+      "repository": "jaggerzhong/microduck-hub-board",
+      "commit": "b68c6ff5e45fb392cfebe651cd409e40d0a0764b",
+      "path": "README.md",
+      "git_blob": "a10a9404d74be06865e23fc2651f73fa3d307b6a",
+      "sha256": "c9156095a90fe90cd0abeb05b687eb67a0ca26fd54d8e1a8249e4437c21e4c70",
+      "bytes": 6182,
+      "url": "https://github.com/jaggerzhong/microduck-hub-board/blob/b68c6ff5e45fb392cfebe651cd409e40d0a0764b/README.md",
+      "citations": [
+        {
+          "label": "设计参考",
+          "lines": [
+            118,
+            118
+          ],
+          "url": "https://github.com/jaggerzhong/microduck-hub-board/blob/b68c6ff5e45fb392cfebe651cd409e40d0a0764b/README.md#L118"
+        }
+      ]
+    },
+    {
+      "repository": "viniedodo/microduck-3d-viewer",
+      "commit": "3e794b704565c961a38075d6b9be8ca8b76c16a6",
+      "path": "README.md",
+      "git_blob": "fbd815a8c057f1b665a436ced8b0d0b3b6ddeb31",
+      "sha256": "064f26c593db67e74321ba2ea55dc6fa86ebe7ff7941881e2985fee464f72c66",
+      "bytes": 3873,
+      "url": "https://github.com/viniedodo/microduck-3d-viewer/blob/3e794b704565c961a38075d6b9be8ca8b76c16a6/README.md",
+      "citations": [
+        {
+          "label": "几何来源",
+          "lines": [
+            59,
+            62
+          ],
+          "url": "https://github.com/viniedodo/microduck-3d-viewer/blob/3e794b704565c961a38075d6b9be8ca8b76c16a6/README.md#L59-L62"
+        }
+      ]
+    },
+    {
+      "repository": "aminadav-ai/duckspace",
+      "commit": "430098023977c2e965b5ca411ddf7dba361742a5",
+      "path": "README.md",
+      "git_blob": "f1f1336f3b0708da07df252bb272574e5b5058c3",
+      "sha256": "dcee88b2fea430f41782fe3e6485998749fd7d2f35927b490e77d9ce098d1b11",
+      "bytes": 10971,
+      "url": "https://github.com/aminadav-ai/duckspace/blob/430098023977c2e965b5ca411ddf7dba361742a5/README.md",
+      "citations": [
+        {
+          "label": "模型及参考",
+          "lines": [
+            113,
+            124
+          ],
+          "url": "https://github.com/aminadav-ai/duckspace/blob/430098023977c2e965b5ca411ddf7dba361742a5/README.md#L113-L124"
+        }
+      ]
+    },
+    {
+      "repository": "chenshiyilisha/microduck-flat-walk",
+      "commit": "d8277650c12fa2f7469959dc2991abcce00f0064",
+      "path": "docs/active/microduck-第三方开源HD1910策略可用性与SHA核对-2026-12-25.md",
+      "git_blob": "9ac47df745593c80b39e80a9ddcda5a4b58c86bd",
+      "sha256": "0812fd947df0ebe599a090715ce44869e0f52d5e20768decf570a132a680c2fa",
+      "bytes": 6704,
+      "url": "https://github.com/chenshiyilisha/microduck-flat-walk/blob/d8277650c12fa2f7469959dc2991abcce00f0064/docs/active/microduck-%E7%AC%AC%E4%B8%89%E6%96%B9%E5%BC%80%E6%BA%90HD1910%E7%AD%96%E7%95%A5%E5%8F%AF%E7%94%A8%E6%80%A7%E4%B8%8ESHA%E6%A0%B8%E5%AF%B9-2026-12-25.md",
+      "citations": [
+        {
+          "label": "行走核对",
+          "lines": [
+            9,
+            15
+          ],
+          "url": "https://github.com/chenshiyilisha/microduck-flat-walk/blob/d8277650c12fa2f7469959dc2991abcce00f0064/docs/active/microduck-%E7%AC%AC%E4%B8%89%E6%96%B9%E5%BC%80%E6%BA%90HD1910%E7%AD%96%E7%95%A5%E5%8F%AF%E7%94%A8%E6%80%A7%E4%B8%8ESHA%E6%A0%B8%E5%AF%B9-2026-12-25.md#L9-L15"
+        }
+      ]
+    },
+    {
+      "repository": "DhruvGoswami10/microduck",
+      "commit": "9f68e968d0349a97e27356a13245a9a99045d507",
+      "path": "our-duck/training/kissqy_to_ckpt.py",
+      "git_blob": "8f0f362e69670995d6a558ef30fa5950a7c65156",
+      "sha256": "4a2a073734c0a186aa2ee6af0011f8e5cf498f346115ffbafcaa3bbb2077552e",
+      "bytes": 6710,
+      "url": "https://github.com/DhruvGoswami10/microduck/blob/9f68e968d0349a97e27356a13245a9a99045d507/our-duck/training/kissqy_to_ckpt.py",
+      "citations": [
+        {
+          "label": "转换说明",
+          "lines": [
+            2,
+            14
+          ],
+          "url": "https://github.com/DhruvGoswami10/microduck/blob/9f68e968d0349a97e27356a13245a9a99045d507/our-duck/training/kissqy_to_ckpt.py#L2-L14"
+        }
+      ]
+    },
+    {
+      "repository": "DhruvGoswami10/microduck",
+      "commit": "9f68e968d0349a97e27356a13245a9a99045d507",
+      "path": "our-duck/RUNLOG.md",
+      "git_blob": "242cb09fe6726c79ef92dc3cae62666e10f5db1d",
+      "sha256": "3277aa5bd024fe4ef70c66446388c6e33cf55d62506a32a0c09484c17ad1a853",
+      "bytes": 27435,
+      "url": "https://github.com/DhruvGoswami10/microduck/blob/9f68e968d0349a97e27356a13245a9a99045d507/our-duck/RUNLOG.md",
+      "citations": [
+        {
+          "label": "实验记录",
+          "lines": [
+            94,
+            96
+          ],
+          "url": "https://github.com/DhruvGoswami10/microduck/blob/9f68e968d0349a97e27356a13245a9a99045d507/our-duck/RUNLOG.md#L94-L96"
+        }
+      ]
+    },
+    {
+      "repository": "Sigmastar-Opensource/microduck",
+      "commit": "251f8fd4771f8bdfe4e19b909c783316b2a4e3bf",
+      "path": "README_CN.md",
+      "git_blob": "72625d54fafd38f1a3618c813e2d56cd105ac941",
+      "sha256": "88a2c7e9219f77960f0ce344c2c0ed60791fc2d49c0527dff298861959323194",
+      "bytes": 11072,
+      "url": "https://github.com/Sigmastar-Opensource/microduck/blob/251f8fd4771f8bdfe4e19b909c783316b2a4e3bf/README_CN.md",
+      "citations": [
+        {
+          "label": "适配说明",
+          "lines": [
+            24,
+            24
+          ],
+          "url": "https://github.com/Sigmastar-Opensource/microduck/blob/251f8fd4771f8bdfe4e19b909c783316b2a4e3bf/README_CN.md#L24"
+        }
+      ]
+    },
+    {
+      "repository": "Scienceche/microduck-journal",
+      "commit": "c6d53f77f3a4e136855694ba14e312fc9d13ccea",
+      "path": "README.md",
+      "git_blob": "a73d1b9e974f90b144d4840e7366edb42f70e584",
+      "sha256": "7bed8c54e82ce4a4b2ec02f0b3fac06767e53baf73bf4655c34057b5463dce4a",
+      "bytes": 65765,
+      "url": "https://github.com/Scienceche/microduck-journal/blob/c6d53f77f3a4e136855694ba14e312fc9d13ccea/README.md",
+      "citations": [
+        {
+          "label": "日志",
+          "lines": [
+            23,
+            23
+          ],
+          "url": "https://github.com/Scienceche/microduck-journal/blob/c6d53f77f3a4e136855694ba14e312fc9d13ccea/README.md#L23"
+        }
+      ]
+    },
+    {
+      "repository": "chris-embodied/duckup-models",
+      "commit": "ec13191ad2085f8d7189b9b3ca0f2c4956b060ef",
+      "path": "README.md",
+      "git_blob": "ee2ce5a42fa367efaae591702c85fccdbe9aa14f",
+      "sha256": "c99ee169fb666236cb4e25333d5400e6b98eb0a89ac4986a938a975e8edb5020",
+      "bytes": 5896,
+      "url": "https://github.com/chris-embodied/duckup-models/blob/ec13191ad2085f8d7189b9b3ca0f2c4956b060ef/README.md",
+      "citations": [
+        {
+          "label": "权重说明",
+          "lines": [
+            24,
+            35
+          ],
+          "url": "https://github.com/chris-embodied/duckup-models/blob/ec13191ad2085f8d7189b9b3ca0f2c4956b060ef/README.md#L24-L35"
+        }
+      ]
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "02a8548d86d9bdcc04047c0ef8b706432cee6a59",
+      "path": "hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2",
+      "git_blob": "c993a56e275a84d0c7377489ec4d81a556620835",
+      "bytes": 836584,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/02a8548d86d9bdcc04047c0ef8b706432cee6a59/hardware/ProPrj_HAT_REVA_SCH_2026-10-15.epro2"
+    },
+    {
+      "repository": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "commit": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "path": "02-PCB/02-HAT/Microduck-kissqy-HAT_REVA_SCH_2026-10-15.epro2",
+      "git_blob": "c993a56e275a84d0c7377489ec4d81a556620835",
+      "bytes": 836584,
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/02-PCB/02-HAT/Microduck-kissqy-HAT_REVA_SCH_2026-10-15.epro2"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "02a8548d86d9bdcc04047c0ef8b706432cee6a59",
+      "path": "hardware/ProPrj_imu_to_dxl_RevA_V1_2026-10-15.epro2",
+      "git_blob": "dea05d5214d9425955ec2974afc28f7f0c6d88a0",
+      "bytes": 373893,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/02a8548d86d9bdcc04047c0ef8b706432cee6a59/hardware/ProPrj_imu_to_dxl_RevA_V1_2026-10-15.epro2"
+    },
+    {
+      "repository": "AiBoBoMaker/MicroDuck-BoBoRedesign",
+      "commit": "ca57235b657712c150c2d0e9a61b112835a6a65a",
+      "path": "02-PCB/01-IMU/MicroDuck-kissqy-imu_to_dxl-2026-10-15.epro2",
+      "git_blob": "dea05d5214d9425955ec2974afc28f7f0c6d88a0",
+      "bytes": 373893,
+      "url": "https://github.com/AiBoBoMaker/MicroDuck-BoBoRedesign/blob/ca57235b657712c150c2d0e9a61b112835a6a65a/02-PCB/01-IMU/MicroDuck-kissqy-imu_to_dxl-2026-10-15.epro2"
+    },
+    {
+      "repository": "Ley-WL/microduck-observer",
+      "commit": "4a2fef65509c5c82968a25712fc070a330824945",
+      "path": "models/walk.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/Ley-WL/microduck-observer/blob/4a2fef65509c5c82968a25712fc070a330824945/models/walk.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/microduck-hd1910/firmware/policies/roulade/policy.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/microduck-hd1910/firmware/policies/roulade/policy.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/microduck-hd1910/firmware/policies/stand/policy.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/microduck-hd1910/firmware/policies/stand/policy.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/microduck-hd1910/firmware/policies/walk/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/microduck-hd1910/firmware/policies/walk/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/ground_pick/policy.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/kick_left/policy.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/roulade/policy.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/roulade/policy.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/sitstand/policy.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/stand/policy.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/stand/policy.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "STAMONI/DriveLab",
+      "commit": "a4b478860a5f7cacc7b3b79bca56e275faa951dc",
+      "path": "microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/walk/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/STAMONI/DriveLab/blob/a4b478860a5f7cacc7b3b79bca56e275faa951dc/microduck-kissqy-main/versions/v167/microduck-hd1910/firmware/policies/walk/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "aminadav-ai/duckspace",
+      "commit": "430098023977c2e965b5ca411ddf7dba361742a5",
+      "path": "policies/kissqy-hd1910-ground-pick.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/aminadav-ai/duckspace/blob/430098023977c2e965b5ca411ddf7dba361742a5/policies/kissqy-hd1910-ground-pick.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "aminadav-ai/duckspace",
+      "commit": "430098023977c2e965b5ca411ddf7dba361742a5",
+      "path": "policies/kissqy-hd1910-roulade.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/aminadav-ai/duckspace/blob/430098023977c2e965b5ca411ddf7dba361742a5/policies/kissqy-hd1910-roulade.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "chenshiyilisha/microduck-flat-walk",
+      "commit": "d8277650c12fa2f7469959dc2991abcce00f0064",
+      "path": ".workbuddy/evidence/rpc-capability-20261204/velstand-policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/chenshiyilisha/microduck-flat-walk/blob/d8277650c12fa2f7469959dc2991abcce00f0064/.workbuddy/evidence/rpc-capability-20261204/velstand-policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/models/1c94934c6421ec72ed48079cea749668/policy.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/models/1c94934c6421ec72ed48079cea749668/policy.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/models/67ad09d82f4865d222a7ae06f250cf9f/policy.onnx",
+      "git_blob": "752052486452c203232564f90a2241f78a87aecb",
+      "bytes": 795427,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/models/67ad09d82f4865d222a7ae06f250cf9f/policy.onnx",
+      "sha256": "67ad09d82f4865d222a7ae06f250cf9f77f08c27e4f019ee3f7e431a764419fd"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/roller/crouch/policy.onnx",
+      "git_blob": "08a0b8048c72a9c31f6caa3d1d254b780a7e0e40",
+      "bytes": 795485,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/roller/crouch/policy.onnx",
+      "sha256": "82be20b115d925ab5adfd20c12188364dd841a2c533eba3bfd64fb9212fe4aa4"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/roller/spin/policy.onnx",
+      "git_blob": "974ced22caab8b5ac64648736985812e7f3ccca4",
+      "bytes": 795476,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/roller/spin/policy.onnx",
+      "sha256": "621fe9f3ae3463089033c76354f8290e23457898af7e3e78de008af4a7180569"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/roller/standup/policy.onnx",
+      "git_blob": "d329c5a0e26a6f01a7a88cf450f24d8ecfb1d593",
+      "bytes": 795427,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/roller/standup/policy.onnx",
+      "sha256": "2575b5894bcd8e3fdbe005b1a7b90d9491085726df32000c26cf5b92b7a10ebb"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/packaging/roller/swizzle/policy.onnx",
+      "git_blob": "ae5e223907055f3cfb57b8f7e31d0536b570106c",
+      "bytes": 795459,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/packaging/roller/swizzle/policy.onnx",
+      "sha256": "14195135fcaa60cc45c36181d31542e76f07d873261ecae41dca72c0b795fcc8"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/policies/ground_pick/policy.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/policies/ground_pick/policy.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/policies/roulade/policy.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/policies/roulade/policy.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/policies/stand/policy.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/policies/stand/policy.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "snoopy3921/microduck-cdc",
+      "commit": "e97fc3de44e8c91d87c871fb4721889fd5d87346",
+      "path": "firmware/policies/walk/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/snoopy3921/microduck-cdc/blob/e97fc3de44e8c91d87c871fb4721889fd5d87346/firmware/policies/walk/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/ground_pick/policy.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/ground_pick/policy.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/kick_left/policy.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/kick_left/policy.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/roulade/policy.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/roulade/policy.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/sitstand/policy.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/sitstand/policy.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/stand/policy.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/stand/policy.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "max-physical-lab/duck-sim",
+      "commit": "850816fe45d623faeb078320f435d1cf0a5f9e91",
+      "path": "policy/walk/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/max-physical-lab/duck-sim/blob/850816fe45d623faeb078320f435d1cf0a5f9e91/policy/walk/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "models/ground_pick/policy.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/models/ground_pick/policy.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "models/kick_left/policy.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/models/kick_left/policy.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "models/roulade/policy.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/models/roulade/policy.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "models/sitstand/policy.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/models/sitstand/policy.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "models/stand/policy.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/models/stand/policy.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "zelux-Microduck/zelux-policies",
+      "commit": "dc8b796841d2e8ce3095102bb196a230cdef3d34",
+      "path": "models/walk/policy.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/models/walk/policy.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck/policies/alpha_walking.onnx",
+      "git_blob": "cadea39ee4a5253660cf08eced75e473f75a20a4",
+      "bytes": 795454,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck/policies/alpha_walking.onnx",
+      "sha256": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck/policies/official/ground_pick.onnx",
+      "git_blob": "dff6e83ce5fcd080113a71d3c55bd56e0ee8d7b0",
+      "bytes": 795476,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck/policies/official/ground_pick.onnx",
+      "sha256": "b14e3a8b56ddbb8d2d831e727774a168c8f5b00194e3e431ae7593a840498c69"
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck/policies/official/kick_left.onnx",
+      "git_blob": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+      "bytes": 795426,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck/policies/official/kick_left.onnx",
+      "sha256": "ee0376c927044cdece056ba1d3e6eac77b3e02ee3f701f1feb437c183ed39a6d"
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck/policies/official/roulade.onnx",
+      "git_blob": "2cdf8fdb6362a06c344a5bd6e70e9474b93eeef9",
+      "bytes": 795451,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck/policies/official/roulade.onnx",
+      "sha256": "59e15d7b04d0c40e9b11b8a70bdecae6da87a5e096efc204fb58eea304fcbbac"
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck/policies/official/sitstand.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck/policies/official/sitstand.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "13021984978/MicroDuckLab",
+      "commit": "5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6",
+      "path": "microduck/policies/official/stand.onnx",
+      "git_blob": "a2adfc893d1125e1fd08836799a6a5bffdfe3020",
+      "bytes": 795462,
+      "url": "https://github.com/13021984978/MicroDuckLab/blob/5fd2689bc7a47d6f545b97a35d0d72b576ab7cd6/microduck/policies/official/stand.onnx",
+      "sha256": "a481d9f211f31d9476ab1a319fe362a21ef0879d9fa59442a122845af598268c"
+    },
+    {
+      "repository": "tommywu052/MircoDuck_Runtime",
+      "commit": "17f7f53bc684cc19648dc93e3a019598810e3131",
+      "path": "policies/repaired/sitstand.onnx",
+      "git_blob": "ce482e6dca89d3b53bf54fc4461b14ce20e6c97f",
+      "bytes": 793860,
+      "url": "https://github.com/tommywu052/MircoDuck_Runtime/blob/17f7f53bc684cc19648dc93e3a019598810e3131/policies/repaired/sitstand.onnx",
+      "sha256": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/walk/model-info.json",
+      "git_blob": "8554affa98047daea5493531c445aca101b6ff1c",
+      "bytes": 123,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/walk/model-info.json",
+      "citations": [
+        {
+          "label": "我方参考资料"
+        }
+      ],
+      "sha256": "27333c5744d4b94800eee07c3183d13324862437979c79169b52769d5eafb327"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/policies/walk/training-config.json",
+      "git_blob": "0f224099e1bc5ea1f8482c83a49dcb12fc09db86",
+      "bytes": 228584,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/policies/walk/training-config.json",
+      "citations": [
+        {
+          "label": "我方参考资料"
+        }
+      ],
+      "sha256": "df8cfd4d46a062b6d177ab903a6347ec2088e568273a918653f8b4d0d983c396"
+    },
+    {
+      "repository": "H-river/microduck-camp",
+      "commit": "cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24",
+      "path": "assets/hardware/hub.webp",
+      "git_blob": "8807174bbd9e97c858f7c414ba1fa0a223e5b978",
+      "bytes": 20060,
+      "url": "https://github.com/H-river/microduck-camp/blob/cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24/assets/hardware/hub.webp"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "docs/assets/boards/hub-white.webp",
+      "git_blob": "8807174bbd9e97c858f7c414ba1fa0a223e5b978",
+      "bytes": 20060,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/docs/assets/boards/hub-white.webp"
+    },
+    {
+      "repository": "H-river/microduck-camp",
+      "commit": "cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24",
+      "path": "assets/hardware/imu.webp",
+      "git_blob": "b9aee6d78840e5a4c8b1daf8b093a4eed03838de",
+      "bytes": 34070,
+      "url": "https://github.com/H-river/microduck-camp/blob/cdc9ef8340d51fb1e6df0f60a0c4e21bad6a1a24/assets/hardware/imu.webp"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "docs/assets/boards/imu-white.webp",
+      "git_blob": "b9aee6d78840e5a4c8b1daf8b093a4eed03838de",
+      "bytes": 34070,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/docs/assets/boards/imu-white.webp"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/console/raw_telemetry.py",
+      "git_blob": "b86d6805832700410fcb1a4fc4ddf5877f4dc95e",
+      "bytes": 21248,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/console/raw_telemetry.py"
+    },
+    {
+      "repository": "winster-bai/microduck-dfrobot",
+      "commit": "9ed33a401008d0442a45972a5a852613f301afe4",
+      "path": "src/mjlab_microduck/actuator/hd1910_actuator.py",
+      "git_blob": "07a887d159a5a18541f54e672fdacdbfc67e84ea",
+      "bytes": 2814,
+      "url": "https://github.com/winster-bai/microduck-dfrobot/blob/9ed33a401008d0442a45972a5a852613f301afe4/src/mjlab_microduck/actuator/hd1910_actuator.py"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/training-console/training/hd1910_actuator.py",
+      "git_blob": "07a887d159a5a18541f54e672fdacdbfc67e84ea",
+      "bytes": 2814,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/training-console/training/hd1910_actuator.py"
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "a91975d4cc347eb415f040a408c7cd2595c6471f",
+      "path": "training/r16_skills/hd1910_actuator.py",
+      "git_blob": "07a887d159a5a18541f54e672fdacdbfc67e84ea",
+      "bytes": 2814,
+      "url": "https://github.com/Animan-AI/DuckBuddy/blob/a91975d4cc347eb415f040a408c7cd2595c6471f/training/r16_skills/hd1910_actuator.py"
+    },
+    {
+      "repository": "kissqy/Microduck-kissqy",
+      "commit": "3f11a052235ca2d9f3c95e2fca806b6351d86a66",
+      "path": "microduck-hd1910/firmware/console/updates/Microduck-Robotd-FT6-R17.tar.gz",
+      "git_blob": "8dad3db66a632f4288014cedc06fc165e387a467",
+      "bytes": 34138802,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/3f11a052235ca2d9f3c95e2fca806b6351d86a66/microduck-hd1910/firmware/console/updates/Microduck-Robotd-FT6-R17.tar.gz"
+    }
+  ]
+}

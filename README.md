@@ -22,7 +22,7 @@
 
 Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 
-**[▶️ 自由探索模式实机视频 · B 站](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html)** · **[来源与致谢](https://kissqy.github.io/Microduck-kissqy/topics/credits.html)**
+**[▶️ 自由探索模式实机视频 · B 站](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html)**
 
 </div>
 

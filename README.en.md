@@ -188,6 +188,13 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 | Update an existing R3 card | [Upgrade instructions](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | Train new movements | [Part 4: training, preview and source](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
+> [!NOTE]
+> **Motion models trained by kissqy**
+>
+> You're welcome to use these models in your personal, noncommercial build. If you share them, credit kissqy and retain the repository link and license notices. Please do not claim renamed or repackaged weights as your own training.
+>
+> **We keep weight fingerprints to verify the origin of models trained by kissqy.** [Model use and licensing](microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md)
+
 **[V402 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · 26 Dec 2026 · `control.148`**
 
 Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V402 into a new folder and start it there. The full ZIP exceeds the V360 import limit.

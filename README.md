@@ -196,6 +196,13 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 | 已有 R3，升级原卡 | [中控升级与固件维护](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | 训练新动作 | [第四部：训练流程、预览与源码](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
+> [!NOTE]
+> **关于 kissqy 自训练模型**
+>
+> 欢迎大家用我们训练的动作模型复刻自己的鸭鸭。分享模型时，请保留 kissqy 署名、原仓库链接及许可说明。请勿将现成模型改名或重新打包后宣称为自己训练的成果。
+>
+> **自训练模型已完成权重指纹留档，可进行来源核验。** [查看模型使用与授权说明](microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.md)
+
 **[V402 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · 2026-12-26 · `control.148`**
 
 已有 R3 可用原卡升级，新卡先刷 R3。请把 V402 完整解压到新目录，从新目录启动。完整包超过 V360 的导入上限。

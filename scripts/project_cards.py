@@ -1,4 +1,4 @@
-"""Render the shared video cards, Feetech certificate and licensing notice on every content page."""
+"""Render the shared video cards, Feetech certificate and licensing notices on every content page."""
 from html import escape
 from os.path import relpath
 from pathlib import Path
@@ -8,10 +8,11 @@ import re
 START = '<!-- project-cards:start -->'
 END = '<!-- project-cards:end -->'
 CERTIFICATE = 'assets/feetech-kissqy-certificate.webp'
-STYLE_VERSION = '20261229-videos'
+STYLE_VERSION = '20261231-models'
 
 
 def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
+    language = ".en" if english else ""
     viewer = (Path(certificate).parent.parent / 'certificate.js').as_posix()
     if russian:
         path = Path(__file__).resolve().parents[1] / "docs/i18n/ru/common.json"
@@ -70,6 +71,17 @@ def render_cards(english=False, russian=False, *, certificate=CERTIFICATE):
     <div class="project-notice__footer">
       <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg" target="_blank" rel="noopener noreferrer">{label('商业授权请联系作者','Contact the author')}</a>
       <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{label('查看分项许可','View licenses')}</a>
+    </div>
+  </aside>
+  <aside class="project-notice model-notice" role="note" aria-labelledby="model-notice-title" data-model-notice>
+    <div class="project-notice__heading">
+      <svg class="project-notice__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 4 5v6c0 5 3.3 8.4 8 11 4.7-2.6 8-6 8-11V5Z"/><path d="m8.5 11.5 2.4 2.4 4.8-5.1"/></svg>
+      <h2 class="project-notice__title" id="model-notice-title">{label('自训练模型声明', 'Models trained by kissqy')}</h2>
+    </div>
+    <p>{label('欢迎个人非商业使用。分享模型时，请保留 kissqy 署名和原仓库链接。', 'Personal, noncommercial use is welcome. When sharing models, credit kissqy and link to the original repository.')} {label('自训练模型已完成权重指纹留档，可进行来源核验。', 'We keep weight fingerprints to verify the origin of models trained by kissqy.', 'strong')}</p>
+    <div class="project-notice__footer">
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS{language}.md" target="_blank" rel="noopener noreferrer">{label('模型使用与授权说明', 'Model use and licensing')}</a>
+      <a href="https://github.com/kissqy/Microduck-kissqy/blob/main/microduck-hd1910/docs/MODEL-PROVENANCE{language}.md" target="_blank" rel="noopener noreferrer">{label('模型来源清单', 'Model sources')}</a>
     </div>
   </aside>
 </div>

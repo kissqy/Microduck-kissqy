@@ -8,6 +8,21 @@ This project trains, adapts and tests motion policies for **Feetech HD1910** har
 
 Ordinary builders can use the supplied models without training their own. See the [license scope](../LICENSE) and [Personal Non-Commercial License](../LICENSES/Personal-NonCommercial.txt). Upstream firmware, engines, parameters, drivers and models retain their own licenses.
 
+## A note on sharing models trained by kissqy
+
+We hope these motion models help you build your own duck. Each motion takes repeated training, tuning and testing.
+
+- **Personal builds.** Use the models under their applicable licenses. Personal, noncommercial use needs no separate application.
+- **Sharing an existing model.** Credit kissqy, link to the original repository, and retain the license text, scope and third-party notices. Describe your changes. Renaming files, tuning settings or repackaging weights does not count as training a new model.
+- **Independent training.** Credit your own work on independently trained models. If you used an existing checkpoint or teacher model, retain the relevant source and license information.
+- **Commercial or organizational use.** For models covered by the personal noncommercial terms, first obtain written permission from the relevant rights holders.
+
+Suggested credit — **Motion model trained by [kissqy](https://github.com/kissqy/Microduck-kissqy).**
+
+**We keep weight fingerprints to verify the origin of models trained by kissqy.** This applies to the motion models identified as trained by the author. Verification compares files offline, without activation or device binding.
+
+Thank you for crediting the work. Upstream and third-party terms continue to apply as described below.
+
 ## Software components and their licenses
 
 | Component and path | Ownership and existing license | Practical effect |

@@ -1,7 +1,7 @@
 /* Shared by every published content page. Size to the actual column beside the index. */
 .project-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(12px, 1.2vw, 20px);
   margin: 0 0 24px;
   container: project / inline-size;
@@ -9,6 +9,7 @@
   text-align: left;
 }
 .project-cards > * {
+  grid-column: 1 / -1;
   box-sizing: border-box;
   display: flex;
   min-width: 0;
@@ -125,18 +126,31 @@
 .project-cards .assembly-video .card-action {background: #12385e; color: #f1f9ff}
 .project-cards .assembly-video:hover {border-color: #eefaff}
 .project-cards .assembly-video:hover .card-action {background: #1a5488}
-/* Keep the shared notice compact whenever all three cards fit on one row. */
+/* Two equal notices below the three introduction cards. */
+.project-cards .project-notice p {text-wrap: pretty}
+.project-cards .model-notice, .model-download {
+  background: #10253b;
+  border: 1px solid #365f8c;
+  border-left: 4px solid #78beff;
+  color: #d9ebff;
+}
+.project-cards .model-notice .project-notice__icon {color: #82c4ff}
+.project-cards .model-notice .project-notice__title {color: #c5e3ff}
+.project-cards .model-notice p {color: #d8eaff}
+.project-cards .model-notice strong {color: #f1f8ff}
+.project-cards .model-notice a, .model-download a {
+  color: #a6d6ff;
+  text-decoration: underline;
+  text-decoration-color: #639ccd;
+  text-underline-offset: 4px;
+}
+.project-cards .model-notice a:hover, .model-download a:hover {color: #fff}
+#downloads .model-download {margin: 14px 0; padding: 12px 16px; border-radius: 10px; font-size: 14px; line-height: 1.7}
+#downloads .model-download a {font-weight: 650; display: inline-block}
 @container project (min-width: 811px) {
-  .project-cards .project-notice {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px 20px;
-    padding: 11px 18px;
-  }
-  .project-cards .project-notice__heading {flex: none}
-  .project-cards .project-notice p {flex: 1; text-wrap: pretty}
-  .project-cards .project-notice__footer {max-width: 32%; justify-content: flex-end}
+  .project-cards > :is(a, button) {grid-column: span 2}
+  .project-cards > .project-notice {grid-column: span 3; justify-content: flex-start}
+  .project-cards .project-notice__footer {margin-top: auto}
 }
 /* Let the labels and actions share a row without overlapping longer translations. */
 @container project (max-width: 1600px) {
@@ -153,9 +167,6 @@
   .project-cards .card-copy strong {font-size: 19px}
   .project-cards :is(p, .card-description) {font-size: 13px}
   .project-cards .project-notice__title {font-size: 17px}
-}
-@container project (max-width: 810px) {
-  .project-cards > * {grid-column: 1 / -1}
 }
 @media (max-width: 760px) {
   .project-cards {grid-template-columns: 1fr; gap: 10px; margin-bottom: 18px}

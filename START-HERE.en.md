@@ -2,14 +2,14 @@
 
 # Get started with the latest kissqyduck Console
 
-**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download V402 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v402/kissqyduck-Console-Studio-V402.zip) · [Baidu Drive · code jau4](https://pan.baidu.com/s/1u33py0JuChKQnl3poVBSfw?pwd=jau4) · [V340 archive](versions/v340/README.en.md)
+**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download V484 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Baidu Drive · code 97cq](https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq) · [V340 archive](versions/v340/README.en.md)
 
-## [V402 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v402) · 26 Dec 2026
+## [V484 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) · 31 Dec 2026
 
 1. Keep your existing R3 card. For a new card, follow the R3 flashing and Wi-Fi instructions below first.
-2. Extract V402 into a new folder and close the old console. Start `start.cmd` on Windows or `bash start.command` on macOS/Linux. The full ZIP exceeds the V360 import limit.
-3. Steady the duck and stop walking, autonomous behaviors and AI. Connect to ZERO using V402. Select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled Firmware → Upgrade).
-4. Verify that the running version ends in `control.148` and refresh the mobile page.
+2. Extract V484 into a new folder and close the old console. Start `start.cmd` on Windows or `bash app/start.command` on macOS/Linux. The full ZIP exceeds the V360 import limit.
+3. Steady the duck and stop walking, autonomous behaviors and AI. Connect to ZERO using V484. Select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled Firmware → Upgrade).
+4. Verify that the console shows ZERO V193 and motion kernel V157, then refresh the mobile page.
 
 ---
 

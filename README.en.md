@@ -68,7 +68,7 @@ R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 i
 <table>
 <tr>
 <td width="50%" align="center" valign="middle">
-<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="Actual kissqyduck phone console: camera, joystick, actions, AI and system tabs" /></a><br>
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-v484-newyear.webp" width="280" alt="Actual kissqyduck phone console: camera, joystick, actions, AI and system tabs" /></a><br>
 <sub>Actual phone console</sub>
 </td>
 <td width="50%" align="center" valign="middle">

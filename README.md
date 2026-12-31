@@ -77,7 +77,7 @@ Radxa ZERO 3W · 15 × 飞特 HD1910 · 配套 HAT / IMU / HUB
 <table>
 <tr>
 <td width="50%" align="center" valign="middle">
-<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="kissqyduck 手机中控实拍：摄像头、行走摇杆、转向、HOME、卸力以及操控、AI、系统入口" /></a><br>
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile"><img src="docs/assets/tutorials/mobile-console-v484-newyear.webp" width="280" alt="kissqyduck 手机中控实拍：摄像头、行走摇杆、转向、HOME、卸力以及操控、AI、系统入口" /></a><br>
 <sub>手机中控实拍</sub>
 </td>
 <td width="50%" align="center" valign="middle">

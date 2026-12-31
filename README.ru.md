@@ -71,7 +71,7 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 <table>
 <tr>
 <td width="50%" align="center" valign="middle">
-<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile"><img src="docs/assets/tutorials/mobile-console-browser-v340.webp" width="280" alt="Панель управления kissqyduck на телефоне с видео с камеры, джойстиком и вкладками движений, ИИ и состояния системы" /></a><br>
+<a href="https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile"><img src="docs/assets/tutorials/mobile-console-v484-newyear.webp" width="280" alt="Панель управления kissqyduck на телефоне с видео с камеры, джойстиком и вкладками движений, ИИ и состояния системы" /></a><br>
 <sub>Снимок экрана телефона</sub>
 </td>
 <td width="50%" align="center" valign="middle">

@@ -170,7 +170,7 @@
   const storageKey = 'microduck-site-skin-2027';
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('newyear-2027.css', src).href;
+  css.href = new URL('newyear-2027.css?v=20261231-cards', src).href;
   css.onload = install;
   document.head.append(css);
 
@@ -213,15 +213,6 @@
 
     const brand = document.querySelector('.site-header .brand');
     if (brand) brand.insertAdjacentHTML('afterbegin', '<svg class="ny-logo" aria-hidden="true" fill="none" viewBox="0 0 48 48"><path d="M3 26V21a21 19 0 0142 0v8H3Z" fill="#ffe2a0"></path><path d="M2 29h44l-4 6H6Z" fill="#ff9d35"></path><path d="M8 38h32l-5 5H13Z" fill="#f9c961"></path><circle cx="22" cy="17.5" fill="#d33717" r="9"></circle><circle cx="22" cy="17.5" fill="#510604" r="5.5"></circle><circle cx="20" cy="15" fill="#fff" r="1.9"></circle><rect fill="#571005" height="4" rx="2" width="7" x="33" y="16"></rect></svg>');
-    document.querySelectorAll('.project-cards .project-notice__heading').forEach((heading,i) => {
-      const label = node('small','ny-caption');
-      label.setAttribute('translate','no');
-      label.setAttribute('aria-hidden','true');
-      label.setAttribute('data-nosnippet','');
-      label.innerHTML = ["<svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path d=\"M7 5h10q2 0 2 2v10q0 2-2 2H7q-2 0-2-2V7q0-2 2-2M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3\"></path></svg><span></span>","<svg aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\"><path d=\"M12 2 3 6v6c1 6 4 8 9 10 5-2 8-4 9-10V6zM8 12l3 3 5-6\"></path></svg><span></span>"][i] || '';
-      heading.prepend(label);
-    });
-    const captions = Array.from(document.querySelectorAll('.ny-caption'));
     const main = document.querySelector('main.wrap');
     let banner, pair, zoom;
     if (home && main) {
@@ -264,9 +255,6 @@
       const labels = locale();
       group.setAttribute('aria-label',labels[0]);
       choices.forEach((b,i) => { b.lastElementChild.textContent = labels[i+1]; });
-      const names = labels === strings.zh ? ['HARDWARE · 硬件','MODEL · 模型'] :
-        labels === strings.ru ? ['ПЛАТЫ','МОДЕЛИ'] : ['HARDWARE','MODELS'];
-      captions.forEach((el,i) => { el.querySelector('span').textContent = names[i]; });
       if (!banner) return;
       banner.querySelector('small').textContent = labels[3];
       banner.querySelector('strong').textContent = labels[4];

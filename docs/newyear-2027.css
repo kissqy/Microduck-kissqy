@@ -16,7 +16,6 @@ html[data-skin="classic"] .brand .ny-logo,
 html[data-skin="classic"] .project-cards .ny-caption,
 html[data-skin="classic"] .banner,
 html[data-skin="newyear"] .brand>svg:not(.ny-logo),
-html[data-skin="newyear"] .project-notice__heading>.project-notice__icon,
 .banner .greeting em:empty {display:none!important}
 @media(max-width:1024px){.site-header .header-tools .latest-link{display:none!important}.site-header .route-number{display:none}}
 @media(max-width:780px){.site-header .header-main .header-tools{gap:6px}.skin-switch button{font-size:11.5px;padding:5px 7px}.site-header .header-main{gap:7px}.site-header .brand small{display:none}}
@@ -154,66 +153,109 @@ html:where([data-skin="newyear"]):not([lang=zh-CN]) body .site-header .route-nav
 :where(html[data-skin="newyear"]) body .page-head .actions .btn {border-color:#465152}
 :where(html[data-skin="newyear"]) body details.assembly-index[open] a.index-model {border:1px solid #874e3b}
 :where(html[data-skin="newyear"]) body details.assembly-index:not([open]) {border-color:#975343;background:#472326}
-:where(html[data-skin="newyear"]) body .project-cards {display:grid;gap:12px;margin-bottom:22px}
-:where(html[data-skin="newyear"]) body .project-cards>:is(a,button,.project-notice) {display:flex;flex-flow:column;align-items:flex-start;justify-content:flex-start;padding:16px 17px;gap:7px;background:#192024;border:1px solid #343b3e;color:#e2e8e8;border-radius:9px;text-decoration:none;overflow-wrap:break-word}
-:where(html[data-skin="newyear"]) body .project-cards>:is(a,button):hover {background:#1e2528;border-color:#886343}
-:where(html[data-skin="newyear"]) body .project-cards .card-copy {display:flex;flex-direction:column;gap:7px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice__heading {display:flex;align-items:flex-start;flex-direction:column;gap:7px}
-:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy,.project-notice__heading) small {display:flex;align-items:center;gap:6px;font:600 10.5px/1.4 system-ui,sans-serif;letter-spacing:.6px;color:#d5ae7d}
-:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy,.project-notice__heading) small svg {width:15px;height:15px;flex:none}
-:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy strong,.project-notice__title) {font-family:inherit;font-size:clamp(15px,1.16vw,19px);font-weight:650;letter-spacing:0;line-height:1.38;color:#e8eded;margin:0;text-wrap:pretty}
-:where(html[data-skin="newyear"]) body .project-cards :is(.video-copy p,.feetech-certificate .card-description,.project-notice p) {font-size:13px;color:#abb5b8;line-height:1.6;text-wrap:pretty}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice p strong {font-weight:500;color:inherit}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice__footer {display:flex;flex-wrap:wrap;gap:5px 12px}
-:where(html[data-skin="newyear"]) body .project-cards :is(.card-action,.project-notice__footer) {margin-top:auto;padding:5px 0 0}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice a,
-:where(html[data-skin="newyear"]) body .project-cards :is(a,button) .card-action,
-:where(html[data-skin="newyear"]) body .project-cards :is(a,button):hover .card-action {color:#efd1a3;background:none;font-size:12px;font-weight:560;line-height:1.5;text-decoration:none;border:none;border-radius:0}
-:where(html[data-skin="newyear"]) body .project-cards :is(a,button):hover .card-action,
-:where(html[data-skin="newyear"]) body .project-cards .project-notice a:hover {color:#ffe7c4;text-decoration:underline;text-underline-offset:4px}
-@container project (min-width:990px) and (max-width:1220px) {
-:where(html[data-skin="newyear"]) body .project-cards>:is(a,button,.project-notice) {padding:13px;gap:6px}
-:where(html[data-skin="newyear"]) body .project-cards :is(.card-copy strong,.project-notice__title) {font-size:clamp(14px,1.1vw,15px)}
-:where(html[data-skin="newyear"]) body .project-cards :is(.video-copy p,.feetech-certificate .card-description,.project-notice p) {font-size:12px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice__footer {gap:3px 9px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice a {font-size:11px}
+/* Use the original video, partner and licensing cards from project-notice.css. */
+html[data-skin=newyear] .project-cards {
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(9px,1vw,16px);
+  margin-bottom:18px;
 }
-:where(html[data-skin="newyear"]) body .project-cards {grid-template-columns:repeat(30,minmax(0,1fr));column-gap:0;margin-inline:-6px}
-:where(html[data-skin="newyear"]) body .project-cards>:is(a,button,.project-notice) {margin-inline:6px;grid-column:span 30}
-@container project (min-width:740px) and (max-width:989.99px) {
-:where(html[data-skin="newyear"]) body .project-cards > :is(a,button) {grid-column:span 10}
-:where(html[data-skin="newyear"]) body .project-cards > .project-notice {grid-column:span 15}
+html[data-skin=newyear] .project-cards .ny-caption {display:none}
+html[data-skin=newyear] .project-cards .duck-king-video {
+  background:linear-gradient(115deg,#ffedcf,#f4c78e);
+  border-color:#e2aa66;
+  --card-title:#482113; --card-body:#66361d; --card-label:#893e18;
+  --pill:#772e20; --pill-text:#fff3da;
 }
-@container project (min-width:990px) {
-:where(html[data-skin="newyear"]) body .project-cards > :is(a,button,.project-notice) {grid-column:span 6}
+html[data-skin=newyear] .project-cards .assembly-video {
+  background:linear-gradient(115deg,#662729,#442024);
+  border-color:#a85143;
+  --card-title:#fff1d6; --card-body:#f0d2be; --card-label:#ffc38d;
+  --pill:#ffd197; --pill-text:#562017;
 }
-@container project (max-width:739.99px) {
-:where(html[data-skin="newyear"]) body .project-cards > :is(a,button) {display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:13px 15px}
-:where(html[data-skin="newyear"]) body .project-cards .card-copy {display:contents}
-:where(html[data-skin="newyear"]) body .project-cards .card-copy :is(strong,p,.card-description) {grid-column:1 / -1}
-:where(html[data-skin="newyear"]) body .project-cards :is(a,button) .card-action {grid-area:1/2;padding:0;margin:0}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice {padding:13px 15px}
+html[data-skin=newyear] .project-cards .feetech-certificate {
+  background:linear-gradient(115deg,#1b3b34,#172d2b);
+  border-color:#507365;
+  --card-title:#f3f6e7; --card-body:#c2ded2; --card-label:#a6d7ba;
+  --pill:#bde4ce; --pill-text:#12332b;
 }
-@media(max-width:965px) {
+html[data-skin=newyear] .project-cards .card-copy small {color:var(--card-label)}
+html[data-skin=newyear] .project-cards .card-copy strong {color:var(--card-title)}
+html[data-skin=newyear] .project-cards .card-copy :is(p,.card-description) {color:var(--card-body)}
+html[data-skin=newyear] .project-cards :is(a,button) .card-action {
+  color:var(--pill-text); background:var(--pill);
 }
-@media(max-width:600px) {
+html[data-skin=newyear] .project-cards > :is(a,button):hover {border-color:#ffe2b0}
+html[data-skin=newyear] .project-cards :is(a,button):hover .card-action {filter:brightness(1.1)}
+html[data-skin=newyear] .project-cards :focus-visible {outline-color:#ffd498}
+html[data-skin=newyear] .project-cards .model-notice {
+  background:#251a1d; border-color:#77413c; border-left-color:#e48f75;
 }
-:where(html[data-skin="newyear"]) body .project-cards .card-copy strong span {white-space:normal!important}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice {justify-content:flex-start}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice a {overflow-wrap:break-word}
-@container project (min-width:990px) and (max-width:1050px) {
-:where(html[data-skin="newyear"]) body .project-cards > .project-notice {padding:12px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice a {font-size:10.5px}
+html[data-skin=newyear] .project-cards .model-notice :is(.project-notice__title,.project-notice__icon,a) {
+  color:#ffbfa6; text-decoration-color:#aa695a;
 }
-html[data-skin=newyear] .project-cards :is(.duck-king-video,.feetech-certificate) .card-action {background:none;color:#efd1a3}
-html[data-skin=newyear] .project-cards .model-notice .project-notice__title {color:#e8eded}
-@container project (max-width:739.99px) {
-:where(html[data-skin="newyear"]) body .project-cards>:is(.duck-king-video,.feetech-certificate) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 7px;padding:12px 14px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice {gap:5px;padding:12px 14px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice__heading {flex-direction:row;align-items:center;gap:8px}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice__heading small {font-size:0;gap:0}
-:where(html[data-skin="newyear"]) body .project-cards :is(.video-copy p,.feetech-certificate .card-description,.project-notice p) {font-size:12px;line-height:1.5}
-:where(html[data-skin="newyear"]) body .project-cards .project-notice__footer {padding-top:0}
+html[data-skin=newyear] .project-cards .model-notice p {color:#f1dad4}
+html[data-skin=newyear] .project-cards .model-notice a:hover {color:#fff}
+html[data-skin=newyear] .project-cards .project-notice__title {min-width:0;overflow-wrap:anywhere}
+html[data-skin=newyear] .project-cards .card-action {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@container project (max-width:810px) {
+  html[data-skin=newyear] .project-cards > :is(.duck-king-video,.project-notice) {grid-column:span 3}
+  html[data-skin=newyear] .project-cards > * {padding:12px;gap:6px;border-radius:11px}
+  html[data-skin=newyear] .project-cards > .duck-king-video {
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+  }
+  html[data-skin=newyear] .project-cards .duck-king-video .card-copy {display:block}
+  html[data-skin=newyear] .project-cards .duck-king-video .card-action {margin-top:auto}
+  html[data-skin=newyear] .project-cards .card-copy strong {font-size:16px;line-height:1.3;margin:4px 0}
+  html[data-skin=newyear] .project-cards .card-copy small {font-size:10px;letter-spacing:.35px;gap:4px}
+  html[data-skin=newyear] .project-cards .card-action {font-size:12px;padding:6px 12px}
+  html[data-skin=newyear] .project-cards .feetech-certificate {
+    grid-template-columns:minmax(0,1fr) auto; row-gap:0;
+  }
+  html[data-skin=newyear] .project-cards .feetech-certificate .card-action {
+    grid-row:1 / 3;max-width:32vw;text-align:center;
+  }
+  html[data-skin=newyear] .project-cards .feetech-certificate .card-copy strong {grid-column:1}
+  html[data-skin=newyear] .project-cards :is(p,.card-description) {font-size:12.5px;line-height:1.48;text-wrap:pretty}
+  html[data-skin=newyear] .project-cards .project-notice {justify-content:flex-start}
+  html[data-skin=newyear] .project-cards .project-notice__footer {margin-top:auto;gap:1px 12px}
+  html[data-skin=newyear] .project-cards .project-notice__heading {gap:5px}
+  html[data-skin=newyear] .project-cards .project-notice__title {font-size:15px;line-height:1.32}
+  html[data-skin=newyear] .project-cards .project-notice__icon {width:17px;height:17px}
+  html[data-skin=newyear] .project-cards .project-notice a {font-size:12px;line-height:1.4;padding-block:4px}
+}
+@container project (max-width:500px) {
+  html[data-skin=newyear] .project-cards > * {padding:10px 11px}
+  html[data-skin=newyear] .project-cards .project-notice__footer {flex-direction:column;align-items:flex-start}
+  html[data-skin=newyear] .project-cards .card-copy strong {font-size:15px}
+}
+@container project (max-width:345px) {
+  html[data-skin=newyear] .project-cards > * {padding:9px}
+  html[data-skin=newyear] .project-cards .card-copy small {font-size:9.5px;letter-spacing:0}
+  html[data-skin=newyear] .project-cards .card-action {padding-inline:9px}
+  html[data-skin=newyear] .project-cards :is(.project-notice__title,.card-copy strong) {font-size:14px}
+}
+/* Keep the original notices complete. On small screens the three shortcuts
+   use their labels and titles, with the entire surface as a touch target. */
+@container project (max-width:500px) {
+  html[data-skin=newyear] .project-cards .card-copy :is(p,.card-description) {display:none}
+  html[data-skin=newyear] .project-cards .card-copy strong {margin:5px 0 2px}
+  html[data-skin=newyear]:lang(zh) .project-cards .duck-king-video strong {
+    max-width:7.25em; text-wrap:wrap;
+  }
+  html[data-skin=newyear]:lang(zh) .project-cards .assembly-video strong {max-width:5.25em}
+  html[data-skin=newyear] .project-cards .feetech-certificate .card-action {align-self:center}
+  html[data-skin=newyear]:lang(ru) .project-cards .project-notice {grid-column:1 / -1}
+  html[data-skin=newyear]:lang(ru) .project-cards .project-notice__footer {flex-direction:row}
+}
+@container project (max-width:315px) {
+  html[data-skin=newyear]:lang(zh) .project-cards .project-notice__icon {display:none}
+  html[data-skin=newyear] .project-cards .feetech-certificate .card-action {padding-inline:6px}
+}
+@container project (min-width:811px) and (max-width:1600px) {
+  html[data-skin=newyear] .project-cards > :is(a,button) {align-content:start}
+  html[data-skin=newyear] .project-cards .card-copy strong {font-size:clamp(17px,1.5vw,21px)}
+  html[data-skin=newyear] .project-cards .card-copy :is(p,.card-description) {text-wrap:pretty}
+  html[data-skin=newyear]:not(:lang(zh)) .project-cards .card-action {max-width:14ch;text-align:center}
 }
 :where(html[data-skin="newyear"]) body .banner {
 --band:clamp(112px,8.9vw,146px);

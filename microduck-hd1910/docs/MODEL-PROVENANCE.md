@@ -14,12 +14,12 @@
 
 | 动作／发布名称 | 短 ID | 权重在安装包中的相对位置／来源记录 | 记录的检查点 |
 | --- | --- | --- | --- |
-| 行走、零速保持与倒地恢复 `walk` | `1cbf8730eadd` | `models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx` · [manifest](../firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/manifest.json) | 9599 |
-| 起坐 `sitstand` | `1c94934c6421` | `models/1c94934c6421ec72ed48079cea749668/policy.onnx` · [manifest](../firmware/packaging/models/1c94934c6421ec72ed48079cea749668/manifest.json) | 10000 |
-| 地面捡取 `ground_pick` | `b14e3a8b56dd` | `models/b14e3a8b56ddbb8d2d831e727774a168/policy.onnx` · [manifest](../firmware/packaging/models/b14e3a8b56ddbb8d2d831e727774a168/manifest.json) | 9999 |
-| 前滚翻 `roulade` | `59e15d7b04d0` | `models/59e15d7b04d0c40e9b11b8a70bdecae6/policy.onnx` · [manifest](../firmware/packaging/models/59e15d7b04d0c40e9b11b8a70bdecae6/manifest.json) | 9999 |
+| 行走、零速保持与倒地恢复 `walk` | `1cbf8730eadd` | `models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx` · [manifest](../firmware/policies/walk/manifest.json) | 9599 |
+| 起坐 `sitstand` | `1c94934c6421` | `models/1c94934c6421ec72ed48079cea749668/policy.onnx` · [manifest](../firmware/policies/sitstand/manifest.json) | 10000 |
+| 地面捡取 `ground_pick` | `b14e3a8b56dd` | `models/b14e3a8b56ddbb8d2d831e727774a168/policy.onnx` · [manifest](../firmware/policies/ground_pick/manifest.json) | 9999 |
+| 前滚翻 `roulade` | `59e15d7b04d0` | `models/59e15d7b04d0c40e9b11b8a70bdecae6/policy.onnx` · [manifest](../firmware/policies/roulade/manifest.json) | 9999 |
 | 右脚踢球 `kick_right` | `67ad09d82f48` | `models/67ad09d82f4865d222a7ae06f250cf9f/policy.onnx` · [manifest](../firmware/packaging/models/67ad09d82f4865d222a7ae06f250cf9f/manifest.json) | 9999 |
-| 左脚踢球 `kick_left` | `ee0376c92704` | `models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx` · [manifest](../firmware/packaging/models/ee0376c927044cdece056ba1d3e6eac7/manifest.json) | 9999 |
+| 左脚踢球 `kick_left` | `ee0376c92704` | `models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx` · [manifest](../firmware/policies/kick_left/manifest.json) | 9999 |
 | 滑轮对称滑 `roller_swizzle` | `14195135fcaa` | `roller/swizzle/policy.onnx` · [manifest](../firmware/packaging/roller/swizzle/manifest.json) | 9999 |
 | 滑轮蹲下 `roller_crouch` | `82be20b115d9` | `roller/crouch/policy.onnx` · [manifest](../firmware/packaging/roller/crouch/manifest.json) | 7999 |
 | 滑轮原地转 `roller_spin` | `621fe9f3ae34` | `roller/spin/policy.onnx` · [manifest](../firmware/packaging/roller/spin/manifest.json) | 7999 |
@@ -40,13 +40,13 @@
 | [kick_left/policy.onnx](../firmware/policies/kick_left/policy.onnx) | `ee0376c927044cdece056ba1d3e6eac7` | `2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0` |
 | [stand/policy.onnx](../firmware/policies/stand/policy.onnx) | `a481d9f211f31d9476ab1a319fe362a2` | `a2adfc893d1125e1fd08836799a6a5bffdfe3020` |
 
-Git blob SHA-1 用于定位本次审查的仓库文件，不是 ONNX 文件的 SHA-256。`a481…` 的[来源记录](../firmware/packaging/models/a481d9f211f31d9476ab1a319fe362a2/manifest.json)标记 `teacher_only: true`，实际检查点为 11000。
+Git blob SHA-1 用于定位本次审查的仓库文件，不是 ONNX 文件的 SHA-256。`a481…` 的[来源记录](../firmware/policies/stand/manifest.json)标记 `teacher_only: true`，实际检查点为 11000。
 
 ## 3. 现有来源记录能说明什么
 
 多数当前动作记录了官方训练框架 `pollen-robotics/microduck_rl` 的提交 `8d0db74916a4f833d1d9b95d6a1d7f4d13b9d5ec`，以及 HD1910 适配、训练任务、检查点、导出哈希和本地训练运行标识。起坐的较早记录为提交 `25791f0bd260fd869ed841578785fa8d7e14396d`。这些源码来源字段不等于“权重由官方提供”，也不等于“全部来源权利均已核验”。
 
-`walk` 的[训练请求快照](../firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/training-request.json)记录了续训、热启动及两份专家/锚定检查点。仅凭本地缓存路径，无法确定所有老师权重的最初作者、下载来源及许可。部分其他模型快照记录 `resume: false`，但这一个字段仍不足以证明完整的从零初始化及权利链。公开介绍可以写“作者自训、适配 HD1910”，不要据此统一写成“所有模型完全从零原创、无第三方权重”。
+`walk` 的[训练请求快照](../firmware/policies/walk/training-request.json)记录了续训、热启动及两份专家/锚定检查点。仅凭本地缓存路径，无法确定所有老师权重的最初作者、下载来源及许可。部分其他模型快照记录 `resume: false`，但这一个字段仍不足以证明完整的从零初始化及权利链。公开介绍可以写“作者自训、适配 HD1910”，不要据此统一写成“所有模型完全从零原创、无第三方权重”。
 
 后续每份新模型应随附：作者、任务与版本、ONNX SHA-256、训练框架提交、是否从零训练/续训/微调/蒸馏、初始权重及每份老师权重的作者和许可、自有配置或代码的改动、数据/几何来源、导出记录、适用许可及实机验证范围。未知项如实注明，不用导出时间或模型文件名替代来源证据。
 

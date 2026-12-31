@@ -14,12 +14,12 @@ Sources: [package README](../firmware/packaging/README.en.md), [installation inv
 
 | Action / distributed name | Short ID | Relative weight location in the package / source record | Recorded checkpoint |
 | --- | --- | --- | --- |
-| Walking, zero-command hold and recovery `walk` | `1cbf8730eadd` | `models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx` · [manifest](../firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/manifest.json) | 9599 |
-| Sit/stand `sitstand` | `1c94934c6421` | `models/1c94934c6421ec72ed48079cea749668/policy.onnx` · [manifest](../firmware/packaging/models/1c94934c6421ec72ed48079cea749668/manifest.json) | 10000 |
-| Ground pick `ground_pick` | `b14e3a8b56dd` | `models/b14e3a8b56ddbb8d2d831e727774a168/policy.onnx` · [manifest](../firmware/packaging/models/b14e3a8b56ddbb8d2d831e727774a168/manifest.json) | 9999 |
-| Roulade `roulade` | `59e15d7b04d0` | `models/59e15d7b04d0c40e9b11b8a70bdecae6/policy.onnx` · [manifest](../firmware/packaging/models/59e15d7b04d0c40e9b11b8a70bdecae6/manifest.json) | 9999 |
+| Walking, zero-command hold and recovery `walk` | `1cbf8730eadd` | `models/1cbf8730eadd75a5704332c9f3c10f60/policy.onnx` · [manifest](../firmware/policies/walk/manifest.json) | 9599 |
+| Sit/stand `sitstand` | `1c94934c6421` | `models/1c94934c6421ec72ed48079cea749668/policy.onnx` · [manifest](../firmware/policies/sitstand/manifest.json) | 10000 |
+| Ground pick `ground_pick` | `b14e3a8b56dd` | `models/b14e3a8b56ddbb8d2d831e727774a168/policy.onnx` · [manifest](../firmware/policies/ground_pick/manifest.json) | 9999 |
+| Roulade `roulade` | `59e15d7b04d0` | `models/59e15d7b04d0c40e9b11b8a70bdecae6/policy.onnx` · [manifest](../firmware/policies/roulade/manifest.json) | 9999 |
 | Right-foot kick `kick_right` | `67ad09d82f48` | `models/67ad09d82f4865d222a7ae06f250cf9f/policy.onnx` · [manifest](../firmware/packaging/models/67ad09d82f4865d222a7ae06f250cf9f/manifest.json) | 9999 |
-| Left-foot kick `kick_left` | `ee0376c92704` | `models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx` · [manifest](../firmware/packaging/models/ee0376c927044cdece056ba1d3e6eac7/manifest.json) | 9999 |
+| Left-foot kick `kick_left` | `ee0376c92704` | `models/ee0376c927044cdece056ba1d3e6eac7/policy.onnx` · [manifest](../firmware/policies/kick_left/manifest.json) | 9999 |
 | Roller swizzle `roller_swizzle` | `14195135fcaa` | `roller/swizzle/policy.onnx` · [manifest](../firmware/packaging/roller/swizzle/manifest.json) | 9999 |
 | Roller crouch `roller_crouch` | `82be20b115d9` | `roller/crouch/policy.onnx` · [manifest](../firmware/packaging/roller/crouch/manifest.json) | 7999 |
 | Roller spin `roller_spin` | `621fe9f3ae34` | `roller/spin/policy.onnx` · [manifest](../firmware/packaging/roller/spin/manifest.json) | 7999 |
@@ -40,13 +40,13 @@ These comprise six ordinary-foot actions and four roller actions. The current Gi
 | [kick_left/policy.onnx](../firmware/policies/kick_left/policy.onnx) | `ee0376c927044cdece056ba1d3e6eac7` | `2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0` |
 | [stand/policy.onnx](../firmware/policies/stand/policy.onnx) | `a481d9f211f31d9476ab1a319fe362a2` | `a2adfc893d1125e1fd08836799a6a5bffdfe3020` |
 
-Git blob SHA-1 identifies the audited repository object; it is not the ONNX file's SHA-256. The `a481…` [source record](../firmware/packaging/models/a481d9f211f31d9476ab1a319fe362a2/manifest.json) declares `teacher_only: true` and checkpoint 11000.
+Git blob SHA-1 identifies the audited repository object; it is not the ONNX file's SHA-256. The `a481…` [source record](../firmware/policies/stand/manifest.json) declares `teacher_only: true` and checkpoint 11000.
 
 ## 3. What the existing records establish
 
 Most current action manifests identify upstream training software `pollen-robotics/microduck_rl` at commit `8d0db74916a4f833d1d9b95d6a1d7f4d13b9d5ec`, HD1910 adaptation, the task, checkpoint, export hash and a local training run. The older sit/stand record identifies commit `25791f0bd260fd869ed841578785fa8d7e14396d`. A training-code source field does not mean the weights were supplied by upstream, nor does it verify every underlying right.
 
-The `walk` [training-request snapshot](../firmware/packaging/models/1cbf8730eadd75a5704332c9f3c10f60/training-request.json) records resumption, a warm start and two expert/anchor checkpoints. Local cache paths alone do not identify all teachers' original authors, download sources or licenses. Several other snapshots record `resume: false`; that field alone does not prove a complete from-scratch initialization or chain of rights. “Self-trained by the author and adapted for HD1910” is supported by the author's statement and run records; a blanket “all models wholly original from scratch, without third-party weights” is not established by this audit.
+The `walk` [training-request snapshot](../firmware/policies/walk/training-request.json) records resumption, a warm start and two expert/anchor checkpoints. Local cache paths alone do not identify all teachers' original authors, download sources or licenses. Several other snapshots record `resume: false`; that field alone does not prove a complete from-scratch initialization or chain of rights. “Self-trained by the author and adapted for HD1910” is supported by the author's statement and run records; a blanket “all models wholly original from scratch, without third-party weights” is not established by this audit.
 
 For each future model, retain: author, task/version, ONNX SHA-256, training-software commit, from-scratch/resume/fine-tuning/distillation status, initial and teacher weight authors/sources/licenses, original code/configuration changes, data/geometry sources, export record, applicable terms and actual hardware-validation scope. Mark unknown facts explicitly; a timestamp or filename is not provenance evidence.
 

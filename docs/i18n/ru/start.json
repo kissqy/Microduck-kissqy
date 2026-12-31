@@ -382,5 +382,10 @@
   "Once the settings are saved, click Start AI and say “你好”. After the duck replies, turn on the camera to test vision.": "После сохранения нажмите «Запустить ИИ» и скажите «你好». Когда утёнок ответит, включите камеру и проверьте распознавание изображения.",
   "No reply or trouble starting AI?": "ИИ не запускается или не отвечает?",
   "Check that ZERO is online and the account that issued the key has real-time audio and video enabled. Save any changes and restart AI. Hide the key before sharing screenshots.": "Проверьте подключение ZERO к интернету и убедитесь, что аудио- и видеосвязь включена в аккаунте, в котором вы создали ключ. Сохраните изменения и перезапустите ИИ. Перед отправкой снимка экрана скройте ключ.",
-  "▶ Watch the singing and lighting demo": "▶ Посмотреть, как утёнок поёт в такт подсветке"
+  "▶ Watch the singing and lighting demo": "▶ Посмотреть, как утёнок поёт в такт подсветке",
+  "Find radxa-zero3 in the green box, then select Manage to check its IP address in the device details. Click the image to enlarge.": "Найдите radxa-zero3 в зелёной рамке и нажмите «管理» («Управление»), чтобы посмотреть IP-адрес в сведениях об устройстве. Нажмите на изображение, чтобы увеличить его.",
+  "路由器设备管理页面，绿色框标出 radxa-zero3 及其管理按钮": "Веб-интерфейс роутера: устройство radxa-zero3 и кнопка управления выделены зелёной рамкой",
+  "放大查看路由器中的 radxa-zero3 设备": "Увеличить изображение устройства radxa-zero3 в списке роутера",
+  "Assembly and calibration in detail": "Подробное руководство по сборке и калибровке",
+  "Microduck 安装与标定详细解说": "Microduck: подробное руководство по сборке и калибровке"
 }

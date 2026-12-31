@@ -176,8 +176,11 @@ def render_gallery():
 
 FACE_M4_STEPS = [
     ("01-lens", "装补光灯透镜", "Install the fill-light lens",
-     "从鸭脸内侧把透镜压入圆形灯座，确认镜片边缘贴合。中央大孔留给摄像头。",
-     "From the inside of the face panel, seat the lens in the round fill-light holder. Leave the large centre opening clear for the camera."),
+     "从鸭脸内侧把透镜压入圆形灯座，大面朝外，边缘贴合灯座。中央大孔留给摄像头。",
+     "From inside the face panel, press the lens into the round holder with the wide end facing out. Seat the rim evenly. Leave the large centre opening clear for the camera."),
+    ("02-lens-direction", "透镜大的一面朝外", "The wide end faces out",
+     "从鸭脸内侧看，应露出凸起的小面，装板后正对补光灯珠。若看到大面，先翻转透镜再装板。",
+     "Before mounting the board, look inside the face panel. The raised, narrow end should be visible and face the LED. If you see the wide end, turn the lens over."),
     ("02-board", "装鸭脸集成板", "Mount the face board",
      "将 M4 脸板套入定位柱，让补光灯对准灯座、ToF 对准测距窗口，再固定板卡。带 4P 接口的一面朝向你。",
      "Fit the M4 board onto the posts with the four-pin socket facing you. Align the fill LED with the lens and the ToF sensor with its window, then secure the board."),
@@ -198,20 +201,28 @@ FACE_M4_STEPS = [
 
 def render_face_m4_gallery():
     cards = []
-    for step, (slug, title, title_en, text, text_en) in enumerate(FACE_M4_STEPS, 1):
+    for slug, title, title_en, text, text_en in FACE_M4_STEPS:
+        # Both views of step 2 precede the camera. Keep the original six step anchors.
+        step = int(slug[:2])
+        badge = {"02-lens-direction": "02A", "02-board": "02B"}.get(slug, slug[:2])
+        detail = slug == "02-lens-direction"
+        anchor = ' id="face-m4-lens-detail"' if detail else ""
+        heading = "face-m4-lens-title" if detail else f"face-m4-step-{step}"
+        alt = "第 2 步 · 鸭脸内侧特写，透镜小面朝补光灯珠，大面朝外" if detail else f"第 {step} 步 · {title}"
         version, width, height = {
             "01-lens": ("0c2822af", 1620, 1080),
+            "02-lens-direction": ("bb4500a6", 1440, 1440),
             "02-board": ("a33c627d", 1254, 1254),
         }.get(slug, ("studio4", 1200, 800))
         photo = f"../assets/face-m4/install/{slug}.webp?v={version}"
         cards.append(
-            '<article class="head-step">'
+            f'<article class="head-step"{anchor}>'
             f'<a class="head-step__photo" href="{photo}" target="_blank" rel="noopener">'
-            f'<img src="{photo}" alt="第 {step} 步 · {escape(title)}" '
+            f'<img src="{photo}" alt="{escape(alt)}" '
             f'width="{width}" height="{height}" loading="lazy" decoding="async"></a>'
             '<div class="head-step__copy">'
-            f'<span class="head-step__number">{step:02}</span>'
-            f'<h4 id="face-m4-step-{step}" data-en="{escape(title_en, quote=True)}">{escape(title)}</h4>'
+            f'<span class="head-step__number">{badge}</span>'
+            f'<h4 id="{heading}" data-en="{escape(title_en, quote=True)}">{escape(title)}</h4>'
             f'<p data-en="{escape(text_en, quote=True)}">{escape(text)}</p></div></article>'
         )
     return (

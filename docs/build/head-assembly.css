@@ -58,6 +58,21 @@
   max-height: none;
 }
 
+/* Check the lens between seating it and covering it with the M4 board. */
+#face-m4-install .head-step__number { width: auto; min-width: 29px; padding: 0 7px; }
+#face-m4-lens-detail:target { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (min-width: 701px) {
+  #face-m4-install .head-photo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #face-m4-install .head-step { grid-column: span 3; }
+  #face-m4-install .head-step:nth-child(-n+3) { grid-column: span 2; }
+  #face-m4-install .head-step:nth-child(-n+3) img { aspect-ratio: 1; }
+}
+@media (min-width: 701px) and (max-width: 959px) {
+  #face-m4-install .head-step:nth-child(-n+3) { grid-column: span 3; }
+  #face-m4-install .head-step:first-child { grid-column: 1 / -1; }
+  #face-m4-install .head-step:first-child img { aspect-ratio: 3 / 2; }
+}
+
 @media (max-width: 700px) {
   #face-m4-install .head-step__photo img {
     aspect-ratio: auto;

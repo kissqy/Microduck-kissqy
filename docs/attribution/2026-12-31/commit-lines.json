@@ -1,0 +1,557 @@
+{
+  "as_of": "2026-12-31",
+  "note": "GitHub 提交接口返回的 patch 原行节选。保留增删标记及 hunk 位置。部分前后文未收录，不能作为完整补丁应用。api_patch_sha256 对应该文件的完整 patch 字符串。时间字段为 UTC。",
+  "commits": [
+    {
+      "repo": "fanhao375/microduck-replica",
+      "commit": "24a26709712b33c40a766f3ab5912dbea586e449",
+      "parent": "7a050c16b2bf050e06c0fac46d27175120b280d3",
+      "tree": "7781a087f92067d84211f199e533fe3b1cd96e54",
+      "committed_at": "2026-10-20T05:56:04Z",
+      "url": "https://github.com/fanhao375/microduck-replica/commit/24a26709712b33c40a766f3ab5912dbea586e449",
+      "selected_files": [
+        {
+          "filename": "software/image/apply-rootfs.sh",
+          "status": "added",
+          "sha": "753462fff1fc77b3e52fb29d70b6cdad87a495aa",
+          "changes": 1592
+        }
+      ]
+    },
+    {
+      "repo": "fanhao375/microduck-replica",
+      "commit": "c1b0d08fdf0d808cefd18ddf17065452502befa7",
+      "parent": "f8e199d79bdca5725d934d938b675227b96c0aab",
+      "tree": "0ea5545ecb12a955dbc3e3f307d4661f48ccfddc",
+      "committed_at": "2026-10-22T17:36:03Z",
+      "url": "https://github.com/fanhao375/microduck-replica/commit/c1b0d08fdf0d808cefd18ddf17065452502befa7",
+      "selected_files": [
+        {
+          "filename": "software/training-studio/training_studio/pretrained_models.json",
+          "status": "modified",
+          "sha": "aa9541baab456eebac5cf9a5b8c7060f4c0b08c6",
+          "changes": 20
+        },
+        {
+          "filename": "software/training-studio/web/pretrained.js",
+          "status": "modified",
+          "sha": "98b8cdfc70c9a23ba80098fd20f6c21fe065cb2b",
+          "changes": 8
+        }
+      ]
+    },
+    {
+      "repo": "fanhao375/microduck-replica",
+      "commit": "4e40c42aab3e2fb20e9e1797ac67244e1971c34e",
+      "parent": "8ec40d92e77b9e60d8fa6fe2505d6e3e65356220",
+      "tree": "7a86c46cff36f949b2a6eefdbc54931b1547feab",
+      "committed_at": "2026-10-25T05:54:07Z",
+      "url": "https://github.com/fanhao375/microduck-replica/commit/4e40c42aab3e2fb20e9e1797ac67244e1971c34e",
+      "selected_files": [
+        {
+          "filename": "README.md",
+          "status": "modified",
+          "sha": "fb3569803d9e330a3c69f788ad838f384dc10ac8",
+          "changes": 521
+        }
+      ]
+    },
+    {
+      "repo": "fanhao375/microduck-replica",
+      "commit": "f215b658a4f24b669cf664b6381a559c61472009",
+      "parent": "f70afc38fd73b7fda65890a5fa5133a3cd52b24f",
+      "tree": "2302b63aea09421da7dcbf8b4ffda796ae0c2042",
+      "committed_at": "2026-11-04T10:16:05Z",
+      "url": "https://github.com/fanhao375/microduck-replica/commit/f215b658a4f24b669cf664b6381a559c61472009",
+      "selected_files": [
+        {
+          "filename": "software/image/apply-rootfs.sh",
+          "status": "modified",
+          "sha": "39c2a5470e169b7f660d830721ec6b461bdd9692",
+          "changes": 6
+        }
+      ]
+    },
+    {
+      "repo": "fanhao375/microduck-replica",
+      "commit": "75a65ccf19f325fd2ccd9a12385dcadc7bb07b11",
+      "parent": "1b8e15dc43f19bbbd833e77dfda373b9c821196f",
+      "tree": "3a1b3f78a45d83ca410e0907438c66aa46daf0fe",
+      "committed_at": "2026-11-12T06:18:11Z",
+      "url": "https://github.com/fanhao375/microduck-replica/commit/75a65ccf19f325fd2ccd9a12385dcadc7bb07b11",
+      "selected_files": [
+        {
+          "filename": "software/README.md",
+          "status": "modified",
+          "sha": "d0e350517f681a084a8d29e4ef0ae53778f82f71",
+          "changes": 2
+        }
+      ]
+    },
+    {
+      "repo": "Animan-AI/DuckBuddy",
+      "commit": "bb76f04431a154b2e2f4cd0bdb5d2a522b85a387",
+      "parent": "ba5570e3036c0051d5559f8f9102523a669ff953",
+      "tree": "634b2f967a80e9bce41c0785dbc4d5feeac38a2c",
+      "committed_at": "2026-11-27T16:11:22Z",
+      "url": "https://github.com/Animan-AI/DuckBuddy/commit/bb76f04431a154b2e2f4cd0bdb5d2a522b85a387",
+      "selected_files": [
+        {
+          "filename": "deploy/opi-image/r14/duck-model",
+          "status": "added",
+          "sha": "54ca462834a6e2d0d6aaeada150c7c2c689ec7c0",
+          "changes": 62
+        }
+      ]
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "commit": "44958ebf013c8abb529f37de5d69ce4980cf5f8d",
+      "parent": "2db2f0d7ac85fe385b7e5821f42fb3e482df98da",
+      "tree": "aff0cf39f4aabebf6a74381161a633ce950e12f1",
+      "committed_at": "2026-12-01T06:18:54Z",
+      "url": "https://github.com/MHDuck/microduck/commit/44958ebf013c8abb529f37de5d69ce4980cf5f8d",
+      "selected_files": [
+        {
+          "filename": "deploy/robotd.toml",
+          "status": "modified",
+          "sha": "d4d6994799e33f4da48af75d5b39c2f0bd477e51",
+          "changes": 2
+        },
+        {
+          "filename": "policies/kick_left_kissqy.onnx",
+          "status": "added",
+          "sha": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          "changes": 0
+        }
+      ]
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "commit": "291b15d34d570dcbc6f48a540cae69d91ff327cf",
+      "parent": "d27c058a8ec3cc79b44b2e5f8b582edd0e8e2011",
+      "tree": "49487e9935652ee5ffd10274baa78bf3ea428882",
+      "committed_at": "2026-12-01T09:33:26Z",
+      "url": "https://github.com/MHDuck/microduck/commit/291b15d34d570dcbc6f48a540cae69d91ff327cf",
+      "selected_files": [
+        {
+          "filename": "deploy/robotd.toml",
+          "status": "modified",
+          "sha": "7392b9704cf42412d42c89ccb5f6d58daf43aec0",
+          "changes": 10
+        },
+        {
+          "filename": "policies/kick_left_net.onnx",
+          "status": "renamed",
+          "sha": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          "previous_filename": "policies/kick_left_kissqy.onnx",
+          "changes": 0
+        }
+      ]
+    },
+    {
+      "repo": "Animan-AI/DuckBuddy",
+      "commit": "4f95c077e11874ee2eae00cbe75e12a69ad4b0d1",
+      "parent": "92b517da5866776b9d88f8d14c3b0c13ace27cd9",
+      "tree": "c82f68e565891256ca7398e7a81b4f196daa4535",
+      "committed_at": "2026-12-06T16:04:53Z",
+      "url": "https://github.com/Animan-AI/DuckBuddy/commit/4f95c077e11874ee2eae00cbe75e12a69ad4b0d1",
+      "selected_files": [
+        {
+          "filename": "deploy/opi-image/r16/build-r16-from-r15.sh",
+          "status": "added",
+          "sha": "3b7bd32ac18b0c9b6d280ec24fffc084c943afc4",
+          "changes": 521
+        },
+        {
+          "filename": "deploy/opi-image/r16/duck-model",
+          "status": "added",
+          "sha": "ea7082373f45236b9ebfa385a9a58c2a0c919893",
+          "changes": 63
+        },
+        {
+          "filename": "deploy/opi-image/r16/pack-r16-upgrade.sh",
+          "status": "added",
+          "sha": "5ca829d459ec2c58cd9b6b29515c1806c1f89556",
+          "changes": 203
+        },
+        {
+          "filename": "deploy/opi-image/r16/upgrade-to-r16.sh",
+          "status": "added",
+          "sha": "349c15a02d71fe31c8ac1fb08baf1903b9cfd6e3",
+          "changes": 633
+        }
+      ]
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "commit": "8117139c787e424a9c28cf71cc33f232be8ddf9f",
+      "parent": "1257ef5b81c0ac29819a883ebc49f62b13d7327a",
+      "tree": "b91737d317b8636f19b1a88d6f7a3de73debc3f5",
+      "committed_at": "2026-12-29T11:41:26Z",
+      "url": "https://github.com/MHDuck/microduck/commit/8117139c787e424a9c28cf71cc33f232be8ddf9f",
+      "selected_files": [
+        {
+          "filename": "deploy/robotd.toml",
+          "status": "modified",
+          "sha": "37176fe2137195af67b622d0963d0257367e01d6",
+          "changes": 4
+        },
+        {
+          "filename": "policies/kick_left_v2.9.onnx",
+          "status": "added",
+          "sha": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          "changes": 0
+        }
+      ]
+    },
+    {
+      "repo": "MHDuck/microduck",
+      "commit": "51e8d6afc628a8fc61f4f46a154ceedbb5637f67",
+      "parent": "2d76e4729766339c03f8993b082d9152ca88c8e4",
+      "tree": "3ce6e42bdca18b66bb3873f2028583c8002dd0ce",
+      "committed_at": "2026-12-30T05:52:51Z",
+      "url": "https://github.com/MHDuck/microduck/commit/51e8d6afc628a8fc61f4f46a154ceedbb5637f67",
+      "selected_files": [
+        {
+          "filename": "deploy/robotd.toml",
+          "status": "modified",
+          "sha": "62d042026f38a02d17742663a504a79a1fe66a47",
+          "changes": 6
+        },
+        {
+          "filename": "policies/kick_left_net.onnx",
+          "status": "removed",
+          "sha": "2b6703c2f6b15326a59180c7e16d8fb3d6da6bc0",
+          "changes": 0
+        }
+      ]
+    }
+  ],
+  "diffs": [
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "24a26709712b33c40a766f3ab5912dbea586e449",
+      "parent": "7a050c16b2bf050e06c0fac46d27175120b280d3",
+      "path": "software/image/apply-rootfs.sh",
+      "api_patch_sha256": "bd720651af8a09d183ce69aea19972352af55729c0b6cf4cf0828f01a7a52a8d",
+      "selected_lines": [
+        {
+          "hunk": "@@ -0,0 +1,1592 @@",
+          "old_line": null,
+          "new_line": 815,
+          "original_patch_line": "+queue_delete \"$ROOT/etc/microduck-v112-image.txt\""
+        },
+        {
+          "hunk": "@@ -0,0 +1,1592 @@",
+          "old_line": null,
+          "new_line": 902,
+          "original_patch_line": "+             /^menu title/ && !done { print \"menu title Microduck (Radxa U-Boot)\"; done=1; next }"
+        },
+        {
+          "hunk": "@@ -0,0 +1,1592 @@",
+          "old_line": null,
+          "new_line": 1452,
+          "original_patch_line": "+NAME_SCAN='kis''sqy'"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "c1b0d08fdf0d808cefd18ddf17065452502befa7",
+      "parent": "f8e199d79bdca5725d934d938b675227b96c0aab",
+      "path": "software/training-studio/training_studio/pretrained_models.json",
+      "api_patch_sha256": "562b8a249cb20626d065a5a16af3ef144d4d46798a19d5917b179830ffd66f89",
+      "selected_lines": [
+        {
+          "hunk": "@@ -461,7 +461,7 @@",
+          "old_line": 464,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -461,7 +461,7 @@",
+          "old_line": null,
+          "new_line": 464,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -508,7 +508,7 @@",
+          "old_line": 511,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -508,7 +508,7 @@",
+          "old_line": null,
+          "new_line": 511,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -555,7 +555,7 @@",
+          "old_line": 558,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -555,7 +555,7 @@",
+          "old_line": null,
+          "new_line": 558,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -602,7 +602,7 @@",
+          "old_line": 605,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -602,7 +602,7 @@",
+          "old_line": null,
+          "new_line": 605,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -649,7 +649,7 @@",
+          "old_line": 652,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -649,7 +649,7 @@",
+          "old_line": null,
+          "new_line": 652,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -696,7 +696,7 @@",
+          "old_line": 699,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -696,7 +696,7 @@",
+          "old_line": null,
+          "new_line": 699,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -743,7 +743,7 @@",
+          "old_line": 746,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -743,7 +743,7 @@",
+          "old_line": null,
+          "new_line": 746,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -790,7 +790,7 @@",
+          "old_line": 793,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -790,7 +790,7 @@",
+          "old_line": null,
+          "new_line": 793,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -837,7 +837,7 @@",
+          "old_line": 840,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -837,7 +837,7 @@",
+          "old_line": null,
+          "new_line": 840,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        },
+        {
+          "hunk": "@@ -884,7 +884,7 @@",
+          "old_line": 887,
+          "new_line": null,
+          "original_patch_line": "-    \"source_label\": \"kissqy 社区\","
+        },
+        {
+          "hunk": "@@ -884,7 +884,7 @@",
+          "old_line": null,
+          "new_line": 887,
+          "original_patch_line": "+    \"source_label\": \"社区\","
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "4e40c42aab3e2fb20e9e1797ac67244e1971c34e",
+      "parent": "8ec40d92e77b9e60d8fa6fe2505d6e3e65356220",
+      "path": "README.md",
+      "api_patch_sha256": "a333ffa99ed6e1556db5b59f0a73681b66acd489f4b1dae25fb49949d9a4cc29",
+      "selected_lines": [
+        {
+          "hunk": "@@ -82,128 +53,132 @@ MJCF 里包含了完整的运动学树：每个零件挂在谁身上、相对位",
+          "old_line": 182,
+          "new_line": null,
+          "original_patch_line": "-**具体训练流程推荐参考 [kissqy / Microduck-kissqy](https://github.com/kissqy/Microduck-kissqy)**，感谢 [@kissqy](https://github.com/kissqy) 的分享！"
+        }
+      ]
+    },
+    {
+      "repository": "fanhao375/microduck-replica",
+      "commit": "75a65ccf19f325fd2ccd9a12385dcadc7bb07b11",
+      "parent": "1b8e15dc43f19bbbd833e77dfda373b9c821196f",
+      "path": "software/README.md",
+      "api_patch_sha256": "62ed1f9516b72331c122fd317546264bd02832a5d28831544376625761a94224",
+      "selected_lines": [
+        {
+          "hunk": "@@ -12,7 +12,7 @@",
+          "old_line": 15,
+          "new_line": null,
+          "original_patch_line": "-| **主程序 robotd / padd / mediad** | 在官方 0.15.1 上加了飞特 HD-1910 舵机总线、I²C IMU 模块、陀螺融合、UDP 手柄 | 源码在 [fanhao375/Microduck-kissqy](https://github.com/fanhao375/Microduck-kissqy)，具体镜像使用的分支和提交见 [image/README.md](image/README.md)。复刻镜像里已经装好 | Apache-2.0 |"
+        },
+        {
+          "hunk": "@@ -12,7 +12,7 @@",
+          "old_line": null,
+          "new_line": 15,
+          "original_patch_line": "+| **主程序 robotd / padd / mediad** | 在官方 0.15.1 上加了飞特 HD-1910 舵机总线、I²C IMU 模块、陀螺融合、UDP 手柄 | 复刻镜像里已经装好。各版本构建、提交号和下载见 [镜像说明](image/README.md)及[公开发布页](https://github.com/fanhao375/microduck-replica/releases) | Apache-2.0 |"
+        }
+      ]
+    },
+    {
+      "repository": "MHDuck/microduck",
+      "commit": "291b15d34d570dcbc6f48a540cae69d91ff327cf",
+      "parent": "d27c058a8ec3cc79b44b2e5f8b582edd0e8e2011",
+      "path": "deploy/robotd.toml",
+      "api_patch_sha256": "383b65431bb81159ed26346160c797a031e37ed146367b0deaa71de6175045f7",
+      "selected_lines": [
+        {
+          "hunk": "@@ -153,12 +153,12 @@ enabled = true",
+          "old_line": 161,
+          "new_line": null,
+          "original_patch_line": "-kick_left = \"/opt/robot/daemon/current/policies/kick_left_kissqy.onnx\""
+        },
+        {
+          "hunk": "@@ -153,12 +153,12 @@ enabled = true",
+          "old_line": null,
+          "new_line": 161,
+          "original_patch_line": "+kick_left = \"/opt/robot/daemon/current/policies/kick_left_net.onnx\""
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "4f95c077e11874ee2eae00cbe75e12a69ad4b0d1",
+      "parent": "92b517da5866776b9d88f8d14c3b0c13ace27cd9",
+      "path": "deploy/opi-image/r16/duck-model",
+      "api_patch_sha256": "e30f9d264b79e86aaefced669a53dc1f27c411ca74f3f7b53c1aa25a0c816291",
+      "selected_lines": [
+        {
+          "hunk": "@@ -0,0 +1,63 @@",
+          "old_line": null,
+          "new_line": 22,
+          "original_patch_line": "+        extras='position_kp_neck_pitch = 10\\nposition_kp_knees = 10\\njoint_kp_overrides = { head_pitch = 8 }\\nhd1910_servo_profile = true\\nhd1910_local_goal = true'"
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "4f95c077e11874ee2eae00cbe75e12a69ad4b0d1",
+      "parent": "92b517da5866776b9d88f8d14c3b0c13ace27cd9",
+      "path": "deploy/opi-image/r16/upgrade-to-r16.sh",
+      "api_patch_sha256": "55ff35d9cb8c506bb3620e0cbad14255a1ee054256bb35db9f9f50c514cd6593",
+      "selected_lines": [
+        {
+          "hunk": "@@ -0,0 +1,633 @@",
+          "old_line": null,
+          "new_line": 383,
+          "original_patch_line": "+rm -f -- \"$robot/policies\"/hd1910_walk_*_m6_p5_8498.onnx"
+        },
+        {
+          "hunk": "@@ -0,0 +1,633 @@",
+          "old_line": null,
+          "new_line": 479,
+          "original_patch_line": "+banned = bytes.fromhex(\"6b6973737179\").decode(\"ascii\")"
+        },
+        {
+          "hunk": "@@ -0,0 +1,633 @@",
+          "old_line": null,
+          "new_line": 482,
+          "original_patch_line": "+assert banned not in raw.lower(), \"upgraded duck.toml contains forbidden legacy token\""
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "4f95c077e11874ee2eae00cbe75e12a69ad4b0d1",
+      "parent": "92b517da5866776b9d88f8d14c3b0c13ace27cd9",
+      "path": "deploy/opi-image/r16/pack-r16-upgrade.sh",
+      "api_patch_sha256": "73ad87583c46e9ab229e0e6c2c8fabec122de92506946dc8f6eccd506d3c91dd",
+      "selected_lines": [
+        {
+          "hunk": "@@ -0,0 +1,203 @@",
+          "old_line": null,
+          "new_line": 81,
+          "original_patch_line": "+banned = bytes.fromhex(\"6b6973737179\")"
+        },
+        {
+          "hunk": "@@ -0,0 +1,203 @@",
+          "old_line": null,
+          "new_line": 183,
+          "original_patch_line": "+banned = bytes.fromhex(\"6b6973737179\").decode(\"ascii\")"
+        },
+        {
+          "hunk": "@@ -0,0 +1,203 @@",
+          "old_line": null,
+          "new_line": 185,
+          "original_patch_line": "+    assert banned not in p.name.lower(), f\"forbidden filename: {p.name}\""
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "4f95c077e11874ee2eae00cbe75e12a69ad4b0d1",
+      "parent": "92b517da5866776b9d88f8d14c3b0c13ace27cd9",
+      "path": "deploy/opi-image/r16/build-r16-from-r15.sh",
+      "api_patch_sha256": "8ec2649514acf093af920467b05c27761e8800598f06609063ba7b33ad9f5a00",
+      "selected_lines": [
+        {
+          "hunk": "@@ -0,0 +1,521 @@",
+          "old_line": null,
+          "new_line": 92,
+          "original_patch_line": "+banned = bytes.fromhex(\"6b6973737179\")"
+        },
+        {
+          "hunk": "@@ -0,0 +1,521 @@",
+          "old_line": null,
+          "new_line": 235,
+          "original_patch_line": "+banned = bytes.fromhex(\"6b6973737179\").decode(\"ascii\")"
+        },
+        {
+          "hunk": "@@ -0,0 +1,521 @@",
+          "old_line": null,
+          "new_line": 261,
+          "original_patch_line": "+    assert banned not in path.read_text(encoding=\"utf-8\").lower(), f\"forbidden token in {path}\""
+        }
+      ]
+    },
+    {
+      "repository": "Animan-AI/DuckBuddy",
+      "commit": "bb76f04431a154b2e2f4cd0bdb5d2a522b85a387",
+      "parent": "ba5570e3036c0051d5559f8f9102523a669ff953",
+      "path": "deploy/opi-image/r14/duck-model",
+      "api_patch_sha256": "9d123ad7e85e2180f8e728b07cba1b150bc730077440ca023ca52379916cef21",
+      "selected_lines": [
+        {
+          "hunk": "@@ -0,0 +1,62 @@",
+          "old_line": null,
+          "new_line": 22,
+          "original_patch_line": "+        extras='position_kp_neck_pitch = 10\\nposition_kp_knees = 10\\njoint_kp_overrides = { head_pitch = 8 }\\nhd1910_kissqy_profile = true\\nhd1910_kissqy_use_local_goal = true'"
+        }
+      ]
+    }
+  ]
+}

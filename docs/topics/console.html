@@ -140,13 +140,12 @@
 </section>
 <section id="ai-check">
   <h2>能遥控，为什么 AI 还连不上？</h2>
-  <p>遥控可以在局域网内完成。仓库示例中的豆包语音和火山方舟视觉识别还需要 ZERO 能访问对应的在线服务。出门前先让鸭子成功连一次手机热点，户外使用时打开移动数据，再<a href="../build/start.html#mobile-outdoors">重新查询热点分配的 IP</a>。</p>
+  <p>遥控可以在局域网内完成，云端 AI 需要 ZERO 能访问互联网。使用手机热点时，请打开移动数据，再<a href="../build/start.html#mobile-outdoors">重新查询热点分配的 IP</a>。</p>
   <ul>
-    <li><strong>说话没有回复。</strong>先做<a href="../build/wiring.html#hardware-tests">麦克风和扬声器测试</a>。音频正常后，检查<a href="../build/start.html#ai-voice-activation">实时语音服务</a>是否已开通、语音 Key 是否填对。</li>
-    <li><strong>能对话，拍照识别失败。</strong>先查看<a href="../build/start.html#camera">摄像头画面</a>。能看到画面时，再单独核对视觉 Key、模型是否支持图片输入，以及模型和 Key 是否属于同一资源项目。</li>
-    <li><strong>提示模型不存在。</strong>从模型详情复制<a href="../build/start.html#ai-model-id">完整 Model ID</a>，保留版本后缀，填到「视觉模型」栏。展示名称和 API Key 都不能代替模型 ID。</li>
+    <li><strong>说话没有回复。</strong>先做<a href="../build/wiring.html#hardware-tests">麦克风和扬声器测试</a>。音频正常后，检查<a href="../build/start.html#ai-voice-activation">实时音视频通话</a>是否已开通，并核对豆包密钥。</li>
+    <li><strong>能对话，但看不到画面。</strong>先查看<a href="../build/start.html#camera">摄像头画面</a>，再确认中控已开启实时视觉。</li>
   </ul>
-  <p>修改前先停止 AI，按<a href="../build/start.html#ai-console-setup">中控填写示例</a>保存并重新启动，先问一句话，再试一次拍照。手机和电脑共用 ZERO 上的配置，反馈问题时请遮住截图里的 Key。</p>
+  <p>修改密钥前先停止 AI，按<a href="../build/start.html#ai-console-setup">中控配置步骤</a>点击「保存配置」，然后重新启动 AI。反馈问题时请遮住截图里的密钥。</p>
 </section>
 </article>
 </div>

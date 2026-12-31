@@ -7,7 +7,7 @@
     ],
     [
       "模型来源与哈希",
-      "https://github.com/kissqy/Microduck-kissqy/blob/33dc072157bed6295e03c21960445e17d2b94f83/microduck-hd1910/docs/MODEL-PROVENANCE.md#L30-L49"
+      "https://github.com/kissqy/Microduck-kissqy/blob/614b34fe3a388236b7f4f64e6f6245569d19dd59/microduck-hd1910/docs/MODEL-PROVENANCE.md#L30-L49"
     ],
     [
       "打印件来源",
@@ -38,7 +38,7 @@
         ],
         [
           "kissqy 模型清单",
-          "https://github.com/kissqy/Microduck-kissqy/blob/33dc072157bed6295e03c21960445e17d2b94f83/microduck-hd1910/docs/MODEL-PROVENANCE.md#L15-L28"
+          "https://github.com/kissqy/Microduck-kissqy/blob/614b34fe3a388236b7f4f64e6f6245569d19dd59/microduck-hd1910/docs/MODEL-PROVENANCE.md#L15-L28"
         ]
       ],
       "details": [
@@ -303,12 +303,12 @@
     },
     {
       "repo": "kissqy/Microduck-kissqy",
-      "commit": "33dc072157bed6295e03c21960445e17d2b94f83",
+      "commit": "614b34fe3a388236b7f4f64e6f6245569d19dd59",
       "path": "microduck-hd1910/docs/MODEL-PROVENANCE.md",
-      "git_blob": "4ac1a73654878742b4de0bc093a6ce5557ab28a1",
-      "bytes": 9171,
-      "url": "https://github.com/kissqy/Microduck-kissqy/blob/33dc072157bed6295e03c21960445e17d2b94f83/microduck-hd1910/docs/MODEL-PROVENANCE.md",
-      "sha256": "0cc8fb7c0a9e81f7a9ebfe4d3524bd687e92713e933298a481b145e82dd183fe",
+      "git_blob": "867404dfc3db7e8291b8b8cd392aca0cce33c8c6",
+      "bytes": 8939,
+      "url": "https://github.com/kissqy/Microduck-kissqy/blob/614b34fe3a388236b7f4f64e6f6245569d19dd59/microduck-hd1910/docs/MODEL-PROVENANCE.md",
+      "sha256": "4d31a09ea66586fa275a017b61385cddb0e84c7e7aad23fac5c8fb212b1d4c89",
       "lines": [
         [
           15,

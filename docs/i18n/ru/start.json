@@ -418,5 +418,15 @@
   "；已标定的鸭子再进入日常操控。": ". Если робот уже откалиброван, переходите к управлению.",
   "；核对轴向和倾斜方向后，勾选确认并保存。": ". Сверьте оси и направления наклона, отметьте подтверждение и сохраните.",
   "；电脑接这台路由器的网线也可以。": ". Компьютер можно подключить к нему кабелем.",
-  "；这里只查地址，无需配对。": ". Здесь нужен только адрес, сопряжение не требуется."
+  "；这里只查地址，无需配对。": ". Здесь нужен только адрес, сопряжение не требуется.",
+  "On the desktop console, open AI → Cloud AI. Stop AI before changing the settings. On a phone, use the AI page.": "На компьютере откройте «ИИ → Облачный ИИ». Если ИИ работает, сначала остановите его. На телефоне откройте вкладку «ИИ».",
+  "Enter the Doubao speech key in the left red box and the Ark API key in the right red box. Click the image to enlarge it.": "В левое поле с красной рамкой введите ключ голосового сервиса Doubao, в правое — ключ API Ark. Нажмите на снимок, чтобы увеличить его.",
+  "Doubao key (left red box)": "Ключ Doubao (слева в красной рамке)",
+  "Vision key (right red box)": "Ключ для распознавания изображений (справа в красной рамке)",
+  "Enter the full Model ID in Vision model. The two red boxes are for keys only.": "Введите полный Model ID в поле «Модель зрения». В поля с красными рамками вводите только ключи.",
+  "After entering the settings, you must click Save configuration at the bottom left of the screenshot.": "После заполнения полей обязательно нажмите «Сохранить настройки» внизу слева, как показано на снимке.",
+  "After saving, select a supported voice and click Start AI.": "После сохранения выберите поддерживаемый голос и нажмите «Запустить ИИ».",
+  "In the speech console, open Developer → API Key. Create or copy the real-time speech key for the Doubao key field.": "В консоли голосового сервиса откройте Developer → API Key. Создайте или скопируйте ключ голосового сервиса для поля «Ключ Doubao».",
+  "电脑中控「云端 AI」页，左侧红框为豆包密钥，右侧红框为视觉 KEY，左下方有「保存配置」按钮": "Облачный ИИ в настольной консоли. Слева выделен ключ Doubao, справа — ключ сервиса зрения. Кнопка сохранения находится внизу слева.",
+  "放大查看云端 AI 密钥填写位置和保存配置按钮": "Увеличить снимок полей для ключей и кнопки сохранения"
 }

@@ -17,7 +17,7 @@
 
 Radxa ZERO 3W · 15 × Feetech HD1910 · Matching HAT / IMU / HUB
 
-**[▶️ Free exploration mode in action · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[M4 face board and fill light](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en)** · **[Attribution review (中文)](https://kissqy.github.io/Microduck-kissqy/topics/credits.html)**
+**[▶️ Free exploration mode in action · Bilibili](https://www.bilibili.com/video/BV1h1k9z8E1G/)** · **[M4 face board and fill light](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en)** · **[Sources and credits (中文)](https://kissqy.github.io/Microduck-kissqy/topics/credits.html)**
 
 </div>
 

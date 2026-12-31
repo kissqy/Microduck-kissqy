@@ -201,10 +201,6 @@ Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V4
 
 [Technical guides](https://kissqy.github.io/Microduck-kissqy/topics/) · [Robot videos and photos](https://kissqy.github.io/Microduck-kissqy/gallery/)
 
-> **Archived V340 release notes**
->
-> The V340 upgrade installed control.128 and the mobile apps on stock R3/control.127 while keeping calibration. A device already on control.128 updated only its apps and kept models and calibration.
-
 ## Hardware and printing
 
 ### 🔧 Robot boards

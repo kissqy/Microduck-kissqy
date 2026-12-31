@@ -209,10 +209,6 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 
 [技术专题](https://kissqy.github.io/Microduck-kissqy/topics/) · [实机视频与照片](https://kissqy.github.io/Microduck-kissqy/gallery/)
 
-> **V340 发布时的记录，仅供旧版对照**
->
-> 使用 V340 时，R3/control.127 可升级到 control.128 并安装手机端，保留标定；已经使用 control.128 时只更新设备应用，保留模型和标定。
-
 ## 硬件与打印资料
 
 ### 🔧 配套板卡

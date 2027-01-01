@@ -38,14 +38,91 @@
 #calibration .calibration-film iframe {display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#0d1113}
 @media print {#calibration .calibration-film iframe {display:none}}
 
-#network .wifi-walkthrough {display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,26vw,330px);gap:22px 36px;align-items:center}
-#network .wifi-walkthrough > div {min-width:0}
-#network .wifi-walkthrough figure {margin:0 auto;width:min(100%,360px);text-align:center;break-inside:avoid}
-#network .wifi-walkthrough figcaption {margin:0 0 10px;line-height:1.6;font-size:14px;color:var(--text)}
-#network .wifi-walkthrough a {display:block;cursor:zoom-in;font-size:13px}
-#network .wifi-walkthrough img {display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 0 8px}
-#network .wifi-walkthrough code {overflow-wrap:anywhere;white-space:normal}
-@media(max-width:920px) {#network .wifi-walkthrough {grid-template-columns:minmax(0,1fr);gap:16px}}
+/* Keep the two setup steps together when there is room beside the floating index. */
+#network {container: network / inline-size}
+#network .chapter-head {flex-wrap:wrap}
+#network .wifi-skip {margin-left:auto; font-size:14px; color:var(--green); text-decoration:none}
+#network .wifi-skip:hover {text-decoration:underline}
+#network .wifi-pair {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,438px),1fr)); gap:16px;
+}
+#network .wifi-walkthrough {
+  container: wifi / inline-size;
+  min-width:0; padding:0;
+  border:1px solid #354044; border-radius:14px; background:#101618;
+}
+#network .wifi-body {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(176px,36cqi,260px);
+  align-items:center; gap:clamp(16px,4cqi,36px); height:100%; padding:clamp(16px,4cqi,32px);
+}
+#network .wifi-copy {min-width:0; display:grid; gap:clamp(16px,3.4cqi,26px); align-content:start; align-self:start; padding-top:clamp(0px,23cqi - 95px,68px)}
+#network .wifi-copy h3 {
+  display:flex; align-items:center; gap:12px; margin:0; color:#f4f7f6;
+  font-size:clamp(18px,3.3cqi,23px); line-height:1.35; font-weight:700;
+}
+#network .wifi-copy .step-dot {
+  width:32px; height:32px; border-radius:9px; color:#192412;
+  background:var(--green); font-size:17px; font-weight:750;
+}
+#network .wifi-copy p, #network .wifi-finish {
+  margin:0; color:#c2ccca; font-size:clamp(14px,2.4cqi,16px); line-height:1.75;
+}
+#network .wifi-copy code {
+  display:block; padding:0; border:0; background:none; color:var(--green); white-space:normal;
+  font:600 clamp(16px,3.2cqi,21px)/1.4 ui-monospace,Consolas,monospace; overflow-wrap:anywhere;
+  user-select:all;
+}
+#network .wifi-copy .setup-url {margin-top:8px; font-size:clamp(15px,2.7cqi,18px)}
+#network .wifi-fields {margin:0; display:grid; gap:0}
+#network .wifi-fields > div {position:relative; padding:14px 0 14px 24px; border-top:1px solid #2d383b}
+#network .wifi-fields > div:last-child {border-bottom:1px solid #2d383b}
+#network .wifi-fields dt {display:flex; align-items:center; gap:10px; margin-bottom:4px; font-size:15px; color:#f0f3f1; font-weight:650; line-height:1.5}
+#wifi-setup .wifi-fields dt::before {
+  content:""; position:absolute; left:0; width:10px; height:10px; border:2px solid #ff683f; border-radius:4px;
+}
+#wifi-setup .wifi-fields .system-key dt::before {border-color:#26debf}
+#network .wifi-fields dd {margin:0; font-size:clamp(14px,2.3cqi,16px); color:#b7c4c3; line-height:1.7}
+#network .wifi-copy .wifi-tip {font-size:14px; color:#c0cac8}
+#network .wifi-tip strong {color:#ffce86}
+#network .wifi-walkthrough figure {width:100%; min-width:0; margin:0; break-inside:avoid}
+#network .wifi-walkthrough figure a {
+  display:grid; justify-items:center; gap:10px; text-decoration:none;
+  cursor:zoom-in; text-align:center; color:#b5c3c2; font-size:13px;
+}
+#network .wifi-walkthrough img {
+  display:block; width:100%; height:auto; max-height:none; object-fit:contain;
+  outline:1px solid #3a4548; box-shadow:0 7px 20px #0003;
+}
+#network .wifi-walkthrough a:is(:hover,:focus-visible) {color:var(--green)}
+#network .wifi-walkthrough a:is(:hover,:focus-visible) img {outline-color:currentColor}
+#network .wifi-finish {display:flex; align-items:baseline; gap:12px; padding:18px 0; font-size:15px}
+#network .wifi-finish strong {color:var(--green); flex:none}
+@container network (max-width:520px) {
+  #network .wifi-body {grid-template-columns:minmax(0,1fr); gap:22px}
+  #network .wifi-walkthrough figure {width:min(100%,350px); justify-self:center}
+  #network .wifi-copy {padding-top:0}
+  #network .wifi-copy .setup-url {font-size:14px}
+}
+@container network (max-width:720px) {
+  #network .wifi-skip {width:100%; margin:0}
+  #network .wifi-finish {display:grid; gap:3px; font-size:14px}
+}
+#network .wifi-fields dt svg {width:18px; height:18px; position:absolute; left:0; color:var(--green)}
+#network .wifi-copy p, #network .wifi-fields dd {text-wrap:pretty}
+#network .wifi-walkthrough figure a span {text-decoration:underline; text-underline-offset:4px; text-decoration-color:#647371}
+@container network (min-width:521px) {
+  #network .wifi-copy > p:first-of-type {min-height:calc(3.5em + clamp(21px,3.78cqi,25.2px) + 8px)}
+}
+@container wifi (max-width:500px) {
+  #network .wifi-copy h3 {font-size:17px; gap:8px}
+  #network .wifi-copy .step-dot {width:26px; height:26px; font-size:15px}
+  #network .wifi-copy .setup-url {font-size:14px}
+}
+@supports not (container-type:inline-size) {
+  #network .wifi-body {grid-template-columns:minmax(0,1fr); padding:16px; gap:18px}
+  #network .wifi-copy {gap:14px}
+  #network .wifi-walkthrough figure {max-width:300px; margin:auto}
+}
 </style>
 <link rel="stylesheet" href="../project-notice.css?v=20261231-models">
 </head><body data-site-page="3"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip" data-en="Console V490 ↓">中控 V490 ↓</a><select class="language-toggle" data-language-toggle aria-label="语言 / Language / Язык"><option lang="zh-CN" value="zh">中文</option><option lang="en" value="en">English</option><option lang="ru" value="ru">Русский</option></select></div></div><nav class="route-nav" aria-label="主导航">
@@ -171,28 +248,48 @@
   </li>
 </ol>
 <p data-en="Wait for writing and verification to finish. Safely eject the card, insert it into the powered-off Radxa ZERO 3W, then power on and wait for initial setup.">等待写入和校验完成，安全弹出 TF 卡。将卡插入已断电的 Radxa ZERO 3W，再上电等待首次初始化。</p>
-<p class="done" data-en="Wait for the network services to start. If the robot cannot join a saved Wi-Fi network, the Microduck-kissqy hotspot should appear on your phone.">正常结果：开机等待网卡和网络服务就绪；没有连上已保存 Wi-Fi 时，手机能找到热点 Microduck-kissqy。</p><details><summary data-en="Can’t find the hotspot?">没有看到热点？</summary><p data-en="Check power, confirm the card was flashed successfully and allow time for first boot. Then follow the image troubleshooting notes. You do not need the robot’s home network IP yet.">先核对供电、TF 卡刷写是否完成及首次启动初始化，再按镜像说明排查。当前步骤尚不要求知道机器人的家庭网络 IP。</p></details><a target="_self" class="step-next" href="#network" data-en="Next · Set up Wi-Fi and find the IP address ↓">下一步：配网与查 IP ↓</a></section><section class="chapter network-chapter" id="network"><div class="chapter-head"><span class="number">03</span><h2>刷机后，怎么找到机器人 IP？</h2></div>
-<div class="start-branch"><div><span class="branch-label">刚把系统镜像写入 TF 卡</span><p>从下面第 1 步开始，先给鸭子配网。</p></div><div><span class="branch-label">只在中控里升级了固件 / 以前已配网</span><p>沿用原来的网络，直接到 <a target="_self" href="#router-ip">第 3 步查当前 IP</a>。</p></div></div>
-<div class="network-step wifi-walkthrough" id="hotspot">
-  <div><div class="step-heading"><span class="step-dot">1</span><h3>手机连接鸭子发出的热点</h3></div><p>给刷好本项目 <b>R4 系统镜像</b>的 ZERO 上电，等待网卡和网络服务就绪。系统先尝试已保存的 Wi-Fi，未能连接时才开启配网热点。需要配网时，在手机的 Wi-Fi 列表里连接：</p><div class="wifi-info"><div><span>Wi-Fi 名称</span><code>Microduck-kissqy</code></div><div><span>热点密码</span><code>12345678</code></div></div><p class="small muted">手机提示“此网络无法上网”时，选择仍然连接。这一步是在连鸭子的配网热点；不要让手机自动切回其他 Wi-Fi。</p></div>
-  <figure>
-    <figcaption data-en="Tap Microduck-kissqy in the orange box.">点选橙框里的 Microduck-kissqy。</figcaption>
-    <a href="../assets/tutorials/mobile-wifi-hotspot.webp" target="_blank" rel="noopener noreferrer">
-      <img src="../assets/tutorials/mobile-wifi-hotspot.webp" width="931" height="2048" alt="手机 WLAN 列表中，橙框标出鸭鸭的 Microduck-kissqy 热点" loading="lazy" decoding="async">
-      <span data-en="View the full phone screenshot ↗">点击查看完整手机截图 ↗</span>
-    </a>
-  </figure>
+<p class="done" data-en="Wait for the network services to start. If the robot cannot join a saved Wi-Fi network, the Microduck-kissqy hotspot should appear on your phone.">正常结果：开机等待网卡和网络服务就绪；没有连上已保存 Wi-Fi 时，手机能找到热点 Microduck-kissqy。</p><details><summary data-en="Can’t find the hotspot?">没有看到热点？</summary><p data-en="Check power, confirm the card was flashed successfully and allow time for first boot. Then follow the image troubleshooting notes. You do not need the robot’s home network IP yet.">先核对供电、TF 卡刷写是否完成及首次启动初始化，再按镜像说明排查。当前步骤尚不要求知道机器人的家庭网络 IP。</p></details><a target="_self" class="step-next" href="#network" data-en="Next · Set up Wi-Fi and find the IP address ↓">下一步：配网与查 IP ↓</a></section><section class="chapter network-chapter" id="network"><div class="chapter-head"><span class="number">03</span><h2><span data-en="Wi-Fi setup and IP address">配网与查 IP</span></h2><a class="wifi-skip" href="#router-ip" target="_self" data-en="Already set up or only updated the firmware? Go to step 3 →">已配网或只升级了固件？直接查 IP →</a></div>
+<div class="wifi-pair">
+  <div class="network-step wifi-walkthrough" id="hotspot">
+    <div class="wifi-body">
+      <div class="wifi-copy">
+        <h3><span class="step-dot">1</span><span data-en="Join the duck’s hotspot">手机连接鸭鸭热点</span></h3>
+        <p data-en="Power on the ZERO with the R4 image. If it cannot join a saved network, it starts its hotspot. In your phone’s Wi-Fi list, tap the network outlined in orange.">刷好 R4 镜像后，给 ZERO 上电。连不上已保存的 Wi-Fi 时，鸭鸭会自动开启热点。打开手机 WLAN，点选橙框里的热点。</p>
+        <dl class="wifi-fields">
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span data-en="Hotspot name">热点名称</span></dt><dd><code>Microduck-kissqy</code></dd></div>
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg><span data-en="Hotspot password">热点密码</span></dt><dd><code>12345678</code></dd></div>
+        </dl>
+        <p class="wifi-tip"><strong data-en="No internet access?">提示“此网络无法上网”？</strong><br><span data-en="Choose “Stay connected” and keep this network until setup is complete.">选“仍然连接”，别切回其他 Wi-Fi。</span></p>
+      </div>
+      <figure>
+        <a href="../assets/tutorials/mobile-wifi-hotspot.webp" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/tutorials/mobile-wifi-hotspot.webp" width="931" height="2048" alt="手机 WLAN 列表中，橙框标出鸭鸭的 Microduck-kissqy 热点" loading="lazy" decoding="async">
+          <span data-en="View the full phone screenshot ↗">点击查看完整手机截图 ↗</span>
+        </a>
+      </figure>
+    </div>
+  </div>
+  <div class="network-step wifi-walkthrough" id="wifi-setup">
+    <div class="wifi-body">
+      <div class="wifi-copy">
+        <h3><span class="step-dot">2</span><span data-en="Set up home Wi-Fi">给鸭鸭设置家庭 Wi-Fi</span></h3>
+        <p><span data-en="After joining the hotspot, the setup page should open automatically. If it does not, enter this address in your phone’s browser.">连上热点后，手机会弹出配网页面。若未弹出，在手机浏览器中打开下方地址。</span><code class="setup-url">http://10.42.0.1:8088</code></p>
+        <dl class="wifi-fields">
+          <div><dt data-en="Orange · Home Wi-Fi">橙框 · 家庭 Wi-Fi</dt><dd><span data-en="Enter your home 5 GHz Wi-Fi name and password so the duck can join the network.">填 5 GHz Wi-Fi 名称和密码。</span></dd></div>
+          <div class="system-key"><dt data-en="Green · radxa login password">绿框 · radxa 登录密码</dt><dd><span data-en="Set a new system password of at least 6 characters.">设置新密码，至少 6 位。</span></dd></div>
+        </dl>
+        <p class="wifi-tip"><strong data-en="Remember the radxa password">记住 radxa 登录密码</strong><br><span data-en="You will need it for the SSH connection from the desktop console.">稍后在电脑中控里用它登录 SSH。</span></p>
+      </div>
+      <figure>
+        <a href="../assets/tutorials/mobile-wifi-setup.webp" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/tutorials/mobile-wifi-setup.webp" width="931" height="2048" alt="配网页面上，橙框标出家庭 Wi-Fi 名称和密码，绿框标出 radxa 系统登录密码" loading="lazy" decoding="async">
+          <span data-en="View the full phone screenshot ↗">点击查看完整手机截图 ↗</span>
+        </a>
+      </figure>
+    </div>
+  </div>
 </div>
-<div class="network-step wifi-walkthrough" id="wifi-setup">
-  <div><div class="step-heading"><span class="step-dot">2</span><h3>在配网页面填写家庭 Wi-Fi</h3></div><p>连接热点后，打开手机弹出的配网页面；没有弹出时，在浏览器地址栏输入：</p><div class="address-line"><code>http://10.42.0.1:8088</code><span>仅在已连接机器人热点时使用</span></div><ol class="steps"><li>填写家里路由器的 <b>5 GHz Wi-Fi 名称和密码</b>。</li><li>设置并记住新的 <b>radxa 系统登录密码</b>。稍后连接中控要用它。</li><li>提交配网后，等待机器人连接家庭网络。再把手机、电脑接回<b>同一个家庭路由器</b>；电脑接这台路由器的网线也可以。</li></ol><div class="callout compact"><b>记住两个密码的用途：</b>家庭 Wi-Fi 密码用于让鸭子上网；新设置的系统登录密码用于中控 SSH 连接。</div></div>
-  <figure>
-    <figcaption data-en="Enter your home Wi-Fi name and password in the orange box. Set a new radxa login password of at least 6 characters in the green box.">橙框填家庭 Wi-Fi 名称和密码。绿框设置新的 radxa 登录密码，至少 6 位。</figcaption>
-    <a href="../assets/tutorials/mobile-wifi-setup.webp" target="_blank" rel="noopener noreferrer">
-      <img src="../assets/tutorials/mobile-wifi-setup.webp" width="931" height="2048" alt="配网页面上，橙框标出家庭 Wi-Fi 名称和密码，绿框标出 radxa 系统登录密码" loading="lazy" decoding="async">
-      <span data-en="View the full phone screenshot ↗">点击查看完整手机截图 ↗</span>
-    </a>
-  </figure>
-</div>
+<p class="wifi-finish"><strong data-en="After submitting">提交配网后</strong><span data-en="Wait for the duck to join your home Wi-Fi, then reconnect your phone and computer to the same router. Your computer can also use Ethernet.">等鸭鸭连上家庭 Wi-Fi，再把手机和电脑接回同一台路由器。电脑也可以用网线连接。</span></p>
 <div class="network-step" id="router-ip"><div class="step-heading"><span class="step-dot">3</span><h3 data-en="Find your duck’s current IP address">查鸭鸭当前的 IP</h3></div>
 <div class="bluetooth-ip">
   <a href="../assets/tutorials/mobile-bluetooth-ip-v340.webp" target="_blank" rel="noopener noreferrer">

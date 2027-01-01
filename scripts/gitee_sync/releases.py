@@ -130,6 +130,11 @@ def sync():
     if not CHINESE.search(name):
         name = f"{tag} 正式版"
     fields = {"tag_name": tag, "name": name, "body": body}
+    if os.environ.get("DRY_RUN") == "true":
+        if not existing:
+            return "只读预览：Gitee 暂无该标签的发行版，对应中文说明可以新建。"
+        same = existing.get("name") == name and normalize(existing.get("body")) == body
+        return "只读预览：两站已读取，中文说明一致。" if same else "只读预览：两站已读取，中文说明有差异，未写入。"
     if existing:
         if existing.get("name") == name and normalize(existing.get("body")) == body:
             return "发行说明没有变化。"

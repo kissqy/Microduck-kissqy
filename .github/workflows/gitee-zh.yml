@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       preview:
-        description: 只检查仓库变更，不提交或更新发行说明
+        description: 只预览所选仓库或发行说明的变更，不写入
         default: false
         type: boolean
       tag:
@@ -48,9 +48,10 @@ jobs:
           DRY_RUN: ${{ inputs.preview || false }}
         run: python3 -B scripts/gitee_sync/mirror.py
       - name: 同步中文正式版说明，保留附件
-        if: (github.event_name == 'release' || inputs.tag) && !inputs.preview
+        if: github.event_name == 'release' || inputs.tag
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.preview || false }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: python3 -B scripts/gitee_sync/releases.py

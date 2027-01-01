@@ -77,6 +77,14 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn('找不到中文说明', releases.sync())
             self.assertEqual(api.call_count, 2)
 
+    def test_preview_never_updates_a_release(self):
+        with patch.dict(os.environ, {"DRY_RUN": "true"}):
+            for target in (None, release(body="国内版说明")):
+                with patch("releases.api", side_effect=[release(), target]) as api:
+                    self.assertIn("只读预览", releases.sync())
+                    self.assertEqual(api.call_count, 2)
+                    self.assertTrue(all("method" not in call.kwargs for call in api.call_args_list))
+
     def test_chinese_only(self):
         notes = '中文 | [English](en) | [Русский](ru)\n# 更新说明\n启用 AI。\n## English\nNew features\n## Русский\nОбновление'
         self.assertEqual(releases.chinese_notes(notes), '# 更新说明\n启用 AI。')

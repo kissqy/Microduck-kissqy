@@ -19,7 +19,7 @@
 
 ## Microduck 飞特 HD1910 版需要下载什么？
 
-首次安装系统时，按[刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)操作。下载[系统镜像 R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz)（[百度网盘](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp)，提取码 `6zyp`）和[V490 机器人中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip)（[百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb)）。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
+首次安装系统时，按[刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)操作。下载[系统镜像 R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz)（[百度网盘](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc)，提取码 `k9wc`）和[V490 机器人中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip)（[百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb)）。训练自己的动作时，再下载训练中控 R1.5.27。下载统一见[首页下载区](../README.md#下载与版本)。
 
 已有 R3 系统卡可直接升级。请将 V490 完整解压到新目录，关闭旧中控，从新目录启动 V490。完整包超过 V360 的导入上限。放稳鸭鸭，停止步行、自主行为和 AI。用 V490 电脑中控通过 SSH 连接 ZERO，选择 **系统维护 → 随包固件 → 升级**。升级后确认中控显示 ZERO V198、运动内核 V157。
 

@@ -4,7 +4,7 @@
 
 **Existing R3 users can upgrade from the desktop console. Use the R4 image for a new card.** [Download V490 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V340 archive](versions/v340/README.en.md)
 
-[Download the R4 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu Drive · code 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash)
+[Download the R4 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu Drive · code k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash)
 
 ## [V490 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · 1 Jan 2027
 

@@ -199,7 +199,7 @@ fanhao 的镜像模型说明将其中 **10 个模型的作者标为 kissqy**，�
 | 要做什么 | 直接入口 |
 | --- | --- |
 | 下载机器人中控 | [下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) |
-| 给新 TF 卡刷系统 | [下载 R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
+| 给新 TF 卡刷系统 | [下载 R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
 | 已有 R3，升级原卡 | [中控升级与固件维护](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | 训练新动作 | [第四部：训练流程、预览与源码](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 

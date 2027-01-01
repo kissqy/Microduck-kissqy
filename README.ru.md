@@ -198,7 +198,7 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 | Задача | Куда перейти |
 | --- | --- |
 | Скачать консоль управления | [Скачать консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu · код emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) |
-| Подготовить новую карту microSD (TF) | [Скачать образ R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu · код 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash) |
+| Подготовить новую карту microSD (TF) | [Скачать образ R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu · код k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash) |
 | Обновить существующую карту с R3 | [Обновление программы и прошивки](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#firmware) |
 | Обучить робота новым движениям | [Этап 4. Обучение, демоверсия и исходный код](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) |
 

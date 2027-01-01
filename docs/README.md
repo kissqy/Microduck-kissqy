@@ -13,7 +13,7 @@
 | 04 · 我要训练新动作 | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 | 05 · M4 补光鸭脸 | [M4 补光鸭脸专题](https://kissqy.github.io/Microduck-kissqy/build/face.html) · [整包选取 M4 打印件](../hardware/3d-print-frankenduck/README.md) |
 
-[下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V490 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [下载 R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
+[下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V490 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [下载 R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)
 
 <details>
 <summary>开发与生产参考 / Engineering references</summary>

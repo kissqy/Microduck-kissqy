@@ -7,7 +7,7 @@ V490 配套 ZERO 应用 V198、运动内核 V157。新 TF 卡使用 R4 系统镜
 | 内容 | 入口 |
 | --- | --- |
 | 机器人中控 | [下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [V490 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) |
-| 刷入新卡 | [下载 R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
+| 刷入新卡 | [下载 R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
 | 升级现有设备 | [随包固件与设备应用升级](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | 历史版本源码 | [V340 源码](v340/console/) |
 | 训练新动作 | [训练流程、预览与源码](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |

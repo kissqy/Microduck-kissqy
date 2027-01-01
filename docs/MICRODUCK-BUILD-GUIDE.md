@@ -66,7 +66,7 @@ TF 卡 32GB 即可；[山泽双头高速读卡器（SD／TF 卡同读）](https:
 
 已有 R3 系统卡可直接升级，无需重刷。若已配网，从第 3 步开始。V490 完整包超过 V360 的导入上限，请从新目录启动 V490。旧版 R2 卡的迁移步骤见 [V315 历史升级说明](../versions/v315/README.md)。
 
-1. 下载[R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz)，或使用[百度网盘](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp)（提取码 `6zyp`），用 Armbian Imager 将压缩镜像直接刷入 TF 卡。
+1. 下载[R4 系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz)，或使用[百度网盘](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc)（提取码 `k9wc`），用 Armbian Imager 将压缩镜像直接刷入 TF 卡。
 2. ZERO 启动时先等待网卡与网络服务就绪并尝试已保存的 Wi-Fi；没有可连接网络或连接失败时，连接其 `Microduck-kissqy` 热点，按提示配置家庭 Wi-Fi 和新的登录密码；未自动弹出页面时访问 `http://10.42.0.1:8088`。运行中断网不会自动切换热点，可在中控手动开启。
 3. 下载 [V490 电脑中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip)，完整解压到新目录，关闭旧中控。在新目录中，Windows 双击 `start.cmd`，macOS 或 Linux 运行 `bash app/start.command`。
 4. 新刷 R4 首次配网时，可先从路由器的已连接设备列表找到 ZERO 的 IP。放稳鸭鸭，停止步行、自主行为和 AI。用 V490 电脑中控通过 SSH 连接 ZERO，选择 **系统维护 → 随包固件 → 升级**。升级后确认中控显示 ZERO V198、运动内核 V157。

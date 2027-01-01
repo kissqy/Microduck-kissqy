@@ -19,7 +19,7 @@
 
 ## Новая карта и первое подключение к Wi-Fi
 
-Запишите [образ R4 (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) на карту microSD и включите робота. Образ также доступен [на Baidu](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp), код `6zyp`. [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash).
+Запишите [образ R4 (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) на карту microSD и включите робота. Образ также доступен [на Baidu](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc), код `k9wc`. [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash).
 
 Если робот не подключился к сохранённой сети, подключитесь к точке доступа `Microduck-kissqy` с паролем `12345678`. Откройте `http://10.42.0.1:8088` и настройте Wi-Fi. Для первого обновления найдите IP-адрес ZERO в списке подключённых устройств на роутере. Вернитесь к шагу 2 для вашей версии консоли.
 

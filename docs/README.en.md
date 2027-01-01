@@ -13,7 +13,7 @@ The site includes the four-part build guide and the M4 face board guide.
 | 04 · Train new movements | [打开 / Open](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=en) |
 | 05 · M4 face board | [M4 face board guide](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=en) · [M4 print parts in the complete set](../hardware/3d-print-frankenduck/README.en.md) |
 
-[Download Console V490 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V490 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [Download the R4 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu Drive · code 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash)
+[Download Console V490 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V490 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [Download the R4 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu Drive · code k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash)
 
 <details>
 <summary>开发与生产参考 / Engineering references</summary>

@@ -15,7 +15,7 @@
 | 04 · Обучение новым движениям | [Руководство по обучению](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) |
 | 05 · Лицевая панель M4 | [Плата M4 с подсветкой](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=ru) · [Детали для M4 в полном комплекте для печати](../hardware/3d-print-frankenduck/README.ru.md) |
 
-[Скачать консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu · код emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [Описание выпуска V490](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [Скачать образ R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu · код 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash)
+[Скачать консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu · код emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [Описание выпуска V490](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [Скачать образ R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu · код k9wc](https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc) · [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash)
 
 <details>
 <summary>Материалы для разработки и изготовления</summary>

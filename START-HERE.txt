@@ -2,17 +2,20 @@
 English: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.en.md
 Русский: https://github.com/kissqy/Microduck-kissqy/blob/main/START-HERE.ru.md
 
-kissqyduck V484 中控快速开始
-适用 Radxa ZERO 3W / 飞特 HD1910。新卡沿用 R3 镜像，已有 R3 可直接在电脑中控升级。
+kissqyduck V490 中控快速开始
+适用 Radxa ZERO 3W / 飞特 HD1910。新卡使用 R4 镜像，已有 R3 可直接在电脑中控升级。
 
-【V484 快速升级 · 2026-12-31 · ZERO 应用 V193 · 运动内核 V157】
-中控 V484 ZIP　https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip
-V484 百度网盘（提取码 97cq）　https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq
-V484 发布说明　https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484
-1. 已有 R3 可用原卡升级。新卡先按下方配网步骤写入 R3 并连接 Wi-Fi。
-2. 将 V484 完整解压到新目录，关闭旧中控。Windows 双击 start.cmd，macOS 或 Linux 运行 bash app/start.command。完整包超过 V360 的导入上限。
-3. 放稳鸭鸭，停止步行、自主行为和 AI。用 V484 连接 ZERO，选择「系统维护 → 随包固件 → 升级」。
-4. 确认中控显示 ZERO V193、运动内核 V157，再刷新手机页面。
+【V490 快速升级 · 2027-01-01 · ZERO 应用 V198 · 运动内核 V157】
+R4 镜像（仅新卡需要）　https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz
+R4 镜像百度网盘（提取码 6zyp）　https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp
+刷卡图文教程　https://kissqy.github.io/Microduck-kissqy/build/start.html#flash
+中控 V490 ZIP　https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip
+V490 百度网盘（提取码 emqb）　https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb
+V490 发布说明　https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490
+1. 已有 R3 可用原卡升级。新卡请先按刷卡图文教程写入 R4 并连接 Wi-Fi。
+2. 将 V490 完整解压到新目录，关闭旧中控。Windows 双击 start.cmd，macOS 或 Linux 运行 bash app/start.command。完整包超过 V360 的导入上限。
+3. 放稳鸭鸭，停止步行、自主行为和 AI。用 V490 连接 ZERO，选择「系统维护 → 随包固件 → 升级」。
+4. 确认中控显示 ZERO V198、运动内核 V157，再刷新手机页面。
 
 【以下为 V340 历史说明，旧版升级步骤仅适用于 V340】
 【V322 → V340 更新要点】
@@ -22,8 +25,6 @@ V484 发布说明　https://github.com/kissqy/Microduck-kissqy/releases/tag/cons
 
 【下载与升级】
 V340 更新与使用：https://github.com/kissqy/Microduck-kissqy/tree/main/versions/v340
-R3 镜像（仅新卡需要）：https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz
-R3 镜像百度网盘（提取码 km52）：https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52
 
 1. 新卡先写入 R3 并开机。连不上已保存的 Wi-Fi 时，加入热点 Microduck-kissqy（密码 12345678），打开 http://10.42.0.1:8088 配网。从路由器的已连接设备中查看 ZERO 地址。已能连接 ZERO 的用户从第 2 步开始。
 2. 完整解压 V340，Windows 运行 start.cmd，macOS/Linux 运行 bash start.command。在电脑中控通过 SSH 连接 ZERO，打开「系统维护」并执行升级。

@@ -7,7 +7,7 @@
 >
 > No commercial organization has been authorized. For commercial use, [contact the author](https://github.com/kissqy/Microduck-kissqy/blob/main/docs/assets/purchase-wechat-qr.jpg) and follow the [license terms](https://github.com/kissqy/Microduck-kissqy/blob/main/LICENSE).
 
-Applies to Radxa ZERO 3W, Feetech HD1910 servos, System Image R3, Robot Console V484 (bundled ZERO application V193 and motion kernel V157) and Wi-Fi setup R10. By kissqy, updated December 31, 2026. [Complete build guide](MICRODUCK-BUILD-GUIDE.en.md)
+Applies to Radxa ZERO 3W, Feetech HD1910 servos, System Image R4, Robot Console V490 (bundled ZERO application V198 and motion kernel V157) and Wi-Fi setup R10. By kissqy, updated January 1, 2027. [Complete build guide](MICRODUCK-BUILD-GUIDE.en.md)
 
 ## What does a Microduck replica cost, and where is the BOM?
 
@@ -19,21 +19,21 @@ The [FrankenDuck printing guide](../hardware/3d-print-frankenduck/README.en.md) 
 
 ## What do I download for the HD1910 build?
 
-For a fresh installation, download [System Image R3](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash) ([Baidu mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52), code `km52`) and [Robot Console V484 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip). Add Training Studio R1.5.27 when training your own movements. Use the [Downloads table](../README.en.md#downloads-and-versions).
+For a fresh installation, follow the [flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash). Download [System Image R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) ([Baidu mirror](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp), code `6zyp`) and [Robot Console V490 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) ([Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb)). Add Training Studio R1.5.27 when training your own movements. Use the [Downloads table](../README.en.md#downloads-and-versions).
 
-If you already have R3, keep your current card. The full ZIP exceeds V360’s import limit. Extract V484 completely into a new folder, close the old console and launch V484 from that folder. Place the duck on a stable surface and stop walking, autonomous behavior and AI. Connect V484 to ZERO over SSH and select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled firmware → Upgrade). Check that the console shows ZERO V193 and motion kernel V157.
+If you already have R3, keep your current card. The full ZIP exceeds V360’s import limit. Extract V490 completely into a new folder, close the old console and launch V490 from that folder. Place the duck on a stable surface and stop walking, autonomous behavior and AI. Connect V490 to ZERO over SSH and select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled firmware → Upgrade). Check that the console shows ZERO V198 and motion kernel V157.
 
 For older R2 cards, see the [archived V315 migration guide](../versions/v315/README.en.md).
 
-At boot, R3 waits for the Wi-Fi adapter and network service, then tries saved networks. If none connects, it opens the setup hotspot. A later disconnection does not automatically enable the hotspot; use the console to enable it manually.
+At boot, R4 waits for the Wi-Fi adapter and network service, then tries saved networks. If none connects, it opens the setup hotspot. A later disconnection does not automatically enable the hotspot; use the console to enable it manually.
 
 ## Where can I control the real duck?
 
-On your computer, run V484, then enter ZERO’s SSH address and login details. Once the mobile console is installed on ZERO, a phone on the same network can open `http://<duck IP>:8091` with the computer turned off. The GitHub Pages demos use simulated data. [Mobile console guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#mobile)
+On your computer, run V490, then enter ZERO’s SSH address and login details. Once the mobile console is installed on ZERO, a phone on the same network can open `http://<duck IP>:8091` with the computer turned off. The GitHub Pages demos use simulated data. [Mobile console guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#mobile)
 
 ## How do I find the duck’s IP?
 
-After the upgrade, let the duck join Wi-Fi or a phone hotspot. Open Bluetooth settings on a nearby phone or computer and look for `kissqy <current IP>` under available devices. You can read the address without pairing. When first installing the console on a fresh R3 card, look up ZERO’s address in the router’s connected-device list.
+After the upgrade, let the duck join Wi-Fi or a phone hotspot. Open Bluetooth settings on a nearby phone or computer and look for `kissqy <current IP>` under available devices. You can read the address without pairing. When first installing the console on a fresh R4 card, look up ZERO’s address in the router’s connected-device list.
 
 <a id="linux-ssh-askpass"></a>
 
@@ -77,7 +77,7 @@ In the author's build, missing main-input buffering made servo transients prone 
 
 ## Can I copy the author's calibration if directions or posture look wrong?
 
-Do not copy it blindly. Verify your robot's joint zero positions, directions, limits and IMU mounting. Compare console feedback with physical movement before enabling policies. Increasing force does not correct wrong directions or mechanical assembly. Follow the [V484 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484), bundled instructions and runtime prompts. The [V167 guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference.
+Do not copy it blindly. Verify your robot's joint zero positions, directions, limits and IMU mounting. Compare console feedback with physical movement before enabling policies. Increasing force does not correct wrong directions or mechanical assembly. Follow the [V490 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490), bundled instructions and runtime prompts. The [V167 guide](../microduck-hd1910/firmware/console/USER-GUIDE.en.md) remains a historical reference.
 
 ## Which HAT and IMU connector versions exist?
 

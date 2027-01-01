@@ -11,10 +11,10 @@
 | [首页](https://kissqy.github.io/Microduck-kissqy/) | 项目介绍、四部曲、打印件、实机视频照片与交流群 |
 | [01 采购清单](https://kissqy.github.io/Microduck-kissqy/build/shopping.html) | 全部成品板、整机零件、完整手工焊 PCB／元件／工具明细 |
 | [02 装配接线](https://kissqy.github.io/Microduck-kissqy/build/assembly.html) | 3D 爆炸模型、编号、中位、分部装配与测试接线 |
-| [03 让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) | 最新中控、R3 刷卡、连接、标定、手柄、手机与 AI |
+| [03 让鸭子走起来](https://kissqy.github.io/Microduck-kissqy/build/start.html) | 最新中控、R4 刷卡、连接、标定、手柄、手机与 AI |
 | [04 训练新动作](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) | 训练流程、源码说明与页内训练预览 |
 
-[下载 V484 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip)，配套 ZERO 应用 V193、运动内核 V157。新卡使用 R3 镜像，已有 R3 可保留原卡升级。已有版本目录保留为工程归档。
+[下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip)（[百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb)），配套 ZERO 应用 V198、运动内核 V157。新卡使用 R4 镜像，已有 R3 可保留原卡升级。已有版本目录保留为工程归档。
 
 项目状态：网站内容合并完成。Known-Good 固件、模型、几何与实机验收继续以[既有基线](../microduck-hd1910/docs/BASELINE.md)为准，本次网站修改不增加实机验收结论。上线后的五页使用流程已复核。后续文档维护只沿用这套五页结构与统一下载入口。
 
@@ -22,7 +22,7 @@
 
 | 内容 | 位置与用途 |
 | --- | --- |
-| 成品下载 | [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [下载 V484 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [V484 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) |
+| 成品下载 | [下载 R4 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [百度网盘 · 提取码 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [V490 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) |
 | 训练配置与参考数据 | `microduck-hd1910/training-console/data/`，供独立训练中控查看参数；V167 冻结源码也保留原训练资料。 |
 | 在线演示资源 | `docs/`，GitHub Pages 从此目录发布；3D 资源和训练参数副本为演示独立运行所需。 |
 | 构建基线 | `versions/v167/release-assets/build-baselines/`，一份固定 V164 ZIP，用于复现 V167 安装包。旧根目录已移除，现有链接与旧源码包装工具使用此归档位置。 |

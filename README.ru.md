@@ -64,9 +64,9 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 - **ИИ на прогулке.** Общайтесь голосом и просите распознать предметы на фото. На телефоне и компьютере доступны одни и те же настройки, ключ API и история диалогов.
 - **Поиск IP-адреса.** В списке устройств Bluetooth найдите имя `kissqy <текущий IP>`. Введите указанный адрес в браузере. Сопряжение по Bluetooth не требуется.
 
-Если на карте уже установлен R3, обновите систему через раздел **系统维护** («Обслуживание системы») на компьютере. На новую карту сначала запишите [образ R3](#загрузки-и-версии).
+Если на карте уже установлен R3, обновите систему через раздел **系统维护** («Обслуживание системы») на компьютере. На новую карту сначала запишите [образ R4](#загрузки-и-версии).
 
-[Скачать консоль V484 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Baidu · код 97cq](https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq) · [Настройка телефона](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile) · [Подключение ИИ](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#ai-activation) · [Исходный код V340](versions/v340/console/)
+[Скачать консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu · код emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [Настройка телефона](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#mobile) · [Подключение ИИ](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#ai-activation) · [Исходный код V340](versions/v340/console/)
 
 <table>
 <tr>
@@ -193,12 +193,12 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 ## Загрузки и версии
 
 
-**Используйте консоль управления V484 и образ R3. Если на карте уже установлен R3, обновите его без перезаписи карты.**
+**Используйте консоль управления V490 и образ R4. Если на карте уже установлен R3, обновите его без перезаписи карты.**
 
 | Задача | Куда перейти |
 | --- | --- |
-| Скачать консоль управления | [Скачать консоль V484 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Baidu · код 97cq](https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq) |
-| Подготовить новую карту microSD (TF) | [Образ R3 и инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash) |
+| Скачать консоль управления | [Скачать консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu · код emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) |
+| Подготовить новую карту microSD (TF) | [Скачать образ R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu · код 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Инструкция по записи](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#flash) |
 | Обновить существующую карту с R3 | [Обновление программы и прошивки](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru#firmware) |
 | Обучить робота новым движениям | [Этап 4. Обучение, демоверсия и исходный код](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) |
 
@@ -209,9 +209,9 @@ Radxa ZERO 3W · 15 сервоприводов Feetech HD1910 · Платы HAT,
 >
 > **Мы сохранили цифровые отпечатки весов, чтобы можно было проверить происхождение моделей, обученных kissqy.** [Условия использования на английском языке](microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md)
 
-**[Описание выпуска V484](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) · 31 декабря 2026 г. · приложение ZERO V193 · ядро управления движением V157**
+**[Описание выпуска V490](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · 1 января 2027 г. · приложение ZERO V198 · ядро управления движением V157**
 
-Если у вас уже есть карта с R3, обновите систему на ней. На новую карту сначала запишите R3. Полностью распакуйте V484 в новую папку и запустите программу из неё. Размер полного ZIP-архива превышает лимит импорта в V360.
+Если у вас уже есть карта с R3, обновите систему на ней. На новую карту сначала запишите R4. Полностью распакуйте V490 в новую папку и запустите программу из неё. Размер полного ZIP-архива превышает лимит импорта в V360.
 
 [Технические руководства](https://kissqy.github.io/Microduck-kissqy/topics/?lang=ru) · [Видео и фотографии робота](https://kissqy.github.io/Microduck-kissqy/gallery/?lang=ru)
 

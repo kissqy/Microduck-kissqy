@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1113">
 <title>Microduck 故障排查，从配网到首次行走 | kissqy</title>
-<meta name="description" content="按症状排查 R3 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。">
+<meta name="description" content="按症状排查 R4 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。">
 <link rel="canonical" href="https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html">
 <meta property="og:title" content="Microduck 故障排查，从配网到首次行走 | kissqy">
-<meta property="og:description" content="按症状排查 R3 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。">
+<meta property="og:description" content="按症状排查 R4 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。">
 <meta property="og:url" content="https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kissqy.github.io/Microduck-kissqy/assets/showcase/outdoor-03.webp">
@@ -25,7 +25,7 @@
       "@id": "https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html#page",
       "name": "Microduck 故障排查，从配网到首次行走 | kissqy",
       "url": "https://kissqy.github.io/Microduck-kissqy/topics/diagnosis.html",
-      "description": "按症状排查 R3 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。",
+      "description": "按症状排查 R4 热点、SSH 登录、手机中控、手柄断线、IMU 方向和首次行走问题。",
       "inLanguage": "zh-CN",
       "image": "https://kissqy.github.io/Microduck-kissqy/assets/showcase/outdoor-03.webp",
       "isPartOf": {
@@ -116,7 +116,7 @@
 <table>
 <thead><tr><th scope="col">看到的现象</th><th scope="col">先确认一件事</th></tr></thead>
 <tbody>
-<tr><td>刚刷 R3，手机找不到热点</td><td><a target="_self" href="#network">ZERO 是否已经自动连上保存的网络？</a></td></tr>
+<tr><td>刚刷 R4，手机找不到热点</td><td><a target="_self" href="#network">ZERO 是否已经自动连上保存的网络？</a></td></tr>
 <tr><td>能打开电脑中控，SSH 一直失败</td><td><a target="_self" href="#ssh">连接栏用的是鸭子当前的 IP 吗？</a></td></tr>
 <tr><td>电脑能连，手机中控打不开</td><td><a target="_self" href="#mobile">手机服务是否已经装到 ZERO？</a></td></tr>
 <tr><td>接入手柄或开始行走就断线</td><td><a target="_self" href="#disconnect">ZERO 是否重新启动了？</a></td></tr>
@@ -128,7 +128,7 @@
 <section id="network">
 <h2>新刷的卡找不到热点，或配网后找不到鸭子</h2>
 <ol>
-<li>首次开机等网络服务启动。R3 会先尝试已保存的 Wi-Fi。若路由器的在线设备里已有这台 ZERO，记下它的 IPv4 地址，直接进入<a target="_self" href="#ssh">中控连接检查</a>。</li>
+<li>首次开机等网络服务启动。R4 会先尝试已保存的 Wi-Fi。若路由器的在线设备里已有这台 ZERO，记下它的 IPv4 地址，直接进入<a target="_self" href="#ssh">中控连接检查</a>。</li>
 <li>没有连上已保存网络时，手机寻找 <code>Microduck-kissqy</code>。出现「此网络无法上网」提示时保持连接，浏览器打开 <code>http://10.42.0.1:8088</code>，按<a href="../build/start.html#wifi-setup">配网说明</a>填写家庭网络和系统登录密码。</li>
 <li>提交后，把手机接回家庭 Wi-Fi，在路由器里刷新设备列表。多台鸭子一起配网时，先只给其中一台上电，结合上线时间或设备 MAC 确认地址。热点消失后仍要核实这一步。</li>
 </ol>

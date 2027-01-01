@@ -61,9 +61,9 @@ Use the same Wi-Fi or a phone hotspot and open the browser console. No extra app
 - **AI outdoors:** voice chat and photo recognition, sharing settings, key and history with the desktop.
 - **Find the IP:** read `kissqy current-IP` in Bluetooth without pairing, then enter the address in the browser.
 
-R3 owners: upgrade through **System Maintenance**. For a new card, use the [R3 image](#downloads-and-versions).
+R3 owners: upgrade through **System Maintenance**. For a new card, use the [R4 image](#downloads-and-versions).
 
-[Download V484 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Baidu Drive · code 97cq](https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [V340 source](versions/v340/console/)
+[Download V490 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [Phone setup](https://kissqy.github.io/Microduck-kissqy/build/start.html#mobile) · [AI activation](https://kissqy.github.io/Microduck-kissqy/build/start.html#ai-activation) · [V340 source](versions/v340/console/)
 
 <table>
 <tr>
@@ -181,12 +181,12 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 ## Downloads and versions
 
 
-**Use the V484 desktop console and the R3 image. Existing R3 cards can upgrade in place.**
+**Use the V490 desktop console and the R4 image. Existing R3 cards can upgrade in place.**
 
 | Need | Direct entry |
 | --- | --- |
-| Robot console | [Download V484 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Baidu Drive · code 97cq](https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq) |
-| New TF card | [R3 image and flashing](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) |
+| Robot console | [Download V490 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) |
+| New TF card | [Download the R4 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu Drive · code 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash) |
 | Update an existing R3 card | [Upgrade instructions](https://kissqy.github.io/Microduck-kissqy/build/start.html#firmware) |
 | Train new movements | [Part 4: training, preview and source](https://kissqy.github.io/Microduck-kissqy/build/advanced.html) |
 
@@ -197,9 +197,9 @@ fanhao's image model notice credits **10 models to kissqy** and records retainin
 >
 > **We keep weight fingerprints to verify the origin of models trained by kissqy.** [Model use and licensing](microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md)
 
-**[V484 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) · 31 Dec 2026 · ZERO application V193 · motion kernel V157**
+**[V490 release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · 1 Jan 2027 · ZERO application V198 · motion kernel V157**
 
-Upgrade an existing R3 card in place. For a new card, flash R3 first. Extract V484 into a new folder and start it there. The full ZIP exceeds the V360 import limit.
+Upgrade an existing R3 card in place. For a new card, flash R4 first. Extract V490 into a new folder and start it there. The full ZIP exceeds the V360 import limit.
 
 [Technical guides](https://kissqy.github.io/Microduck-kissqy/topics/) · [Robot videos and photos](https://kissqy.github.io/Microduck-kissqy/gallery/)
 

@@ -13,11 +13,11 @@
 | [02A · 3D-модель](https://kissqy.github.io/Microduck-kissqy/build/model.html?lang=ru) | Расположение и ориентация деталей, вид в разборе |
 | [02B · Проверка и подключение](https://kissqy.github.io/Microduck-kissqy/build/wiring.html?lang=ru) | Назначение номеров приводам, установка в среднее положение, проверка оборудования и схемы подключения |
 | [02C · Инструкция по сборке](https://kissqy.github.io/Microduck-kissqy/build/assembly.html?lang=ru) | Сборка отдельных узлов по фотографиям |
-| [03 · Запуск и управление](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru) | Загрузка консоли, запись R3 на карту, подключение, калибровка, геймпад, телефон и ИИ |
+| [03 · Запуск и управление](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=ru) | Загрузка консоли, запись R4 на карту, подключение, калибровка, геймпад, телефон и ИИ |
 | [04 · Обучение движениям](https://kissqy.github.io/Microduck-kissqy/build/advanced.html?lang=ru) | Порядок обучения, описание исходного кода и демонстрация в браузере |
 | [05 · Лицевая плата M4](https://kissqy.github.io/Microduck-kissqy/build/face.html?lang=ru) | Подсветка, индикаторы, датчики, подключение и установка |
 
-[Скачайте консоль V484 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) с приложением ZERO V193 и ядром управления движением V157. Для новой карты используйте образ R3. Если R3 уже установлен, обновите систему без перезаписи карты. Каталоги отдельных версий сохранены как технический архив.
+[Скачайте консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) ([Baidu · код emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb)) с приложением ZERO V198 и ядром управления движением V157. Для новой карты используйте образ R4. Если R3 уже установлен, обновите систему без перезаписи карты. Каталоги отдельных версий сохранены как технический архив.
 
 ### Как сайт был устроен 6 декабря 2026 года
 
@@ -29,7 +29,7 @@
 
 | Материалы | Расположение и назначение |
 | --- | --- |
-| Готовые файлы | [Образ R3 (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Скачать консоль V484 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Описание выпуска V484](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) · [Архивный выпуск V340](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
+| Готовые файлы | [Образ R4 (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu · код 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Скачать консоль V490 (ZIP)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Описание выпуска V490](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · [Архивный выпуск V340](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v340) |
 | Настройки обучения и справочные данные | `microduck-hd1910/training-console/data/` — параметры для отдельной консоли обучения. В зафиксированной копии исходного кода V167 также сохранены материалы для обучения. |
 | Ресурсы демонстраций | `docs/` — каталог публикации GitHub Pages. Копии 3D-моделей и параметров обучения позволяют запускать демонстрации независимо от других компонентов. |
 | Основа для воспроизведения сборки | В `versions/v167/release-assets/build-baselines/` хранится один зафиксированный ZIP-архив V164 для воспроизведения установочного пакета V167. Ссылки и прежние инструменты упаковки указывают на этот архив. |

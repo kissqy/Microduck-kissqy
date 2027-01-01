@@ -104,7 +104,7 @@ The author’s training/adaptation builds on upstream frameworks, tasks and comm
 ## Usage and verification scope
 
 - Supported hardware is the published HAT / IMU / HUB configuration. Other boards, servos and mechanical changes require compatibility checks. Establish the reference configuration first, then verify one change at a time.
-- The [R3 image](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash) was tested on three freshly flashed TF cards. All three booted and opened the setup hotspot on first power-on.
+- The R3 image was tested on three freshly flashed TF cards. All three booted and opened the setup hotspot on first power-on. [Flashing guide · R4](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash)
 - Physical demonstrations, simulation results and shipped weights have separate scopes. One-legged balance has been demonstrated physically; the provenance page has not matched that demonstration to a separately identified published weight. The video is not a promise that the current package contains it.
 - Normal operation needs no training. Listed recipes are not proof that every task has completed long training and physical acceptance.
 - Project, upstream and third-party material retain their component licenses. Some original material is restricted to personal noncommercial use; see [licenses](../LICENSE) and [software/model rights](../microduck-hd1910/docs/SOFTWARE-MODEL-RIGHTS.en.md).

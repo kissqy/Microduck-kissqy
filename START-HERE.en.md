@@ -2,14 +2,16 @@
 
 # Get started with the latest kissqyduck Console
 
-**Existing R3 users can upgrade from the desktop console. Use the R3 image for a new card.** [Download V484 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [Baidu Drive · code 97cq](https://pan.baidu.com/s/18UjC0w9BPjfQR8UHmlHdzQ?pwd=97cq) · [V340 archive](versions/v340/README.en.md)
+**Existing R3 users can upgrade from the desktop console. Use the R4 image for a new card.** [Download V490 console ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [Baidu Drive · code emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V340 archive](versions/v340/README.en.md)
 
-## [V484 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) · 31 Dec 2026
+[Download the R4 image](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [Baidu Drive · code 6zyp](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp) · [Flashing guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash)
 
-1. Keep your existing R3 card. For a new card, follow the R3 flashing and Wi-Fi instructions below first.
-2. Extract V484 into a new folder and close the old console. Start `start.cmd` on Windows or `bash app/start.command` on macOS/Linux. The full ZIP exceeds the V360 import limit.
-3. Steady the duck and stop walking, autonomous behaviors and AI. Connect to ZERO using V484. Select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled Firmware → Upgrade).
-4. Verify that the console shows ZERO V193 and motion kernel V157, then refresh the mobile page.
+## [V490 setup and release notes](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) · 1 Jan 2027
+
+1. Keep your existing R3 card. For a new card, follow the [R4 flashing and Wi-Fi guide](https://kissqy.github.io/Microduck-kissqy/build/start.html?lang=en#flash) first.
+2. Extract V490 into a new folder and close the old console. Start `start.cmd` on Windows or `bash app/start.command` on macOS/Linux. The full ZIP exceeds the V360 import limit.
+3. Steady the duck and stop walking, autonomous behaviors and AI. Connect to ZERO using V490. Select **系统维护 → 随包固件 → 升级** (System Maintenance → Bundled Firmware → Upgrade).
+4. Verify that the console shows ZERO V198 and motion kernel V157, then refresh the mobile page.
 
 ---
 
@@ -23,7 +25,7 @@
 
 ## Setup and upgrade
 
-1. **New card only.** Flash R3 and boot the duck. If it cannot join a saved network, join `Microduck-kissqy` (password `12345678`) and visit `http://10.42.0.1:8088` to set up Wi-Fi. Find the duck in the router's connected-device list for the first upgrade. [R3 image (.img.xz)](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [Baidu mirror](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52) (code `km52`)
+1. **New card only.** Flash R3 and boot the duck. If it cannot join a saved network, join `Microduck-kissqy` (password `12345678`) and visit `http://10.42.0.1:8088` to set up Wi-Fi. Find the duck in the router's connected-device list for the first upgrade.
 2. Extract the whole V340 ZIP. Run `start.cmd` on Windows or `bash start.command` on macOS/Linux. Connect to ZERO over SSH and run the upgrade under **系统维护 (System Maintenance)**. Stock R3 (`control.127`) upgrades to `control.128` and installs the mobile console. V322 machines already on `control.128` update only their device apps. Both paths keep the robot’s calibration.
 3. Read the IP following `kissqy` in Bluetooth settings. On a phone on the same network, open `http://<IP>:8091`. For example, `kissqy 10.18.142.145` means `http://10.18.142.145:8091`.
 4. Outdoors, give your phone hotspot the name and password of a Wi-Fi network the duck remembers. Turn on mobile data and the hotspot, power on the duck, then use the address from step 3.

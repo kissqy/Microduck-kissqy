@@ -8,7 +8,7 @@
 
 **源码公开、分项许可；明确适用个人非商业条款的原创部分限个人非商业使用，商业及组织用途须书面授权。其余内容保留各自许可，范围见 [LICENSE](LICENSE)。**
 
-**V484 中控 · ZERO 应用 V193 · 运动内核 V157 · R3 系统镜像** · [下载 R3 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) · [R3 镜像百度网盘](https://pan.baidu.com/s/1mGu_SiBGiYlzmvqPsVpfxw?pwd=km52)（提取码 `km52`） · [下载 V484 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) · [V484 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484)
+**V490 中控 · ZERO 应用 V198 · 运动内核 V157 · R4 系统镜像** · [下载 R4 镜像（.img.xz）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) · [R4 镜像百度网盘](https://pan.baidu.com/s/11XkGaAf47ePkGCNjC_KLCQ?pwd=6zyp)（提取码 `6zyp`） · [下载 V490 中控（.zip）](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) · [百度网盘 · 提取码 emqb](https://pan.baidu.com/s/14MrGBpPhoh_TNobGS9bTGQ?pwd=emqb) · [V490 发布说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490)
 
 **作者成品 IMU 已预烧录 FT6，到手无需另行烧录，安装后仍需本机标定。** 自焊新板、换芯片或维护升级再看 [STM32 FT6 下载与烧录指南](../hardware/IMU-FIRMWARE.md)；ZERO 机器人服务固件不会烧录外置 IMU。
 
@@ -23,9 +23,9 @@
 
 | 内容 | 版本 | 源码或发布位置 |
 | --- | --- | --- |
-| 机器人固件与设备服务 | V484 随包 ZERO 应用 V193、运动内核 V157 | [R3 原卡升级说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v484) |
-| 机器人中控 | Studio V484 | [下载中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip) |
-| 公开系统镜像 | R3 · 配网 R10 | [下载系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz) |
+| 机器人固件与设备服务 | V490 随包 ZERO 应用 V198、运动内核 V157 | [R3 原卡升级说明](https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490) |
+| 机器人中控 | Studio V490 | [下载中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip) |
+| 公开系统镜像 | R4 · 配网 R10 | [下载系统镜像](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz) |
 | 训练中控 | R1.5.27 | [training-console/](training-console/) |
 | 历史机器人固件与中控 | V167 / control.43 | [V167 固件](../versions/v167/microduck-hd1910/firmware/) · [V167 中控](../versions/v167/microduck-hd1910/firmware/console/) |
 
@@ -35,10 +35,10 @@ V260 源码归入 `versions/v260/`；V167 源码与构建资源归入 `versions/
 
 已有 R3 的用户保留原卡，从第 3 步开始。
 
-1. [下载系统镜像 R3](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v313/microduck-kissqy-zero3w-R3.img.xz)，用 [Armbian Imager](https://imager.armbian.com/) 刷入 TF 卡。
+1. [下载系统镜像 R4](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-zero4w-R4.img.xz)，按[刷卡图文教程](https://kissqy.github.io/Microduck-kissqy/build/start.html#flash)写入 TF 卡。
 2. 开机未能连接已保存 Wi-Fi 时，连接 `Microduck-kissqy` 热点（密码 `12345678`），设置家庭 Wi-Fi 和新的系统登录密码。未自动弹出页面时访问 `http://10.42.0.1:8088`。
-3. [下载 V484 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v484/kissqyduck-Console-Studio-V484.zip)，完整解压到新目录，关闭旧中控。Windows 在新目录运行 `start.cmd`，macOS/Linux 运行 `bash app/start.command`。页面地址为 `http://127.0.0.1:8090`。
-4. 用 `用户名@机器人IP` 连接 Zero。首次刷原版 R3，配网后可从路由器的已连接设备列表查 IP。放稳鸭鸭，停止步行、自主行为和 AI，在 V484 选择 **系统维护 → 随包固件 → 升级**。确认中控显示 ZERO V193、运动内核 V157 后，再刷新手机页面。
+3. [下载 V490 中控 ZIP](https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip)，完整解压到新目录，关闭旧中控。Windows 在新目录运行 `start.cmd`，macOS/Linux 运行 `bash app/start.command`。页面地址为 `http://127.0.0.1:8090`。
+4. 用 `用户名@机器人IP` 连接 Zero。首次刷入 R4，配网后可从路由器的已连接设备列表查 IP。放稳鸭鸭，停止步行、自主行为和 AI，在 V490 选择 **系统维护 → 随包固件 → 升级**。确认中控显示 ZERO V198、运动内核 V157 后，再刷新手机页面。
 5. 手机和鸭鸭在同一网络时，打开 `http://当前IP:8091` 即可使用手机中控。行走前先核对本机标定，按 **HOME → 保持 → 行走** 使用。
 6. 需要训练时，[下载训练中控 R1.5.27](https://github.com/kissqy/Microduck-kissqy/raw/refs/heads/main/versions/v167/release-assets/Microduck-Training-Studio-R1.5.27.zip)，运行 `start-training.cmd` 或 `bash start-training.command`，打开 `http://127.0.0.1:8092`。
 

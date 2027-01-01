@@ -123,6 +123,78 @@
   #network .wifi-copy {gap:14px}
   #network .wifi-walkthrough figure {max-width:300px; margin:auto}
 }
+
+/* The two ways of finding the IP lead to the same connection examples. */
+#router-ip {scroll-margin-top:0}
+#router-ip .step-heading {margin-bottom:18px; flex-wrap:wrap}
+#router-ip .step-heading h3 {font-size:clamp(18px,2.2cqi,23px); line-height:1.4}
+#router-ip .step-dot {width:32px; height:32px; border-radius:9px; color:#192412; background:var(--green); font-size:17px}
+#router-ip .ip-hint {font-size:14px; color:#b1bfbc}
+#router-ip .ip-method {
+  background:#101618; border:1px solid #354044; border-radius:14px; min-width:0;
+  display:grid; align-items:start; gap:clamp(16px,1.6cqi,28px); padding:clamp(18px,2cqi,32px);
+}
+#router-ip .ip-bluetooth {grid-template-columns:minmax(0,1fr) clamp(166px,15cqi,212px); --ip-color:#82c7ff}
+#router-ip .ip-router {--ip-color:#ffbc81; align-content:start; grid-template-columns:minmax(0,1fr)}
+#router-ip .ip-copy {display:grid; min-width:0; gap:clamp(12px,1.35cqi,22px)}
+#router-ip h4 {display:flex; align-items:center; gap:12px; color:var(--text); font-size:clamp(18px,1.55cqi,22px); margin:0; line-height:1.35}
+#router-ip h4 svg {
+  display:block; flex:none; color:var(--ip-color); width:40px; height:40px; padding:8px;
+  background:color-mix(in srgb,currentColor 12%,transparent); border-radius:11px;
+}
+#router-ip .ip-method p, #router-ip .ip-method li {
+  font-size:clamp(14px,1.1cqi,16px); color:#c2ccca; line-height:1.75; text-wrap:pretty; margin:0;
+}
+#router-ip .ip-method .ip-caption {font-size:14px; color:#b8c6c3}
+#router-ip .ip-method ol {display:grid; gap:8px; margin:0; padding:0 0 0 1.45em}
+#router-ip .ip-method li {padding-left:4px}
+#router-ip .ip-method li::marker {color:var(--ip-color); font-weight:700}
+#router-ip .ip-device {border-block:1px solid #2d383b; padding-block:16px}
+#router-ip .ip-device span {display:block; color:var(--ip-color); font-size:13px; margin-bottom:5px}
+#router-ip :is(.ip-device,.ip-examples) code {
+  padding:0; background:none; border:none; color:#e6edeb; font:600 clamp(15px,1.3cqi,20px)/1.55 ui-monospace,Consolas,monospace;
+  white-space:normal; overflow-wrap:anywhere;
+}
+#router-ip :is(.ip-device,.ip-examples) code b {color:var(--green); font-weight:inherit}
+#router-ip .ip-image {display:grid; gap:9px; justify-items:center; text-align:center; font-size:13px; color:#b5c3c2; text-decoration-color:#647371; cursor:zoom-in; width:100%; margin:auto}
+#router-ip .ip-image img {display:block; width:100%; height:auto; max-height:none; object-fit:contain; box-shadow:0 6px 18px #0003; outline:1px solid #394347}
+#router-ip .ip-image:is(:hover,:focus-visible) {color:var(--green)}
+#router-ip .ip-image:is(:hover,:focus-visible) img {outline-color:currentColor}
+#router-ip .ip-screen {position:relative; display:block; width:100%}
+#router-ip .ip-screen::after {content:""; position:absolute; inset:56.9% 5% 36.5%; border:2px solid #1685e5; border-radius:6px; pointer-events:none}
+#router-ip .ip-examples {
+  display:grid; grid-template-columns:0.85fr 1fr 1.22fr; margin:16px 0; gap:16px 0;
+  padding:clamp(16px,1.6cqi,26px); background:#111a1a; border:1px solid #35453c; border-radius:12px;
+}
+#router-ip .ip-examples div {min-width:0}
+#router-ip .ip-examples div + div {padding-left:clamp(16px,2.2cqi,38px); border-left:1px solid #374440}
+#router-ip .ip-examples dt {color:#b8c8c3; font-size:14px; margin-bottom:4px}
+#router-ip .ip-examples dd {margin:0}
+#router-ip .ip-notice {margin:18px 0 0; font-size:14px; color:#c2ccca}
+#router-ip .ip-notice strong {color:#ffce86}
+#router-ip .ip-help {align-items:start}
+#router-ip .ip-help details {margin:0; padding:13px 16px; border:1px solid #354044; background:transparent; border-radius:10px; min-width:0}
+#router-ip .ip-help summary {color:var(--text)}
+@container network (max-width:891px) {
+  #router-ip .ip-bluetooth {grid-template-columns:minmax(0,1fr) clamp(185px,30cqi,215px)}
+  #router-ip .ip-method {padding:clamp(16px,3.5cqi,28px)}
+  #router-ip .ip-copy {gap:18px}
+}
+@container network (max-width:760px) {
+  #router-ip .ip-examples {grid-template-columns:minmax(0,1fr); gap:12px}
+  #router-ip .ip-examples div + div {padding:12px 0 0; border-left:none; border-top:1px solid #374440}
+  #router-ip .ip-examples code {font-size:clamp(13px,4cqi,16px)}
+}
+@container network (max-width:520px) {
+  #router-ip .ip-bluetooth {grid-template-columns:minmax(0,1fr)}
+  #router-ip .ip-bluetooth .ip-image {max-width:305px}
+  #router-ip .ip-hint {width:100%; padding-left:42px}
+  #router-ip .step-heading {row-gap:4px}
+}
+@supports not (container-type:inline-size) {
+  #router-ip .ip-method, #router-ip .ip-examples {grid-template-columns:minmax(0,1fr); padding:16px; gap:16px}
+  #router-ip .ip-bluetooth .ip-image {max-width:250px}
+}
 </style>
 <link rel="stylesheet" href="../project-notice.css?v=20261231-models">
 </head><body data-site-page="3"><a target="_self" class="skip-link" href="#main-content" data-en="Skip to content">跳到正文</a><header class="site-header"><div class="header-main"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c1f577"/><path d="M9 23h9V11h12v11h-7v9H9z" fill="#24311e"/></svg><span>Microduck <small>kissqy</small></span></a><div class="header-tools"><a class="repo-home-link" href="https://github.com/kissqy/Microduck-kissqy" data-en="GitHub repository" aria-label="返回 GitHub 仓库首页">← 仓库首页</a><a class="latest-link" href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip" data-en="Console V490 ↓">中控 V490 ↓</a><select class="language-toggle" data-language-toggle aria-label="语言 / Language / Язык"><option lang="zh-CN" value="zh">中文</option><option lang="en" value="en">English</option><option lang="ru" value="ru">Русский</option></select></div></div><nav class="route-nav" aria-label="主导航">
@@ -290,33 +362,62 @@
   </div>
 </div>
 <p class="wifi-finish"><strong data-en="After submitting">提交配网后</strong><span data-en="Wait for the duck to join your home Wi-Fi, then reconnect your phone and computer to the same router. Your computer can also use Ethernet.">等鸭鸭连上家庭 Wi-Fi，再把手机和电脑接回同一台路由器。电脑也可以用网线连接。</span></p>
-<div class="network-step" id="router-ip"><div class="step-heading"><span class="step-dot">3</span><h3 data-en="Find your duck’s current IP address">查鸭鸭当前的 IP</h3></div>
-<div class="bluetooth-ip">
-  <a href="../assets/tutorials/mobile-bluetooth-ip-v340.webp" target="_blank" rel="noopener noreferrer">
-    <img src="../assets/tutorials/mobile-bluetooth-ip-v340.webp" width="931" height="2048" alt="手机蓝牙列表中显示 kissqy 10.18.142.145，从设备名称读取鸭鸭 IP，无需配对" loading="lazy" decoding="async">
-    <span data-en="View the full phone screenshot ↗">点击查看完整手机截图 ↗</span>
-  </a>
-  <div>
-    <h4 data-en="Find the IP via Bluetooth (V340 and later)">从蓝牙设备名读取 IP（V340 及以上）</h4>
-    <p data-en="Open Bluetooth in your phone’s settings. Look for a device whose name starts with kissqy. No pairing is needed. You can also check the Bluetooth list on a computer.">打开手机「设置」里的「蓝牙」，在可用设备中找到以 kissqy 开头的名称，无需配对。电脑的蓝牙列表也能查看。</p>
-    <p><span data-en="In the screenshot, the IP after kissqy is">图中 kissqy 后面的 IP 是</span> <code>10.18.142.145</code> <br><span data-en="Use the IP shown in your own Bluetooth list.">连接时请换成自己蓝牙列表里显示的 IP。</span></p>
-    <p><span data-en="With your phone and duck on the same network, open this address in your browser">手机与鸭鸭连上同一网络后，在浏览器打开</span> <span class="bluetooth-url" data-en="http://YOUR-DUCK-IP:8091">http://鸭鸭IP:8091</span></p>
+<div class="network-step" id="router-ip">
+  <div class="step-heading">
+    <span class="step-dot">3</span>
+    <h3 data-en="Find your duck’s current IP address">查鸭鸭当前的 IP</h3>
+    <span class="ip-hint" data-en="Choose either method">以下两种方法任选一种</span>
+  </div>
+  <div class="wifi-pair">
+    <div class="ip-method ip-bluetooth">
+      <div class="ip-copy">
+        <h4><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12-6 4V2l6 4-12 12"/></svg><span data-en="Bluetooth device name">从蓝牙设备名查找</span></h4>
+        <p data-en="On V340 or later, read the IP directly from the Bluetooth name. No pairing is needed.">V340 及以上版本可直接从蓝牙名称读取 IP，无需配对。</p>
+        <ol>
+          <li data-en="Open Settings → Bluetooth on your phone or view the Bluetooth device list on your computer.">打开手机「设置 → 蓝牙」，也可以在电脑上查看蓝牙设备列表。</li>
+          <li data-en="Look for a name beginning with kissqy in Available devices.">在「可用设备」中找到以 kissqy 开头的名称。</li>
+          <li data-en="Note the IP address after kissqy, including the dots.">记下 kissqy 后面的 IP 地址，保留数字之间的点。</li>
+        </ol>
+        <div class="ip-device">
+          <span data-en="Device name in the blue box">蓝框中的设备名示例</span>
+          <code>kissqy <b>10.18.142.145</b></code>
+        </div>
+      </div>
+      <a class="ip-image" href="../assets/tutorials/mobile-bluetooth-ip-v340.webp" target="_blank" rel="noopener noreferrer">
+        <span class="ip-screen"><img src="../assets/tutorials/mobile-bluetooth-ip-v340.webp" width="931" height="2048" alt="手机蓝牙列表中显示 kissqy 10.18.142.145，从设备名称读取鸭鸭 IP，无需配对" loading="lazy" decoding="async"></span>
+        <span data-en="View the full phone screenshot ↗">点击查看完整手机截图 ↗</span>
+      </a>
+    </div>
+    <div class="ip-method ip-router">
+      <div class="ip-copy">
+        <h4><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M5 14V9m14 5V9m-12-4a8 8 0 0 1 10 0M9.5 8a4 4 0 0 1 5 0M12 11h.01M6 17.5h.01M9.5 17.5h.01M14 17.5h4"/></svg><span data-en="Router device list">从路由器查找</span></h4>
+        <p data-en="After flashing R4 for the first time, or if your duck is missing from the Bluetooth list, check your router for its IP address.">首次刷入 R4，或蓝牙列表里没找到鸭鸭时，可以直接查路由器。</p>
+        <ol>
+          <li data-en="In the router app or admin page, open Connected devices, Device list or DHCP clients.">打开路由器 App 或管理网页，进入「已连接设备」「设备列表」或「DHCP 客户端」。</li>
+          <li data-en="Identify the duck by connection time or MAC address. The example shows radxa-zero3. Your device name may differ.">按上线时间或 MAC 地址确认鸭鸭。图中设备名是 radxa-zero3，你的设备名可能不同。</li>
+          <li data-en="Select Manage in the green box and note the IPv4 address in the device details.">点击绿框中的「管理」，在设备详情里记下 IPv4 地址。</li>
+        </ol>
+      </div>
+      <a class="ip-image" href="../assets/tutorials/router-radxa-zero3-device-list.webp" target="_blank" rel="noopener noreferrer">
+        <img src="../assets/tutorials/router-radxa-zero3-device-list.webp" width="1040" height="234" alt="路由器设备管理页面，绿色框标出 radxa-zero3 及其管理按钮" loading="lazy" decoding="async">
+        <span data-en="Enlarge the router screenshot ↗">点击放大路由器截图 ↗</span>
+      </a>
+      <p class="ip-caption" data-en="If you have several ducks, power on only the one you are setting up.">有多只鸭鸭时，先只给正在配网的那一只上电。</p>
+    </div>
+  </div>
+  <p class="ip-notice"><strong data-en="Connection example">连接示例</strong>　<span data-en="Replace the green numbers with the IP address you found. Connect the phone, computer and duck to the same local network.">请把绿色数字换成你查到的 IP。手机、电脑和鸭鸭要连到同一个局域网。</span></p>
+  <dl class="ip-examples">
+    <div><dt data-en="IP address">查到的 IP</dt><dd><code><b>10.18.142.145</b></code></dd></div>
+    <div><dt data-en="Desktop console · SSH address">电脑中控 · SSH 地址</dt><dd><code>radxa@<b>10.18.142.145</b></code></dd></div>
+    <div><dt data-en="Phone console · Browser address">手机中控 · 浏览器地址</dt><dd><code>http://<b>10.18.142.145</b>:8091</code></dd></div>
+  </dl>
+  <div class="wifi-pair ip-help">
+    <details><summary>不知道路由器管理后台怎么打开？</summary><p>优先用路由器品牌对应的 App 查看设备。也可在电脑的网络设置中找到「默认网关 / 路由器」地址，再用浏览器打开这个地址。<b>网关地址是路由器的管理入口，不是鸭子的 IP。</b></p><p>Windows 也可以按 <kbd>Win + R</kbd>，输入 <code>cmd</code> 打开命令窗口，再输入 <code>ipconfig</code>。在当前联网的网卡下查看「默认网关」，不要抄虚拟网卡或未连接网卡的地址。</p><p>管理后台用的是路由器管理账号和密码，不是鸭子的 radxa 密码。后台登录方式以自己的路由器说明为准。</p></details>
+    <details><summary>设备列表里没有鸭子，或名称看不出来？</summary><p>先确认鸭子已接入路由器：家庭 Wi-Fi 名称、密码是否正确，是否选择了可用的 5 GHz 网络。手机仍连着 <code>Microduck-kissqy</code> 热点，并不代表鸭子已经连上家庭 Wi-Fi。</p><p>刷新路由器的在线设备列表，结合上线时间和设备 MAC 核对；不要因为名字相似就随意选择。如果机器人热点仍可见，可重新连接热点，查看配网结果或重试。热点消失本身也不能单独证明配网成功。</p></details>
   </div>
 </div>
-<p data-en="After flashing R4 for the first time, or if your duck is missing from the Bluetooth list, check your router for its IP address.">首次刷入 R4 或蓝牙列表里没找到鸭鸭时，也可以通过路由器查 IP。</p>
-<ol class="steps"><li>打开<b>你家路由器的 App 或网页管理后台</b>。</li><li>进入「<b>已连接设备</b>」「设备列表」或「DHCP 客户端」。不同品牌的名称可能不同。</li><li>在<b>在线设备</b>中找到刚接入的机器人。设备名可作为线索，但不保证显示为 Microduck；结合新上线记录或已知的设备 MAC 核对。多只鸭子配网时，先只给正在设置的一只上电。</li><li>记下这台设备的 <b>IPv4 / IP 地址</b>。这是中控连接栏要用的机器人 IP。</li></ol>
-<figure class="router-device-list" style="max-width:1040px;margin:18px auto 22px">
-<a href="../assets/tutorials/router-radxa-zero3-device-list.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看路由器中的 radxa-zero3 设备" style="display:block">
-<img src="../assets/tutorials/router-radxa-zero3-device-list.webp" width="1040" height="234" alt="路由器设备管理页面，绿色框标出 radxa-zero3 及其管理按钮" loading="lazy" decoding="async" style="display:block;width:100%;max-width:100%;height:auto;max-height:none;border-radius:8px">
-</a>
-<figcaption data-en="Find radxa-zero3 in the green box, then select Manage to check its IP address in the device details. Click the image to enlarge.">找到绿色框内的 radxa-zero3，点击「管理」，在设备详情中查看 IP 地址。点击图片可放大。</figcaption>
-</figure>
-<div class="ip-example"><div><span class="example-label">假设路由器里查到的机器人 IP 是</span><code>192.168.1.123</code></div><span class="ip-to" aria-hidden="true">→</span><div><span class="example-label">中控的 SSH 地址就填写</span><code>radxa@192.168.1.123</code></div><p>这里只是示例，请把后面的数字换成你实际查到的 IP。</p></div>
-<details><summary>不知道路由器管理后台怎么打开？</summary><p>优先用路由器品牌对应的 App 查看设备。也可在电脑的网络设置中找到「默认网关 / 路由器」地址，再用浏览器打开这个地址。<b>网关地址是路由器的管理入口，不是鸭子的 IP。</b></p><p>Windows 也可以按 <kbd>Win + R</kbd>，输入 <code>cmd</code> 打开命令窗口，再输入 <code>ipconfig</code>。在当前联网的网卡下查看「默认网关」，不要抄虚拟网卡或未连接网卡的地址。</p><p>管理后台用的是路由器管理账号和密码，不是鸭子的 radxa 密码。后台登录方式以自己的路由器说明为准。</p></details>
-<details><summary>设备列表里没有鸭子，或名称看不出来？</summary><p>先确认鸭子已接入路由器：家庭 Wi-Fi 名称、密码是否正确，是否选择了可用的 5 GHz 网络。手机仍连着 <code>Microduck-kissqy</code> 热点，并不代表鸭子已经连上家庭 Wi-Fi。</p><p>刷新路由器的在线设备列表，结合上线时间和设备 MAC 核对；不要因为名字相似就随意选择。如果机器人热点仍可见，可重新连接热点，查看配网结果或重试。热点消失本身也不能单独证明配网成功。</p></details>
-</div>
-<div class="network-step" id="ip-types"><div class="step-heading"><span class="step-dot">!</span><h3>这三个地址，别填混了</h3></div><div class="table-scroll"><table><thead><tr><th>地址</th><th>它是什么</th><th>用在哪里</th></tr></thead><tbody><tr><td><code>10.42.0.1:8088</code></td><td>鸭子的热点配网入口</td><td>手机连热点后，在浏览器打开配网页面。</td></tr><tr><td><code>127.0.0.1:8090</code></td><td>电脑上运行的中控网页</td><td>由中控启动器打开；它不是机器人地址。</td></tr><tr><td><code>192.168.1.123</code><br><span class="small muted">仅示例，实际网段可能不同</span></td><td>路由器分配给鸭子的局域网 IP</td><td>在中控 SSH 地址中填 <code>radxa@实际IP</code>。</td></tr></tbody></table></div></div>
-<div class="callout"><b>已配过网、重启后却连不上？</b>机器人 IP 可能因路由器分配、换网络而变化。从蓝牙名称或路由器的设备列表查询当前地址，再更新中控连接栏。</div><p class="small muted">以上步骤对应本项目 R4 / R10 配网。运行中断网不会自动切换热点，可通过中控手动开启；刷其他系统时按对应说明配置网络。<a href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip" data-en="Download V490 console ZIP ↓">下载 V490 中控 ZIP ↓</a> · <a href="https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490" target="_blank" rel="noopener">R4 镜像下载与说明</a> · <a href="https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc">R4 镜像百度网盘（提取码 k9wc）</a> · <a href="../releases/public-image-r1.md">R1 历史镜像</a></p><div class="actions"><a target="_self" class="btn primary" href="#connect">已经找到 IP，继续连接中控 →</a></div></section><section class="chapter" id="connect"><div class="chapter-head"><span class="number">04</span><h2>把查到的 IP 填进中控</h2></div><div class="split"><div><ol class="steps"><li><b><a href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip" data-en="Download V490 console ZIP ↓">下载 V490 中控 ZIP ↓</a></b>。将压缩包完整解压到新目录。Windows 运行 <code>start.cmd</code>，macOS 或 Linux 运行 <code>bash app/start.command</code>。由启动器打开本地页面，通常为 <code>http://127.0.0.1:8090</code>。</li><li><b>电脑与 ZERO 接入同一局域网。</b>在「SSH 地址」填 <code>radxa@实际IP</code>，例如 <code>radxa@192.168.1.123</code>；「SSH / sudo 密码」填配网时新设置的系统登录密码，再点「连接」。</li><li><b>等待反馈。</b><span data-en="To upgrade R3 after connecting, follow the steps for ZERO application V198 and motion kernel V157.">连接后，如需升级 R3，请按下方说明安装 ZERO 应用 V198 和运动内核 V157。</span><a target="_self" href="#firmware" data-en="Upgrade steps ↓">升级步骤 ↓</a> 检查启动步骤 1/4～4/4、关节反馈与实际运行版本。连接成功后，新装的鸭子先做<a target="_self" href="#calibration">关节标定</a>和<a target="_self" href="#imu">IMU 核对</a>；已标定的鸭子再进入日常操控。</li></ol></div></div><div class="credential-check"><strong>连接前对照一遍</strong><ul><li>填写蓝牙名称或路由器设备列表里鸭鸭的 IP。</li><li>密码是 radxa 系统登录密码，不是热点密码 <code>12345678</code>，也不是家庭 Wi-Fi 密码。</li><li>运行的是本地中控；GitHub 上的在线演示不能连接实机。</li></ul></div><div class="callout"><b>在线演示使用模拟数据。</b>这里用来熟悉界面；连接实机需要下载并启动本地中控。连接本身不会让鸭子开始走路。</div></section><section class="chapter" id="overview"><div class="chapter-head"><span class="number">05</span><h2>先读懂这几个区域</h2></div><div class="mini-grid"><div class="metric"><b>50 Hz</b><small>控制循环目标</small></div><div class="metric"><b>15 / 15</b><small>关节反馈数量</small></div><div class="metric"><b>3D + IMU</b><small>姿态与安装方向</small></div></div><div class="table-scroll"><table><thead><tr><th>界面区域</th><th>用来做什么</th></tr></thead><tbody><tr><td>顶部健康指标</td><td>看控制频率、关节反馈、电压、舵机温度与 ZERO 温度。</td></tr><tr><td>鸭子 3D 视图</td><td>旋转与缩放模型、选择关节，对照实测姿态和独立零位参考。</td></tr><tr><td>模拟手柄 / 服务模式</td><td>切换标定与运动模式，查看模型状态并操作鸭子。</td></tr><tr><td>关节工作台</td><td>核对单个关节的位置、方向、零位和机械限位。</td></tr><tr><td>系统维护 / 日志</td><td>查看运行版本、安装配套固件、导出启动诊断。</td></tr></tbody></table></div><p class="small muted">这些数字是阅读示例。缺失或过期的数据会显示等待状态，不能据此当作已正常运行。</p></section><section class="chapter" id="calibration"><div class="chapter-head"><span class="number">06</span><h2>关节标定：一颗一颗核对</h2></div><p>更换舵机、重新装配或第一次制作后，都要核对本机标定。左右按鸭子自身：<b>10–14 是右腿，20–24 是左腿，30–34 是颈部与头部。</b></p><div class="split"><ol class="steps"><li><b>切到标定模式。</b>在「关节工作台」选择要核对的关节，确认 ID 与实物一致。</li><li><b>先看参考。</b>在 3D 里查看「零位 0°」「HOME 站姿」「0 → +10°」。这些按钮只改变屏幕模型。</li><li><b>核对方向。</b>实物沿 3D 正向运动时，counts 增加选 +1，counts 减少选 −1。</li><li><b>保存本关节。</b>填入实物当前「已知角度」和实际机械限位，勾选核对框，点击「保存当前关节」。逐个完成全部关节。</li></ol>
+<div class="network-step" id="ip-types"><div class="step-heading"><span class="step-dot">!</span><h3>这三个地址，别填混了</h3></div><div class="table-scroll"><table><thead><tr><th>地址</th><th>它是什么</th><th>用在哪里</th></tr></thead><tbody><tr><td><code>10.42.0.1:8088</code></td><td>鸭子的热点配网入口</td><td>手机连热点后，在浏览器打开配网页面。</td></tr><tr><td><code>127.0.0.1:8090</code></td><td>电脑上运行的中控网页</td><td>由中控启动器打开；它不是机器人地址。</td></tr><tr><td><code>10.18.142.145</code><br><span class="small muted">仅示例，实际网段可能不同</span></td><td>路由器分配给鸭子的局域网 IP</td><td>在中控 SSH 地址中填 <code>radxa@实际IP</code>。</td></tr></tbody></table></div></div>
+<div class="callout"><b>已配过网、重启后却连不上？</b>机器人 IP 可能因路由器分配、换网络而变化。从蓝牙名称或路由器的设备列表查询当前地址，再更新中控连接栏。</div><p class="small muted">以上步骤对应本项目 R4 / R10 配网。运行中断网不会自动切换热点，可通过中控手动开启；刷其他系统时按对应说明配置网络。<a href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip" data-en="Download V490 console ZIP ↓">下载 V490 中控 ZIP ↓</a> · <a href="https://github.com/kissqy/Microduck-kissqy/releases/tag/console-studio-v490" target="_blank" rel="noopener">R4 镜像下载与说明</a> · <a href="https://pan.baidu.com/s/1QfAkOznJJiBTF9Yud40Fdw?pwd=k9wc">R4 镜像百度网盘（提取码 k9wc）</a> · <a href="../releases/public-image-r1.md">R1 历史镜像</a></p><div class="actions"><a target="_self" class="btn primary" href="#connect">已经找到 IP，继续连接中控 →</a></div></section><section class="chapter" id="connect"><div class="chapter-head"><span class="number">04</span><h2>把查到的 IP 填进中控</h2></div><div class="split"><div><ol class="steps"><li><b><a href="https://github.com/kissqy/Microduck-kissqy/releases/download/console-studio-v490/kissqyduck-Console-Studio-V490.zip" data-en="Download V490 console ZIP ↓">下载 V490 中控 ZIP ↓</a></b>。将压缩包完整解压到新目录。Windows 运行 <code>start.cmd</code>，macOS 或 Linux 运行 <code>bash app/start.command</code>。由启动器打开本地页面，通常为 <code>http://127.0.0.1:8090</code>。</li><li><b>电脑与 ZERO 接入同一局域网。</b>在「SSH 地址」填 <code>radxa@实际IP</code>，例如 <code>radxa@10.18.142.145</code>；「SSH / sudo 密码」填配网时新设置的系统登录密码，再点「连接」。</li><li><b>等待反馈。</b><span data-en="To upgrade R3 after connecting, follow the steps for ZERO application V198 and motion kernel V157.">连接后，如需升级 R3，请按下方说明安装 ZERO 应用 V198 和运动内核 V157。</span><a target="_self" href="#firmware" data-en="Upgrade steps ↓">升级步骤 ↓</a> 检查启动步骤 1/4～4/4、关节反馈与实际运行版本。连接成功后，新装的鸭子先做<a target="_self" href="#calibration">关节标定</a>和<a target="_self" href="#imu">IMU 核对</a>；已标定的鸭子再进入日常操控。</li></ol></div></div><div class="credential-check"><strong>连接前对照一遍</strong><ul><li>填写蓝牙名称或路由器设备列表里鸭鸭的 IP。</li><li>密码是 radxa 系统登录密码，不是热点密码 <code>12345678</code>，也不是家庭 Wi-Fi 密码。</li><li>运行的是本地中控；GitHub 上的在线演示不能连接实机。</li></ul></div><div class="callout"><b>在线演示使用模拟数据。</b>这里用来熟悉界面；连接实机需要下载并启动本地中控。连接本身不会让鸭子开始走路。</div></section><section class="chapter" id="overview"><div class="chapter-head"><span class="number">05</span><h2>先读懂这几个区域</h2></div><div class="mini-grid"><div class="metric"><b>50 Hz</b><small>控制循环目标</small></div><div class="metric"><b>15 / 15</b><small>关节反馈数量</small></div><div class="metric"><b>3D + IMU</b><small>姿态与安装方向</small></div></div><div class="table-scroll"><table><thead><tr><th>界面区域</th><th>用来做什么</th></tr></thead><tbody><tr><td>顶部健康指标</td><td>看控制频率、关节反馈、电压、舵机温度与 ZERO 温度。</td></tr><tr><td>鸭子 3D 视图</td><td>旋转与缩放模型、选择关节，对照实测姿态和独立零位参考。</td></tr><tr><td>模拟手柄 / 服务模式</td><td>切换标定与运动模式，查看模型状态并操作鸭子。</td></tr><tr><td>关节工作台</td><td>核对单个关节的位置、方向、零位和机械限位。</td></tr><tr><td>系统维护 / 日志</td><td>查看运行版本、安装配套固件、导出启动诊断。</td></tr></tbody></table></div><p class="small muted">这些数字是阅读示例。缺失或过期的数据会显示等待状态，不能据此当作已正常运行。</p></section><section class="chapter" id="calibration"><div class="chapter-head"><span class="number">06</span><h2>关节标定：一颗一颗核对</h2></div><p>更换舵机、重新装配或第一次制作后，都要核对本机标定。左右按鸭子自身：<b>10–14 是右腿，20–24 是左腿，30–34 是颈部与头部。</b></p><div class="split"><ol class="steps"><li><b>切到标定模式。</b>在「关节工作台」选择要核对的关节，确认 ID 与实物一致。</li><li><b>先看参考。</b>在 3D 里查看「零位 0°」「HOME 站姿」「0 → +10°」。这些按钮只改变屏幕模型。</li><li><b>核对方向。</b>实物沿 3D 正向运动时，counts 增加选 +1，counts 减少选 −1。</li><li><b>保存本关节。</b>填入实物当前「已知角度」和实际机械限位，勾选核对框，点击「保存当前关节」。逐个完成全部关节。</li></ol>
 <figure class="calibration-film">
 <figcaption><span><strong data-en="Assembly and calibration in detail">安装与标定详细解说</strong></span><a href="https://www.bilibili.com/video/BV1TY2wzHEgy/" target="_blank" rel="noopener noreferrer" data-en="Open on Bilibili ↗">在 B 站打开 ↗</a></figcaption>
 <iframe title="Microduck 安装与标定详细解说" src="https://player.bilibili.com/player.html?bvid=BV1TY2wzHEgy&amp;autoplay=0&amp;danmaku=0&amp;poster=1" width="960" height="540" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>

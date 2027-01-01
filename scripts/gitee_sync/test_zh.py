@@ -80,6 +80,12 @@ class ChineseMirrorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             render("docs/site.js", "const el=document.querySelector('[data-language-toggle]');")
 
+    def test_preserve_domestic_cleanup(self):
+        source = "document.documentElement.lang='zh-CN';document.querySelector('[data-language-toggle]')?.remove();"
+        self.assertEqual(render("docs/site.js", source), source)
+        with self.assertRaises(ValueError):
+            render("docs/site.js", source + "use('[data-language-toggle]');")
+
     def test_sitemap_and_shopping(self):
         en = "<url><loc>https://example.org/guides/en.html</loc><image:image/></url>"
         cn = "<url><loc>https://example.org/guides/</loc></url>"

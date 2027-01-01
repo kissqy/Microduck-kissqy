@@ -106,6 +106,11 @@ class _Page(HTMLParser):
 
 def _site_js(source):
     # 移除选择器后继续运行 applyLanguage 会中断后续的锚点跳转和训练演示。
+    # 国内版用一行 remove() 兜底清除旧缓存中的菜单，它本身没有语言切换逻辑。
+    local_cleanup = "document.querySelector('[data-language-toggle]')?.remove();"
+    if (local_cleanup in source and "data-language-toggle" not in source.replace(local_cleanup, "")
+            and "microduck-site-language" not in source and "i18n/russian.js" not in source):
+        return source
     if "data-language-toggle" in source or "microduck-site-language" in source:
         begin = source.find("const originals=new WeakMap();")
         end = source.find("applyLanguage(language);")

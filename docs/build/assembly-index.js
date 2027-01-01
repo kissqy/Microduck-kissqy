@@ -13,14 +13,17 @@
     menu.open = false;
     toggle.focus({preventScroll: true});
   }
-  menu.open = desktop.matches;
+  // Show the contents on entry, including when site.js is aligning a deep link.
+  menu.open = true;
   desktop.addEventListener('change', () => { menu.open = desktop.matches; });
-  list.addEventListener('click', event => {
+  menu.addEventListener('click', event => {
     if (!desktop.matches && event.target.closest('a')) menu.open = false;
   });
-  document.addEventListener('pointerdown', event => {
+  function dismissOutside(event) {
     if (!desktop.matches && !menu.contains(event.target)) menu.open = false;
-  });
+  }
+  document.addEventListener('pointerdown', dismissOutside);
+  document.addEventListener('wheel', dismissOutside, {passive: true});
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.open &&
         (menu.contains(event.target) || (!desktop.matches && !document.querySelector('dialog[open]')))) {
@@ -67,6 +70,7 @@
     if ((menu.open || film) && !frame) frame = requestAnimationFrame(update);
   }
   menu.addEventListener('toggle', schedule);
+  film?.addEventListener('play', dismissOutside);
   window.addEventListener('scroll', schedule, {passive: true});
   window.addEventListener('resize', schedule);
   if ('ResizeObserver' in window) {

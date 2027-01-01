@@ -94,15 +94,51 @@ main.wrap #assembly-3d {scroll-margin-top: 0}
   }
 }
 @media (max-width: 1079px) {
-  .assembly-index {
+  html:root body details.assembly-index {
+    --index-accent: #c1f577;
     top: auto;
     bottom: calc(14px + env(safe-area-inset-bottom));
     left: calc(12px + env(safe-area-inset-left));
-    width: min(246px, 92vw);
-    box-shadow: 0 8px 34px #0007;
-    --index-space: calc(100dvh - var(--site-anchor-offset, 128px) - 20px - env(safe-area-inset-bottom));
+    --index-space: min(410px, 46vh);
+    --index-space: min(410px, 46dvh, 100dvh - var(--site-anchor-offset, 128px) - 26px - env(safe-area-inset-bottom));
+    border-color: var(--index-accent);
+    box-shadow: 0 6px 25px #0008, 0 0 0 3px #080b1070;
   }
-  .assembly-index a, .assembly-index .index-part {min-height: 43px; padding-inline: 14px; font-size: 14px}
+  html:root[data-skin="newyear"] body details.assembly-index {--index-accent: #ffd17b}
+  html:root body details.assembly-index[open] {
+    width: min(276px, 90vw);
+    border-radius: 16px;
+  }
+  html:root body details.assembly-index:not([open]) {background: var(--index-accent); border-radius: 25px}
+  html:root body details.assembly-index summary {
+    border-radius: 24px;
+    color: #1c1b12;
+    background: var(--index-accent);
+    min-height: 48px;
+    padding-inline: 16px;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  html:root body details.assembly-index[open] summary {border-radius: 15px 15px 0 0}
+  html:root body details.assembly-index summary svg {width: 20px; height: 20px; color: inherit}
+  .assembly-index:not([open]) summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: translateY(2px) rotate(-45deg);
+  }
+  html:root body details.assembly-index[open] nav {max-height: max(94px, var(--index-space) - 102px)}
+  html:root body details.assembly-index[open] nav a,
+  html:root body details.assembly-index[open] a.index-model {
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 14px;
+    white-space: normal;
+  }
 }
 @media print { .assembly-index {display: none} }
 .viewer-expanded .assembly-index {display: none}

@@ -1,0 +1,56 @@
+name: Gitee 中文同步
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 只检查仓库变更，不提交或更新发行说明
+        default: false
+        type: boolean
+      tag:
+        description: 需要单独同步的正式版标签，留空只同步仓库
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# 一次只写一个分支。待运行的提交被合并时，仍从上次成功记录追到当前 main。
+concurrency:
+  group: gitee-zh-${{ github.event.release.tag_name || inputs.tag || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.repository == 'kissqy/Microduck-kissqy' &&
+      (github.ref == 'refs/heads/main' ||
+       (github.event_name == 'release' && !github.event.release.draft && !github.event.release.prerelease))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 取主分支最新版本
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          fetch-depth: 1
+      - name: 离线检查中文入口、增量合并和发行说明
+        run: python3 -B -m unittest discover -s scripts/gitee_sync -v
+      - name: 同步 Gitee 主分支
+        if: github.event_name != 'release' && !inputs.tag
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          DRY_RUN: ${{ inputs.preview || false }}
+        run: python3 -B scripts/gitee_sync/mirror.py
+      - name: 同步中文正式版说明，保留附件
+        if: (github.event_name == 'release' || inputs.tag) && !inputs.preview
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: python3 -B scripts/gitee_sync/releases.py
